@@ -1,0 +1,37 @@
+--- /home/claude/review/rig_pre_ep7.bak	2026-12-19 22:42:59.278239848 +0800
++++ src/engine/chars/rig.tsx	2026-12-19 22:43:10.895384713 +0800
+@@ -67,7 +67,7 @@
+ type Leg = [number, number, number, number];  // hip, knee, ankle, lift (front-view foreshortening 0..1)
+ export type Pose = {
+   x: number; y: number; sq: number; lean: number; tilt: number; tsy: number; sh: number;
+-  hd: number; hy: number; turn: number; look: number; lookY: number; brow: number; hat: number;
++  hd: number; hy: number; turn: number; look: number; lookY: number; brow: number; hat: number; hatR?: number;   // hatR: ep.7 hat tilt (rad) about the brim point the hand grips
+   aL: Arm; aR: Arm; lL: Leg; lR: Leg; stL: number; stR: number; hL: HandK; hR: HandK;
+   expr: Expr; vis: Vis; blink: boolean; sweat: number; swing: number;
+ };
+@@ -79,6 +79,7 @@
+   for (const n of NUM) (o as any)[n] = lerp(a[n] as number, b[n] as number, k);
+   const la = <T extends number[]>(x: T, y: T) => x.map((v, i) => lerp(v, y[i], k)) as T;
+   o.aL = la(a.aL, b.aL); o.aR = la(a.aR, b.aR); o.lL = la(a.lL, b.lL); o.lR = la(a.lR, b.lR);
++  o.hatR = lerp(a.hatR ?? 0, b.hatR ?? 0, k);
+   return o;
+ }
+ 
+@@ -262,7 +263,7 @@
+   give: (c) => { const p = idle(c), e = backOut(c.lf / 9); p.aR = blendArm(p.aR, armIK(0.33, 0.15, 1), e); p.hR = 'open'; p.aL = blendArm(p.aL, HIP_HAND, e); p.tilt -= 0.04 * e; p.hd -= 0.05 * e; return p; },
+   tipHat: (c) => { const p = idle(c), e = sm(c.lf / 9) * (1 - sm((c.lf - 30) / 12));   // ep.6: the hand rises close to the body (forearm folded up), then the elbow lifts it to the brim - no outward swing
+     const P1: Arm = [0.2, 2.6, 0], P2 = armIK(0.19, 0.77, -1); p.aR = e < 0.5 ? blendArm(p.aR, P1, sm(e / 0.5)) : blendArm(P1, P2, sm((e - 0.5) / 0.5));
+-    p.hR = 'fist'; p.hat = 0.04 * e * sm((c.lf - 4) / 6); p.hd += 0.07 * e; return p; },
++    p.hR = 'fist'; p.hat = 0.04 * e * sm((c.lf - 4) / 6); p.hd += 0.07 * e; p.hatR = 0.21 * e * sm((c.lf - 7) / 5); return p; },   // ep.7: the gripped brim tips the hat 12 deg
+   heart: (c) => { const p = idle(c), e = sm(c.lf / 10); p.aR = blendArm(p.aR, armIK(0.07, 0.33, 1), e); p.hR = 'open'; p.hd += 0.03 * e; p.tsy = 1 + 0.02 * Math.sin(c.t * 1.8); return p; },
+   holdL: (c) => { const p = idle(c), e = sm(c.lf / 8); p.aL = blendArm(p.aL, armIK(0.3, 0.06, 1), e); p.hL = 'fist'; return p; },
+   pat: (c) => { const p = idle(c), e = backOut(c.lf / 9), pt = 0.02 * Math.max(0, Math.sin(c.f * 0.55)); p.aR = blendArm(p.aR, armIK(0.42, 0.33 + pt, -1), e); p.hR = 'open'; p.tilt -= 0.03 * e; return p; },
+@@ -526,7 +527,7 @@
+                   {(c.blush ?? 0) > 0.01 && [-1, 1].map((sd) => <mesh key={'bl' + sd} geometry={blushGeo} material={blushMat(c.blush!)} position={[sd * 0.112, -0.062, 0.0018]} scale={[0.048, 0.03, 1]} layers={NOINK} />)}
+                   {c.tears && [-1, 1].map((sd) => { const u = ((f + (sd > 0 ? 11 : 0)) % 26) / 26; return <Part key={'tr' + sd} p={sweatTex()} x={sd * 0.072} y={-0.03 - 0.075 * u} z={0.0022} sx={0.62} sy={0.62 * (0.8 + 0.4 * Math.min(1, u * 3))} />; })}
+                 </group>}
+-                {hat && <Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} />}
++                {hat && <group position={[0.19, 0.1, 0]} rotation={[0, 0, -(p.hatR ?? 0)]}><group position={[-0.19, -0.1, 0]}><Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} /></group></group>}
+                 {p.sweat > 0.5 && !back && <Part p={sweatTex()} x={rx * 0.92} y={ry * 0.45 - drip} z={0.008} />}
+               </group>
+             </group>

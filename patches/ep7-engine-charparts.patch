@@ -1,0 +1,87 @@
+--- /home/claude/review/charparts_pre_ep7.bak	2026-12-19 22:40:49.969520658 +0800
++++ src/engine/chars/charparts.ts	2026-12-19 22:41:03.012650017 +0800
+@@ -29,7 +29,8 @@
+   | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary' | 'clerk' | 'granny' | 'newsboy' | 'grocer'
+   | 'boater' | 'tycoon' | 'officer' | 'nana' | 'scout'
+   | 'clara' | 'baron' | 'evelyn' | 'barnaby' | 'hale' | 'gus'   // ep.5 'The Brass Key'
+-  | 'nora' | 'horatio' | 'otto' | 'sam' | 'pip' | 'noraWet';   // ep.6 'The Fourteenth Try'   // TANTOONS original cast (see TANTOONS_CAST.md)
++  | 'nora' | 'horatio' | 'otto' | 'sam' | 'pip' | 'noraWet'
++  | 'victor' | 'gran';   // ep.7 'Booth B'   // ep.6 'The Fourteenth Try'   // TANTOONS original cast (see TANTOONS_CAST.md)
+ export type View = 'front' | 'side' | 'back';
+ type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'curl' | 'fringe' | 'curls' | 'bald' | 'mop' | 'braids';
+ type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'bowler' | 'beanie' | 'police' | 'trilby' | 'tophat' | 'beret' | 'tilt' | 'pillbox' | 'souwester' | 'hood';
+@@ -69,6 +70,11 @@
+   noTie?: boolean;       // suit without a tie
+   clasp?: string;        // cloak clasp at the collar (dresses)
+   capBadge?: 'star' | 'wheel' | 'none';   // badge on a 'police' cap
++  // ep.7 additions
++  streak?: string;       // one bold streak of colour swept through the hair (front + back)
++  ascot?: string; ascotDot?: string;   // puffed silk ascot at the collar (replaces the tie) + small paisley dots
++  vest?: string;         // waistcoat showing inside the jacket opening (three-piece suit)
++  flour?: boolean;       // flour dusting on the apron / dress front
+ };
+ // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
+ export const LOOKS: Record<Who, Look> = {
+@@ -113,6 +119,10 @@
+   gus: {skin: '#e9c4a4', hair: '#2a1d1c', hairStyle: 'part', hat: 'pillbox', hatCol: '#A82A2A', hatBand: '#e2b844', outfit: 'suit', main: '#A82A2A', second: '#fbf7ee', accent: '#e2b844', pants: '#2a2a30', noTie: true, btn: '#e2b844', scale: 0.96, shoe: '#16161a'},
+   scout: {skin: '#f8e6d6', hair: '#2a1d1c', hairStyle: 'mop', hat: 'beanie', hatCol: '#e0a83a', hatBand: '#b8432f', outfit: 'kid', main: '#f2ead8', second: '#4f6b3a', accent: '#7a3b22', stripe: '#2e4a7a', noSus: true, plaster: true, scale: 0.64, headK: 1.12, shoe: '#3a2620'},
+   // ep.6 'The Fourteenth Try' (TANTOONS originals)
++  victor: {skin: '#f2d8c2', hair: '#121216', hairStyle: 'slick', streak: '#c9ced8', outfit: 'suit', main: '#1d5a43', second: '#f7f3ea', accent: '#d9a441', ascot: '#d9a441', ascotDot: '#7a2a2a',
++    vest: '#123c2d', pants: '#163a2c', btn: '#d9a441', scale: 1.09, shoe: '#121214'},
++  gran: {skin: '#f8e9dc', hair: '#f4f2ee', hairStyle: 'bun', hairBow: '#c8432a', outfit: 'dress', main: '#e2b84c', second: '#fbf6ea', accent: '#8a5a1e', glasses: true, freckles: true,
++    apron: true, apronCol: '#f7f1e2', flour: true, shawl: '#5c8a8a', scale: 0.85, shoe: '#4a2a1c'},
+   nora: {skin: '#fbe7d6', hair: '#3a2018', hairStyle: 'wave', hat: 'beret', hatCol: '#F2E8D5', hatBand: '#d6c6a6', outfit: 'dress', main: '#B8293D', second: '#F2E8D5', accent: '#7e1a2a', btn: '#d9a84a', shawl: '#F2E8D5', scale: 0.9, shoe: '#3a1a1a'},
+   // Nora after the truck's puddle wave in try 5: coat soaked darker, beret + scarf muddied, mud spots
+   noraWet: {skin: '#fbe7d6', hair: '#2a160f', hairStyle: 'wave', hat: 'beret', hatCol: '#c8b998', hatBand: '#a89878', outfit: 'dress', main: '#8a2232', second: '#c4b596', accent: '#5e1420', btn: '#a8843a', shawl: '#bfae8c', dots: '#5a4634', scale: 0.9, shoe: '#2a1410'},
+@@ -165,6 +175,8 @@
+   hale:       {w: 1.04, h: 0.99, jaw: 0.0, sq: 2.6, sk: 0.0, lean: 0.0, tilt: 0.0},        // square, level
+   gus:        {w: 1.0, h: 0.97, jaw: 0.06, sq: 2.1, sk: -0.03, lean: 0.01, tilt: -0.12},   // pillbox at an angle
+   nora:       {w: 0.97, h: 1.01, jaw: 0.08, sq: 2.05, sk: -0.03, lean: 0.0, tilt: 0.12},     // soft oval, beret to the other side
++  victor:     {w: 0.94, h: 1.07, jaw: -0.1, sq: 2.45, sk: 0.04, lean: -0.02, tilt: 0.0},    // long, sharp, chin up
++  gran:       {w: 1.05, h: 0.94, jaw: 0.12, sq: 2.0, sk: -0.02, lean: 0.03, tilt: 0.0},     // round, soft
+   noraWet:    {w: 0.97, h: 1.01, jaw: 0.08, sq: 2.05, sk: -0.03, lean: 0.0, tilt: 0.12},
+   horatio:    {w: 1.04, h: 0.97, jaw: 0.04, sq: 2.2, sk: 0.02, lean: 0.045, tilt: 0.0},     // round, stooped forward
+   otto:       {w: 1.06, h: 0.96, jaw: 0.16, sq: 2.5, sk: 0.0, lean: 0.0, tilt: 0.05},       // broad jaw
+@@ -475,6 +487,16 @@
+         // tie (or a bow tie)
+         const tx = cx + (side ? 0.035 : 0);
+         if (L.noTie) { /* open collar */ }
++        else if (L.ascot) {   // ep.7: waistcoat in the opening + a puffed silk ascot with paisley dots
++          if (L.vest) { g.beginPath(); g.moveTo(cx - vw * 0.85, top + 0.09); g.lineTo(cx + (side ? 0.01 : 0), top + vd + 0.005); g.lineTo(cx + vw * 0.85 + (side ? 0.05 : 0), top + 0.09); g.lineTo(cx + vw * 0.85 + (side ? 0.05 : 0), top + vd + 0.04); g.lineTo(cx - vw * 0.85, top + vd + 0.04); g.closePath(); fillInk(g, L.vest, 0.005);
++            if (!side) for (const y of [top + 0.15, top + 0.185]) { g.beginPath(); g.arc(cx, y, 0.008, 0, 7); fillInk(g, L.btn ?? '#d9a441', 0.003); } }
++          const ax = tx, ay = top + 0.055;
++          g.beginPath(); g.moveTo(ax - 0.045, ay - 0.02); g.quadraticCurveTo(ax, ay - 0.04, ax + 0.045, ay - 0.02); g.quadraticCurveTo(ax + 0.055, ay + 0.03, ax + 0.028, ay + 0.06);
++          g.quadraticCurveTo(ax + 0.035, ay + 0.1, ax + 0.01, ay + 0.125); g.quadraticCurveTo(ax - 0.02, ay + 0.1, ax - 0.03, ay + 0.06); g.quadraticCurveTo(ax - 0.055, ay + 0.03, ax - 0.045, ay - 0.02); g.closePath(); fillInk(g, L.ascot, 0.006);
++          if (L.ascotDot) { g.fillStyle = L.ascotDot; for (const [dx, dy] of [[-0.02, 0.0], [0.018, 0.012], [-0.006, 0.045], [0.014, 0.078], [-0.012, 0.095]]) { g.beginPath(); g.ellipse(ax + dx, ay + dy, 0.006, 0.004, 0.6, 0, 7); g.fill(); } }
++          g.beginPath(); g.ellipse(ax, ay + 0.008, 0.012, 0.01, 0, 0, 7); g.fillStyle = '#f2d48a'; g.fill();   // gold stick-pin
++          lineP([[ax - 0.03, ay - 0.012], [ax - 0.008, ay - 0.022]], 0.004, 'rgba(255,255,255,.4)');
++        }
+         else if (L.bowTie) {
+           const ty = top + 0.2;
+           for (const sx of side ? [1] : [-1, 1]) { g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx + sx * 0.06, ty - 0.03); g.quadraticCurveTo(tx + sx * 0.07, ty, tx + sx * 0.06, ty + 0.03); g.closePath(); fillInk(g, L.accent, 0.006); }
+@@ -580,6 +602,12 @@
+           g.beginPath(); g.rect(ax - 0.06, -0.12, 0.12, 0.07); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.55)'; g.stroke();
+           lineP([[-0.5, -0.2], [0.5, -0.2]], 0.006, 'rgba(36,23,38,.35)');
+         }
++        if (L.flour && !back) {   // ep.7 Grandma: flour dusted over the apron (deterministic specks + two soft hand prints)
++          const ax = side ? 0.1 : 0; g.fillStyle = 'rgba(255,255,255,.85)';
++          for (let k = 0; k < 26; k++) { const u = Math.sin(k * 12.9898) * 43758.5453, v = Math.sin(k * 78.233) * 12345.678; const x = ax + ((u - Math.floor(u)) - 0.5) * 0.26, y = -0.1 + (v - Math.floor(v)) * (bot + 0.06);
++            g.beginPath(); g.arc(x, y, 0.004 + 0.004 * ((u * 7) % 1), 0, 7); g.fill(); }
++          g.fillStyle = 'rgba(255,255,255,.5)'; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(ax + sx * 0.07, -0.05, 0.028, 0.036, sx * 0.3, 0, 7); g.fill(); }
++        }
+       }
+       if (L.shawl) {   // knitted shawl over the shoulders: a soft V in front, a band at the back, with a little fringe
+         g.beginPath();
+@@ -748,6 +776,12 @@
+     else hairSideBack(g, L, rx, ry, view);
+     if (view === 'side') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k, 0.042 * k); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
+     if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave' && L.hairStyle !== 'fringe' && L.hairStyle !== 'curls') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k, 0.04 * k); fillInk(g, FACE, 0.009); }   // FACES: ears = "back of the head" cue
++    if (L.streak) {   // ep.7 Victor: one bold silver streak swept back through the slicked hair
++      const pts: [number, number][] = view === 'front' ? [[-rx * 0.3, -ry * 0.96], [rx * 0.18, -ry * 0.98], [rx * 0.62, -ry * 0.62]]
++        : view === 'side' ? [[rx * 0.55, -ry * 0.9], [0, -ry * 1.0], [-rx * 0.62, -ry * 0.72]] : [[-rx * 0.25, -ry * 0.98], [-rx * 0.1, -ry * 0.55], [-rx * 0.18, -ry * 0.1]];
++      brush(g, pts[0], pts[1], pts[2], 0.006, 0.02, 0.004, L.streak);
++      brush(g, [pts[0][0] + 0.012, pts[0][1] + 0.006], pts[1], [pts[2][0] - 0.01, pts[2][1] + 0.01], 0.001, 0.004, 0.001, 'rgba(36,23,38,.35)');
++    }
+     if (L.hairBow) {   // ribbon bow on the right side of the head
+       const bx = view === 'front' ? rx * 0.66 : view === 'side' ? -rx * 0.45 : -rx * 0.6, by = view === 'front' ? -ry * 0.8 : -ry * 0.78;
+       for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + sx * 0.07, by - 0.04); g.quadraticCurveTo(bx + sx * 0.085, by, bx + sx * 0.07, by + 0.04); g.closePath(); fillInk(g, L.hairBow, 0.007); }
