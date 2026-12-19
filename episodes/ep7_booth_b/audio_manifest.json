@@ -1,0 +1,1273 @@
+{
+ "episode": "Tantoons Ep 7 - Booth B",
+ "fps": 30,
+ "duration": 65.0,
+ "finale_silent_from": 62.25,
+ "voices": {
+  "narrator": "TX3LPaxmHKxFdv7VOQHJ (Tantoons narrator, eleven_v4, tempo x1.1251)",
+  "victor": "WzVKtqQpTUUQ2JNx8YxI (Silas, eleven_v4)",
+  "boater": "AOLUVLMs1jzrUpQeAea8 (Arric, eleven_v4)"
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "who": "narrator",
+   "s": 0.25,
+   "e": 7.245
+  },
+  {
+   "name": "rule",
+   "who": "narrator",
+   "s": 7.665,
+   "e": 22.979
+  },
+  {
+   "name": "rotten",
+   "who": "victor",
+   "s": 23.199,
+   "e": 26.199
+  },
+  {
+   "name": "mic",
+   "who": "narrator",
+   "s": 26.499,
+   "e": 29.388
+  },
+  {
+   "name": "stays",
+   "who": "boater",
+   "s": 29.588,
+   "e": 31.268
+  },
+  {
+   "name": "goahead",
+   "who": "boater",
+   "s": 31.768,
+   "e": 33.718
+  },
+  {
+   "name": "result",
+   "who": "narrator",
+   "s": 34.078,
+   "e": 54.716
+  },
+  {
+   "name": "planned",
+   "who": "victor",
+   "s": 55.056,
+   "e": 56.526
+  },
+  {
+   "name": "dropped",
+   "who": "narrator",
+   "s": 56.706,
+   "e": 58.91
+  },
+  {
+   "name": "aired",
+   "who": "boater",
+   "s": 59.39,
+   "e": 62.25
+  }
+ ],
+ "dialogueWindows": [
+  {
+   "who": "victor",
+   "from": 23.199,
+   "to": 26.199,
+   "text": "This street is rotten. I'm cleaning it up."
+  },
+  {
+   "who": "boater",
+   "from": 29.588,
+   "to": 31.268,
+   "text": "Grandma's bakery stays open."
+  },
+  {
+   "who": "boater",
+   "from": 31.768,
+   "to": 33.718,
+   "text": "Go ahead, try to shut her down."
+  },
+  {
+   "who": "victor",
+   "from": 55.056,
+   "to": 56.526,
+   "text": "Just as planned."
+  },
+  {
+   "who": "boater",
+   "from": 59.39,
+   "to": 62.25,
+   "text": "This broadcast was only being aired in Booth B."
+  }
+ ],
+ "silenceDrops": [
+  {
+   "n": 1,
+   "before": "Go ahead",
+   "len": 0.25,
+   "at": 31.488
+  },
+  {
+   "n": 2,
+   "before": "Just as planned.",
+   "len": 0.25,
+   "at": 54.776
+  },
+  {
+   "n": 3,
+   "before": "This broadcast was only being aired in Booth B.",
+   "len": 0.35,
+   "at": 59.01
+  }
+ ],
+ "words": [
+  {
+   "w": "Mr.",
+   "s": 0.25,
+   "e": 0.64,
+   "who": "narrator"
+  },
+  {
+   "w": "Boater",
+   "s": 0.94,
+   "e": 1.12,
+   "who": "narrator"
+  },
+  {
+   "w": "aired",
+   "s": 1.12,
+   "e": 1.5,
+   "who": "narrator"
+  },
+  {
+   "w": "a",
+   "s": 1.5,
+   "e": 1.68,
+   "who": "narrator"
+  },
+  {
+   "w": "fake",
+   "s": 1.68,
+   "e": 1.92,
+   "who": "narrator"
+  },
+  {
+   "w": "radio",
+   "s": 1.92,
+   "e": 2.34,
+   "who": "narrator"
+  },
+  {
+   "w": "broadcast",
+   "s": 2.34,
+   "e": 2.76,
+   "who": "narrator"
+  },
+  {
+   "w": "to",
+   "s": 2.76,
+   "e": 3.0,
+   "who": "narrator"
+  },
+  {
+   "w": "an",
+   "s": 3.0,
+   "e": 3.12,
+   "who": "narrator"
+  },
+  {
+   "w": "audience",
+   "s": 3.12,
+   "e": 3.48,
+   "who": "narrator"
+  },
+  {
+   "w": "of",
+   "s": 3.48,
+   "e": 3.68,
+   "who": "narrator"
+  },
+  {
+   "w": "one",
+   "s": 3.68,
+   "e": 3.98,
+   "who": "narrator"
+  },
+  {
+   "w": "man",
+   "s": 3.98,
+   "e": 4.34,
+   "who": "narrator"
+  },
+  {
+   "w": "and",
+   "s": 4.54,
+   "e": 4.58,
+   "who": "narrator"
+  },
+  {
+   "w": "in",
+   "s": 4.54,
+   "e": 4.68,
+   "who": "narrator"
+  },
+  {
+   "w": "ten",
+   "s": 4.68,
+   "e": 4.88,
+   "who": "narrator"
+  },
+  {
+   "w": "seconds,",
+   "s": 4.88,
+   "e": 5.36,
+   "who": "narrator"
+  },
+  {
+   "w": "it",
+   "s": 5.52,
+   "e": 5.68,
+   "who": "narrator"
+  },
+  {
+   "w": "caught",
+   "s": 5.68,
+   "e": 5.88,
+   "who": "narrator"
+  },
+  {
+   "w": "the",
+   "s": 5.88,
+   "e": 6.08,
+   "who": "narrator"
+  },
+  {
+   "w": "city's",
+   "s": 6.08,
+   "e": 6.38,
+   "who": "narrator"
+  },
+  {
+   "w": "sharpest",
+   "s": 6.38,
+   "e": 6.9,
+   "who": "narrator"
+  },
+  {
+   "w": "crook.",
+   "s": 6.9,
+   "e": 7.24,
+   "who": "narrator"
+  },
+  {
+   "w": "Any",
+   "s": 7.7,
+   "e": 7.84,
+   "who": "narrator"
+  },
+  {
+   "w": "shop",
+   "s": 7.84,
+   "e": 8.16,
+   "who": "narrator"
+  },
+  {
+   "w": "named",
+   "s": 8.16,
+   "e": 8.42,
+   "who": "narrator"
+  },
+  {
+   "w": "in",
+   "s": 8.42,
+   "e": 8.54,
+   "who": "narrator"
+  },
+  {
+   "w": "a",
+   "s": 8.54,
+   "e": 8.64,
+   "who": "narrator"
+  },
+  {
+   "w": "black",
+   "s": 8.64,
+   "e": 8.84,
+   "who": "narrator"
+  },
+  {
+   "w": "notebook",
+   "s": 8.84,
+   "e": 9.24,
+   "who": "narrator"
+  },
+  {
+   "w": "got",
+   "s": 9.24,
+   "e": 9.46,
+   "who": "narrator"
+  },
+  {
+   "w": "shut",
+   "s": 9.46,
+   "e": 9.7,
+   "who": "narrator"
+  },
+  {
+   "w": "down",
+   "s": 9.7,
+   "e": 9.96,
+   "who": "narrator"
+  },
+  {
+   "w": "overnight,",
+   "s": 9.96,
+   "e": 10.46,
+   "who": "narrator"
+  },
+  {
+   "w": "dropped",
+   "s": 10.76,
+   "e": 10.94,
+   "who": "narrator"
+  },
+  {
+   "w": "anonymously",
+   "s": 10.94,
+   "e": 11.44,
+   "who": "narrator"
+  },
+  {
+   "w": "down",
+   "s": 11.44,
+   "e": 11.78,
+   "who": "narrator"
+  },
+  {
+   "w": "a",
+   "s": 11.78,
+   "e": 11.92,
+   "who": "narrator"
+  },
+  {
+   "w": "shared",
+   "s": 11.92,
+   "e": 12.18,
+   "who": "narrator"
+  },
+  {
+   "w": "brass",
+   "s": 12.18,
+   "e": 12.44,
+   "who": "narrator"
+  },
+  {
+   "w": "chute.",
+   "s": 12.44,
+   "e": 12.84,
+   "who": "narrator"
+  },
+  {
+   "w": "Grandma's",
+   "s": 13.06,
+   "e": 13.44,
+   "who": "narrator"
+  },
+  {
+   "w": "bakery",
+   "s": 13.44,
+   "e": 13.6,
+   "who": "narrator"
+  },
+  {
+   "w": "was",
+   "s": 13.6,
+   "e": 13.92,
+   "who": "narrator"
+  },
+  {
+   "w": "next.",
+   "s": 13.92,
+   "e": 14.3,
+   "who": "narrator"
+  },
+  {
+   "w": "Three",
+   "s": 14.64,
+   "e": 14.84,
+   "who": "narrator"
+  },
+  {
+   "w": "dark",
+   "s": 14.84,
+   "e": 15.14,
+   "who": "narrator"
+  },
+  {
+   "w": "glass",
+   "s": 15.14,
+   "e": 15.42,
+   "who": "narrator"
+  },
+  {
+   "w": "booths,",
+   "s": 15.42,
+   "e": 15.76,
+   "who": "narrator"
+  },
+  {
+   "w": "A,",
+   "s": 16.22,
+   "e": 16.26,
+   "who": "narrator"
+  },
+  {
+   "w": "B,",
+   "s": 16.52,
+   "e": 16.6,
+   "who": "narrator"
+  },
+  {
+   "w": "and",
+   "s": 16.76,
+   "e": 16.86,
+   "who": "narrator"
+  },
+  {
+   "w": "C,",
+   "s": 16.86,
+   "e": 17.14,
+   "who": "narrator"
+  },
+  {
+   "w": "fed",
+   "s": 17.3,
+   "e": 17.46,
+   "who": "narrator"
+  },
+  {
+   "w": "that",
+   "s": 17.46,
+   "e": 17.64,
+   "who": "narrator"
+  },
+  {
+   "w": "same",
+   "s": 17.64,
+   "e": 17.92,
+   "who": "narrator"
+  },
+  {
+   "w": "chute,",
+   "s": 17.92,
+   "e": 18.32,
+   "who": "narrator"
+  },
+  {
+   "w": "so",
+   "s": 18.46,
+   "e": 18.64,
+   "who": "narrator"
+  },
+  {
+   "w": "Inspector",
+   "s": 18.64,
+   "e": 18.96,
+   "who": "narrator"
+  },
+  {
+   "w": "Hale",
+   "s": 18.96,
+   "e": 19.2,
+   "who": "narrator"
+  },
+  {
+   "w": "couldn't",
+   "s": 19.2,
+   "e": 19.52,
+   "who": "narrator"
+  },
+  {
+   "w": "prove",
+   "s": 19.52,
+   "e": 19.7,
+   "who": "narrator"
+  },
+  {
+   "w": "a",
+   "s": 19.7,
+   "e": 19.84,
+   "who": "narrator"
+  },
+  {
+   "w": "thing.",
+   "s": 19.84,
+   "e": 20.08,
+   "who": "narrator"
+  },
+  {
+   "w": "In",
+   "s": 20.26,
+   "e": 20.42,
+   "who": "narrator"
+  },
+  {
+   "w": "Booth",
+   "s": 20.42,
+   "e": 20.56,
+   "who": "narrator"
+  },
+  {
+   "w": "B,",
+   "s": 20.56,
+   "e": 20.96,
+   "who": "narrator"
+  },
+  {
+   "w": "tycoon",
+   "s": 21.36,
+   "e": 21.6,
+   "who": "narrator"
+  },
+  {
+   "w": "Victor",
+   "s": 21.6,
+   "e": 21.94,
+   "who": "narrator"
+  },
+  {
+   "w": "tossed",
+   "s": 21.94,
+   "e": 22.26,
+   "who": "narrator"
+  },
+  {
+   "w": "a",
+   "s": 22.26,
+   "e": 22.48,
+   "who": "narrator"
+  },
+  {
+   "w": "red",
+   "s": 22.48,
+   "e": 22.68,
+   "who": "narrator"
+  },
+  {
+   "w": "apple.",
+   "s": 22.68,
+   "e": 22.979,
+   "who": "narrator"
+  },
+  {
+   "w": "This",
+   "s": 23.32,
+   "e": 23.48,
+   "who": "victor"
+  },
+  {
+   "w": "street",
+   "s": 23.48,
+   "e": 23.88,
+   "who": "victor"
+  },
+  {
+   "w": "is",
+   "s": 23.88,
+   "e": 24.06,
+   "who": "victor"
+  },
+  {
+   "w": "rotten.",
+   "s": 24.06,
+   "e": 24.5,
+   "who": "victor"
+  },
+  {
+   "w": "I'm",
+   "s": 25.14,
+   "e": 25.38,
+   "who": "victor"
+  },
+  {
+   "w": "cleaning",
+   "s": 25.38,
+   "e": 25.62,
+   "who": "victor"
+  },
+  {
+   "w": "it",
+   "s": 25.62,
+   "e": 25.84,
+   "who": "victor"
+  },
+  {
+   "w": "up.",
+   "s": 25.84,
+   "e": 26.12,
+   "who": "victor"
+  },
+  {
+   "w": "Mr.",
+   "s": 26.58,
+   "e": 26.76,
+   "who": "narrator"
+  },
+  {
+   "w": "Boater",
+   "s": 26.94,
+   "e": 27.06,
+   "who": "narrator"
+  },
+  {
+   "w": "stepped",
+   "s": 27.06,
+   "e": 27.38,
+   "who": "narrator"
+  },
+  {
+   "w": "to",
+   "s": 27.38,
+   "e": 27.56,
+   "who": "narrator"
+  },
+  {
+   "w": "the",
+   "s": 27.56,
+   "e": 27.66,
+   "who": "narrator"
+  },
+  {
+   "w": "mic",
+   "s": 27.66,
+   "e": 27.84,
+   "who": "narrator"
+  },
+  {
+   "w": "and",
+   "s": 27.84,
+   "e": 28.16,
+   "who": "narrator"
+  },
+  {
+   "w": "spoke",
+   "s": 28.16,
+   "e": 28.36,
+   "who": "narrator"
+  },
+  {
+   "w": "calmly",
+   "s": 28.36,
+   "e": 28.82,
+   "who": "narrator"
+  },
+  {
+   "w": "on",
+   "s": 28.82,
+   "e": 29.08,
+   "who": "narrator"
+  },
+  {
+   "w": "air.",
+   "s": 29.08,
+   "e": 29.32,
+   "who": "narrator"
+  },
+  {
+   "w": "Grandma's",
+   "s": 29.588,
+   "e": 30.08,
+   "who": "boater"
+  },
+  {
+   "w": "bakery",
+   "s": 30.08,
+   "e": 30.36,
+   "who": "boater"
+  },
+  {
+   "w": "stays",
+   "s": 30.36,
+   "e": 30.76,
+   "who": "boater"
+  },
+  {
+   "w": "open.",
+   "s": 30.76,
+   "e": 31.16,
+   "who": "boater"
+  },
+  {
+   "w": "Go",
+   "s": 31.86,
+   "e": 31.96,
+   "who": "boater"
+  },
+  {
+   "w": "ahead,",
+   "s": 31.96,
+   "e": 32.22,
+   "who": "boater"
+  },
+  {
+   "w": "try",
+   "s": 32.52,
+   "e": 32.84,
+   "who": "boater"
+  },
+  {
+   "w": "to",
+   "s": 32.84,
+   "e": 33.02,
+   "who": "boater"
+  },
+  {
+   "w": "shut",
+   "s": 33.02,
+   "e": 33.16,
+   "who": "boater"
+  },
+  {
+   "w": "her",
+   "s": 33.16,
+   "e": 33.32,
+   "who": "boater"
+  },
+  {
+   "w": "down.",
+   "s": 33.32,
+   "e": 33.62,
+   "who": "boater"
+  },
+  {
+   "w": "Ten",
+   "s": 34.14,
+   "e": 34.28,
+   "who": "narrator"
+  },
+  {
+   "w": "seconds",
+   "s": 34.28,
+   "e": 34.56,
+   "who": "narrator"
+  },
+  {
+   "w": "later,",
+   "s": 34.56,
+   "e": 34.92,
+   "who": "narrator"
+  },
+  {
+   "w": "Booth",
+   "s": 35.26,
+   "e": 35.32,
+   "who": "narrator"
+  },
+  {
+   "w": "B's",
+   "s": 35.32,
+   "e": 35.66,
+   "who": "narrator"
+  },
+  {
+   "w": "door",
+   "s": 35.66,
+   "e": 35.86,
+   "who": "narrator"
+  },
+  {
+   "w": "flew",
+   "s": 35.86,
+   "e": 36.2,
+   "who": "narrator"
+  },
+  {
+   "w": "open,",
+   "s": 36.2,
+   "e": 36.56,
+   "who": "narrator"
+  },
+  {
+   "w": "Hale",
+   "s": 36.9,
+   "e": 36.94,
+   "who": "narrator"
+  },
+  {
+   "w": "held",
+   "s": 36.9,
+   "e": 37.18,
+   "who": "narrator"
+  },
+  {
+   "w": "a",
+   "s": 37.18,
+   "e": 37.32,
+   "who": "narrator"
+  },
+  {
+   "w": "wet-ink",
+   "s": 37.32,
+   "e": 37.68,
+   "who": "narrator"
+  },
+  {
+   "w": "notebook,",
+   "s": 37.68,
+   "e": 38.08,
+   "who": "narrator"
+  },
+  {
+   "w": "and",
+   "s": 38.4,
+   "e": 38.48,
+   "who": "narrator"
+  },
+  {
+   "w": "Victor",
+   "s": 38.48,
+   "e": 38.7,
+   "who": "narrator"
+  },
+  {
+   "w": "froze,",
+   "s": 38.7,
+   "e": 39.14,
+   "who": "narrator"
+  },
+  {
+   "w": "pale",
+   "s": 39.6,
+   "e": 39.72,
+   "who": "narrator"
+  },
+  {
+   "w": "as",
+   "s": 39.72,
+   "e": 39.94,
+   "who": "narrator"
+  },
+  {
+   "w": "chalk.",
+   "s": 39.94,
+   "e": 40.24,
+   "who": "narrator"
+  },
+  {
+   "w": "Here's",
+   "s": 40.68,
+   "e": 40.96,
+   "who": "narrator"
+  },
+  {
+   "w": "how",
+   "s": 40.96,
+   "e": 41.08,
+   "who": "narrator"
+  },
+  {
+   "w": "Mr.",
+   "s": 41.08,
+   "e": 41.32,
+   "who": "narrator"
+  },
+  {
+   "w": "Boater",
+   "s": 41.5,
+   "e": 41.6,
+   "who": "narrator"
+  },
+  {
+   "w": "trapped",
+   "s": 41.6,
+   "e": 41.92,
+   "who": "narrator"
+  },
+  {
+   "w": "him.",
+   "s": 41.92,
+   "e": 42.24,
+   "who": "narrator"
+  },
+  {
+   "w": "Three",
+   "s": 42.38,
+   "e": 42.66,
+   "who": "narrator"
+  },
+  {
+   "w": "clues",
+   "s": 42.66,
+   "e": 42.94,
+   "who": "narrator"
+  },
+  {
+   "w": "pointed",
+   "s": 42.94,
+   "e": 43.28,
+   "who": "narrator"
+  },
+  {
+   "w": "to",
+   "s": 43.28,
+   "e": 43.48,
+   "who": "narrator"
+  },
+  {
+   "w": "Booth",
+   "s": 43.48,
+   "e": 43.62,
+   "who": "narrator"
+  },
+  {
+   "w": "B:",
+   "s": 43.62,
+   "e": 43.92,
+   "who": "narrator"
+  },
+  {
+   "w": "apple",
+   "s": 44.06,
+   "e": 44.3,
+   "who": "narrator"
+  },
+  {
+   "w": "peels",
+   "s": 44.3,
+   "e": 44.58,
+   "who": "narrator"
+  },
+  {
+   "w": "by",
+   "s": 44.58,
+   "e": 44.78,
+   "who": "narrator"
+  },
+  {
+   "w": "its",
+   "s": 44.78,
+   "e": 44.92,
+   "who": "narrator"
+  },
+  {
+   "w": "door,",
+   "s": 44.92,
+   "e": 45.14,
+   "who": "narrator"
+  },
+  {
+   "w": "a",
+   "s": 45.42,
+   "e": 45.54,
+   "who": "narrator"
+  },
+  {
+   "w": "lamp",
+   "s": 45.54,
+   "e": 45.76,
+   "who": "narrator"
+  },
+  {
+   "w": "flicker",
+   "s": 45.76,
+   "e": 46.0,
+   "who": "narrator"
+  },
+  {
+   "w": "on",
+   "s": 46.0,
+   "e": 46.24,
+   "who": "narrator"
+  },
+  {
+   "w": "every",
+   "s": 46.24,
+   "e": 46.54,
+   "who": "narrator"
+  },
+  {
+   "w": "drop,",
+   "s": 46.54,
+   "e": 46.84,
+   "who": "narrator"
+  },
+  {
+   "w": "and",
+   "s": 47.0,
+   "e": 47.22,
+   "who": "narrator"
+  },
+  {
+   "w": "ink",
+   "s": 47.22,
+   "e": 47.5,
+   "who": "narrator"
+  },
+  {
+   "w": "on",
+   "s": 47.5,
+   "e": 47.72,
+   "who": "narrator"
+  },
+  {
+   "w": "Victor's",
+   "s": 47.72,
+   "e": 48.2,
+   "who": "narrator"
+  },
+  {
+   "w": "cuff.",
+   "s": 48.2,
+   "e": 48.28,
+   "who": "narrator"
+  },
+  {
+   "w": "So",
+   "s": 48.46,
+   "e": 48.58,
+   "who": "narrator"
+  },
+  {
+   "w": "he",
+   "s": 48.58,
+   "e": 48.72,
+   "who": "narrator"
+  },
+  {
+   "w": "unplugged",
+   "s": 48.72,
+   "e": 49.22,
+   "who": "narrator"
+  },
+  {
+   "w": "the",
+   "s": 49.22,
+   "e": 49.34,
+   "who": "narrator"
+  },
+  {
+   "w": "city",
+   "s": 49.34,
+   "e": 49.52,
+   "who": "narrator"
+  },
+  {
+   "w": "antenna,",
+   "s": 49.52,
+   "e": 49.86,
+   "who": "narrator"
+  },
+  {
+   "w": "and",
+   "s": 49.86,
+   "e": 50.26,
+   "who": "narrator"
+  },
+  {
+   "w": "wired",
+   "s": 50.26,
+   "e": 50.52,
+   "who": "narrator"
+  },
+  {
+   "w": "the",
+   "s": 50.52,
+   "e": 50.7,
+   "who": "narrator"
+  },
+  {
+   "w": "signal",
+   "s": 50.7,
+   "e": 50.96,
+   "who": "narrator"
+  },
+  {
+   "w": "to",
+   "s": 50.96,
+   "e": 51.18,
+   "who": "narrator"
+  },
+  {
+   "w": "one",
+   "s": 51.18,
+   "e": 51.42,
+   "who": "narrator"
+  },
+  {
+   "w": "room.",
+   "s": 51.42,
+   "e": 51.72,
+   "who": "narrator"
+  },
+  {
+   "w": "Victor",
+   "s": 51.92,
+   "e": 52.1,
+   "who": "narrator"
+  },
+  {
+   "w": "took",
+   "s": 52.1,
+   "e": 52.32,
+   "who": "narrator"
+  },
+  {
+   "w": "the",
+   "s": 52.32,
+   "e": 52.48,
+   "who": "narrator"
+  },
+  {
+   "w": "bait,",
+   "s": 52.48,
+   "e": 52.66,
+   "who": "narrator"
+  },
+  {
+   "w": "scribbled",
+   "s": 52.96,
+   "e": 53.28,
+   "who": "narrator"
+  },
+  {
+   "w": "Grandma's",
+   "s": 53.28,
+   "e": 53.74,
+   "who": "narrator"
+  },
+  {
+   "w": "name,",
+   "s": 53.74,
+   "e": 54.0,
+   "who": "narrator"
+  },
+  {
+   "w": "whispered,",
+   "s": 54.28,
+   "e": 54.54,
+   "who": "narrator"
+  },
+  {
+   "w": "Just",
+   "s": 55.16,
+   "e": 55.5,
+   "who": "victor"
+  },
+  {
+   "w": "as",
+   "s": 55.5,
+   "e": 55.84,
+   "who": "victor"
+  },
+  {
+   "w": "planned.",
+   "s": 55.84,
+   "e": 56.32,
+   "who": "victor"
+  },
+  {
+   "w": "and",
+   "s": 56.706,
+   "e": 56.82,
+   "who": "narrator"
+  },
+  {
+   "w": "dropped",
+   "s": 56.82,
+   "e": 57.04,
+   "who": "narrator"
+  },
+  {
+   "w": "it",
+   "s": 57.04,
+   "e": 57.2,
+   "who": "narrator"
+  },
+  {
+   "w": "straight",
+   "s": 57.2,
+   "e": 57.56,
+   "who": "narrator"
+  },
+  {
+   "w": "into",
+   "s": 57.56,
+   "e": 57.84,
+   "who": "narrator"
+  },
+  {
+   "w": "Hale's",
+   "s": 57.84,
+   "e": 58.24,
+   "who": "narrator"
+  },
+  {
+   "w": "waiting",
+   "s": 58.24,
+   "e": 58.4,
+   "who": "narrator"
+  },
+  {
+   "w": "hand.",
+   "s": 58.4,
+   "e": 58.86,
+   "who": "narrator"
+  },
+  {
+   "w": "This",
+   "s": 59.42,
+   "e": 59.62,
+   "who": "boater"
+  },
+  {
+   "w": "broadcast",
+   "s": 59.62,
+   "e": 60.08,
+   "who": "boater"
+  },
+  {
+   "w": "was",
+   "s": 60.08,
+   "e": 60.44,
+   "who": "boater"
+  },
+  {
+   "w": "only",
+   "s": 60.44,
+   "e": 60.8,
+   "who": "boater"
+  },
+  {
+   "w": "being",
+   "s": 60.8,
+   "e": 61.14,
+   "who": "boater"
+  },
+  {
+   "w": "aired",
+   "s": 61.14,
+   "e": 61.42,
+   "who": "boater"
+  },
+  {
+   "w": "in",
+   "s": 61.42,
+   "e": 61.7,
+   "who": "boater"
+  },
+  {
+   "w": "Booth",
+   "s": 61.7,
+   "e": 61.94,
+   "who": "boater"
+  },
+  {
+   "w": "B.",
+   "s": 61.94,
+   "e": 62.22,
+   "who": "boater"
+  }
+ ]
+}

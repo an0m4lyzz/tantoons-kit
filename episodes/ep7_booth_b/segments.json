@@ -1,0 +1,66 @@
+{
+ "tempo": 1.1251,
+ "segments": [
+  {
+   "name": "hook",
+   "who": "narrator",
+   "s": 0.25,
+   "e": 7.245
+  },
+  {
+   "name": "rule",
+   "who": "narrator",
+   "s": 7.665,
+   "e": 22.979
+  },
+  {
+   "name": "rotten",
+   "who": "victor",
+   "s": 23.199,
+   "e": 26.199
+  },
+  {
+   "name": "mic",
+   "who": "narrator",
+   "s": 26.499,
+   "e": 29.388
+  },
+  {
+   "name": "stays",
+   "who": "boater",
+   "s": 29.588,
+   "e": 31.268
+  },
+  {
+   "name": "goahead",
+   "who": "boater",
+   "s": 31.768,
+   "e": 33.718
+  },
+  {
+   "name": "result",
+   "who": "narrator",
+   "s": 34.078,
+   "e": 54.716
+  },
+  {
+   "name": "planned",
+   "who": "victor",
+   "s": 55.056,
+   "e": 56.526
+  },
+  {
+   "name": "dropped",
+   "who": "narrator",
+   "s": 56.706,
+   "e": 58.91
+  },
+  {
+   "name": "aired",
+   "who": "boater",
+   "s": 59.39,
+   "e": 62.25
+  }
+ ],
+ "duration": 65.0
+}
