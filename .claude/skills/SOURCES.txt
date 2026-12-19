@@ -1,0 +1,4 @@
+remotion-dev_skills 5aa7ec5 
+CloudAI-X_threejs-skills 0e18186 MIT License
+haidrrrry_claude-remotion-skill f76b998 MIT License
+JDhruv14_line-art-animation f9be468 MIT License

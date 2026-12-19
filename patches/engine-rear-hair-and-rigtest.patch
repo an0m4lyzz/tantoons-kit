@@ -1,0 +1,38 @@
+diff --git a/src/Root.tsx b/src/Root.tsx
+index 148c9a2..7c0dfd9 100644
+--- a/src/Root.tsx
++++ b/src/Root.tsx
+@@ -1,7 +1,9 @@
+ // Registers the video chosen by the VIDEO env var (render.command asks). Story = src/videos/<VIDEO>/.
+ import {Composition} from 'remotion';
+ import {Video, TOTAL} from './engine/render/Video';
++import {RigTest} from './tantoons/rigs/RigTest';
+ export const Root = () => (<>
+   <Composition id="Video" component={Video} durationInFrames={TOTAL} fps={30} width={1080} height={1920} />
+   <Composition id="Preview" component={Video} durationInFrames={TOTAL} fps={30} width={540} height={960} />
++  <Composition id="RigTest" component={RigTest} durationInFrames={60} fps={30} width={540} height={960} />
+ </>);
+diff --git a/src/engine/chars/charparts.ts b/src/engine/chars/charparts.ts
+index c7a8828..af97780 100644
+--- a/src/engine/chars/charparts.ts
++++ b/src/engine/chars/charparts.ts
+@@ -708,7 +708,9 @@ function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
+     return; }
+   const P = () => {
+     if (view === 'back') {
+-      if (L.hairStyle === 'bob' || L.hairStyle === 'wave' || L.hairStyle === 'fringe') { g.moveTo(-rx * 1.14, ry * 0.5); g.ellipse(0, -ry * 0.08, rx * 1.12, ry * 1.04, 0, Math.PI * 0.85, Math.PI * 2.15); g.lineTo(rx * 0.5, ry * 0.42); g.lineTo(0, ry * 0.56); g.lineTo(-rx * 0.5, ry * 0.42); g.closePath(); }
++      if (L.hairStyle === 'bob' || L.hairStyle === 'wave' || L.hairStyle === 'fringe') {   // TANTOONS rear rule: long hair hangs past the jaw, so no white chin/nape pokes out under it
++        g.moveTo(-rx * 1.14, ry * 0.5); g.ellipse(0, -ry * 0.08, rx * 1.12, ry * 1.04, 0, Math.PI * 0.85, Math.PI * 2.15);
++        g.quadraticCurveTo(rx * 1.12, ry * 0.95, rx * 0.62, ry * 1.12); g.quadraticCurveTo(rx * 0.3, ry * 1.04, 0, ry * 1.14); g.quadraticCurveTo(-rx * 0.3, ry * 1.04, -rx * 0.62, ry * 1.12); g.quadraticCurveTo(-rx * 1.12, ry * 0.95, -rx * 1.14, ry * 0.5); g.closePath(); }
+       else { // FACES: RC back of head = white ball under a dark hair CAP: lower edge at ear height with a pointed nape, crown whorl
+         const lo = L.hat ? 0.36 : 0.4;   // rounded hairline below the equator, short point at the nape (no up-notch -> no "mask")
+         g.moveTo(-rx * 1.0, ry * lo); g.ellipse(0, -ry * 0.04, rx * 1.04, ry * 1.0, 0, Math.PI * 0.97, Math.PI * 2.03);
+@@ -752,7 +754,7 @@ export function headTex(who: Who, view: View): PartTex {
+       for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(bx, by + 0.01); g.lineTo(bx + sx * 0.03, by + 0.075); g.lineTo(bx + sx * 0.012, by + 0.07); g.closePath(); fillInk(g, L.hairBow, 0.005); }
+       g.beginPath(); g.ellipse(bx, by, 0.02, 0.022, 0, 0, 7); fillInk(g, L.hairBow, 0.006);
+     }
+-    if (view === 'back') { g.beginPath(); g.moveTo(-0.05, ry * 0.86); g.quadraticCurveTo(0, ry * 0.68, 0.05, ry * 0.75); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.4)'; g.stroke(); }
++    if (view === 'back' && !['bob', 'wave', 'fringe', 'curls', 'braids'].includes(L.hairStyle)) { g.beginPath(); g.moveTo(-0.05, ry * 0.86); g.quadraticCurveTo(0, ry * 0.68, 0.05, ry * 0.75); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.4)'; g.stroke(); }
+   });
+ }
+ /** hats: anchor = head centre (same frame as the head texture) */
