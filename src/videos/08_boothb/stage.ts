@@ -156,8 +156,9 @@ export function stage(f: number): Stage {
       st.door = sm((T - 35.7) / 0.2) + 0.06 * Math.sin(cl((T - 35.9) / 0.6) * Math.PI * 3) * (1 - cl((T - 35.9) / 0.6));   // bursts open on "door flew open"
       const hw = walkT(T, 35.95, 36.6, bo(0.78, 0, -3.5), bo(1.0, 0, -2.3), 'hale'), vR = bo(0.52, 0, -0.5);   // Hale strides in once the door is clear; Victor behind the desk
       push('hale', hw.p, hw.moving ? [[-9, 'walk', 'proud']] : [[-9, 'idle', 'proud'], [36.85, 'holdUp', 'smirk']], {pace: hw.moving ? hw.pace : undefined, gaze: vR, armR: [0.13, 0.3, -1, 1, 'fist'], armL: [0.28, 0.32, -1, 1, 'fist']});
-      st.held.push({who: 'hale', item: 'notebook', hand: 'R', open: 1, text: "GRANDMA'S BAKERY", prog: 1, wet: true, face: 'cam'});
-      st.held.push({who: 'hale', item: 'slip', hand: 'L', face: 'cam'});
+      if (T < 38.4) {   // after the cut to Victor's desk MCU Hale stands beside that lens: his props would graze the frame edge
+        st.held.push({who: 'hale', item: 'notebook', hand: 'R', open: 1, text: "GRANDMA'S BAKERY", prog: 1, wet: true, face: 'cam'});
+        st.held.push({who: 'hale', item: 'slip', hand: 'L', face: 'cam'}); }
       st.things.noRadio = T < 38.4 ? 1 : 0;   // the door-side lens sits right over the radio; the desk MCU keeps it
       push('victor', vR, [[-9, 'idle', 'smug'], [38.5, 'idle', 'shock']], {gaze: T < 38.4 ? bo(0.4, 0.75, -1.0) : bo(0.54, 1.1, -2.4), sweat: T > 38.6, armR: [0.3, T < 38.75 ? 0.32 : 0.12, -1, 1, 'open']});
       st.apple = T < 38.75 ? {mode: 'hand', who: 'victor'} : {mode: 'drop', who: 'victor', u: T - 38.75};

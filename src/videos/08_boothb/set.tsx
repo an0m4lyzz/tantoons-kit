@@ -196,7 +196,7 @@ const Booth: React.FC<{d: SD; st: Stage}> = ({d, st}) => {
       <mesh geometry={cyl} material={pm.brass} position={[0.08, 0.05, 0.085]} rotation={[Math.PI / 2, 0, 0]} scale={[0.018, 0.012, 0.018]} />
     </group>
     {/* brass chute slot on the desk corner (pipe B starts below the floor) */}
-    <group position={BR.SLOT}><M m={pm.brass} p={[0, 0.05, 0]} s={[0.14, 0.1, 0.1]} /><M m={pm.ink} p={[0, 0.101, 0]} s={[0.1, 0.002, 0.012]} sh={false} /></group>
+    <group position={BR.SLOT} visible={!(st.things as any).noRadio}><M m={pm.brass} p={[0, 0.05, 0]} s={[0.14, 0.1, 0.1]} /><M m={pm.ink} p={[0, 0.101, 0]} s={[0.1, 0.002, 0.012]} sh={false} /></group>
     {st.notebookDesk && <group position={BR.NOTE}><Notebook m={pm} open={st.notebookDesk.open} text={st.notebookDesk.text} prog={st.notebookDesk.prog} wet={st.notebookDesk.wet} /></group>}
     {/* hallway behind the door wall */}
     <M m={d.carpet} p={[cx, -0.045, (BR.Z0 + BR.HALL_Z0) / 2]} s={[w + 4, 0.09, BR.Z0 - BR.HALL_Z0]} sh={false} />

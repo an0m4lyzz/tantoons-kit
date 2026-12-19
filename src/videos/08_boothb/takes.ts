@@ -29,8 +29,8 @@ const MAIN: Take[] = [
   {name: 'pivot', why: 'iris in on his composed eyes', keys: [K(R.pivot, 'boater', 'CU', 8, 2, 30, {push: 1.08, track: 0})]},
   {name: 'peels', why: 'low floor macro down the hallway to BOOTH B: three red peels, his shoe steps in', keys: [K(R.peels, 'pos:40.15,0.18,-3.42,0.42', 'CU', 200, 8, 48, {push: 1.06, track: 0})]},
   {name: 'flicker', why: 'from the floor up at A B C: the slip drops, only B\'s green lamp dips; Boater lower-left looks up', keys: [K(R.flicker, ['boater', 'pos:0,3.45,-3.0,1.6'], 'WS', -10, -6, 50, {track: 0})]},
-  {name: 'cuff', why: 'over-the-shoulder macro on Victor\'s wrist: the ink smudge; then his tiny nod', keys: [K(R.cuff, 'pos:1.2,0.97,-0.5,0.2', 'CU', -28, 4, 34, {track: 0}),
-    K(47.75, 'boater', 'MCU', -12, 2, 34, {move: 'pan', dur: 0.35, track: 0})]},
+  {name: 'cuff', why: 'over-the-shoulder macro on Victor\'s wrist: the ink smudge; then his tiny nod', keys: [K(R.cuff, 'pos:1.2,0.97,-0.5,0.2', 'CU', -28, 4, 34, {track: 0})]},
+  {name: 'cuff_nod', why: 'hard cut to Mr. Boater\'s tiny knowing nod (a fast pan here swept the lens across the floor)', keys: [K(47.75, 'boater', 'MCU', -12, 2, 34, {track: 0})]},
   {name: 'wire', why: 'push-in on the patchboard: the CITY ANTENNA plug comes out; then he signals Hale', keys: [K(R.wire, 'pos:1.24,1.02,0.7,0.42', 'CU', 10, 6, 36, {push: 1.08, track: 0}),
     K(50.25, ['boater', 'hale'], 'WS', 12, 5, 48, {move: 'arc', dur: 0.9, track: 0})]},
   // ---- ACT 3 ----
@@ -46,7 +46,7 @@ const MAIN: Take[] = [
 ];
 /** the Victor half of the split screens (bottom-right, crimson) */
 const ALT_T: Take[] = [
-  {name: 'alt_s1', why: 'split bottom-right: Victor\'s eyes widen as the radio crackles; the apple freezes mid-air', keys: [K(R.split1, 'victor', 'MCU', 168, 4, 34, {sx: 0.22, sy: -0.22, track: 0})]},
+  {name: 'alt_s1', why: 'split bottom-right: Victor\'s eyes widen as the radio crackles; the apple freezes mid-air', keys: [K(R.split1, 'victor', 'MCU', 172, 4, 50, {sx: 0.5, sy: -0.5, track: 0})]},
   {name: 'alt_s2', why: 'split bottom-right: shadowed eyes and the smirk - "Just as planned."', keys: [K(R.split2, 'victor', 'CU', 192, 2, 30, {sx: 0.22, sy: -0.22, track: 0})]},
 ];
 export const TAKES: Take[] = ALT ? [...MAIN.filter((t) => !t.name.startsWith('split')), ...ALT_T].sort((a, b) => a.keys[0].at - b.keys[0].at) : MAIN;
