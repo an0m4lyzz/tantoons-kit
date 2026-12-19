@@ -36,7 +36,7 @@ function pageTex(text: string, prog: number, wet: boolean, left = false) {
   g.strokeStyle = 'rgba(190,60,60,.4)'; g.beginPath(); g.moveTo(left ? W - 60 : 60, 0); g.lineTo(left ? W - 60 : 60, H); g.stroke();
   if (left) {   // earlier entries, struck through: the shops already shut down
     g.fillStyle = '#16161a'; g.font = `900 46px ${FONT}`; g.textBaseline = 'alphabetic';
-    ['MILLER\'S TAILOR', 'ROSE FLORIST', 'KOVAC SHOES', 'LUND RADIO'].forEach((n, i) => { const y = 190 + i * 104; g.fillText(n, 60, y); g.fillRect(52, y - 16, g.measureText(n).width + 18, 6); });
+    ['ROSE FLORIST', 'KOVAC SHOES', 'LUND RADIO', 'DOYLE BOOKS'].forEach((n, i) => { const y = 190 + i * 104; g.fillText(n, 60, y); g.fillRect(52, y - 16, g.measureText(n).width + 18, 6); });
   } else if (text) {
     const x0 = PAGE_TEXT.x0 * k, x1 = PAGE_TEXT.x1 * k, y = PAGE_TEXT.y * k;
     let fs = 64; g.font = `900 ${fs}px ${FONT}`; while (g.measureText(text).width > x1 - x0 && fs > 20) { fs -= 2; g.font = `900 ${fs}px ${FONT}`; }
@@ -111,6 +111,8 @@ export const Notebook: React.FC<{m: PM; open?: number; text?: string; prog?: num
       <M m={m.leather} p={[-NB.w / 2, 0.003, 0]} s={[NB.w + 0.008, 0.006, NB.h + 0.008]} />
       {open > 0.02 && <><M m={m.cloth} p={[-NB.w / 2, -0.004, 0]} s={[NB.w, 0.005, NB.h]} sh={false} />
         <mesh geometry={plane} material={m.pageL} position={[-NB.w / 2, -0.0068, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[NB.w, NB.h, 1]} /></>}
+      {/* an open notebook shows two white pages: the left page lies on the inside of the opened cover (turns face-down as it closes) */}
+      {open > 0.5 && <mesh geometry={plane} material={m.pageL} position={[-NB.w / 2, 0.0072, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[NB.w - 0.006, NB.h - 0.006, 1]} />}
       {/* embossed silver corner clasps on the cover */}
       {[[-NB.w + 0.012, -NB.h / 2 + 0.012], [-NB.w + 0.012, NB.h / 2 - 0.012]].map(([x, z], i) => <M key={i} m={m.chrome} p={[x, 0.0068, z]} s={[0.02, 0.002, 0.02]} sh={false} />)}
     </group>

@@ -80,7 +80,7 @@ function makeSetMats() {
     silB: new THREE.MeshBasicMaterial({map: drawSilhouette('slick'), transparent: true, depthWrite: false}), silC: new THREE.MeshBasicMaterial({map: drawSilhouette('none'), transparent: true, depthWrite: false}),
     letters: ['A', 'B', 'C'].map((L) => new THREE.MeshBasicMaterial({map: plateTex([[L, 2.2, '#ffd98a']], {w: 256, h: 256, bg: 'rgba(0,0,0,0)', glow: true}), transparent: true, toneMapped: false, depthWrite: false})),
     onAirOn: new THREE.MeshBasicMaterial({map: drawOnAir(true), toneMapped: false}), onAirOff: new THREE.MeshBasicMaterial({map: drawOnAir(false)}),
-    lampGreen: new THREE.MeshBasicMaterial({color: new THREE.Color(0.25, 1.6, 0.6), toneMapped: false}), lampAmber: new THREE.MeshBasicMaterial({color: new THREE.Color(1.6, 1.05, 0.45), toneMapped: false}),
+    lampGreen: new THREE.MeshBasicMaterial({color: new THREE.Color(0.25, 1.6, 0.6), toneMapped: false}), shadeGreen: new THREE.MeshBasicMaterial({color: new THREE.Color(0.1, 0.62, 0.3), toneMapped: false, side: THREE.DoubleSide}), lampAmber: new THREE.MeshBasicMaterial({color: new THREE.Color(1.6, 1.05, 0.45), toneMapped: false}),
     glowG: add(drawGlow('rgba(90,255,150,1)'), 0.55), glowA: add(drawGlow('rgba(255,190,110,1)'), 0.45), glowW: add(drawGlow('rgba(255,240,220,1)'), 0.4),
     beam: add(drawBeam(), 0.11), beamWarm: add(drawBeam(), 0.08),
     boards: wd('#4a2c1a', {planks: 8, seed: 83}, 2, 2), carpet: toon({map: carpet}), wallpaper: toon({color: '#4a2a22'}), bokeh: new THREE.MeshBasicMaterial({map: drawBokeh(), fog: false}),
@@ -187,11 +187,11 @@ const Booth: React.FC<{d: SD; st: Stage}> = ({d, st}) => {
     {/* green banker's lamp */}
     <group position={BR.LAMP}>
       <mesh geometry={cyl} material={pm.brass} position={[0, 0.012, 0]} scale={[0.07, 0.024, 0.07]} /><mesh geometry={cyl} material={pm.brass} position={[0, 0.16, 0]} scale={[0.01, 0.3, 0.01]} />
-      <mesh geometry={new THREE.CylinderGeometry(0.03, 0.11, 0.08, 20, 1, true, 0, Math.PI)} material={d.lampGreen} position={[0, 0.32, 0.02]} rotation={[Math.PI / 2 - 0.2, 0, Math.PI / 2]} scale={[1, 1, 1]} />
+      <mesh geometry={new THREE.CylinderGeometry(0.03, 0.11, 0.08, 20, 1, true, 0, Math.PI)} material={(d as any).shadeGreen} position={[0, 0.32, 0.02]} rotation={[Math.PI / 2 - 0.2, 0, Math.PI / 2]} scale={[1, 1, 1]} />
       <mesh geometry={plane} material={d.glowG} position={[0, 0.3, 0.06]} scale={0.9 * lampB} />
     </group>
-    {/* tabletop radio speaker */}
-    <group position={BR.RADIO}>
+    {/* tabletop radio speaker (pulled out of the hook's over-the-desk lens, where it would sit in the foreground) */}
+    <group position={BR.RADIO} visible={!(st.things as any).noRadio}>
       <M m={d.radio} p={[0, 0.13, 0]} s={[0.26, 0.26, 0.16]} /><mesh geometry={circ} material={d.cloth} position={[0, 0.15, 0.081]} scale={0.085} />
       <mesh geometry={cyl} material={pm.brass} position={[0.08, 0.05, 0.085]} rotation={[Math.PI / 2, 0, 0]} scale={[0.018, 0.012, 0.018]} />
     </group>
@@ -318,7 +318,7 @@ export const SetAfter: React.FC<P> = ({d, st, cam, f, vel}) => {
     const faceC = (it as any).face === 'cam' ? qFacing(Math.atan2(cam.x - h.h.x, cam.z - h.h.z)) : face;   // 'cam': the held page is turned to the lens (the reveal)
     const toC = (it as any).face === 'cam' ? new THREE.Vector3(cam.x - h.h.x, 0, cam.z - h.h.z).normalize().multiplyScalar(0.12) : new THREE.Vector3();   // in front of the body plane, never behind the head
     if (it.item === 'notebook') items.push(<group key={'h' + i} position={h.h.clone().add(new THREE.Vector3(0, 0.1, 0)).add(toC)} quaternion={faceC}>
-      <group rotation={[Math.PI / 2 - 0.15, 0, 0]} position={[0, 0, 0]}><group position={[0, 0, 0]}><Notebook m={pm} open={it.open ?? 1} text={it.text} prog={it.prog ?? 1} wet={it.wet} s={1.25} /></group></group></group>);
+      <group rotation={[Math.PI / 2 - 0.15, 0, 0]} position={[0, 0, 0]}><group position={[0, 0, 0]}><Notebook m={pm} open={it.open ?? 1} text={it.text} prog={it.prog ?? 1} wet={it.wet} s={1.45} /></group></group></group>);
     if (it.item === 'slip') items.push(<group key={'h' + i} position={h.h.clone().add(new THREE.Vector3(0, 0.05, 0))} quaternion={it.face === 'up' ? undefined : faceC}><group rotation={it.face === 'up' ? [0, h.yaw, 0] : [Math.PI / 2, 0, 0.2]}><Slip m={pm} s={1.4} /></group></group>);
     if (it.item === 'pen') items.push(<group key={'h' + i} position={h.h} quaternion={face}><group rotation={[0.3, 0, -0.5]} position={[0, -0.03, 0.01]}><Pen m={pm} s={1.2} /></group></group>);
   });

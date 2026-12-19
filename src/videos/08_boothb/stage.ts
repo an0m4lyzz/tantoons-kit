@@ -94,10 +94,13 @@ export function stage(f: number): Stage {
       } else if (T < 4.0) {   // B: overhead insert on Booth B's desk: a gloved hand slams the black notebook shut beside the apple
         st.place = 'insert'; st.grade = 'noir';
         const k = sm((T - 2.55) / 0.22); st.insert = {kind: 'slam', prog: 1, text: "MILLER'S TAILOR", wet: false, open: 1 - k, hand: [0, 0.03 + 0.05 * (1 - k), -0.02], apple: true};
-      } else {   // C: 0.9 s tease: the booth door bursts open in bright light, a shocked silhouette drops the apple
-        st.place = 'booth'; st.door = sm((T - 4.05) / 0.25);
-        push('victor', P_.victorTease, [[-9, 'idle', 'shock']], {gaze: bo(BR.DOOR_X, 1.5, BR.Z0), armR: [0.26, 0.3, -1, 1, 'open'], sweat: true, view: 'back'});
-        st.apple = T < 4.45 ? {mode: 'hand', who: 'victor'} : {mode: 'drop', who: 'victor', u: T - 4.45};
+      } else {   // C: the tease. Victor (back to us) at his desk; a stopwatch ticks on "ten seconds"; on "caught" the door bursts open in white light, Hale's silhouette fills it, Victor jolts and drops the apple
+        st.place = 'booth'; st.door = sm((T - 5.66) / 0.2); st.things.noRadio = 1;
+        if (T >= 4.66 && T < 5.56) st.watch = (T - 4.66) / 0.9;
+        const jolt = 5.86;
+        push('victor', P_.victorTease, T < jolt ? [[-9, 'idle', 'smug']] : [[-9, 'idle', 'shock']], {gaze: bo(BR.DOOR_X, 1.5, BR.Z0), armR: [0.26, 0.3, -1, 1, 'open'], sweat: T > jolt, view: 'back'});
+        if (T > 5.7) push('hale', bo(BR.DOOR_X, 0, BR.Z0 - 0.35), [[-9, 'idle', 'smirk']], {gaze: P_.victorTease});
+        st.apple = T < jolt + 0.05 ? {mode: 'hand', who: 'victor'} : {mode: 'drop', who: 'victor', u: T - jolt - 0.05};
         st.notebookDesk = {open: 0, text: '', prog: 0, wet: false};
       }
       break; }
@@ -119,7 +122,7 @@ export function stage(f: number): Stage {
     case 'booths': {   // wide establishing: A, B, C up on the mezzanine, three pipes into one chute; Hale can't prove a thing
       const a = 16.2, b = 16.6, c = 17.0, shake = 19.1;
       const gz: V3 = T < a ? [H.BASKET[0], 1.0, H.BASKET[2]] : T < b ? [H.BOOTH_X[0], 3.4, -3.0] : T < c ? [0, 3.4, -3.0] : T < shake ? [H.BOOTH_X[2], 3.4, -3.0] : [H.BASKET[0] + 1.5, 1.3, 1.0];
-      push('hale', P_.haleBasket, [[-9, 'holdUp', 'worried'], [shake, 'shrug', 'worried']], {gaze: gz, armR: T < shake ? [0.3, 0.5, -1, 1, 'fist'] : undefined});
+      push('hale', P_.haleBasket, [[-9, 'holdUp', 'worried'], [shake, 'shrug', 'worried']], {gaze: gz, armR: T < shake ? [0.36, 0.34, -1, 1, 'fist'] : undefined});
       if (T < shake) st.held.push({who: 'hale', item: 'slip', hand: 'R', face: 'cam'});
       break; }
     case 'apple': {   // inside Booth B: the toss (hand -> gravity arc -> hand), then "This street is rotten. I'm cleaning it up."
@@ -136,7 +139,7 @@ export function stage(f: number): Stage {
       const w = walkT(T, R.mic, R.mic + 1.3, [H.MIC[0] + 1.6, 0, H.MIC[2] + 0.6], P_.boaterMic, 'boater');
       const flip = 28.3;
       st.onAir = T >= flip ? 1 : 0;
-      push('boater', w.p, w.moving ? [[-9, 'walk', 'calm']] : [[R.mic + 1.3, 'idle', 'calm'], [28.05, 'point', 'calm'], [28.6, 'think', 'calm']],
+      push('boater', w.p, w.moving ? [[-9, 'walk', 'calm']] : [[R.mic + 1.3, 'idle', 'calm'], [28.6, 'think', 'calm']],
         {pace: w.moving ? w.pace : undefined, gaze: [H.MIC[0], 1.35, H.MIC[2]], lean: T > 28.6 ? 0.05 : 0});
       break; }
     case 'split1': {   // DIAGONAL SPLIT (composited): top-left cool frame = Boater at the mic; bottom-right crimson frame = Victor in Booth B
@@ -151,11 +154,12 @@ export function stage(f: number): Stage {
       st.place = 'booth';
       if (T < R.result + 0.45) st.watch = (T - R.result) / 0.45;
       st.door = sm((T - 35.7) / 0.2) + 0.06 * Math.sin(cl((T - 35.9) / 0.6) * Math.PI * 3) * (1 - cl((T - 35.9) / 0.6));   // bursts open on "door flew open"
-      const hw = walkT(T, 35.95, 36.6, bo(0.78, 0, -3.5), bo(1.35, 0, -2.05), 'hale'), vR = bo(0.3, 0, -0.5);   // Hale strides in once the door is clear; Victor behind the desk
-      push('hale', hw.p, hw.moving ? [[-9, 'walk', 'proud']] : [[-9, 'idle', 'proud'], [36.85, 'holdUp', 'smirk']], {pace: hw.moving ? hw.pace : undefined, gaze: vR, armR: [0.34, 0.4, -1, 1, 'fist'], armL: [0.28, 0.32, -1, 1, 'fist']});
+      const hw = walkT(T, 35.95, 36.6, bo(0.78, 0, -3.5), bo(1.0, 0, -2.3), 'hale'), vR = bo(0.52, 0, -0.5);   // Hale strides in once the door is clear; Victor behind the desk
+      push('hale', hw.p, hw.moving ? [[-9, 'walk', 'proud']] : [[-9, 'idle', 'proud'], [36.85, 'holdUp', 'smirk']], {pace: hw.moving ? hw.pace : undefined, gaze: vR, armR: [0.13, 0.3, -1, 1, 'fist'], armL: [0.28, 0.32, -1, 1, 'fist']});
       st.held.push({who: 'hale', item: 'notebook', hand: 'R', open: 1, text: "GRANDMA'S BAKERY", prog: 1, wet: true, face: 'cam'});
       st.held.push({who: 'hale', item: 'slip', hand: 'L', face: 'cam'});
-      push('victor', vR, [[-9, 'idle', 'smug'], [38.5, 'idle', 'shock']], {gaze: T < 38.4 ? bo(0.4, 0.75, -1.0) : bo(0.32, 1.1, -2.4), sweat: T > 38.6, armR: [0.3, T < 38.75 ? 0.32 : 0.12, -1, 1, 'open']});
+      st.things.noRadio = T < 38.4 ? 1 : 0;   // the door-side lens sits right over the radio; the desk MCU keeps it
+      push('victor', vR, [[-9, 'idle', 'smug'], [38.5, 'idle', 'shock']], {gaze: T < 38.4 ? bo(0.4, 0.75, -1.0) : bo(0.54, 1.1, -2.4), sweat: T > 38.6, armR: [0.3, T < 38.75 ? 0.32 : 0.12, -1, 1, 'open']});
       st.apple = T < 38.75 ? {mode: 'hand', who: 'victor'} : {mode: 'drop', who: 'victor', u: T - 38.75};
       break; }
     // ================= ACT 2: the clue flashback (sepia-slate, EARLIER) =================
@@ -165,7 +169,7 @@ export function stage(f: number): Stage {
       break; }
     case 'peels': {   // low floor macro down the hallway to BOOTH B's door: three red apple peels; his shoe steps in and pauses
       st.place = 'booth'; st.grade = 'flash'; st.earlier = 1; st.clues = 3;
-      const w = walkT(T, R.peels, R.peels + 0.9, bo(-1.2, 0, -3.55), bo(-0.72, 0, -3.55), 'boater');
+      const w = walkT(T, R.peels + 0.3, R.peels + 1.2, bo(1.6, 0, -3.62), bo(0.62, 0, -3.62), 'boater');
       push('boater', w.p, w.moving ? [[-9, 'walk', 'calm']] : [[-9, 'idle', 'calm']], {pace: w.moving ? w.pace : undefined, gaze: bo(BR.DOOR_X, 0.05, BR.Z0 - 0.3), view: w.moving ? undefined : 'side', dir: 1});
       st.notebookDesk = {open: 0, text: '', prog: 0, wet: false};
       break; }
@@ -218,15 +222,13 @@ export function stage(f: number): Stage {
       st.grade = 'warm'; st.patch.cityIn = 0; st.plugK = 1;
       if (T < 60.55 || (T >= 61.65 && T < FINALE)) {   // hero low angle: he lifts the unplugged CITY ANTENNA plug on its cord into the light
         st.hallLight = sm((T - 59.05) / 0.35);
-        push('boater', P_.boaterPatch, [[-9, 'idle', 'calm'], [59.5, 'idle', 'smirk']], {gaze: 'cam' as any, armR: [0.24, 0.62, -1, 1, 'fist']});
+        push('boater', P_.boaterPatch, [[-9, 'idle', 'calm'], [59.5, 'idle', 'smirk']], {gaze: 'cam' as any, armR: [0.4, 0.38, -1, 1, 'fist']});
         st.held.push({who: 'boater', item: 'plug', hand: 'R', tag: true});
         push('hale', P_.haleBasket, [[-9, 'idle', 'smirk']], {gaze: P_.boaterPatch, bg: true});
       } else if (T < FINALE) {   // reaction slash: Booth B doorway - Victor stares, Hale taps the wet-ink notebook against his palm
-        st.place = 'booth'; st.door = 1; st.hallLight = 1;
-        push('victor', P_.victorStand, [[-9, 'idle', 'shock']], {gaze: bo(BR.SEAT[0] - 0.3, 0.6, BR.SEAT[2] + 1.5), sweat: true});
-        push('hale', P_.haleDoor, [[-9, 'idle', 'smirk']], {gaze: P_.victorStand, armR: [0.26, 0.28 + 0.06 * Math.max(0, Math.sin((T - 60.55) * 9)), -1, 1, 'fist'], armL: [0.2, 0.28, -1, 1, 'open']});
-        st.held.push({who: 'hale', item: 'notebook', hand: 'R', open: 0, face: 'cam'});
-        st.apple = {mode: 'desk'};
+        st.place = 'booth'; st.door = 0; st.hallLight = 1;   // (the door + Hale sit behind this lens; leaving them out keeps the door leaf and his notebook from grazing the frame edge)
+        push('victor', bo(0.52, 0, -0.5), [[-9, 'idle', 'shock']], {gaze: bo(0.54, 1.1, -2.4), sweat: true});
+        st.apple = null;   // he dropped it at 38.75 (it rolled off under the desk)
       } else {   // FINALE (silent): Grandma flips her sign to OPEN; he strolls past the sunny window and tips his hat
         st.place = 'bakery'; st.grade = 'warm'; st.hallLight = 1;
         push('gran', P_.granDoor, [[-9, 'idle', 'happy'], [62.75, 'present', 'happy'], [63.4, 'idle', 'closed']], {gaze: P_.boaterStroll1});

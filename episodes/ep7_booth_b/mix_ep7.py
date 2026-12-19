@@ -18,8 +18,9 @@ SFX = [
     (f'{E6}/click.mp3', 0, 0.4, 0.10, -6),        # ON AIR snaps on
     (W, 0, 0.6, 2.05, -12),                        # whip up to Booth B
     (f'{E6}/lid.mp3', 0, 0.8, 2.70, -2),           # the notebook slams shut
-    (f'{E6}/crate.mp3', 0, 0.45, 4.05, -8),        # tease: the door bursts open
-    (f'{E5}/cane.mp3', 0, 0.35, 4.80, -12),        # the dropped apple hits the floor
+    (f'{E5}/tick.mp3', 0, 0.9, 4.66, -8),         # tease: stopwatch on "ten seconds"
+    (f'{E6}/crate.mp3', 0, 0.5, 5.64, -5),        # the door bursts open on "caught"
+    (f'{E5}/cane.mp3', 0, 0.35, 6.33, -11),        # the dropped apple hits the floor
     (f'{E4}/pencil.mp3', 0, 1.45, 7.80, -7),       # the gold pen writes MILLER'S TAILOR
     (f'{E5}/gavel.mp3', 0, 1.2, 9.55, -2),         # CLOSED stamp
     (W, 0, 0.6, 10.95, -11),                       # the slip rockets down pipe B
@@ -39,6 +40,7 @@ SFX = [
     (f'{E6}/strap.mp3', 0, 0.35, 49.05, -6),       # he yanks the city plug
     (f'{E6}/click.mp3', 0, 0.3, 49.07, -8),
     (f'{E4}/pencil.mp3', 0, 2.2, 52.17, -8),       # Victor scribbles Grandma's name
+    ('/home/claude/ep7/sfx/choir_sting.mp3', 0, 2.6, 54.78, -9),   # original ElevenLabs choir + organ hit in the silence before "Just as planned"
     (W, 0, 0.6, 55.10, -8),                        # split-screen slash
     (W, 0, 0.55, 57.33, -11),                      # the notebook drops down the chute
     (f'{E5}/catch.mp3', 0, 0.5, 57.92, -5),        # ... straight into Hale's hand

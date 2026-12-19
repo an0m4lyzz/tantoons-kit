@@ -13,17 +13,17 @@ const MAIN: Take[] = [
   // ---- ACT 1 ----
   {name: 'hook', why: 'thumbnail hero: low-angle push-in, Boater at the ribbon mic, ON AIR snaps on above him', keys: [K(0, ['boater', 'pos:-0.85,2.42,0.75,0.55'], 'MS', 14, -12, 36, {push: 1.12, track: 0})]},
   {name: 'hook_slam', why: 'whip up into Booth B: overhead, a hand slams the black notebook shut beside the red apple', keys: [K(2.2, 'pos:40.5,0.78,-1.0,0.26', 'CU', -18, 58, 38, {push: 1.06, track: 0})]},
-  {name: 'hook_door', why: '0.9 s tease from the window side: the door bursts open in white light, a silhouette drops the apple', keys: [K(4.0, ['pos:40.75,1.05,-2.15,0.9'], 'MS', 12, 2, 46, {push: 1.05, track: 0})]},
+  {name: 'hook_door', why: 'inside Booth B behind Victor: stopwatch on "ten seconds", the door bursts open on "caught", Hale in the doorway, the apple drops', keys: [K(4.0, ['pos:40.6,1.1,-2.4,0.45'], 'MS', 20, 4, 60, {push: 1.05, track: 0})]},
   {name: 'rule', why: 'moody overhead macro: the gold pen writes MILLER\'S TAILOR; CLOSED stamp', keys: [K(R.rule, NOTE, 'CU', 22, 64, 36, {push: 1.06, track: 0})]},
   {name: 'chute', why: 'tilt down the glass chute: the slip rockets into the catch basket', keys: [K(R.chute, 'pos:0,2.35,-3.2,0.55', 'MS', -6, 6, 38, {track: 0}),
     K(R.chute + 0.75, 'pos:0,1.0,-2.95,0.5', 'MS', -6, 14, 38, {move: 'pan', dur: 0.55, track: 0})]},
   {name: 'bakery', why: 'warm cutaway: Grandma worried outside her window, the CLOSED? shadow on the glass', keys: [K(R.bakery, ['gran', 'pos:-40.65,1.15,-0.95,0.8'], 'MS', 8, 4, 40, {push: 1.05, track: 0})]},
-  {name: 'booths', why: '24 mm wide symmetrical low angle up at A B C and the three pipes, tilting down to Hale', keys: [K(R.booths, 'pos:0,3.05,-3.2,3.6', 'WS', 0, -10, 54, {track: 0}),
+  {name: 'booths', why: '24 mm wide symmetrical low angle up at A B C and the three pipes, tilting down to Hale', keys: [K(R.booths, 'pos:0,2.95,-3.2,2.6', 'WS', 0, -8, 68, {track: 0}),
     K(R.booths + 2.4, ['hale', 'pos:0,1.9,-3.1,1.0'], 'MS', 0, 0, 44, {move: 'pan', dur: 1.1, track: 0})]},
   {name: 'apple', why: '50 mm close-up inside Booth B pushing in: the toss, then the line', keys: [K(R.apple, 'victor', 'MCU', 180, 4, 52, {push: 1.12, track: 0})]},
   {name: 'mic', why: 'cool medium on the floor: he walks up to the mic, flips the toggle, thumb to chin', keys: [K(R.mic, 'boater', 'MS', 24, 3, 40, {push: 1.04, track: 0})]},
   {name: 'split1', why: 'split top-left: Boater leaning into the mic (cool)', keys: [K(R.split1, 'boater', 'MS', 28, 2, 34, {sx: -0.2, sy: 0.12, track: 0})]},
-  {name: 'result', why: 'stopwatch wipe -> inside Booth B facing the door: it bursts open, Hale strides in holding up the wet-ink notebook', keys: [K(R.result, 'pos:41.05,1.0,-2.5,0.42', 'MS', 10, 4, 54, {push: 1.08, track: 0})]},
+  {name: 'result', why: 'stopwatch wipe -> inside Booth B facing the door: it bursts open, Hale strides in holding up the wet-ink notebook', keys: [K(R.result, 'pos:41.0,1.0,-2.5,0.52', 'MS', 10, 4, 54, {push: 1.03, track: 0})]},
   {name: 'result_v', why: 'hard cut on "and Victor froze": behind-the-desk MCU, the apple slips from his fingers', keys: [K(38.4, 'victor', 'MCU', 180, 4, 52, {push: 1.07, track: 0})]},
   // ---- ACT 2 (flashback) ----
   {name: 'pivot', why: 'iris in on his composed eyes', keys: [K(R.pivot, 'boater', 'CU', 8, 2, 30, {push: 1.08, track: 0})]},
@@ -40,7 +40,7 @@ const MAIN: Take[] = [
     K(57.62, 'pos:0,1.25,-3.0,0.45', 'MS', 6, 6, 38, {move: 'whip', dur: 0.28, track: 0}), K(57.95, ['hale', 'pos:0.2,1.05,-2.9,0.3'], 'MS', -12, 4, 40, {move: 'pan', dur: 0.35, track: 0})]},
   // ---- ACT 4 ----
   {name: 'check', why: 'hero low angle: the lights come up, he lifts the unplugged CITY ANTENNA plug', keys: [K(R.check, 'boater', 'MS', -14, -4, 38, {push: 1.08, track: 0})]},
-  {name: 'check_react', why: 'reaction slash from the window side of Booth B: Victor frozen, Hale taps the notebook', keys: [K(60.55, ['victor', 'hale'], 'MS', -38, 4, 42, {track: 0})]},
+  {name: 'check_react', why: 'reaction cut back to the behind-desk MCU (same lens as result_v): Victor still frozen, sweating', keys: [K(60.55, 'victor', 'MCU', 180, 4, 52, {push: 1.04, track: 0})]},
   {name: 'check_back', why: 'back on his calm, warm smile: "in Booth B."', keys: [K(61.65, 'boater', 'MCU', 4, -6, 34, {push: 1.05, track: 0})]},
   {name: 'finale', why: 'golden morning at the bakery: the sign flips to OPEN, he strolls past and tips his hat', keys: [K(62.5, ['gran', 'boater'], 'MS', 14, 4, 46, {push: 0.95, track: 0})]},
 ];
