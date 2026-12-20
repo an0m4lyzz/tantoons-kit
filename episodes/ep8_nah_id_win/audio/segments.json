@@ -1,0 +1,114 @@
+{
+ "tempo": 1.23,
+ "segments": [
+  {
+   "name": "hook",
+   "who": "narrator",
+   "s": 0.15,
+   "e": 5.174
+  },
+  {
+   "name": "streak",
+   "who": "narrator",
+   "s": 5.434,
+   "e": 10.947
+  },
+  {
+   "name": "whatif",
+   "who": "reporter",
+   "s": 11.087,
+   "e": 12.982
+  },
+  {
+   "name": "tug",
+   "who": "narrator",
+   "s": 13.282,
+   "e": 15.363
+  },
+  {
+   "name": "nah",
+   "who": "soren",
+   "s": 15.663,
+   "e": 17.333
+  },
+  {
+   "name": "prize",
+   "who": "narrator",
+   "s": 17.773,
+   "e": 20.366
+  },
+  {
+   "name": "leo",
+   "who": "narrator",
+   "s": 20.566,
+   "e": 21.314
+  },
+  {
+   "name": "leo2",
+   "who": "narrator",
+   "s": 21.354,
+   "e": 22.379
+  },
+  {
+   "name": "board2",
+   "who": "narrator",
+   "s": 22.559,
+   "e": 24.421
+  },
+  {
+   "name": "mate21",
+   "who": "narrator",
+   "s": 24.681,
+   "e": 28.599
+  },
+  {
+   "name": "twin",
+   "who": "narrator",
+   "s": 28.839,
+   "e": 35.855
+  },
+  {
+   "name": "how",
+   "who": "narrator",
+   "s": 36.195,
+   "e": 40.106
+  },
+  {
+   "name": "copyW",
+   "who": "narrator",
+   "s": 40.246,
+   "e": 43.433
+  },
+  {
+   "name": "copyB",
+   "who": "narrator",
+   "s": 43.593,
+   "e": 47.504
+  },
+  {
+   "name": "fight",
+   "who": "narrator",
+   "s": 47.684,
+   "e": 54.911
+  },
+  {
+   "name": "nobody",
+   "who": "soren",
+   "s": 55.071,
+   "e": 57.391
+  },
+  {
+   "name": "tip",
+   "who": "narrator",
+   "s": 57.751,
+   "e": 59.263
+  },
+  {
+   "name": "stand",
+   "who": "boater",
+   "s": 59.383,
+   "e": 62.703
+  }
+ ],
+ "duration": 63.453
+}

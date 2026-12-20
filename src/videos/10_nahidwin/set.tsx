@@ -3,11 +3,14 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {charPts} from '../../engine/camera/camera';
 import {WORDS, CAPS} from './timeline';
-import {stage, type Stage} from './stage';
+import {stage, type Stage, T_, PANEL, SPLIT12} from './stage';
+import {shotAt} from '../../engine/core/clock';
+import {getInputProps} from 'remotion';
 import {HALL, TABLE, tableAt, tableYaw, onTable, chalSeat, ENDGAME, simulPieces, type V3} from './places';
 import {usePropMats, type PM, M, box, cyl, cone, plane, circ, ChessTable, Chair, Pendant, Scoreboard, Banner, PrizeEasel, Envelope, CheckProp, FlashCamera, FONT, cl, sm} from './props';
 type P = {d: SD; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod?: any};
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: '10_nahidwin/voice.wav', bed: null};
+export const ALT = (() => { try { return !!(getInputProps() as any).alt; } catch { return false; } })();   // second pass: the Board 2 half of the side-by-side split (shot 12B)
 export const FX_LAMPS: [number, number, number][] = [];
 export const FX_SHAFTS: [number, number][] = [];
 export const NO_MOOD_PRACTICALS = true;
@@ -16,6 +19,20 @@ export const NIGHT = {sun: '#6a5a78', amb: '#2e2630', sky: '#2c2430', ground: '#
 type SD = PM;
 export const useSetData = () => usePropMats();
 
+const CROWD: [number, number, number][] = [[-4.2, 3.9, 1.0], [-3.5, 4.2, 1.06], [-2.8, 3.8, 0.95], [-1.9, 4.3, 1.04], [-1.0, 3.9, 0.98], [1.0, 3.9, 1.02], [1.8, 4.25, 0.96], [2.7, 3.85, 1.05], [3.5, 4.2, 0.98], [4.3, 3.9, 1.03]];
+/** glowing copy arc HIGH above the tables (apex 1.5 m over the boards, clear of every head and the caption band), from one board to the other */
+const CopyArc: React.FC<{m: PM; a: NonNullable<Stage['arc']>}> = ({m, a}) => {
+  const A = tableAt(a.from), B = tableAt(a.to), y0 = TABLE.TOP + 0.25;
+  const curve = useMemo(() => new THREE.QuadraticBezierCurve3(new THREE.Vector3(A[0], y0, A[2]), new THREE.Vector3((A[0] + B[0]) / 2, y0 + 2.2, (A[2] + B[2]) / 2 - 0.4), new THREE.Vector3(B[0], y0, B[2])), [a.from, a.to]);
+  const u = cl(a.u), head = 1 - Math.pow(1 - cl(u * 1.25), 3), tail = cl((u - 0.55) / 0.45);   // Razor Snap: the line zips out, then retracts into the target
+  const n = 48, i0 = Math.floor(tail * n), i1 = Math.max(i0 + 2, Math.floor(head * n));
+  const pts = curve.getSpacedPoints(n).slice(i0, i1 + 1);
+  const geo = useMemo(() => pts.length > 1 ? new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.035, 10) : null, [i0, i1, a.from]);
+  if (!geo) return null;
+  const tip = curve.getPointAt(Math.min(1, head));
+  const mat = a.col === 'white' ? m.arcWhite : m.arcGold;
+  return <group><mesh geometry={geo} material={mat} renderOrder={8} /><mesh geometry={plane} material={a.col === 'white' ? m.glowGold : m.glowGold} position={[tip.x, tip.y, tip.z]} scale={0.6} renderOrder={9} /></group>;
+};
 /** the hall shell: herringbone parquet, teal velvet drapes between gilt pilasters, dark coffered ceiling, scoreboard + banner on the rear wall */
 const Hall: React.FC<{m: PM}> = ({m}) => {
   const [x0, x1, z0, z1] = HALL.FLOOR, W = x1 - x0, D = z1 - z0;
@@ -73,6 +90,10 @@ export const SetBefore: React.FC<P> = ({d, st}) => {
         <mesh geometry={cone} material={m.coneGold} position={[0, -HALL.H / 2, 0]} scale={[0.8, HALL.H, 0.8]} renderOrder={6} />
       </group>)}
       <pointLight position={[0, 3.4, -6.4]} color="#ffd9a0" intensity={6 * L.gold} distance={7} decay={2} />
+      {/* the exhibition crowd behind the velvet rope (soft dark silhouettes); they jump on the cheer */}
+      {(st.things.crowdBase || st.crowd) ? CROWD.map(([x, z, h], i) => { const j = st.crowd ? Math.abs(Math.sin((st.things.T ?? 0) * 9 + i * 1.7)) * 0.12 : 0;
+        return <mesh key={'cr' + i} geometry={plane} material={m.silhouette} position={[x, 0.82 * h + j, z]} scale={[0.62 * h, 1.64 * h, 1]} />; }) : null}
+      {st.arc && <CopyArc m={m} a={st.arc} />}
     </group>
   );
 };
@@ -90,7 +111,85 @@ export const SetAfter: React.FC<P> = ({d, st, cam, f, vel}) => {
   return <>{out}</>;
 };
 
-export const filterAt = (_f: number) => '';
-export const Overlay: React.FC<{f: number; width: number; height: number}> = () => null;
-export const Caption: React.FC<{f: number; width: number; height: number}> = () => null;
-void WORDS; void CAPS; void onTable; void chalSeat; void sm; void circ; void FONT;
+export const filterAt = (f: number) => {
+  const t = f / 30, n = shotAt(f).name;
+  if (t >= PANEL[0] && t < PANEL[1]) return 'grayscale(1) contrast(2.1) brightness(1.08)';   // Pass A: stark ink B&W
+  if (['pivot', 'colors', 'copyW', 'copyB'].includes(n) || (n === 'lapse' && t < SPLIT12[0])) return 'saturate(0.55) sepia(0.22) hue-rotate(-8deg) brightness(0.98) contrast(1.05)';   // Act 3 slate-gold schematic
+  if (n === 'tip') return 'saturate(1.08) sepia(0.12) brightness(1.04)';   // Act 4 warm amber
+  return '';
+};
+const HUDF = FONT;
+const Pill: React.FC<{k: number; txt: string; col: string; x: number; y: number; right?: boolean}> = ({k, txt, col, x, y, right}) => (
+  <div style={{position: 'absolute', [right ? 'right' : 'left']: x, top: y, padding: `${10 * k}px ${22 * k}px`, borderRadius: 40 * k, background: 'rgba(14,10,14,.78)', border: `${4 * k}px solid ${col}`,
+    fontFamily: HUDF, fontSize: 34 * k, color: '#FFFDF5', letterSpacing: 1 * k, whiteSpace: 'nowrap', boxShadow: `0 0 ${24 * k}px ${col}`}}>{txt}</div>);
+export const Overlay: React.FC<{f: number; width: number; height: number}> = ({f, width, height}) => {
+  const t = f / 30, n = shotAt(f).name, k = width / 1080, out: React.ReactNode[] = [], st = stage(f);
+  const pop = (tt: number) => tt < 0 ? 0 : tt < 0.25 ? 1 + 0.3 * Math.sin((tt / 0.25) * Math.PI) * (1 - tt / 0.25) : 1;
+  // flashbulb white pop (0.14 s)
+  if (st.things.flash > 0) out.push(<div key="fl" style={{position: 'absolute', inset: 0, background: '#fffdf2', opacity: 0.85 * st.things.flash}} />);
+  // 2-pass manga freeze: halftone speed lines + Pass B colour accents ABOVE the B&W pass (amber eye glints + the title)
+  if (t >= PANEL[0] && t < PANEL[1]) {
+    const u = t - PANEL[0];
+    out.push(<div key="sl" style={{position: 'absolute', inset: 0, background: `repeating-conic-gradient(from 0deg at 50% 40%, rgba(0,0,0,.0) 0deg 4deg, rgba(0,0,0,.55) 4deg 5deg)`, mixBlendMode: 'multiply',
+      WebkitMaskImage: 'radial-gradient(circle at 50% 40%, transparent 30%, black 62%)', maskImage: 'radial-gradient(circle at 50% 40%, transparent 30%, black 62%)'}} />);
+    out.push(<div key="ht" style={{position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(0,0,0,.35) 30%, transparent 32%)', backgroundSize: `${14 * k}px ${14 * k}px`, mixBlendMode: 'multiply',
+      WebkitMaskImage: 'radial-gradient(circle at 50% 40%, transparent 38%, black 75%)', maskImage: 'radial-gradient(circle at 50% 40%, transparent 38%, black 75%)'}} />);
+    for (const [ex, ey] of EYES) out.push(<div key={'ey' + ex} style={{position: 'absolute', left: ex * width, top: ey * height, width: 120 * k, height: 120 * k, transform: `translate(-50%,-50%) scale(${0.9 + 0.1 * Math.sin(u * 9)})`, borderRadius: '50%',
+      background: 'radial-gradient(circle, rgba(255,214,120,.95) 0%, rgba(244,160,40,.55) 35%, rgba(244,160,40,0) 70%)', mixBlendMode: 'screen'}} />);
+    out.push(<div key="ttl" style={{position: 'absolute', left: '50%', top: 0.2 * height, transform: `translate(-50%,0) rotate(-4deg) scale(${pop(u)})`, fontFamily: HUDF, fontSize: 120 * k, color: '#FFE08A',
+      WebkitTextStroke: `${10 * k}px #141414`, paintOrder: 'stroke fill', textShadow: `0 0 ${30 * k}px rgba(255,190,60,.8)`, whiteSpace: 'nowrap'}}>"Nah, I'd win."</div>);
+  }
+  // HUD pills (Board identity) - seat shots, schematic
+  if (n === 'seat1') out.push(<Pill key="p1" k={k} txt="BOARD 1 • LEO (W)" col="#2E86FF" x={0.1 * width} y={0.15 * height} />);
+  if (n === 'seat2') out.push(<Pill key="p2" k={k} txt="BOARD 2 • MR. BOATER (B)" col="#E03131" x={0.1 * width} y={0.15 * height} right />);
+  if (n === 'colors' || n === 'copyW' || n === 'copyB') {
+    out.push(<Pill key="c1" k={k * 0.9} txt="BOARD 1 • LEO (WHITE)" col="#2E86FF" x={0.09 * width} y={0.62 * height} />);
+    out.push(<Pill key="c2" k={k * 0.9} txt="BOARD 2 • MR. BOATER (BLACK)" col="#E03131" x={0.09 * width} y={0.555 * height} right />);
+  }
+  // EARLIER tag (Act 3)
+  if (['pivot', 'colors', 'copyW', 'copyB'].includes(n) || (n === 'lapse' && t < SPLIT12[0])) { const u = Math.min(1, (t - 36.3) / 0.3);
+    out.push(<div key="ea" style={{position: 'absolute', left: 0.12 * width, top: 0.17 * height, opacity: u, padding: `${10 * k}px ${22 * k}px`, border: `${5 * k}px double #f4dca0`, borderRadius: 6 * k, background: 'rgba(30,26,34,.6)',
+      fontFamily: HUDF, fontSize: 38 * k, color: '#f8e8c0', letterSpacing: 2 * k}}>EARLIER — HOW IT WORKED</div>); }
+  // move counter (brass), upper right safe zone
+  if (st.things.counter) out.push(<div key="mv" style={{position: 'absolute', right: 0.17 * width, top: 0.15 * height, transform: `scale(${pop(t - (n === 'mate2' ? 24.8 : [47.7, 48.6, 49.5, 50.3][[1, 7, 14, 21].indexOf(st.things.counter)] ?? 0))})`,
+    padding: `${8 * k}px ${20 * k}px`, borderRadius: 10 * k, background: 'linear-gradient(#e8c66a, #b8892e)', border: `${4 * k}px solid #5a3a10`, fontFamily: HUDF, fontSize: 44 * k, color: '#2a1a08'}}>MOVE {st.things.counter}{st.things.counter === 21 ? '!' : ''}</div>);
+  // schematic pulse ring on the board that moves first (Board 2) then Board 1
+  if (st.things.pulse) out.push(<div key="pl" style={{position: 'absolute', left: (st.things.pulse === 2 ? 0.7 : 0.3) * width, top: 0.47 * height, width: 260 * k, height: 260 * k, transform: 'translate(-50%,-50%)', borderRadius: '50%',
+    border: `${8 * k}px solid rgba(255,215,110,${0.5 + 0.4 * Math.sin(t * 10)})`, boxShadow: `0 0 ${40 * k}px rgba(255,215,110,.8)`}} />);
+  // 12B centre split: violet flash on the seam (the halves are composited in ffmpeg)
+  if (t >= SPLIT12[0] && t < SPLIT12[1]) { const v = t >= T_.twinMate ? Math.max(0, 1 - (t - T_.twinMate) / 0.6) : 0;
+    out.push(<div key="sp" style={{position: 'absolute', left: width / 2 - 6 * k, top: 0, bottom: 0, width: 12 * k, background: '#f4ead6', boxShadow: `0 0 ${30 + 60 * v}px rgba(132,94,194,${0.6 + 0.4 * v})`}} />);
+    out.push(<Pill key="s1" k={k * 0.85} txt="BOARD 1" col="#2E86FF" x={0.1 * width} y={0.26 * height} />);
+    out.push(<Pill key="s2" k={k * 0.85} txt="BOARD 2" col="#E03131" x={0.18 * width} y={0.26 * height} right />);
+    if (v > 0) out.push(<div key="sv" style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 50% 45%, rgba(132,94,194,${0.45 * v}) 0%, rgba(132,94,194,0) 70%)`}} />); }
+  // violet convergence wash (7B) / iris (pivot)
+  if (n === 'twin' && st.lamps.violet > 0) out.push(<div key="vi" style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, rgba(132,94,194,.0) 30%, rgba(80,40,140,.45) 100%)'}} />);
+  if (n === 'pivot') { const u = Math.min(1, (t - 36.22) / 0.55), r = 4 + 130 * u;
+    out.push(<div key="ir" style={{position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% 40%, rgba(0,0,0,0) ${r * 0.6}%, #120a12 ${r * 0.6 + 0.8}%)`}} />); }
+  if (n === 'twin' || n === 'awe' || n === 'tip') out.push(<div key="vg" style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 55%, rgba(10,6,4,.35) 100%)'}} />);
+  return <>{out}</>;
+};
+/** screen positions (fractions) of Soren's two eyes in the freeze-panel lens - measured on the hero still */
+export const EYES: [number, number][] = [[0.44, 0.39], [0.56, 0.39]];
+// captions: Sentence/Title case words from the script, ivory with a 4 px stroke at y = 72 %; keyword colours per the brief
+const ICE = '#4FC3F7', GOLD = '#F4C430';
+const HL: [string[], string][] = [[['Blindfolded'], ICE], [['Soren'], ICE], [['Nah,', "I'd", 'win.'], ICE], [['checkmate', 'himself.'], ICE], [['beat', 'the', 'best.'], ICE],
+  [['ninety-nine'], GOLD], [['One', 'thousand', 'dollars'], GOLD], [['Twenty-one', 'moves'], GOLD], [['Board', 'One'], GOLD], [['Board', 'Two'], GOLD], [['Stand', 'proud.'], GOLD]];
+const WCOL: (string | null)[] = (() => { const out: (string | null)[] = WORDS.map(() => null);
+  for (const [ph, col] of HL) for (let i = 0; i + ph.length <= WORDS.length; i++) if (ph.every((w, j) => WORDS[i + j][0].replace(/[.,]$/, '') === w.replace(/[.,]$/, '')) && (ph.length > 1 || ph[0] !== 'Soren' || true)) {
+    for (let j = 0; j < ph.length; j++) out[i + j] = col; if (ph[0] !== 'Soren' && ph[0] !== 'Board') break; }
+  return out; })();
+export const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width, height}) => {
+  const t = f / 30; let ci = -1;
+  if (t >= PANEL[0] && t < PANEL[1]) return null;   // the freeze panel carries its own title
+  for (let i = 0; i < CAPS.length; i++) if (WORDS[CAPS[i][0]][1] <= t) ci = i;
+  if (ci < 0) return null;
+  const [a, b] = CAPS[ci], end = WORDS[b][2] + 0.6, next = CAPS[ci + 1] ? WORDS[CAPS[ci + 1][0]][1] : 1e9;
+  if (t > Math.min(end, next)) return null;
+  const k = width / 1080, u = cl((t - WORDS[a][1]) / 0.09), pp = 0.86 + 0.14 * (1 - Math.pow(1 - u, 3)) + 0.04 * Math.sin(u * Math.PI);
+  return (<div style={{position: 'absolute', left: 0, right: 0, top: height * 0.72, transform: `translateY(-50%) scale(${pp})`, textAlign: 'center', fontFamily: FONT, fontSize: 76 * k, lineHeight: 1.1,
+    letterSpacing: 0.5 * k, color: '#FFFDF5', WebkitTextStroke: `${8 * k}px #141414`, paintOrder: 'stroke fill', textShadow: `0 ${4 * k}px 0 rgba(0,0,0,.55)`, padding: `0 ${90 * k}px`}}>
+    {WORDS.slice(a, b + 1).map((w, i) => <span key={i} style={{color: WCOL[a + i] ?? '#FFFDF5'}}>{(i ? ' ' : '') + w[0].replace(/\.\.\.$/, '…')}</span>)}
+  </div>);
+};
+void WORDS; void onTable; void chalSeat; void sm; void circ; void HALL;

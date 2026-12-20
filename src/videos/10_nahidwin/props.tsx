@@ -95,7 +95,8 @@ export function usePropMats() {
       glowBlue: add(drawGlow('rgba(46,134,255,.9)')), glowRed: add(drawGlow('rgba(224,49,49,.9)')), glowGold: add(drawGlow('rgba(255,232,182,.9)')), glowViolet: add(drawGlow('rgba(132,94,194,.95)')),
       plaques, check: toon({map: drawCheck()}), envelope: toon({map: drawEnvelope()}), bills: toon({color: '#8fb08a'}), paper: toon({color: '#f3ead2'}),
       shadow: new THREE.MeshBasicMaterial({color: '#000000', transparent: true, opacity: 0.24, depthWrite: false}),
-      silhouette: new THREE.MeshBasicMaterial({color: '#0b0809', transparent: true, opacity: 0.92}),
+      silhouette: new THREE.MeshBasicMaterial({color: '#0b0809', transparent: true, opacity: 0.92, side: THREE.DoubleSide}),
+      arcWhite: new THREE.MeshBasicMaterial({color: new THREE.Color(1.5, 1.45, 1.35), toneMapped: false}), arcGold: new THREE.MeshBasicMaterial({color: new THREE.Color(1.4, 1.05, 0.35), toneMapped: false}),
     };
   }, []);
 }

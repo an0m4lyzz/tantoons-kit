@@ -1,13 +1,13 @@
-[hook] Mr. Boater aired a fake radio broadcast to an audience of one man... and in ten seconds, it caught the city's sharpest crook.
-[rule] Any shop named in a black notebook got shut down overnight, [chute] dropped anonymously down a shared brass chute. [bakery] Grandma's bakery was next.
-[booths] Three dark glass booths, A, B, and C, fed that same chute, so Inspector Hale couldn't prove a thing.
-[apple] In Booth B, tycoon Victor tossed a red apple. This street is rotten. I'm cleaning it up.
-[mic] Mr. Boater stepped to the mic and spoke calmly on air. Grandma's bakery stays open. [split1] Go ahead, try to shut her down.
-[result] Ten seconds later, Booth B's door flew open, Hale held a wet-ink notebook, and Victor froze, pale as chalk.
-[pivot] Here's how Mr. Boater trapped him.
-[peels] Three clues pointed to Booth B: apple peels by its door,
-[flicker] a lamp flicker on every drop,
-[cuff] and ink on Victor's cuff.
-[wire] So he unplugged the city antenna, and wired the signal to one room.
-[bait] Victor took the bait, scribbled Grandma's name, whispered, [split2] Just as planned. [catch] and dropped it straight into Hale's waiting hand.
-[check] This broadcast was only being aired in Booth B.
+[hook] Mr. Boater couldn't outplay an undefeated chess prodigy... so he made the prodigy checkmate himself.
+[hall] Blindfolded champ Soren stood unbeaten across ninety-nine games, juggling ten boards at once.
+[reporter] A reporter asked, What if someone beats you tonight? [nah] Soren tugged down his blindfold and smirked. Nah, I'd win.
+[prize] One thousand dollars went to anyone who won a single board.
+[seat1] Quiet Leo took Board One as White. [seat2] Mr. Boater took Board Two as Black.
+[mate2] Twenty-one moves later, Soren grinned and slammed checkmate on Mr. Boater's board.
+[twin] Two seconds later, Leo slid one quiet knight. Soren tore off his blindfold, pale as chalk, and the crowd erupted as Leo claimed the prize.
+[pivot] Here's how. [colors] Soren started on Board Two as White, then played Board One as Black.
+[copyW] Every White move Soren played on Board Two, Leo copied onto Board One.
+[copyB] Every Black reply Soren played on Board One, Mr. Boater copied onto Board Two.
+[lapse] For twenty-one moves, Soren was fighting himself... until his own winning move handed Leo the exact same smothered checkmate.
+[awe] Soren stared at both boards. Nobody in this city could beat me...
+[tip] Mr. Boater tipped his straw hat. Stand proud. You finally beat the best.

@@ -1,0 +1,1340 @@
+{
+ "episode": "Tantoons Ep 8 - Nah, I'd Win",
+ "fps": 30,
+ "duration": 63.453,
+ "finale_silent_from": 62.703,
+ "voices": {
+  "narrator": "TX3LPaxmHKxFdv7VOQHJ (Liam, eleven_v4, tempo x1.23)",
+  "reporter": "onwK4e9ZLuTAKqWW03F9 (Daniel, eleven_v4)",
+  "soren": "N2lVS1w4EtoT3dr4eOWO (Callum, eleven_v4)",
+  "boater": "AOLUVLMs1jzrUpQeAea8 (Arric, eleven_v4)"
+ },
+ "segments": [
+  {
+   "name": "hook",
+   "who": "narrator",
+   "s": 0.15,
+   "e": 5.174
+  },
+  {
+   "name": "streak",
+   "who": "narrator",
+   "s": 5.434,
+   "e": 10.947
+  },
+  {
+   "name": "whatif",
+   "who": "reporter",
+   "s": 11.087,
+   "e": 12.982
+  },
+  {
+   "name": "tug",
+   "who": "narrator",
+   "s": 13.282,
+   "e": 15.363
+  },
+  {
+   "name": "nah",
+   "who": "soren",
+   "s": 15.663,
+   "e": 17.333
+  },
+  {
+   "name": "prize",
+   "who": "narrator",
+   "s": 17.773,
+   "e": 20.366
+  },
+  {
+   "name": "leo",
+   "who": "narrator",
+   "s": 20.566,
+   "e": 21.314
+  },
+  {
+   "name": "leo2",
+   "who": "narrator",
+   "s": 21.354,
+   "e": 22.379
+  },
+  {
+   "name": "board2",
+   "who": "narrator",
+   "s": 22.559,
+   "e": 24.421
+  },
+  {
+   "name": "mate21",
+   "who": "narrator",
+   "s": 24.681,
+   "e": 28.599
+  },
+  {
+   "name": "twin",
+   "who": "narrator",
+   "s": 28.839,
+   "e": 35.855
+  },
+  {
+   "name": "how",
+   "who": "narrator",
+   "s": 36.195,
+   "e": 40.106
+  },
+  {
+   "name": "copyW",
+   "who": "narrator",
+   "s": 40.246,
+   "e": 43.433
+  },
+  {
+   "name": "copyB",
+   "who": "narrator",
+   "s": 43.593,
+   "e": 47.504
+  },
+  {
+   "name": "fight",
+   "who": "narrator",
+   "s": 47.684,
+   "e": 54.911
+  },
+  {
+   "name": "nobody",
+   "who": "soren",
+   "s": 55.071,
+   "e": 57.391
+  },
+  {
+   "name": "tip",
+   "who": "narrator",
+   "s": 57.751,
+   "e": 59.263
+  },
+  {
+   "name": "stand",
+   "who": "boater",
+   "s": 59.383,
+   "e": 62.703
+  }
+ ],
+ "dialogueWindows": [
+  {
+   "who": "reporter",
+   "from": 11.087,
+   "to": 12.982,
+   "text": "What if someone beats you tonight?"
+  },
+  {
+   "who": "soren",
+   "from": 15.663,
+   "to": 17.333,
+   "text": "Nah, I'd win."
+  },
+  {
+   "who": "soren",
+   "from": 55.071,
+   "to": 57.391,
+   "text": "Nobody in this city could beat me..."
+  },
+  {
+   "who": "boater",
+   "from": 59.383,
+   "to": 62.703,
+   "text": "Stand proud. You finally beat the best."
+  }
+ ],
+ "silenceDrops": [
+  {
+   "n": 1,
+   "before": "Nah, I'd win.",
+   "len": 0.25,
+   "at": 15.383
+  },
+  {
+   "n": 2,
+   "before": "Leo slid one quiet knight",
+   "len": 0.25,
+   "at": 29.68
+  },
+  {
+   "n": 3,
+   "before": "Mr. Boater tipped his straw hat.",
+   "len": 0.3,
+   "at": 57.421
+  }
+ ],
+ "words": [
+  {
+   "w": "Mr.",
+   "s": 0.15,
+   "e": 0.48,
+   "who": "narrator"
+  },
+  {
+   "w": "Boater",
+   "s": 0.78,
+   "e": 1.0,
+   "who": "narrator"
+  },
+  {
+   "w": "couldn't",
+   "s": 1.0,
+   "e": 1.38,
+   "who": "narrator"
+  },
+  {
+   "w": "outplay",
+   "s": 1.38,
+   "e": 1.74,
+   "who": "narrator"
+  },
+  {
+   "w": "an",
+   "s": 1.74,
+   "e": 1.88,
+   "who": "narrator"
+  },
+  {
+   "w": "undefeated",
+   "s": 1.88,
+   "e": 2.34,
+   "who": "narrator"
+  },
+  {
+   "w": "chess",
+   "s": 2.34,
+   "e": 2.72,
+   "who": "narrator"
+  },
+  {
+   "w": "prodigy",
+   "s": 2.72,
+   "e": 3.1,
+   "who": "narrator"
+  },
+  {
+   "w": "so",
+   "s": 3.34,
+   "e": 3.48,
+   "who": "narrator"
+  },
+  {
+   "w": "he",
+   "s": 3.48,
+   "e": 3.6,
+   "who": "narrator"
+  },
+  {
+   "w": "made",
+   "s": 3.6,
+   "e": 3.76,
+   "who": "narrator"
+  },
+  {
+   "w": "the",
+   "s": 3.76,
+   "e": 3.92,
+   "who": "narrator"
+  },
+  {
+   "w": "prodigy",
+   "s": 3.92,
+   "e": 4.28,
+   "who": "narrator"
+  },
+  {
+   "w": "checkmate",
+   "s": 4.28,
+   "e": 4.74,
+   "who": "narrator"
+  },
+  {
+   "w": "himself.",
+   "s": 4.74,
+   "e": 5.174,
+   "who": "narrator"
+  },
+  {
+   "w": "Blindfolded",
+   "s": 5.62,
+   "e": 6.02,
+   "who": "narrator"
+  },
+  {
+   "w": "champ",
+   "s": 6.02,
+   "e": 6.18,
+   "who": "narrator"
+  },
+  {
+   "w": "Soren",
+   "s": 6.18,
+   "e": 6.52,
+   "who": "narrator"
+  },
+  {
+   "w": "stood",
+   "s": 6.52,
+   "e": 6.76,
+   "who": "narrator"
+  },
+  {
+   "w": "unbeaten",
+   "s": 6.76,
+   "e": 7.28,
+   "who": "narrator"
+  },
+  {
+   "w": "across",
+   "s": 7.28,
+   "e": 7.6,
+   "who": "narrator"
+  },
+  {
+   "w": "ninety-nine",
+   "s": 7.6,
+   "e": 8.14,
+   "who": "narrator"
+  },
+  {
+   "w": "games,",
+   "s": 8.14,
+   "e": 8.58,
+   "who": "narrator"
+  },
+  {
+   "w": "juggling",
+   "s": 8.8,
+   "e": 8.96,
+   "who": "narrator"
+  },
+  {
+   "w": "ten",
+   "s": 8.96,
+   "e": 9.3,
+   "who": "narrator"
+  },
+  {
+   "w": "boards",
+   "s": 9.3,
+   "e": 9.56,
+   "who": "narrator"
+  },
+  {
+   "w": "at",
+   "s": 9.56,
+   "e": 9.72,
+   "who": "narrator"
+  },
+  {
+   "w": "once.",
+   "s": 9.72,
+   "e": 10.02,
+   "who": "narrator"
+  },
+  {
+   "w": "A",
+   "s": 10.26,
+   "e": 10.34,
+   "who": "narrator"
+  },
+  {
+   "w": "reporter",
+   "s": 10.34,
+   "e": 10.56,
+   "who": "narrator"
+  },
+  {
+   "w": "asked,",
+   "s": 10.56,
+   "e": 10.92,
+   "who": "narrator"
+  },
+  {
+   "w": "What",
+   "s": 11.3,
+   "e": 11.34,
+   "who": "reporter"
+  },
+  {
+   "w": "if",
+   "s": 11.3,
+   "e": 11.44,
+   "who": "reporter"
+  },
+  {
+   "w": "someone",
+   "s": 11.44,
+   "e": 11.78,
+   "who": "reporter"
+  },
+  {
+   "w": "beats",
+   "s": 11.78,
+   "e": 12.14,
+   "who": "reporter"
+  },
+  {
+   "w": "you",
+   "s": 12.14,
+   "e": 12.42,
+   "who": "reporter"
+  },
+  {
+   "w": "tonight?",
+   "s": 12.42,
+   "e": 12.78,
+   "who": "reporter"
+  },
+  {
+   "w": "Soren",
+   "s": 13.282,
+   "e": 13.6,
+   "who": "narrator"
+  },
+  {
+   "w": "tugged",
+   "s": 13.6,
+   "e": 13.92,
+   "who": "narrator"
+  },
+  {
+   "w": "down",
+   "s": 13.92,
+   "e": 14.04,
+   "who": "narrator"
+  },
+  {
+   "w": "his",
+   "s": 14.04,
+   "e": 14.2,
+   "who": "narrator"
+  },
+  {
+   "w": "blindfold",
+   "s": 14.2,
+   "e": 14.62,
+   "who": "narrator"
+  },
+  {
+   "w": "and",
+   "s": 14.62,
+   "e": 14.82,
+   "who": "narrator"
+  },
+  {
+   "w": "smirked.",
+   "s": 14.82,
+   "e": 15.363,
+   "who": "narrator"
+  },
+  {
+   "w": "Nah,",
+   "s": 15.82,
+   "e": 16.08,
+   "who": "soren"
+  },
+  {
+   "w": "I'd",
+   "s": 16.46,
+   "e": 16.82,
+   "who": "soren"
+  },
+  {
+   "w": "win.",
+   "s": 16.82,
+   "e": 17.12,
+   "who": "soren"
+  },
+  {
+   "w": "One",
+   "s": 17.88,
+   "e": 18.1,
+   "who": "narrator"
+  },
+  {
+   "w": "thousand",
+   "s": 18.1,
+   "e": 18.31,
+   "who": "narrator"
+  },
+  {
+   "w": "dollars",
+   "s": 18.31,
+   "e": 18.52,
+   "who": "narrator"
+  },
+  {
+   "w": "went",
+   "s": 18.52,
+   "e": 18.88,
+   "who": "narrator"
+  },
+  {
+   "w": "to",
+   "s": 18.88,
+   "e": 19.06,
+   "who": "narrator"
+  },
+  {
+   "w": "anyone",
+   "s": 19.06,
+   "e": 19.32,
+   "who": "narrator"
+  },
+  {
+   "w": "who",
+   "s": 19.32,
+   "e": 19.56,
+   "who": "narrator"
+  },
+  {
+   "w": "won",
+   "s": 19.56,
+   "e": 19.66,
+   "who": "narrator"
+  },
+  {
+   "w": "a",
+   "s": 19.66,
+   "e": 19.8,
+   "who": "narrator"
+  },
+  {
+   "w": "single",
+   "s": 19.8,
+   "e": 20.04,
+   "who": "narrator"
+  },
+  {
+   "w": "board.",
+   "s": 20.04,
+   "e": 20.32,
+   "who": "narrator"
+  },
+  {
+   "w": "Quiet",
+   "s": 20.72,
+   "e": 20.84,
+   "who": "narrator"
+  },
+  {
+   "w": "Leo",
+   "s": 20.84,
+   "e": 21.12,
+   "who": "narrator"
+  },
+  {
+   "w": "took",
+   "s": 21.354,
+   "e": 21.52,
+   "who": "narrator"
+  },
+  {
+   "w": "Board",
+   "s": 21.52,
+   "e": 21.72,
+   "who": "narrator"
+  },
+  {
+   "w": "One",
+   "s": 21.72,
+   "e": 21.98,
+   "who": "narrator"
+  },
+  {
+   "w": "as",
+   "s": 21.98,
+   "e": 22.14,
+   "who": "narrator"
+  },
+  {
+   "w": "White.",
+   "s": 22.14,
+   "e": 22.379,
+   "who": "narrator"
+  },
+  {
+   "w": "Mr.",
+   "s": 22.6,
+   "e": 22.78,
+   "who": "narrator"
+  },
+  {
+   "w": "Boater",
+   "s": 22.98,
+   "e": 23.1,
+   "who": "narrator"
+  },
+  {
+   "w": "took",
+   "s": 23.1,
+   "e": 23.36,
+   "who": "narrator"
+  },
+  {
+   "w": "Board",
+   "s": 23.36,
+   "e": 23.62,
+   "who": "narrator"
+  },
+  {
+   "w": "Two",
+   "s": 23.62,
+   "e": 23.88,
+   "who": "narrator"
+  },
+  {
+   "w": "as",
+   "s": 23.88,
+   "e": 24.08,
+   "who": "narrator"
+  },
+  {
+   "w": "Black.",
+   "s": 24.08,
+   "e": 24.34,
+   "who": "narrator"
+  },
+  {
+   "w": "Twenty-one",
+   "s": 24.76,
+   "e": 25.0,
+   "who": "narrator"
+  },
+  {
+   "w": "moves",
+   "s": 25.0,
+   "e": 25.32,
+   "who": "narrator"
+  },
+  {
+   "w": "later,",
+   "s": 25.32,
+   "e": 25.64,
+   "who": "narrator"
+  },
+  {
+   "w": "Soren",
+   "s": 25.9,
+   "e": 26.12,
+   "who": "narrator"
+  },
+  {
+   "w": "grinned",
+   "s": 26.12,
+   "e": 26.46,
+   "who": "narrator"
+  },
+  {
+   "w": "and",
+   "s": 26.46,
+   "e": 26.76,
+   "who": "narrator"
+  },
+  {
+   "w": "slammed",
+   "s": 26.76,
+   "e": 27.04,
+   "who": "narrator"
+  },
+  {
+   "w": "checkmate",
+   "s": 27.04,
+   "e": 27.52,
+   "who": "narrator"
+  },
+  {
+   "w": "on",
+   "s": 27.52,
+   "e": 27.7,
+   "who": "narrator"
+  },
+  {
+   "w": "Mr.",
+   "s": 27.7,
+   "e": 27.92,
+   "who": "narrator"
+  },
+  {
+   "w": "Boater's",
+   "s": 28.06,
+   "e": 28.34,
+   "who": "narrator"
+  },
+  {
+   "w": "board.",
+   "s": 28.34,
+   "e": 28.54,
+   "who": "narrator"
+  },
+  {
+   "w": "Two",
+   "s": 28.839,
+   "e": 29.02,
+   "who": "narrator"
+  },
+  {
+   "w": "seconds",
+   "s": 29.02,
+   "e": 29.28,
+   "who": "narrator"
+  },
+  {
+   "w": "later,",
+   "s": 29.28,
+   "e": 29.66,
+   "who": "narrator"
+  },
+  {
+   "w": "Leo",
+   "s": 30.02,
+   "e": 30.06,
+   "who": "narrator"
+  },
+  {
+   "w": "slid",
+   "s": 30.06,
+   "e": 30.38,
+   "who": "narrator"
+  },
+  {
+   "w": "one",
+   "s": 30.38,
+   "e": 30.74,
+   "who": "narrator"
+  },
+  {
+   "w": "quiet",
+   "s": 30.74,
+   "e": 31.14,
+   "who": "narrator"
+  },
+  {
+   "w": "knight.",
+   "s": 31.14,
+   "e": 31.42,
+   "who": "narrator"
+  },
+  {
+   "w": "Soren",
+   "s": 31.64,
+   "e": 31.74,
+   "who": "narrator"
+  },
+  {
+   "w": "tore",
+   "s": 31.74,
+   "e": 31.98,
+   "who": "narrator"
+  },
+  {
+   "w": "off",
+   "s": 31.98,
+   "e": 32.16,
+   "who": "narrator"
+  },
+  {
+   "w": "his",
+   "s": 32.16,
+   "e": 32.3,
+   "who": "narrator"
+  },
+  {
+   "w": "blindfold,",
+   "s": 32.3,
+   "e": 32.76,
+   "who": "narrator"
+  },
+  {
+   "w": "pale",
+   "s": 32.92,
+   "e": 33.08,
+   "who": "narrator"
+  },
+  {
+   "w": "as",
+   "s": 33.08,
+   "e": 33.26,
+   "who": "narrator"
+  },
+  {
+   "w": "chalk,",
+   "s": 33.26,
+   "e": 33.5,
+   "who": "narrator"
+  },
+  {
+   "w": "and",
+   "s": 33.7,
+   "e": 33.82,
+   "who": "narrator"
+  },
+  {
+   "w": "the",
+   "s": 33.82,
+   "e": 33.92,
+   "who": "narrator"
+  },
+  {
+   "w": "crowd",
+   "s": 33.92,
+   "e": 34.1,
+   "who": "narrator"
+  },
+  {
+   "w": "erupted",
+   "s": 34.1,
+   "e": 34.56,
+   "who": "narrator"
+  },
+  {
+   "w": "as",
+   "s": 34.56,
+   "e": 34.8,
+   "who": "narrator"
+  },
+  {
+   "w": "Leo",
+   "s": 34.8,
+   "e": 35.04,
+   "who": "narrator"
+  },
+  {
+   "w": "claimed",
+   "s": 35.04,
+   "e": 35.3,
+   "who": "narrator"
+  },
+  {
+   "w": "the",
+   "s": 35.3,
+   "e": 35.46,
+   "who": "narrator"
+  },
+  {
+   "w": "prize.",
+   "s": 35.46,
+   "e": 35.74,
+   "who": "narrator"
+  },
+  {
+   "w": "Here's",
+   "s": 36.22,
+   "e": 36.46,
+   "who": "narrator"
+  },
+  {
+   "w": "how.",
+   "s": 36.46,
+   "e": 36.7,
+   "who": "narrator"
+  },
+  {
+   "w": "Soren",
+   "s": 37.1,
+   "e": 37.24,
+   "who": "narrator"
+  },
+  {
+   "w": "started",
+   "s": 37.24,
+   "e": 37.46,
+   "who": "narrator"
+  },
+  {
+   "w": "on",
+   "s": 37.46,
+   "e": 37.7,
+   "who": "narrator"
+  },
+  {
+   "w": "Board",
+   "s": 37.7,
+   "e": 37.84,
+   "who": "narrator"
+  },
+  {
+   "w": "Two",
+   "s": 37.84,
+   "e": 38.14,
+   "who": "narrator"
+  },
+  {
+   "w": "as",
+   "s": 38.14,
+   "e": 38.32,
+   "who": "narrator"
+  },
+  {
+   "w": "White,",
+   "s": 38.32,
+   "e": 38.56,
+   "who": "narrator"
+  },
+  {
+   "w": "then",
+   "s": 38.74,
+   "e": 38.94,
+   "who": "narrator"
+  },
+  {
+   "w": "played",
+   "s": 38.94,
+   "e": 39.16,
+   "who": "narrator"
+  },
+  {
+   "w": "Board",
+   "s": 39.16,
+   "e": 39.34,
+   "who": "narrator"
+  },
+  {
+   "w": "One",
+   "s": 39.34,
+   "e": 39.64,
+   "who": "narrator"
+  },
+  {
+   "w": "as",
+   "s": 39.64,
+   "e": 39.82,
+   "who": "narrator"
+  },
+  {
+   "w": "Black.",
+   "s": 39.82,
+   "e": 40.1,
+   "who": "narrator"
+  },
+  {
+   "w": "Every",
+   "s": 40.28,
+   "e": 40.48,
+   "who": "narrator"
+  },
+  {
+   "w": "White",
+   "s": 40.48,
+   "e": 40.7,
+   "who": "narrator"
+  },
+  {
+   "w": "move",
+   "s": 40.7,
+   "e": 40.92,
+   "who": "narrator"
+  },
+  {
+   "w": "Soren",
+   "s": 40.92,
+   "e": 41.16,
+   "who": "narrator"
+  },
+  {
+   "w": "played",
+   "s": 41.16,
+   "e": 41.34,
+   "who": "narrator"
+  },
+  {
+   "w": "on",
+   "s": 41.34,
+   "e": 41.5,
+   "who": "narrator"
+  },
+  {
+   "w": "Board",
+   "s": 41.5,
+   "e": 41.66,
+   "who": "narrator"
+  },
+  {
+   "w": "Two,",
+   "s": 41.66,
+   "e": 41.96,
+   "who": "narrator"
+  },
+  {
+   "w": "Leo",
+   "s": 42.28,
+   "e": 42.42,
+   "who": "narrator"
+  },
+  {
+   "w": "copied",
+   "s": 42.42,
+   "e": 42.76,
+   "who": "narrator"
+  },
+  {
+   "w": "onto",
+   "s": 42.76,
+   "e": 42.98,
+   "who": "narrator"
+  },
+  {
+   "w": "Board",
+   "s": 42.98,
+   "e": 43.16,
+   "who": "narrator"
+  },
+  {
+   "w": "One.",
+   "s": 43.16,
+   "e": 43.433,
+   "who": "narrator"
+  },
+  {
+   "w": "Every",
+   "s": 43.62,
+   "e": 43.82,
+   "who": "narrator"
+  },
+  {
+   "w": "Black",
+   "s": 43.82,
+   "e": 44.08,
+   "who": "narrator"
+  },
+  {
+   "w": "reply",
+   "s": 44.08,
+   "e": 44.38,
+   "who": "narrator"
+  },
+  {
+   "w": "Soren",
+   "s": 44.38,
+   "e": 44.7,
+   "who": "narrator"
+  },
+  {
+   "w": "played",
+   "s": 44.7,
+   "e": 44.9,
+   "who": "narrator"
+  },
+  {
+   "w": "on",
+   "s": 44.9,
+   "e": 45.08,
+   "who": "narrator"
+  },
+  {
+   "w": "Board",
+   "s": 45.08,
+   "e": 45.24,
+   "who": "narrator"
+  },
+  {
+   "w": "One,",
+   "s": 45.24,
+   "e": 45.54,
+   "who": "narrator"
+  },
+  {
+   "w": "Mr.",
+   "s": 45.76,
+   "e": 45.96,
+   "who": "narrator"
+  },
+  {
+   "w": "Boater",
+   "s": 46.16,
+   "e": 46.32,
+   "who": "narrator"
+  },
+  {
+   "w": "copied",
+   "s": 46.32,
+   "e": 46.68,
+   "who": "narrator"
+  },
+  {
+   "w": "onto",
+   "s": 46.68,
+   "e": 46.96,
+   "who": "narrator"
+  },
+  {
+   "w": "Board",
+   "s": 46.96,
+   "e": 47.16,
+   "who": "narrator"
+  },
+  {
+   "w": "Two.",
+   "s": 47.16,
+   "e": 47.5,
+   "who": "narrator"
+  },
+  {
+   "w": "For",
+   "s": 47.7,
+   "e": 47.8,
+   "who": "narrator"
+  },
+  {
+   "w": "twenty-one",
+   "s": 47.8,
+   "e": 48.2,
+   "who": "narrator"
+  },
+  {
+   "w": "moves,",
+   "s": 48.2,
+   "e": 48.68,
+   "who": "narrator"
+  },
+  {
+   "w": "Soren",
+   "s": 48.78,
+   "e": 49.08,
+   "who": "narrator"
+  },
+  {
+   "w": "was",
+   "s": 49.08,
+   "e": 49.2,
+   "who": "narrator"
+  },
+  {
+   "w": "fighting",
+   "s": 49.2,
+   "e": 49.5,
+   "who": "narrator"
+  },
+  {
+   "w": "himself",
+   "s": 49.5,
+   "e": 49.98,
+   "who": "narrator"
+  },
+  {
+   "w": "until",
+   "s": 50.26,
+   "e": 50.46,
+   "who": "narrator"
+  },
+  {
+   "w": "his",
+   "s": 50.46,
+   "e": 50.6,
+   "who": "narrator"
+  },
+  {
+   "w": "own",
+   "s": 50.6,
+   "e": 50.82,
+   "who": "narrator"
+  },
+  {
+   "w": "winning",
+   "s": 50.82,
+   "e": 51.06,
+   "who": "narrator"
+  },
+  {
+   "w": "move",
+   "s": 51.06,
+   "e": 51.32,
+   "who": "narrator"
+  },
+  {
+   "w": "handed",
+   "s": 51.32,
+   "e": 51.62,
+   "who": "narrator"
+  },
+  {
+   "w": "Leo",
+   "s": 51.62,
+   "e": 51.86,
+   "who": "narrator"
+  },
+  {
+   "w": "the",
+   "s": 51.86,
+   "e": 52.02,
+   "who": "narrator"
+  },
+  {
+   "w": "exact",
+   "s": 52.02,
+   "e": 52.38,
+   "who": "narrator"
+  },
+  {
+   "w": "same",
+   "s": 52.38,
+   "e": 52.74,
+   "who": "narrator"
+  },
+  {
+   "w": "smothered",
+   "s": 52.74,
+   "e": 53.12,
+   "who": "narrator"
+  },
+  {
+   "w": "checkmate.",
+   "s": 53.12,
+   "e": 53.48,
+   "who": "narrator"
+  },
+  {
+   "w": "Soren",
+   "s": 53.72,
+   "e": 53.9,
+   "who": "narrator"
+  },
+  {
+   "w": "stared",
+   "s": 53.9,
+   "e": 54.24,
+   "who": "narrator"
+  },
+  {
+   "w": "at",
+   "s": 54.24,
+   "e": 54.44,
+   "who": "narrator"
+  },
+  {
+   "w": "both",
+   "s": 54.44,
+   "e": 54.6,
+   "who": "narrator"
+  },
+  {
+   "w": "boards.",
+   "s": 54.6,
+   "e": 54.88,
+   "who": "narrator"
+  },
+  {
+   "w": "Nobody",
+   "s": 55.18,
+   "e": 55.4,
+   "who": "soren"
+  },
+  {
+   "w": "in",
+   "s": 55.4,
+   "e": 55.84,
+   "who": "soren"
+  },
+  {
+   "w": "this",
+   "s": 55.84,
+   "e": 56.0,
+   "who": "soren"
+  },
+  {
+   "w": "city",
+   "s": 56.0,
+   "e": 56.34,
+   "who": "soren"
+  },
+  {
+   "w": "could",
+   "s": 56.34,
+   "e": 56.62,
+   "who": "soren"
+  },
+  {
+   "w": "beat",
+   "s": 56.62,
+   "e": 56.9,
+   "who": "soren"
+  },
+  {
+   "w": "me",
+   "s": 56.9,
+   "e": 57.24,
+   "who": "soren"
+  },
+  {
+   "w": "Mr.",
+   "s": 57.751,
+   "e": 57.96,
+   "who": "narrator"
+  },
+  {
+   "w": "Boater",
+   "s": 58.16,
+   "e": 58.32,
+   "who": "narrator"
+  },
+  {
+   "w": "tipped",
+   "s": 58.32,
+   "e": 58.56,
+   "who": "narrator"
+  },
+  {
+   "w": "his",
+   "s": 58.56,
+   "e": 58.8,
+   "who": "narrator"
+  },
+  {
+   "w": "straw",
+   "s": 58.8,
+   "e": 59.02,
+   "who": "narrator"
+  },
+  {
+   "w": "hat.",
+   "s": 59.02,
+   "e": 59.26,
+   "who": "narrator"
+  },
+  {
+   "w": "Stand",
+   "s": 59.66,
+   "e": 59.82,
+   "who": "boater"
+  },
+  {
+   "w": "proud.",
+   "s": 59.82,
+   "e": 60.32,
+   "who": "boater"
+  },
+  {
+   "w": "You",
+   "s": 60.88,
+   "e": 60.98,
+   "who": "boater"
+  },
+  {
+   "w": "finally",
+   "s": 60.98,
+   "e": 61.42,
+   "who": "boater"
+  },
+  {
+   "w": "beat",
+   "s": 61.42,
+   "e": 61.9,
+   "who": "boater"
+  },
+  {
+   "w": "the",
+   "s": 61.9,
+   "e": 62.08,
+   "who": "boater"
+  },
+  {
+   "w": "best.",
+   "s": 62.08,
+   "e": 62.46,
+   "who": "boater"
+  }
+ ]
+}
