@@ -1,0 +1,161 @@
+--- /home/claude/review/charparts_pre_ep8.bak	2026-12-20 20:46:49.578959910 +0800
++++ /home/claude/kit/animated-shorts-kit/code/src/engine/chars/charparts.ts	2026-12-20 20:51:51.860945163 +0800
+@@ -30,9 +30,10 @@
+   | 'boater' | 'tycoon' | 'officer' | 'nana' | 'scout'
+   | 'clara' | 'baron' | 'evelyn' | 'barnaby' | 'hale' | 'gus'   // ep.5 'The Brass Key'
+   | 'nora' | 'horatio' | 'otto' | 'sam' | 'pip' | 'noraWet'
+-  | 'victor' | 'gran';   // ep.7 'Booth B'   // ep.6 'The Fourteenth Try'   // TANTOONS original cast (see TANTOONS_CAST.md)
++  | 'victor' | 'gran'   // ep.7 'Booth B'
++  | 'soren' | 'sorenBare' | 'leo' | 'reporter';   // ep.8 'Nah, I'd Win' (TANTOONS originals)   // ep.6 'The Fourteenth Try'   // TANTOONS original cast (see TANTOONS_CAST.md)
+ export type View = 'front' | 'side' | 'back';
+-type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'curl' | 'fringe' | 'curls' | 'bald' | 'mop' | 'braids';
++type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'curl' | 'fringe' | 'curls' | 'bald' | 'mop' | 'braids' | 'pomp';
+ type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'bowler' | 'beanie' | 'police' | 'trilby' | 'tophat' | 'beret' | 'tilt' | 'pillbox' | 'souwester' | 'hood';
+ type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid';
+ export type Look = {
+@@ -75,6 +76,11 @@
+   ascot?: string; ascotDot?: string;   // puffed silk ascot at the collar (replaces the tie) + small paisley dots
+   vest?: string;         // waistcoat showing inside the jacket opening (three-piece suit)
+   flour?: boolean;       // flour dusting on the apron / dress front
++  // ep.8 additions
++  blind?: string;        // silk blindfold over the eyes (colour) - front band, side band, rear knot with two tails
++  blindNeck?: string;    // the same silk pulled down and draped round the collar (colour)
++  blindEmb?: string;     // small embroidered chess knight on the silk (colour)
++  pressCard?: boolean;   // white PRESS card tucked in the hat band
+ };
+ // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
+ export const LOOKS: Record<Who, Look> = {
+@@ -121,6 +127,14 @@
+   // ep.6 'The Fourteenth Try' (TANTOONS originals)
+   victor: {skin: '#f2d8c2', hair: '#121216', hairStyle: 'slick', streak: '#c9ced8', outfit: 'suit', main: '#1d5a43', second: '#f7f3ea', accent: '#d9a441', ascot: '#d9a441', ascotDot: '#7a2a2a',
+     vest: '#123c2d', pants: '#163a2c', btn: '#d9a441', scale: 1.09, shoe: '#121214'},
++  // ep.8 'Nah, I'd Win': Soren the blindfold-chess showman (copper pompadour, cream silk blindfold with a gold knight, burgundy velvet suit)
++  soren: {skin: '#f8e6d6', hair: '#a94a26', hairStyle: 'pomp', outfit: 'suit', main: '#6e1f2e', second: '#f7f1e6', accent: '#f2d48a', bowTie: true, pants: '#4a1420', btn: '#d9a441',
++    blind: '#f3ead6', blindEmb: '#c9952e', scale: 1.09, shoe: '#121214'},
++  sorenBare: {skin: '#f8e6d6', hair: '#a94a26', hairStyle: 'pomp', outfit: 'suit', main: '#6e1f2e', second: '#f7f1e6', accent: '#f2d48a', noTie: true, pants: '#4a1420', btn: '#d9a441',
++    blindNeck: '#f3ead6', blindEmb: '#c9952e', scale: 1.09, shoe: '#121214'},
++  leo: {skin: '#f8e6d6', hair: '#2e2420', hairStyle: 'part', outfit: 'vest', main: '#3a5a40', second: '#f4ead6', accent: '#2a3f2e', glasses: true, scale: 0.86, shoe: '#3a2620'},
++  reporter: {skin: '#f8e6d6', hair: '#4a3a2e', hairStyle: 'part', hat: 'fedora', hatCol: '#585d66', hatBand: '#1c1c22', pressCard: true, outfit: 'suit', main: '#6b7078', second: '#f2ede2', accent: '#8a2a2a',
++    double: '#3a3d44', pants: '#4a4e55', scale: 0.96, shoe: '#2a2220'},
+   gran: {skin: '#f8e9dc', hair: '#f4f2ee', hairStyle: 'bun', hairBow: '#c8432a', outfit: 'dress', main: '#e2b84c', second: '#fbf6ea', accent: '#8a5a1e', glasses: true, freckles: true,
+     apron: true, apronCol: '#f7f1e2', flour: true, shawl: '#5c8a8a', scale: 0.85, shoe: '#4a2a1c'},
+   nora: {skin: '#fbe7d6', hair: '#3a2018', hairStyle: 'wave', hat: 'beret', hatCol: '#F2E8D5', hatBand: '#d6c6a6', outfit: 'dress', main: '#B8293D', second: '#F2E8D5', accent: '#7e1a2a', btn: '#d9a84a', shawl: '#F2E8D5', scale: 0.9, shoe: '#3a1a1a'},
+@@ -176,6 +190,10 @@
+   gus:        {w: 1.0, h: 0.97, jaw: 0.06, sq: 2.1, sk: -0.03, lean: 0.01, tilt: -0.12},   // pillbox at an angle
+   nora:       {w: 0.97, h: 1.01, jaw: 0.08, sq: 2.05, sk: -0.03, lean: 0.0, tilt: 0.12},     // soft oval, beret to the other side
+   victor:     {w: 0.94, h: 1.07, jaw: -0.1, sq: 2.45, sk: 0.04, lean: -0.02, tilt: 0.0},    // long, sharp, chin up
++  soren:      {w: 0.96, h: 1.05, jaw: -0.06, sq: 2.5, sk: 0.03, lean: -0.03, tilt: 0.0},    // tall showman, chin up
++  sorenBare:  {w: 0.96, h: 1.05, jaw: -0.06, sq: 2.5, sk: 0.03, lean: -0.03, tilt: 0.0},
++  leo:        {w: 1.0, h: 0.98, jaw: 0.06, sq: 2.05, sk: 0.0, lean: 0.03, tilt: 0.0},       // slight, earnest
++  reporter:   {w: 1.02, h: 1.0, jaw: 0.0, sq: 2.25, sk: 0.02, lean: 0.04, tilt: 0.0},       // leans in
+   gran:       {w: 1.05, h: 0.94, jaw: 0.12, sq: 2.0, sk: -0.02, lean: 0.03, tilt: 0.0},     // round, soft
+   noraWet:    {w: 0.97, h: 1.01, jaw: 0.08, sq: 2.05, sk: -0.03, lean: 0.0, tilt: 0.12},
+   horatio:    {w: 1.04, h: 0.97, jaw: 0.04, sq: 2.2, sk: 0.02, lean: 0.045, tilt: 0.0},     // round, stooped forward
+@@ -507,6 +525,13 @@
+         g.beginPath(); g.moveTo(tx - 0.013, top + 0.062); g.lineTo(tx - 0.027, top + 0.19); g.lineTo(tx, top + 0.225); g.lineTo(tx + 0.027, top + 0.19); g.lineTo(tx + 0.013, top + 0.062); g.closePath(); fillInk(g, L.accent, 0.006);
+         lineP([[tx - 0.018, top + 0.12], [tx + 0.022, top + 0.1]], 0.006, 'rgba(255,255,255,.35)');
+         }
++        if (L.blindNeck) {   // ep.8: the blindfold pulled down and draped snugly round the collar (one soft loop + a short hanging end)
++          const y = top + 0.15;   // below the chin (the head covers the collar line), over the lapels; no tie on this look
++          g.beginPath(); g.moveTo(cx - 0.13, y - 0.012); g.quadraticCurveTo(cx, y + 0.06, cx + 0.13, y - 0.012); g.lineTo(cx + 0.12, y + 0.034); g.quadraticCurveTo(cx, y + 0.11, cx - 0.12, y + 0.034); g.closePath(); fillInk(g, L.blindNeck, 0.0075);
++          g.beginPath(); g.moveTo(cx + 0.03, y + 0.06); g.quadraticCurveTo(cx + 0.075, y + 0.1, cx + 0.06, y + 0.17); g.lineTo(cx + 0.03, y + 0.155); g.lineTo(cx + 0.008, y + 0.172); g.quadraticCurveTo(cx + 0.02, y + 0.11, cx + 0.0, y + 0.07); g.closePath(); fillInk(g, L.blindNeck, 0.006);
++          lineP([[cx - 0.1, y + 0.02], [cx + 0.1, y + 0.02]], 0.004, 'rgba(36,23,38,.16)');
++          if (L.blindEmb) knightGlyph(g, cx + 0.036, y + 0.125, 0.03, L.blindEmb);
++        }
+         // lapels + opening + buttons
+         lineP([[cx - vw, top + 0.015], [cx - 0.02, top + vd + 0.02]], thin); if (!side) lineP([[cx + vw, top + 0.015], [cx + 0.02, top + vd + 0.02]], thin);
+         if (!side && L.double) { for (const y of [top + 0.26, top + 0.34, top + 0.42]) for (const x of [-0.055, 0.055]) { g.beginPath(); g.arc(x, y, 0.013, 0, 7); fillInk(g, L.double, 0.004); } lineP([[0.075, top + vd + 0.01], [0.075, bot - 0.085]], 0.005, 'rgba(36,23,38,.5)'); }
+@@ -678,6 +703,13 @@
+     for (let k = 0; k < 5; k++) { const y = ry * (0.05 + k * 0.17), x = sx * rx * (0.98 + 0.02 * k); g.beginPath(); g.ellipse(x, y, 0.04 - k * 0.003, 0.05, sx * 0.25, 0, 7); fillInk(g, col, 0.008); }
+     const ty = ry * 0.88, tx = sx * rx * 1.07; g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx - 0.03, ty + 0.035); g.lineTo(tx + 0.03, ty + 0.035); g.closePath(); fillInk(g, L.hatCol ?? '#c8432a', 0.005);
+   }
++  if (st === 'pomp') {   // swoop strands following the roll + a glossy highlight on the crest
++    brush(g, [-rx * 0.7, -ry * 0.62], [-rx * 0.62, -ry * 1.18], [-rx * 0.1, -ry * 1.36], 0.002, 0.009, 0.001, SC);
++    brush(g, [-rx * 0.3, -ry * 0.7], [-rx * 0.1, -ry * 1.2], [rx * 0.4, -ry * 1.3], 0.002, 0.009, 0.001, SC);
++    brush(g, [rx * 0.12, -ry * 0.66], [rx * 0.42, -ry * 1.02], [rx * 0.7, -ry * 1.14], 0.002, 0.007, 0.001, SC);
++    brush(g, [rx * 0.66, -ry * 1.0], [rx * 0.78, -ry * 1.12], [rx * 0.7, -ry * 1.26], 0.002, 0.006, 0.001, SC);   // under-roll curl line
++    g.beginPath(); g.moveTo(-rx * 0.5, -ry * 1.28); g.quadraticCurveTo(-rx * 0.1, -ry * 1.46, rx * 0.3, -ry * 1.4); g.lineWidth = 0.011; g.strokeStyle = 'rgba(255,255,255,.38)'; g.stroke();
++  }
+   if (st === 'mop') for (const [x, y, f] of [[-0.55, -0.5, -1], [-0.12, -0.56, 1], [0.38, -0.52, 1], [0.86, -0.28, 1], [-0.9, -0.26, -1]] as [number, number, number][]) tuft(g, rx * x, ry * y, 0.034, col, f);
+   if (st === 'fringe') for (const x of [-0.6, -0.3, 0, 0.3, 0.6]) brush(g, [rx * x, -ry * 0.88], [rx * (x + 0.03), -ry * 0.7], [rx * (x + 0.01), -ry * 0.53], 0.002, 0.007, 0.001, SC);
+   if (st === 'kid') { for (const [x, a] of [[-0.3, -0.5], [0.0, 0], [0.32, 0.5]]) { g.save(); g.translate(rx * x, -ry * 1.04); g.rotate(a); g.beginPath(); g.moveTo(-0.025, 0.02); g.lineTo(0.0, -0.05); g.lineTo(0.025, 0.02); g.closePath(); fillInk(g, col, 0.009); g.restore(); } }
+@@ -699,7 +731,17 @@
+     g.quadraticCurveTo(rx * 0.84, -ry * 0.05, rx * 0.6, -ry * 0.48); g.lineTo(rx * 0.28, -ry * 0.74);   // SHAPE: side part notch + swept bang
+     g.quadraticCurveTo(-rx * 0.1, -ry * 0.36, -rx * 0.68, -ry * 0.28); g.quadraticCurveTo(-rx * 0.86, -ry * 0.05, -rx * 0.8, ry * 0.46);
+     g.quadraticCurveTo(-rx * 0.98, ry * 0.6, -rx * 1.24, ry * 0.66); g.lineTo(-rx * 1.14, ry * 0.5);
+-  } else if (st === 'bun') {
++  } else if (st === 'pomp') {   // ep.8 Soren: a tall copper pompadour rolling up and forward, scalloped crest, side part + a swept forelock
++    g.moveTo(-rx * 0.99, -ry * 0.02); g.lineTo(-rx * 1.03, -ry * 0.12); g.ellipse(0, -ry * 0.08, rx * 1.03, ry * 1.03, 0, Math.PI, Math.PI * 1.18);
++    g.quadraticCurveTo(-rx * 1.0, -ry * 1.12, -rx * 0.62, -ry * 1.26); g.quadraticCurveTo(-rx * 0.55, -ry * 1.4, -rx * 0.3, -ry * 1.4);
++    g.quadraticCurveTo(-rx * 0.12, -ry * 1.56, rx * 0.16, -ry * 1.5); g.quadraticCurveTo(rx * 0.42, -ry * 1.56, rx * 0.6, -ry * 1.4);
++    g.quadraticCurveTo(rx * 0.92, -ry * 1.32, rx * 0.86, -ry * 1.06); g.quadraticCurveTo(rx * 0.8, -ry * 0.92, rx * 0.62, -ry * 0.98);   // the roll curls under
++    g.quadraticCurveTo(rx * 0.98, -ry * 0.82, rx * 1.03, -ry * 0.32); g.lineTo(rx * 0.99, -ry * 0.02);
++    g.quadraticCurveTo(rx * 0.88, -ry * 0.36, rx * 0.62, -ry * 0.5);
++    g.quadraticCurveTo(rx * 0.42, -ry * 0.48, rx * 0.24, -ry * 0.32); g.quadraticCurveTo(rx * 0.18, -ry * 0.5, rx * 0.04, -ry * 0.62);   // forelock point
++    g.quadraticCurveTo(-rx * 0.18, -ry * 0.66, -rx * 0.38, -ry * 0.64); g.lineTo(-rx * 0.48, -ry * 0.8);   // side-part notch
++    g.lineTo(-rx * 0.6, -ry * 0.6); g.quadraticCurveTo(-rx * 0.9, -ry * 0.38, -rx * 0.99, -ry * 0.02);
++    } else if (st === 'bun') {
+     g.moveTo(-rx * 1.0, -ry * 0.02); g.ellipse(0, -ry * 0.06, rx * 1.04, ry * 1.0, 0, Math.PI * 1.0, Math.PI * 2.0);
+     g.quadraticCurveTo(rx * 0.95, -ry * 0.5, rx * 0.45, -ry * 0.55); g.quadraticCurveTo(rx * 0.12, -ry * 0.6, 0, -ry * 0.78);
+     g.quadraticCurveTo(-rx * 0.12, -ry * 0.6, -rx * 0.45, -ry * 0.55); g.quadraticCurveTo(-rx * 0.95, -ry * 0.5, -rx * 1.0, -ry * 0.02);
+@@ -776,6 +818,23 @@
+     else hairSideBack(g, L, rx, ry, view);
+     if (view === 'side') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k, 0.042 * k); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
+     if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave' && L.hairStyle !== 'fringe' && L.hairStyle !== 'curls') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k, 0.04 * k); fillInk(g, FACE, 0.009); }   // FACES: ears = "back of the head" cue
++    if (L.hairStyle === 'pomp' && view === 'side') {   // ep.8: the pompadour roll reads from the side and the back too
++      g.beginPath(); if (view === 'side') g.ellipse(rx * 0.3, -ry * 1.0, rx * 0.68, ry * 0.36, -0.28, 0, 7); else g.ellipse(0, -ry * 1.0, rx * 0.8, ry * 0.32, 0, 0, 7);
++      fillInk(g, L.hair, 0.009);
++      brush(g, view === 'side' ? [-rx * 0.25, -ry * 0.95] : [-rx * 0.6, -ry * 0.98], [0, -ry * 1.24], view === 'side' ? [rx * 0.8, -ry * 1.12] : [rx * 0.6, -ry * 0.98], 0.002, 0.008, 0.001, 'rgba(36,23,38,.45)');
++    }
++    if (L.blind && view !== 'front') {   // ep.8: the silk band wraps round the head at eye height; rear view shows the tied knot with two tails
++      const y0 = -0.045, y1 = 0.05;
++      g.beginPath(); if (view === 'back') { g.moveTo(-rx * 1.03, y0); g.quadraticCurveTo(0, y0 - 0.012, rx * 1.03, y0); g.lineTo(rx * 1.02, y1); g.quadraticCurveTo(0, y1 - 0.012, -rx * 1.02, y1); }
++      else { g.moveTo(rx * 1.04, y0 + 0.004); g.quadraticCurveTo(0, y0 - 0.014, -rx * 1.03, y0 - 0.004); g.lineTo(-rx * 1.02, y1 - 0.004); g.quadraticCurveTo(0, y1 - 0.012, rx * 1.03, y1 + 0.004); }
++      g.closePath(); fillInk(g, L.blind, 0.008);
++      lineP([[-rx * 0.8, -0.005], [rx * 0.8, -0.012]], 0.004, 'rgba(36,23,38,.18)');
++      const kx = view === 'back' ? 0 : -rx * 0.98;
++      for (const [dx, a] of [[-0.03, 0.35], [0.03, -0.35]] as [number, number][]) { g.save(); g.translate(kx + dx * 0.4, 0.012); g.rotate(a);
++        g.beginPath(); g.moveTo(-0.018, 0); g.lineTo(0.018, 0); g.lineTo(0.03, 0.13); g.lineTo(0.008, 0.115); g.lineTo(-0.012, 0.135); g.closePath(); fillInk(g, L.blind, 0.007); g.restore(); }
++      g.beginPath(); g.ellipse(kx, 0.004, 0.032, 0.03, 0, 0, 7); fillInk(g, L.blind, 0.008);
++      g.beginPath(); g.arc(kx, 0.004, 0.016, 2.2, 4.4); g.lineWidth = 0.004; g.strokeStyle = 'rgba(36,23,38,.35)'; g.stroke();
++    }
+     if (L.streak) {   // ep.7 Victor: one bold silver streak swept back through the slicked hair
+       const pts: [number, number][] = view === 'front' ? [[-rx * 0.3, -ry * 0.96], [rx * 0.18, -ry * 0.98], [rx * 0.62, -ry * 0.62]]
+         : view === 'side' ? [[rx * 0.55, -ry * 0.9], [0, -ry * 1.0], [-rx * 0.62, -ry * 0.72]] : [[-rx * 0.25, -ry * 0.98], [-rx * 0.1, -ry * 0.55], [-rx * 0.18, -ry * 0.1]];
+@@ -817,6 +876,10 @@
+       g.save(); g.beginPath(); C(); g.clip(); g.fillStyle = band; g.beginPath(); g.moveTo(-rx, by - 0.05); g.lineTo(rx, by - 0.058); g.lineTo(rx, by - 0.008); g.lineTo(-rx, by - 0.008); g.closePath(); g.fill(); g.restore();
+       g.beginPath(); C(); inkS(g);
+       brush(g, [-rx * 0.12, by - 0.17], [-rx * 0.06, by - 0.13], [-rx * 0.02, by - 0.11], 0.002, 0.007, 0.001);
++      if (L.pressCard) {   // ep.8 reporter: white PRESS card tucked in the band, tilted
++        g.save(); g.translate(rx * 0.42, by - 0.06); g.rotate(-0.22); g.beginPath(); g.rect(-0.045, -0.05, 0.09, 0.05); fillInk(g, '#fbf8f0', 0.005);
++        g.fillStyle = '#1c1c22'; g.font = 'bold 0.026px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PRESS', 0, -0.025); g.restore();
++      }
+       lens(sd * 0.03, rx * 1.42, 0.036, 0.03, true);
+     } else if (L.hat === 'boater') {
+       lens(sd * 0.02, rx * 1.34, 0.032, 0.012, false);
+@@ -1107,10 +1170,25 @@
+       g.beginPath(); g.moveTo(EX + 0.035, 0.04); g.quadraticCurveTo(EX + 0.07, 0.13, EX + 0.13, 0.19); g.setLineDash([0.008, 0.006]); g.lineWidth = 0.004; g.strokeStyle = '#d8b040'; g.stroke(); g.setLineDash([]); }
+     if (L.mustache) { const P = () => { g.moveTo(0, 0.045); g.bezierCurveTo(-0.02, 0.03, -0.065, 0.03, -0.07, 0.065); g.quadraticCurveTo(-0.035, 0.062, 0, 0.07); g.quadraticCurveTo(0.035, 0.062, 0.07, 0.065); g.bezierCurveTo(0.065, 0.03, 0.02, 0.03, 0, 0.045); g.closePath(); };
+       g.beginPath(); P(); fillInk(g, L.hair === '#dedbe4' ? '#bfbac6' : L.hair, 0.007); }
++    if (L.blind) {   // ep.8 Soren: cream silk blindfold across the eyes, edge-to-edge, two soft folds + the gold knight
++      const hw = SK.RX * 1.03, y0 = -0.048, y1 = 0.05;
++      g.beginPath(); g.moveTo(-hw, y0 + 0.008); g.quadraticCurveTo(0, y0 - 0.014, hw, y0 + 0.008); g.lineTo(hw - 0.004, y1); g.quadraticCurveTo(0, y1 + 0.016, -hw + 0.004, y1); g.closePath(); fillInk(g, L.blind, 0.0085);
++      for (const [a, b] of [[-0.02, -0.024], [0.018, 0.026]]) { g.beginPath(); g.moveTo(-hw * 0.85, a); g.quadraticCurveTo(0, a - 0.01, hw * 0.85, b); g.lineWidth = 0.004; g.strokeStyle = 'rgba(36,23,38,.16)'; g.stroke(); }
++      g.beginPath(); g.moveTo(-hw * 0.7, -0.034); g.quadraticCurveTo(0, -0.046, hw * 0.55, -0.032); g.lineWidth = 0.007; g.strokeStyle = 'rgba(255,255,255,.55)'; g.stroke();
++      if (L.blindEmb) knightGlyph(g, hw * 0.52, 0.004, 0.03, L.blindEmb);
++    }
+     if (L.glasses) { for (const s of [-1, 1]) { g.beginPath(); g.arc(s * EX, 0.006, 0.043, 0, 7); g.lineWidth = 0.0075; g.strokeStyle = INK; g.stroke(); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill(); }
+       g.beginPath(); g.moveTo(-EX + 0.043, 0.001); g.quadraticCurveTo(0, -0.011, EX - 0.043, 0.001); g.lineWidth = 0.0065; g.stroke(); }
+   });
+ }
++/** small chess-knight silhouette (embroidery), centred at (x, y), height h */
++function knightGlyph(g: G, x: number, y: number, h: number, col: string) {
++  const k = h / 1.0; g.save(); g.translate(x, y); g.scale(k, k);
++  g.beginPath(); g.moveTo(-0.32, 0.5); g.lineTo(0.36, 0.5); g.lineTo(0.3, 0.34); g.quadraticCurveTo(0.34, -0.05, 0.12, -0.3); g.lineTo(0.08, -0.5); g.lineTo(-0.04, -0.36);
++  g.quadraticCurveTo(-0.3, -0.3, -0.38, -0.02); g.lineTo(-0.3, 0.06); g.quadraticCurveTo(-0.16, -0.02, -0.06, 0.02); g.quadraticCurveTo(-0.26, 0.22, -0.24, 0.34); g.closePath();
++  g.fillStyle = col; g.fill(); g.lineWidth = 0.08; g.strokeStyle = 'rgba(36,23,38,.55)'; g.stroke();
++  g.beginPath(); g.arc(0.02, -0.16, 0.045, 0, 7); g.fillStyle = 'rgba(36,23,38,.7)'; g.fill(); g.restore();
++}
+ // ---------- props ----------
+ /** wicker basket hanging from the hand (anchor = top of the handle) */
+ export function basketTex(): PartTex {
