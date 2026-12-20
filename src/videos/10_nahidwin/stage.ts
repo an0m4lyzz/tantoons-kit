@@ -14,6 +14,11 @@ export type Stage = {people: PersonP[]; cars: any[]; carts: any[]; meters: any[]
   boards: Record<number, BoardState>; lamps: {blue: number; red: number; violet: number; gold: number}; arc: Arc | null; crowd: number};
 const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sm = (x: number) => { const t = cl(x); return t * t * (3 - 2 * t); };
+/** arm override that travels rest -> chest -> head target (t0: start, hold: seconds held at the head, then back down) */
+const chestLift = (T: number, t0: number, head: [number, number], hold: number, bend: 1 | -1 = -1): [number, number, 1 | -1, number, any] | undefined => {
+  const u = T - t0, ub = u - 0.35 - hold; if (u < 0 || ub > 0.45) return undefined;
+  const C: [number, number] = [0.09, 0.42], b = sm((u - 0.14) / 0.2) * (1 - sm(ub / 0.2)), k = sm(u / 0.14) * (1 - sm((ub - 0.18) / 0.27));   // up via the chest, back down via the chest
+  return [C[0] + (head[0] - C[0]) * b, C[1] + (head[1] - C[1]) * b, bend, k, 'fist']; };
 const lerp = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const SCL: Record<string, number> = {soren: 1.09, sorenBare: 1.09, leo: 0.86, reporter: 0.96, boater: 1};
 const walkT = (t: number, t0: number, t1: number, a: V3, b: V3, who: string) => {
@@ -131,7 +136,7 @@ export function stage(f: number): Stage {
       if (T < T_.cheer) seatLeo([[-9, 'idle', 'shy'], [31.3, 'idle', 'surprised']], {armR: T > T_.mate1 - 0.3 && T < 31.3 ? [0.26, 0.22, -1, 1, 'fist'] : undefined});
       else { push('leo', stand(1, 0.98), [[-9, 'hugShow', 'happy']], {gaze: 'cam' as any, blush: 0.8, armR: [0.2, 0.42, -1, 1, 'fist'], armL: [-0.2, 0.42, 1, 1, 'fist']}); st.held.push({who: 'leo', item: 'check', hand: 'both', dy: -0.12, s: 0.95}); st.things.checkGone = 1; }
       if (T < T_.cheer) push(torn ? 'sorenBare' : 'soren', sorenAt(1), [[-9, 'idle', torn ? 'shock' : 'smirk']], {gaze: T < T_.mate1 + 0.8 ? atBoard(1) : 'cam' as any, sweat: torn,
-        armL: T >= T_.tear - 0.25 && T < T_.tear + 0.5 ? [0.2, T < T_.tear + 0.18 ? 0.86 : 0.55, -1, sm((T - T_.tear + 0.25) / 0.2), 'fist'] : undefined});
+        armL: chestLift(T, T_.tear - 0.3, [0.24, 0.8], 0.15)});
       seatBoater([[-9, 'idle', 'calm'], [T_.cheer, 'clap', 'happy']], {gaze: T > 31.2 ? [B1[0], 1.0, B1[2]] : atBoard(2)});
       st.lamps.violet = T >= 31.5 && T < T_.cheer ? 1 : 0; st.crowd = T >= T_.cheer ? 1 : 0;
       break; }
@@ -189,7 +194,7 @@ export function stage(f: number): Stage {
       break; }
     case 'tip': {   // warm finale: Mr. Boater stands, tips his boater 12 deg on "tipped", says the line; Soren nods (bg left), Leo hugs the check (bg right)
       st.boards[1] = mated(); st.boards[2] = mated();
-      push('boater', P_.finaleBoater, [[-9, 'idle', 'calm'], [T_.tip - 0.05, 'tipHat', 'happy'], [59.3, 'idle', 'happy']], {gaze: 'cam' as any});
+      push('boater', P_.finaleBoater, [[-9, 'idle', 'calm'], [T_.tip - 0.05, 'tipHat', 'happy'], [59.8, 'idle', 'happy']], {gaze: 'cam' as any, armR: chestLift(T, T_.tip - 0.05, [0.19, 0.77], 0.65)});
       push('sorenBare', P_.finaleSoren, [[-9, 'idle', 'tender']], {gaze: [P_.finaleBoater[0], 1.4, P_.finaleBoater[2]], turn: T > 61.0 && T < 61.6 ? 0.25 : 0});
       push('leo', P_.finaleLeo, [[-9, 'hugHold', 'happy']], {gaze: [P_.finaleBoater[0], 1.3, P_.finaleBoater[2]], blush: 0.7});
       st.held.push({who: 'leo', item: 'check', hand: 'both', dy: -0.02, s: 0.8}); st.things.checkGone = 1;
