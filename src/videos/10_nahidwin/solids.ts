@@ -8,4 +8,6 @@ export const SOLIDS: Box[] = [
   ...T, [HALL.EASEL[0] - 0.45, HALL.EASEL[0] + 0.45, 0, 1.6, HALL.EASEL[2] - 0.35, HALL.EASEL[2] + 0.3, 'prize easel'],
 ];
 export const LOGIC_SOLIDS: Box[] = [];
-export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [];
+export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [
+  {key: 'lapse_b0', kind: 'FGBLOCK', why: 'Leo is behind the near plane of the low Board 1 macro; only the bottom half of this pass is replaced by the ALT pass and the top half was checked on stills 1530/1595 (no Leo in it)'},
+];

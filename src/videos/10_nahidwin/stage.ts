@@ -61,7 +61,7 @@ const seat = (n: number, who: string): V3 => { const c = chalSeat(n); return [c[
 const stand = (n: number, out = 0.95): V3 => onTable(n, 0, 0, out);
 export const P_ = {
   aisleFront: [0.0, 0, 1.55] as V3, reporter: [0.78, 0, 2.35] as V3, sorenInterview: [-0.15, 0, 1.45] as V3,
-  finaleBoater: [0.45, 0, 1.95] as V3, finaleSoren: [-0.75, 0, 0.55] as V3, finaleLeo: [1.25, 0, 0.75] as V3,
+  finaleBoater: [0.45, 0, 1.95] as V3, finaleSoren: [-0.75, 0, 0.55] as V3, finaleLeo: [1.6, 0, 0.6] as V3,
 };
 const B1 = tableAt(1), B2 = tableAt(2);
 const atBoard = (n: number): V3 => [tableAt(n)[0], TABLE.TOP + 0.05, tableAt(n)[2]];
@@ -74,7 +74,7 @@ export function stage(f: number): Stage {
   const seatLeo = (list: [number, PersonP['act'], PersonP['expr']?][] = [[-9, 'idle', 'shy']], o: Partial<PersonP> = {}) => push('leo', seat(1, 'leo'), list, {gaze: atBoard(1), noLegs: true, ...o});
   const seatBoater = (list: [number, PersonP['act'], PersonP['expr']?][] = [[-9, 'idle', 'calm']], o: Partial<PersonP> = {}) => push('boater', seat(2, 'boater'), list, {gaze: atBoard(2), noLegs: true, ...o});
   st.boards[1] = {pieces: START}; st.boards[2] = {pieces: START};
-  st.things.envelope = true; st.things.T = T;
+  st.things.envelope = true; st.things.T = T; st.things.schem = ['colors', 'copyW', 'copyB', 'lapse'].includes(name) ? 1 : 0;
   switch (name) {
     case 'hook': {   // 1A: low split-depth two-shot over Board 2's corner; 1B: whip to the macro tease; 4.75: flash of the shocked face
       st.boards[2] = mate(T, T_.hookSlam - 0.32, 0.4); st.boards[1] = {pieces: ENDGAME};
@@ -97,7 +97,7 @@ export function stage(f: number): Stage {
       break; }
     case 'reporter': {   // 3A: side medium on the reporter; flashbulb POP right after "tonight?"
       const fl = T >= T_.flash ? Math.max(0, 1 - (T - T_.flash) / 0.14) : 0;
-      push('reporter', P_.reporter, [[-9, 'idle', 'happy']], {gaze: [P_.sorenInterview[0], 1.45, P_.sorenInterview[2]], lean: 0.08, armR: [0.14, 0.42, -1, 1, 'fist'], armL: [-0.14, 0.42, 1, 1, 'fist']});
+      push('reporter', P_.reporter, [[-9, 'idle', 'happy']], {gaze: [P_.sorenInterview[0], 1.45, P_.sorenInterview[2]], lean: 0.08, armR: [0.14, 0.24, -1, 1, 'fist'], armL: [-0.14, 0.24, 1, 1, 'fist']});
       st.held.push({who: 'reporter', item: 'camera', hand: 'both', dy: 0.02, flash: fl});
       push('soren', P_.sorenInterview, [[-9, 'idle', 'smirk']], {gaze: [P_.reporter[0], 1.4, P_.reporter[2]]});
       st.things.flash = fl;
@@ -110,7 +110,6 @@ export function stage(f: number): Stage {
       st.things.panel = T >= T_.panel && T < T_.panelEnd ? 1 : 0;
       break; }
     case 'prize': {   // push-in on the $1,000 easel + banner; Soren a soft silhouette far left
-      push('soren', [2.1, 0, -2.6], [[-9, 'idle', 'smirk']], {gaze: [HALL.EASEL[0], 1.2, HALL.EASEL[2]]});
       break; }
     case 'seat1': {   // Board 1, blue: Leo sets down the TUITION DUE envelope, adjusts his glasses, swallows
       seatLeo([[-9, 'idle', 'worried'], [21.4, 'glasses', 'shy'], [22.25, 'idle', 'shy']]);
@@ -130,7 +129,7 @@ export function stage(f: number): Stage {
       st.boards[2] = mated(); st.boards[1] = mate(T, T_.mate1, 0.7);
       const torn = T >= T_.tear + 0.18;
       if (T < T_.cheer) seatLeo([[-9, 'idle', 'shy'], [31.3, 'idle', 'surprised']], {armR: T > T_.mate1 - 0.3 && T < 31.3 ? [0.26, 0.22, -1, 1, 'fist'] : undefined});
-      else { push('leo', stand(1, 0.98), [[-9, 'hugShow', 'happy']], {gaze: 'cam' as any, blush: 0.8}); st.held.push({who: 'leo', item: 'check', hand: 'both', dy: 0.04, s: 0.95}); st.things.checkGone = 1; }
+      else { push('leo', stand(1, 0.98), [[-9, 'hugShow', 'happy']], {gaze: 'cam' as any, blush: 0.8, armR: [0.2, 0.42, -1, 1, 'fist'], armL: [-0.2, 0.42, 1, 1, 'fist']}); st.held.push({who: 'leo', item: 'check', hand: 'both', dy: -0.12, s: 0.95}); st.things.checkGone = 1; }
       if (T < T_.cheer) push(torn ? 'sorenBare' : 'soren', sorenAt(1), [[-9, 'idle', torn ? 'shock' : 'smirk']], {gaze: T < T_.mate1 + 0.8 ? atBoard(1) : 'cam' as any, sweat: torn,
         armL: T >= T_.tear - 0.25 && T < T_.tear + 0.5 ? [0.2, T < T_.tear + 0.18 ? 0.86 : 0.55, -1, sm((T - T_.tear + 0.25) / 0.2), 'fist'] : undefined});
       seatBoater([[-9, 'idle', 'calm'], [T_.cheer, 'clap', 'happy']], {gaze: T > 31.2 ? [B1[0], 1.0, B1[2]] : atBoard(2)});
@@ -198,7 +197,7 @@ export function stage(f: number): Stage {
       break; }
   }
   // the Act-1 exhibition crowd behind the velvet rope (front); cheers at the twin mate
-  st.things.crowdBase = ['hall', 'reporter', 'twin', 'prize'].includes(name) ? 1 : 0;
+  st.things.crowdBase = ['hall', 'twin', 'prize'].includes(name) ? 1 : 0;
   autoGaze(P, []);
   return st;
 }

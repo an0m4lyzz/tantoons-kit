@@ -75,6 +75,12 @@ function drawEnvelope() { const [c, g] = mkc(512, 320); g.fillStyle = '#f1e6cc';
   g.save(); g.translate(256, 230); g.rotate(-0.08); g.strokeStyle = '#b02a2a'; g.lineWidth = 8; g.strokeRect(-200, -44, 400, 88); g.fillStyle = '#b02a2a'; g.font = `900 46px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TUITION DUE: $1,000', 0, 2); g.restore(); return tex(c); }
 
 // ---------- materials ----------
+/** person-shaped alpha card (head + shoulders + body) for the background challengers and the crowd; aspect = width / height */
+function drawSil(aspect: number) { const h = 512, w = Math.round(h * aspect), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d')!;
+  g.fillStyle = '#fff'; const hr = Math.min(w * 0.2, h * 0.12), cy = hr * 1.15; g.beginPath(); g.arc(w / 2, cy, hr, 0, Math.PI * 2); g.fill();
+  const top = cy + hr * 1.05, sw = w * 0.86, r = Math.min(w * 0.3, h * 0.12); g.beginPath(); g.moveTo((w - sw) / 2, h); g.lineTo((w - sw) / 2, top + r); g.quadraticCurveTo((w - sw) / 2, top, (w - sw) / 2 + r, top);
+  g.lineTo((w + sw) / 2 - r, top); g.quadraticCurveTo((w + sw) / 2, top, (w + sw) / 2, top + r); g.lineTo((w + sw) / 2, h); g.closePath(); g.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 export function usePropMats() {
   return useMemo(() => {
     const wd = (cc: string, o: any = {}, rx = 1, ry = 1) => { const t = drawWood(cc, o); t.repeat.set(rx, ry); return toon({map: t}); };
@@ -95,7 +101,8 @@ export function usePropMats() {
       glowBlue: add(drawGlow('rgba(46,134,255,.9)')), glowRed: add(drawGlow('rgba(224,49,49,.9)')), glowGold: add(drawGlow('rgba(255,232,182,.9)')), glowViolet: add(drawGlow('rgba(132,94,194,.95)')),
       plaques, check: toon({map: drawCheck()}), envelope: toon({map: drawEnvelope()}), bills: toon({color: '#8fb08a'}), paper: toon({color: '#f3ead2'}),
       shadow: new THREE.MeshBasicMaterial({color: '#000000', transparent: true, opacity: 0.24, depthWrite: false}),
-      silhouette: new THREE.MeshBasicMaterial({color: '#0b0809', transparent: true, opacity: 0.92, side: THREE.DoubleSide}),
+      silhouette: new THREE.MeshBasicMaterial({color: '#0b0809', map: drawSil(0.75), alphaTest: 0.5, transparent: true, opacity: 0.92, side: THREE.DoubleSide}),
+      crowdSil: new THREE.MeshBasicMaterial({color: '#0b0809', map: drawSil(0.38), alphaTest: 0.5, transparent: true, opacity: 0.92, side: THREE.DoubleSide}),
       arcWhite: new THREE.MeshBasicMaterial({color: new THREE.Color(1.5, 1.45, 1.35), toneMapped: false}), arcGold: new THREE.MeshBasicMaterial({color: new THREE.Color(1.4, 1.05, 0.35), toneMapped: false}),
     };
   }, []);
