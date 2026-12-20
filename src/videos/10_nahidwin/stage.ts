@@ -87,7 +87,7 @@ export function stage(f: number): Stage {
       const stops: [number, number][] = [[9, 6.0], [10, 7.25], [8, 8.55]];   // table, tap time
       let p = sorenAt(9), moving = false, pace = 0;
       for (let i = 0; i < stops.length; i++) { const [n, t] = stops[i]; if (i > 0) { const w = walkT(T, stops[i - 1][1] + 0.35, t - 0.25, sorenAt(stops[i - 1][0]), sorenAt(n), 'soren'); if (T >= stops[i - 1][1] + 0.35) { p = w.p; moving = w.moving; pace = w.pace; } } }
-      const wEnd = walkT(T, 8.9, 10.2, sorenAt(8), [0.25, 0, -1.3], 'soren'); if (T >= 8.9) { p = wEnd.p; moving = wEnd.moving; pace = wEnd.pace; }
+      const wEnd = walkT(T, 8.9, 10.2, sorenAt(8), [0.2, 0, -2.6], 'soren'); if (T >= 8.9) { p = wEnd.p; moving = wEnd.moving; pace = wEnd.pace; }
       const tap = stops.some(([, t]) => T >= t - 0.18 && T < t + 0.22);
       const nTap = (stops.find(([, t]) => T >= t - 0.4 && T < t + 0.4) ?? [8])[0];
       push('soren', p, moving ? [[-9, 'walk', 'smirk']] : [[-9, 'idle', 'smirk']], {pace: moving ? pace : undefined, gaze: moving ? [0, 1.2, 2] : atBoard(nTap),
@@ -103,9 +103,9 @@ export function stage(f: number): Stage {
       st.things.flash = fl;
       break; }
     case 'nah': {   // 3B/3C: tight close-up; his LEFT hand (viewer-right) rises, tugs the blindfold down onto the collar; freeze panel on "Nah, I'd win."
-      const bare = T >= T_.bare, up = T >= T_.tug && T < T_.bare + 0.35;
-      const hand: [number, number, 1 | -1, number?, any?] = up ? [0.2, T < T_.bare ? 0.86 : 0.62, -1, sm((T - T_.tug) / 0.3), 'fist'] : [0.18, 0.2, -1, 0, 'open'];
-      push(bare ? 'sorenBare' : 'soren', P_.sorenInterview, [[-9, 'idle', bare ? 'smug' : 'smirk']], {gaze: 'cam' as any, armL: hand});
+      const bare = T >= T_.bare;   // the band snaps down onto the collar (hands stay down: a raised hand would hide behind the big head); the ivory smear in Overlay + a kick sell the tug
+      push(bare ? 'sorenBare' : 'soren', P_.sorenInterview, [[-9, 'idle', bare ? 'smug' : 'smirk']], {gaze: 'cam' as any});
+      st.things.tug = T >= T_.bare - 0.06 && T < T_.bare + 0.14 ? (T - T_.bare + 0.06) / 0.2 : 0;
       push('reporter', P_.reporter, [[-9, 'idle', 'surprised']], {gaze: [P_.sorenInterview[0], 1.4, P_.sorenInterview[2]]});
       st.things.panel = T >= T_.panel && T < T_.panelEnd ? 1 : 0;
       break; }

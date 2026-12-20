@@ -127,6 +127,10 @@ export const Overlay: React.FC<{f: number; width: number; height: number}> = ({f
   const pop = (tt: number) => tt < 0 ? 0 : tt < 0.25 ? 1 + 0.3 * Math.sin((tt / 0.25) * Math.PI) * (1 - tt / 0.25) : 1;
   // flashbulb white pop (0.14 s)
   if (st.things.flash > 0) out.push(<div key="fl" style={{position: 'absolute', inset: 0, background: '#fffdf2', opacity: 0.85 * st.things.flash}} />);
+  // the blindfold tug: an ivory smear streaks from the eyes down to the collar (CU framing is fixed in this shot)
+  if (st.things.tug > 0) { const u = sm(st.things.tug), y = 0.555 + 0.3 * u;
+    out.push(<div key="tg" style={{position: 'absolute', left: 0.08 * width, width: 0.85 * width, top: (y - 0.035 - 0.15 * Math.sin(u * Math.PI)) * height, height: (0.07 + 0.15 * Math.sin(u * Math.PI)) * height,
+      borderRadius: 40 * k, background: 'linear-gradient(rgba(243,234,214,0) 0%, rgba(243,234,214,.55) 60%, rgba(243,234,214,.95) 100%)', opacity: 1 - 0.6 * u, filter: `blur(${10 * k}px)`}} />); }
   // 2-pass manga freeze: halftone speed lines + Pass B colour accents ABOVE the B&W pass (amber eye glints + the title)
   if (t >= PANEL[0] && t < PANEL[1]) {
     const u = t - PANEL[0];
@@ -160,7 +164,7 @@ export const Overlay: React.FC<{f: number; width: number; height: number}> = ({f
   if (t >= SPLIT12[0] && t < SPLIT12[1]) { const v = t >= T_.twinMate ? Math.max(0, 1 - (t - T_.twinMate) / 0.6) : 0;
     out.push(<div key="sp" style={{position: 'absolute', top: height / 2 - 6 * k, left: 0, right: 0, height: 12 * k, background: '#f4ead6', boxShadow: `0 0 ${30 + 60 * v}px rgba(132,94,194,${0.6 + 0.4 * v})`}} />);
     out.push(<Pill key="s1" k={k * 0.85} txt="BOARD 1 • LEO" col="#2E86FF" x={0.07 * width} y={0.105 * height} />);
-    out.push(<Pill key="s2" k={k * 0.85} txt="BOARD 2 • MR. BOATER" col="#E03131" x={0.07 * width} y={0.575 * height} />);
+    out.push(<Pill key="s2" k={k * 0.85} txt="BOARD 2 • MR. BOATER" col="#E03131" x={0.07 * width} y={0.59 * height} />);
     if (v > 0) out.push(<div key="sv" style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 50% 45%, rgba(132,94,194,${0.45 * v}) 0%, rgba(132,94,194,0) 70%)`}} />); }
   // violet convergence wash (7B) / iris (pivot)
   if (n === 'twin' && st.lamps.violet > 0) out.push(<div key="vi" style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, rgba(132,94,194,.0) 30%, rgba(80,40,140,.45) 100%)'}} />);
@@ -184,7 +188,9 @@ export const Caption: React.FC<{f: number; width: number; height: number}> = ({f
   if (t >= PANEL[0] && t < PANEL[1]) return null;   // the freeze panel carries its own title
   for (let i = 0; i < CAPS.length; i++) if (WORDS[CAPS[i][0]][1] <= t) ci = i;
   if (ci < 0) return null;
-  const [a, b] = CAPS[ci], end = WORDS[b][2] + 0.6, next = CAPS[ci + 1] ? WORDS[CAPS[ci + 1][0]][1] : 1e9;
+  const [a, b] = CAPS[ci], end = WORDS[b][2] + 0.6;
+  if (WORDS[a][1] >= PANEL[0] - 0.3 && WORDS[a][1] < PANEL[1]) return null;   // the quote lives on the panel only
+  const next = CAPS[ci + 1] ? WORDS[CAPS[ci + 1][0]][1] : 1e9;
   if (t > Math.min(end, next)) return null;
   const k = width / 1080, u = cl((t - WORDS[a][1]) / 0.09), pp = 0.86 + 0.14 * (1 - Math.pow(1 - u, 3)) + 0.04 * Math.sin(u * Math.PI);
   return (<div style={{position: 'absolute', left: 0, right: 0, top: height * (t >= SPLIT12[0] && t < SPLIT12[1] ? 0.5 : 0.72), transform: `translateY(-50%) scale(${pp})`, textAlign: 'center', fontFamily: FONT, fontSize: 76 * k, lineHeight: 1.1,

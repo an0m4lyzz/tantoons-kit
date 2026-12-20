@@ -3,7 +3,7 @@
 # usage: assemble_ep8.sh <main_dir> <alt_dir> <mask.png> <out.mp4>
 set -e; cd /home/claude/ep8
 M=$1; A=$2; MASK=$3; OUT=$4
-ls $M/c_*.mp4 | grep -v tmp | sort | sed "s|^|file '|; s|$|'|" > /tmp/ep8_list.txt
+ls "$(realpath $M)"/c_*.mp4 | grep -v tmp | sort | sed "s|^|file '|; s|$|'|" > /tmp/ep8_list.txt
 ffmpeg -v error -y -f concat -safe 0 -i /tmp/ep8_list.txt -c copy /tmp/ep8_main.mp4
 python3 mix_ep8.py /tmp/ep8_mix.wav > /dev/null
 # split frames 1527..1611 (85 frames); the ALT chunk starts at frame 1525

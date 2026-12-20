@@ -21,7 +21,7 @@ const MAIN: Take[] = [
   {name: 'seat2', why: 'hard cut to Board 2 (crimson): Mr. Boater folds his hands, glances left', keys: [K(R.seat2, 'boater', 'MS', -150, 8, 38, {track: 0})]},
   {name: 'mate2', why: 'MOVE 21: low two-shot over Board 2 - Soren grins over the board, Mr. Boater calm', keys: [K(R.mate2, ['soren', 'boater'], 'MS', 118, 4, 38, {track: 0})]},
   {name: 'mate2_mac', why: 'the slam: e5-h8 corner macro, knight g5-f7, the king tips', keys: [K(26.55, corner(2, 0.17, 'f7', 'h8'), 'CU', 118, 20, 32, {track: 0})]},
-  {name: 'twin', why: '7A after the hush: macro over Board 1 corner - Leo slides the quiet knight', keys: [K(R.twin, corner(1), 'CU', -60, 20, 32, {track: 0})]},
+  {name: 'twin', why: '7A after the hush: macro over Board 1 corner - Leo slides the quiet knight', keys: [K(R.twin, corner(1, 0.15, 'g6', 'g7'), 'CU', -60, 20, 32, {track: 0})]},
   {name: 'twin_s', why: '7B whip-pull: violet medium on Soren from inside the horseshoe - the blindfold torn down, chalk-pale', keys: [K(31.55, head(sorenAt(1), 1.3, 0.42), 'MCU', 150, 4, 40, {track: 0})]},
   {name: 'twin_c', why: '7C warm pull-back: Leo with the $1,000 check, the crowd erupts behind the rope', keys: [K(T_.cheer, 'leo', 'MS', 170, 12, 42, {push: 0.94, track: 0})]},
   {name: 'pivot', why: 'iris rises off Mr. Boater\'s calm eyes', keys: [K(R.pivot, 'boater', 'CU', -150, 6, 32, {track: 0})]},
@@ -35,6 +35,6 @@ const MAIN: Take[] = [
 ];
 const ALT_T: Take[] = [{name: 'lapse_b', why: '12B stacked split: Board 2 corner (bottom half, ALT pass)', keys: [K(SPLIT12[0], corner(2, 0.15, 'g6', 'g7'), 'CU', 118, 22, 30, {sy: -0.5, track: 0})]}];
 export const TAKES: Take[] = ALT ? MAIN.map((t) => ALT_T.find((a) => a.name === t.name) ?? t) : MAIN;
-export const KICKS: Kick[] = [{t: T_.hookSlam, a: 4, z: 0.03}, {t: T_.mate2 + 0.05, a: 4, z: 0.04}, {t: T_.twinMate + 0.05, a: 4, z: 0.04}];
+export const KICKS: Kick[] = [{t: T_.hookSlam, a: 4, z: 0.03}, {t: T_.bare, a: 2, z: 0.015}, {t: T_.mate2 + 0.05, a: 4, z: 0.04}, {t: T_.twinMate + 0.05, a: 4, z: 0.04}];
 export const WHIPS: Whip[] = [{t: 2.3, s: 1}, {t: 31.55, s: -1}];
 export const FLASHES: Flash[] = [{t: 4.75, a: 0.5}, {t: T_.panel, a: 0.35}];

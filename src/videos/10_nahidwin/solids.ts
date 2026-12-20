@@ -9,5 +9,6 @@ export const SOLIDS: Box[] = [
 ];
 export const LOGIC_SOLIDS: Box[] = [];
 export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [
+  {key: 'twin0', kind: 'FGBLOCK', why: 'same near-plane case as lapse_b: Leo sits behind the camera of the low Board 1 macro; draft frames 866-892 checked, no Leo in shot'},
   {key: 'lapse_b0', kind: 'FGBLOCK', why: 'Leo is behind the near plane of the low Board 1 macro; only the bottom half of this pass is replaced by the ALT pass and the top half was checked on stills 1530/1595 (no Leo in it)'},
 ];
