@@ -3,3 +3,7 @@ out/
 qa_out/
 *.mp4
 .DS_Store
+public/*/hook/
+reference/ricks-study/
+reference/celyxi/
+__pycache__/

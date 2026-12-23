@@ -6,3 +6,4 @@ export {UmbrellaProp, solveUmbrella, shelter, type UmbrellaSolve} from './Umbrel
 export {PocketWatchProp, watchGaps, LID_MAX, WATCH_MODEL_SCALE, type WatchProps} from './PocketWatchProp';
 export {gait, GAIT_PRESETS, type Gait, type GaitKind} from './vendor/gait';
 export {clamp, lerp, smooth, ease, minJerk, seeded, wobble} from './vendor/motion';
+export {HeldBy, OarPair, solveOars, Rope, gripOf, gripError, type Oar} from './HeldProps';
