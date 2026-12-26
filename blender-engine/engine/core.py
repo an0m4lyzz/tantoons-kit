@@ -168,4 +168,4 @@ if os.environ.get('GPU'):   # GPU=1: render on an NVIDIA card (OptiX, then CUDA)
     elif os.environ['GPU']=='force':sys.exit('DEVICE NONE: Blender found no NVIDIA GPU. Update the NVIDIA driver, or render on the CPU.')
     else:print('DEVICE CPU (no NVIDIA GPU found)',flush=True)
 S.view_settings.view_transform='Standard'
-def shoot(fn):r.filepath=fn;bpy.ops.render.render(write_still=True)
+def shoot(fn):r.filepath=os.path.abspath(fn);bpy.ops.render.render(write_still=True)
