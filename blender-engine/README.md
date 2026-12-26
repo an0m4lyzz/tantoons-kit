@@ -34,7 +34,7 @@ About 6 s per frame on 2 CPU cores: a 45 s episode is about 2.3 h at 30 fps and 
 `laptop/` holds double-click files that render without Claude or a terminal. To build the folder: copy `laptop/` to `Tantoons/`, copy a finished episode folder (with `audio/mix.wav`, `cap.ass` and `episode.json`) to `Tantoons/episodes/ep15`, and zip it. `episode.json` lists the frame count and render passes.
 - `GPU=1` uses an NVIDIA card if there is one, `GPU=force` stops if there is none, unset renders on the CPU as before.
 - Use one device per episode: the grain can differ slightly between CPU and GPU frames.
-- Tested on Linux with the CPU only. The `.bat` files and GPU speed still need a first run on Windows.
+- First Windows run, 27 Dec 2026, RTX 3060 Laptop: 300 frames of Ep 15 at 1.83 s per frame in gentle mode, so about 1 h 13 min for 78 s at 30 fps. Night mode is not timed yet.
 
 ## Not done yet
 - **60 fps.** This engine still works in 30 fps frames: `t=f/30` in `main.py`, the frame tables, `NF` and `-r 30` in `post.py`, `caps.py`, and the mouth track in `build_voice.py`. Convert these first in the next episode.
