@@ -1,0 +1,397 @@
+# characters as pure numpy: pose in, vertices out (world space). z up, a character faces -Y at yaw 0, +X is its own left.
+import numpy as np
+from math import sin,cos,pi,radians
+A=np.array;PI=pi
+def nz(v):v=np.asarray(v,float);return v/(np.linalg.norm(v)+1e-9)
+def RX(a):c,s=cos(a),sin(a);return A([[1,0,0],[0,c,-s],[0,s,c]])
+def RY(a):c,s=cos(a),sin(a);return A([[c,0,s],[0,1,0],[-s,0,c]])
+def RZ(a):c,s=cos(a),sin(a);return A([[c,-s,0],[s,c,0],[0,0,1]])
+def frame(P,up):
+    P=np.asarray(P,float);T=np.gradient(P,axis=0);T/=np.linalg.norm(T,axis=1)[:,None]+1e-9;S=np.zeros_like(P);s=np.cross(T[0],up)
+    if np.linalg.norm(s)<1e-3:s=np.cross(T[0],A([.3,.9,.2]))
+    s=nz(s)
+    for i in range(len(P)):s=nz(s-T[i]*(s@T[i]));S[i]=s
+    return T,S,np.cross(S,T)
+class Part:   # collects faces once, vertices every frame
+    def __init__(s,name,mat):s.name=name;s.mat=mat;s.V=[];s.F=[];s.n=0;s.done=False
+    def add(s,V,F):
+        s.V.append(V)
+        if not s.done:   # every piece is stored with its faces pointing outwards
+            V=np.asarray(V);c=V.mean(0);vol=sum(np.dot(V[f[0]]-c,np.cross(V[f[i]]-c,V[f[i+1]]-c)) for f in F for i in range(1,len(f)-1))
+            if vol<0:F=[f[::-1] for f in F]
+            s.F+=[tuple(i+s.n for i in f) for f in F]
+        s.n+=len(V)
+FC={}
+def gridf(n,m,caps=True):
+    k=(n,m,caps)
+    if k not in FC:
+        F=[(i*m+j,i*m+(j+1)%m,(i+1)*m+(j+1)%m,(i+1)*m+j) for i in range(n-1) for j in range(m)]
+        if caps:F+=[tuple(range(m))[::-1],tuple((n-1)*m+j for j in range(m))]
+        FC[k]=F
+    return FC[k]
+def cap(P,r,k=3):
+    P=np.asarray(P,float);r=np.asarray(r,float)
+    if r.ndim==1:r=np.stack([r,r],1)
+    t0=nz(P[0]-P[1]);t1=nz(P[-1]-P[-2]);a=[(i+.6)/(k+.6)*PI/2 for i in range(k)]
+    return np.concatenate([[P[0]+t0*r[0].min()*cos(x) for x in a],P,[P[-1]+t1*r[-1].min()*cos(x) for x in a[::-1]]]),np.concatenate([[r[0]*sin(x) for x in a],r,[r[-1]*sin(x) for x in a[::-1]]])
+def tube(P,r,up=(0,0,1),m=18,round_=True,sq=0):   # sq: 0 round ... 1 boxy section
+    P=np.asarray(P,float);r=np.asarray(r,float)
+    if r.ndim==1:r=np.stack([r,r],1)
+    if round_:P,r=cap(P,r)
+    T,S,U=frame(P,A(up,float));a=np.arange(m)*2*PI/m;c,s=np.cos(a),np.sin(a)
+    if sq:q=(np.abs(c)**(2+sq*4)+np.abs(s)**(2+sq*4))**(-1/(2+sq*4));c,s=c*q,s*q
+    V=P[:,None]+S[:,None]*(c[None,:,None]*r[:,0,None,None])+U[:,None]*(s[None,:,None]*r[:,1,None,None]);return V.reshape(-1,3),gridf(len(P),m)
+def shell(P,r,a0,a1,th,up=(0,0,1),k=16,zf=None):   # open coat: closed thin loop between angles a0..a1 (per ring arrays allowed)
+    P=np.asarray(P,float);r=np.asarray(r,float);T,S,U=frame(P,A(up,float));n=len(P);a0=np.broadcast_to(a0,(n,));a1=np.broadcast_to(a1,(n,));V=[]
+    for i in range(n):
+        a=np.linspace(a0[i],a1[i],k);o=np.stack([np.cos(a)*r[i,0],np.sin(a)*r[i,1]],1);q=np.stack([np.cos(a[::-1])*(r[i,0]-th),np.sin(a[::-1])*(r[i,1]-th)],1);l=np.concatenate([o,q]);V.append(P[i]+S[i]*l[:,:1]+U[i]*l[:,1:])
+    return np.concatenate(V),gridf(n,2*k)
+def sphere(c,r,M=np.eye(3),n=10,m=16):
+    r=np.broadcast_to(A(r,float),(3,));V=[]
+    for i in range(n):
+        p=PI*(i+.35)/(n-.3)
+        for j in range(m):q=2*PI*j/m;V.append((sin(p)*cos(q)*r[0],sin(p)*sin(q)*r[1],-cos(p)*r[2]))
+    return A(V)@M.T+c,gridf(n,m)
+def ring(c,R,r,M=np.eye(3),n=20,m=8,arc=2*PI,a0=0):
+    V=[]
+    for i in range(n):
+        a=a0+arc*i/(n if arc>6.2 else n-1)
+        for j in range(m):b=2*PI*j/m;V.append(((R+r*cos(b))*cos(a),(R+r*cos(b))*sin(a),r*sin(b)))
+    k=('ring',n,m,arc>6.2)
+    if k not in FC:FC[k]=[(i*m+j,i*m+(j+1)%m,((i+1)%n)*m+(j+1)%m,((i+1)%n)*m+j) for i in range(n if arc>6.2 else n-1) for j in range(m)][:]
+    return A(V)@M.T+c,FC[k]
+def curve3(a,b,c,n=11,soft=.28):   # a-b-c polyline with a rounded middle
+    p,q=b+(a-b)*soft,b+(c-b)*soft;L=[a+(p-a)*i/3 for i in range(3)]+[(1-t)**2*p+2*t*(1-t)*b+t*t*q for t in np.linspace(0,1,n-6)]+[q+(c-q)*(i+1)/3 for i in range(3)];return A(L)
+STR=[1.0]
+def ik(a,t,l1,l2,pole):
+    d=t-a;D=np.linalg.norm(d)
+    if D>(l1+l2)*.995:k=D/((l1+l2)*.995);STR.append(k);l1*=k;l2*=k
+    u=d/(D+1e-9);x=(l1*l1-l2*l2+D*D)/(2*D+1e-9);x=min(max(x,-l1),l1);h=np.sqrt(max(0,l1*l1-x*x));p=A(pole,float);p=p-u*(p@u)
+    if np.linalg.norm(p)<1e-4:p=A([0.,1,0])-u*u[1]
+    return a+u*x+nz(p)*h
+# ---------------------------------------------------------------- hands (origin = centre of palm). f: fingers direction, n: palm normal (the way the palm faces)
+def hand(pt,c,f,n,s,kind,left,ft=None):
+    f=nz(f);n=nz(n-f*(np.dot(n,f)));x=np.cross(f,n)*(1 if left else -1);w=.0215*s   # x: towards the thumb
+    def fin(o,k,curl,L=.085,r=1.):
+        P=[o]
+        a=0
+        for i in range(4):
+            a+=curl/4;P.append(P[-1]+(f*cos(a)+n*sin(a))*L*s/4)
+        return tube(P,[w*r]*4+[w*r*.86],n,8)
+    M=np.stack([x,f,n],1);pt.add(*sphere(c,(.052*s,.05*s,.034*s),M,8,12))
+    cu={'fist':(4.3,)*4,'open':(.25,.15,.15,.3),'point':(.05,4.3,4.3,4.3),'three':(.1,.05,.1,4.3),'relax':(1.0,1.2,1.4,1.6),'claw':(1.1,.9,.9,1.2)}[kind]
+    for i in range(4):
+        k=1.5-i;sp=(.16*k if kind in('open','three','claw') else 0);o=c+f*.036*s+x*(k*.0265*s);f0=f
+        f=nz(f0+x*sp);(ft or pt).add(*fin(o,i,cu[i],(.105,.115,.105,.088)[i]*(1.18 if cu[i]<1 else 1)));(pt.add(*tube([o-f*.01*s,o+f*.016*s+n*.002*s,o+(f*cos(cu[i]*.3)+n*sin(cu[i]*.3))*.036*s],[w*1.05,w*1.22,w*1.16],n,8)) if ft else None);f=f0
+    o=c+x*.04*s-f*.012*s
+    if kind in('fist','relax'):P=[o,o+x*.022*s+f*.03*s+n*.012*s,o+f*.056*s+n*.05*s-x*.006*s,o+f*.052*s+n*.066*s-x*.04*s]
+    elif kind=='point':P=[o,o+x*.035*s+f*.01*s,o+x*.07*s+f*.012*s,o+x*.1*s+f*.006*s]
+    elif kind=='three':P=[o,o+x*.012*s+f*.02*s+n*.02*s,o+f*.03*s+n*.045*s-x*.01*s,o+f*.03*s+n*.055*s-x*.04*s]
+    else:P=[o,o+x*.035*s+f*.016*s,o+x*.062*s+f*.04*s,o+x*.08*s+f*.07*s]
+    pt.add(*tube(P,[w*1.1,w*1.15,w*1.05,w*.9],n,8))
+def shoe(up,so,c,f,u,s,boot=False):   # c: sole centre under ankle
+    f=nz(f);u=nz(u-f*np.dot(u,f));L=[-.085,-.05,0,.05,.1,.145,.175];H=[.05,.066,.07,.062,.05,.043,.032];W=[.045,.056,.056,.058,.063,.058,.04]
+    P=[c+f*x*s+u*(.028+h)*s for x,h in zip(L,H)];up.add(*tube(P,[(w*s,h*s*1.02) for w,h in zip(W,H)],u,14))
+    P=[c+f*x*1.04*s+u*.019*s for x in L];so.add(*tube(P,[(w*1.13*s,.0185*s) for w in W],u,14,sq=.6))
+# ---------------------------------------------------------------- pose
+D0=dict(root=A([0.,0,0]),yaw=0.,tilt=0.,roll=0.,hip=A([0.,0,0]),hyaw=0.,hroll=0.,bend=0.,side=0.,twist=0.,hy=0.,hp=0.,hr=0.,HL=A([.36,-.06,-.42]),HR=A([-.36,-.06,-.42]),FL=A([.13,0,0]),FR=A([-.13,0,0]),fyL=.25,fyR=-.25,fpL=0.,fpR=0.,
+ kL='relax',kR='relax',face=0,wL=None,wR=None,fL=None,fR=None,nL=None,nR=None,eL=A([.7,.75,-.5]),eR=A([-.7,.75,-.5]),knL=A([.25,-1.,0]),knR=A([-.25,-1.,0]),wind=A([0.,0,0]),wt=0.,scorch=0.,scuff=0,sq=1.,anchor=None,cen=.95,scl=1.,glow=0.,vis=1.,bld=1.,scf=0.)
+def pose(**k):p=dict(D0);p.update({a:(A(b,float) if isinstance(b,(tuple,list)) and a not in('kL','kR','anchor') else b) for a,b in k.items()});return p
+def mix(a,b,t):
+    if t<=0:return a
+    if t>=1:return b
+    o={}
+    for k in a:
+        x,y=a[k],b[k]
+        if k=='anchor' and x is not None and y is not None:
+            ax=nz(A(x[1],float)*(1-t)+A(y[1],float)*t);sd=A(x[2],float)*(1-t)+A(y[2],float)*t;o[k]=(A(x[0],float)*(1-t)+A(y[0],float)*t,ax,sd,tuple(np.array(x[3])*(1-t)+np.array(y[3])*t));continue
+        if k=='anchor':o[k]=x if t<.5 else y;continue
+        o[k]=(x if t<.5 else y) if(isinstance(x,(str,type(None),int)) or isinstance(y,(str,type(None)))) else x+(y-x)*t
+    return o
+K=dict(name='kade',hipz=.80,th=.40,sh=.40,torso=.47,neck=.10,ua=.27,fa=.27,shx=.205,hx=.095,head=.255,hs=1.05,fs=1.12)
+T=dict(name='torren',hipz=.96,th=.48,sh=.48,torso=.60,neck=.10,ua=.35,fa=.34,shx=.30,hx=.125,head=.262,hs=1.45,fs=1.42)
+def body(c,p):
+    R=RZ(p['yaw'])@RX(p['tilt'])@RY(p['roll']);cz=A([0,0,p['cen']]);o=p['root']+cz;W=lambda v:o+R@(A(v,float)-cz)   # turns around the body centre
+    hipL=A([0,0,c['hipz']])+p['hip'];HR_=RZ(p['hyaw'])@RY(p['hroll']);SP=[];M=HR_;q=hipL.copy();n=6
+    for i in range(n+1):
+        SP.append((q.copy(),M.copy()))
+        if i<n:M=M@RZ(p['twist']/n)@RX(p['bend']/n)@RY(p['side']/n);q=q+M@A([0,0,c['torso']*p['sq']/n])
+    ch,CM=SP[-1];nk=ch+CM@A([0,-.012,c['neck']]);HM=CM@RX(-p['bend']*.55)@RZ(p['hy']-p['twist']*.4)@RX(p['hp'])@RY(p['hr']-p['side']*.4);hc=nk+HM@A([0,-.015,c['head']*.93])
+    G=dict(RT=R,W=W,SP=[(W(a),R@m) for a,m in SP],ch=W(ch),CM=R@CM,nk=W(nk),HM=R@HM,hc=W(hc),hip=W(hipL),HMx=R@HR_)
+    for s,L in((1,'L'),(-1,'R')):
+        sh=W(ch+CM@A([s*c['shx'],0,-.055]));h=p['w'+L]
+        if h is None:h=W(ch+CM@(p['H'+L]+A([0,0,0])))
+        el=ik(sh,h,c['ua'],c['fa'],G['CM']@p['e'+L]);hj=W(hipL+HR_@A([s*c['hx'],0,-.02]));f=p['F'+L];an=W(f+A([0,0,.085*c['fs']*1.0]));fy,fp=p['fy'+L],p['fp'+L];FM=R@RZ(fy)@RX(fp)
+        kn=ik(hj,an,c['th'],c['sh'],R@p['kn'+L]);G[L]=dict(sh=sh,el=el,h=h,hj=hj,kn=kn,an=an,FM=FM,sole=an-FM@A([0,0,.085*c['fs']]))
+        d=nz(h-el);G[L]['f']=d if p['f'+L] is None else nz(p['f'+L]);G[L]['n']=(G['CM']@A([-s*1.,-.25,0])) if p['n'+L] is None else nz(p['n'+L])
+    return G
+class Actor:
+    def __init__(s,c,mats):s.c=c;s.parts={k:Part(k,m) for k,m in mats.items()}
+    def begin(s):
+        for q in s.parts.values():q.V=[];q.n=0
+    def end(s):
+        o={}
+        for k,q in s.parts.items():q.done=True;o[k]=np.concatenate(q.V)
+        return o
+def legs(P,G,c,rt,rk,rs,rc,mat='pants'):
+    for L in'LR':
+        g=G[L];pt=curve3(g['hj'],g['kn'],g['an']+(g['kn']-g['an'])*.02,13,.3);n=len(pt);r=np.interp(np.linspace(0,1,n),[0,.25,.5,.8,1],[rt,rt,rk,rs,rc]);P[mat].add(*tube(pt,r,G['RT']@A([0,-1.,0]),22))
+ZW=([-1.,-.965,-.90,-.78,-.64,-.50,-.30,-.10,.10,.40,.65,.82,.93,1.],[.06,.135,.225,.345,.455,.535,.590,.622,.640,.635,.555,.420,.265,.03])
+ZF=([-1.,-.95,-.80,-.60,-.42,-.20,-.03,.12,.40,.65,.82,.93,1.],[.42,.545,.600,.615,.620,.605,.575,.635,.620,.520,.385,.245,.03])
+ZB=([-1.,-.90,-.75,-.60,-.45,-.25,.0,.30,.55,.75,.90,1.],[-.20,-.10,.08,.26,.44,.60,.70,.735,.690,.570,.380,.03])
+def hsec(z,b,k=1.):   # point on the head at height z, angle b (0 = left side, -pi/2 = face)
+    w,f,bk=np.interp(z,*ZW),np.interp(z,*ZF),np.interp(z,*ZB);c_,s_=cos(b),sin(b)
+    if s_<0:x=w*np.sign(c_)*abs(c_)**.78;y=-f*abs(s_)**.72
+    else:x=w*np.sign(c_)*abs(c_)**.92;y=bk*s_**.92 if bk>0 else bk*s_
+    return A([x*k,y*k,z if k==1 else z*k])
+def headparts(P,G,c,eark='skin'):
+    r=c['head'];zs=np.concatenate([[-1.,-.985,-.955,-.90],np.linspace(-.82,.86,30),[.92,.96,.985,1.]]);m=64;V=[]
+    for z in zs:
+        for j in range(m):
+            b=2*PI*j/m;v=hsec(z,b)
+            if v[1]<-.3 and -.52<z<.10:   # nose: thin bridge, sharper tip
+                t=np.interp(z,[-.52,-.44,-.36,-.10,.10],[0,.150,.135,.045,0]);v=v+A([0,-t*np.exp(-(v[0]/(.052 if z>-.3 else .070))**2),0])
+            V.append(v)
+    V=A(V);P['head'].uv0=V.copy();P['head'].add((V*r)@G['HM'].T+G['hc'],gridf(len(zs),m))
+    for s in(1,-1):
+        E_=lambda v:G['hc']+G['HM']@(A([s*v[0],v[1],v[2]])*r);P[eark].add(*tube([E_((.585,.02,-.42)),E_((.645,.05,-.30)),E_((.700,.10,-.08)),E_((.690,.12,.05)),E_((.620,.08,.06))],[(r*.055,r*.045),(r*.105,r*.050),(r*.140,r*.055),(r*.120,r*.05),(r*.05,r*.04)],G['HM']@A([1.,0,0]),12))
+    n0=G['CM']@A([0,.012,0]);P['neck'].add(*tube([G['ch']+G['CM']@A([0,0,-.05]),G['nk']+n0,G['hc']+G['HM']@A([0,r*.12,-r*.55])],[(.086*c['nw'],.080*c['nw']),(.066*c['nw'],.064*c['nw']),(.062*c['nw'],.060*c['nw'])],(0,1,0),18))
+def lock(P,G,r,base,mid,tip,w,fl=.6,wv=0,part='hair'):   # a lock of hair in head units
+    h=lambda v:G['hc']+G['HM']@(A(v,float)*r);b,m,t=h(base),h(mid),h(tip)+wv;u=np.linspace(0,1,8);C=(1-u)[:,None]**2*b+(2*u*(1-u))[:,None]*m+u[:,None]**2*t;rr=w*r*(1-u)**.75*(1+.25*np.sin(u*PI))+.0006;P[part].add(*tube(C,np.stack([rr,rr*fl],1),G['HM']@A([0,0,1.]),14))
+def scalp(P,G,r,z0,part='hair',k=1.045,fz=.25):   # hair cap: everything above a line that is higher in front
+    n,m=9,30;V=[]
+    for i in range(n):
+        for j in range(m):
+            b=2*PI*j/m;fr=max(0,-sin(b));lo=z0+(fz-z0)*fr**.8-.42*max(0,sin(b))**.7;z=lo+(.995-lo)*(i/(n-1))**.8;w=np.sqrt(max(0,1-z*z));V.append((w*cos(b)*r*.98*k,w*sin(b)*r*.96*k,z*r*1.05*k))
+    P[part].add(A(V)@G['HM'].T+G['hc'],gridf(n,m))
+
+HID=A([0,0,-60.])
+FLAT=set('gold2 plateA plateB frameF blade bladeg vis halo bootp brac bracg shoeb buck'.split())
+def blade(P,G,r,base,mid,tip,w,part='hair',fl=.34,wv=0,m=10,k=(.95,1.08,.95,.58,.0),hook=0):   # one big anime lock
+    h=lambda v:G['hc']+G['HM']@(A(v,float)*r);b,md,t=h(base),h(mid),h(tip)+wv;u=np.linspace(0,1,11);C=(1-u)[:,None]**2*b+(2*u*(1-u))[:,None]*md+u[:,None]**2*t
+    rr=w*r*np.interp(u,[0,.35,.6,.82,1],k)+.0007;out=nz((C[4]-G['hc'])*1.);P[part].add(*tube(C,np.stack([rr,rr*fl],1),out,m))
+def hcap(P,G,r,part,k,lo,hi=.985,n=9,m=40):   # hair shell over the skull. lo(b): lower edge by angle
+    V=[]
+    for i in range(n):
+        for j in range(m):b=2*PI*j/m;l=lo(b);z=l+(hi-l)*(i/(n-1))**.85;v=hsec(z,b);V.append(A([v[0]*k,v[1]*k,z+(k-1)*max(0,z)*1.1]))
+    P[part].add((A(V)*r)@G['HM'].T+G['hc'],gridf(n,m))
+class Surf:   # a tube-like garment that other pieces can be laid on
+    def __init__(s,C,r,up):s.C=np.asarray(C,float);s.r=np.asarray(r,float);s.T,s.S,s.U=frame(s.C,A(up,float))
+    def at(s,t,a,o=0.):
+        i=int(min(len(s.C)-2,max(0,np.floor(t))));f=t-i;L=lambda q:q[i]*(1-f)+q[i+1]*f;c_,rx,S,U=L(s.C),L(s.r),L(s.S),L(s.U);n=nz(S*cos(a)/rx[0]+U*sin(a)/rx[1]);return c_+S*cos(a)*rx[0]+U*sin(a)*rx[1]+n*o,n
+def strip(P,part,sf,L,w,th=.006,o=.002,sub=5):   # flat band laid on a garment through (t,a) points
+    Q=[]
+    for (t0,a0),(t1,a1) in zip(L,L[1:]):Q+=[(t0+(t1-t0)*i/sub,a0+(a1-a0)*i/sub) for i in range(sub)]
+    Q.append(L[-1]);X=[sf.at(t,a,o) for t,a in Q];C=A([x for x,_ in X]);N=A([n for _,n in X]);T_=np.gradient(C,axis=0);V=[];w=np.broadcast_to(w,(len(C),))
+    for i in range(len(C)):
+        sd=nz(np.cross(N[i],T_[i]));
+        for a_,b_ in((-1,0),(1,0),(1,1),(-1,1)):V.append(C[i]+sd*a_*w[i]+N[i]*b_*th)
+    P[part].add(A(V),gridf(len(C),4))
+def plate(P,part,o,x,z,poly,th,bend=0.,trim=None,tw=.007,bz=0.,peak=0.):   # armour or cloth plate: polygon in the x/z plane, curved around
+    x=nz(x);z=nz(z-x*(z@x));n=np.cross(x,z);k=len(poly);pt=lambda p,d:o+x*p[0]+z*p[1]+n*(d-bend*p[0]**2-bz*p[1]**2);cn=A(poly).mean(0);F_=[pt(p,th) for p in poly];B_=[pt(p,0.) for p in poly];V=F_+B_+[pt(cn,th+peak)]
+    P[part].add(A(V),[(i,(i+1)%k,2*k) for i in range(k)]+[tuple(range(2*k-1,k-1,-1))]+[((i+1)%k,i,k+i,k+(i+1)%k) for i in range(k)])
+    if trim:
+        L=[]
+        for i in range(k):a_,b_=F_[i],F_[(i+1)%k];L+=[a_*.96+b_*.04,a_*.5+b_*.5,a_*.04+b_*.96]
+        P[trim].add(*tube(L+[L[0]],[tw]*(len(L)+1),n,6))
+def collar(P,out,inn,trim,C,M,r0,r1,h,am,fd=.0,th=.012,lean=.03,n=19):   # tall open collar. am: opening angle, fd: how far the front corners drop/spread
+    u=np.linspace(-am,am,n);R=[]
+    for k in range(4):
+        q=k/3;row=[]
+        for a in u:f=(abs(a)/am)**3;rx=r0[0]+(r1[0]-r0[0])*q;ry=r0[1]+(r1[1]-r0[1])*q;row.append(C+M@A([sin(a)*(rx+fd*f*q),cos(a)*ry+lean*q,h*q*(1-.12*f)-.02*(1-q)*f]))
+        R.append(row)
+    R=A(R);ce=C+M@A([0,0,h*.5]);D=R-ce;D/=np.linalg.norm(D,axis=2)[...,None];I_=R-D*th
+    for part,X,Y_ in((out,R,R-D*th*.45),(inn,I_,I_+D*th*.45)):
+        V=np.concatenate([X.reshape(-1,3),Y_.reshape(-1,3)]);F=[];ix=lambda o,i,j:o*4*n+i*n+j
+        for i in range(3):
+            for j in range(n-1):F+=[(ix(0,i,j),ix(0,i,j+1),ix(0,i+1,j+1),ix(0,i+1,j)),(ix(1,i,j),ix(1,i+1,j),ix(1,i+1,j+1),ix(1,i,j+1))]
+        P[part].V.append(V)
+        if not P[part].done:P[part].F+=[tuple(q+P[part].n for q in f) for f in F]
+        P[part].n+=len(V)
+    e=[R[i][0] for i in range(4)]+list(R[3][1:-1])+[R[i][-1] for i in(3,2,1,0)];P[trim].add(*tube(A(e)-0,[th*.62]*len(e),M@A([0,1.,0]),6))
+def sleeve(P,part,q,r,fw,m=22):P[part].add(*tube(q,np.interp(np.linspace(0,1,len(q)),np.linspace(0,1,len(r)),r),fw,m))
+# ---------------------------------------------------------------- VAEL
+K=dict(name='vael',hipz=.875,th=.40,sh=.385,torso=.535,neck=.098,nw=.92,ua=.268,fa=.245,shx=.188,hx=.088,head=.140,hs=.92,fs=1.24)
+KM=dict(head='vface',skin='white',neck='mock',hair='silverh',under='undercut',shirt='mock',jack='bomber',jin='eblue',trimj='jgrey',blue='eblue',sleeve='charc',stripe='bomber',scuffp='charc',cuff='charc2',glove='gloved',fing='white',pants='pantv',pock='pantv2',belt='beltc',buck='steelc',shoe='bomber',shoeb='cobalt',cuffp='pantv2',ear='steelc')
+VH=[((.03,-.50,1.00),(-.30,-.90,.86),(-.21,-.74,.03),.150),((-.02,-.46,1.04),(-.56,-.98,.80),(-.40,-.74,-.27),.205),((-.10,-.38,1.07),(-.80,-.84,.80),(-.64,-.62,-.02),.215),((-.16,-.24,1.09),(-.98,-.56,.86),(-.92,-.44,.20),.215),((-.18,-.06,1.10),(-.98,-.22,1.06),(-1.04,-.16,.54),.205),((-.16,.02,1.10),(-.66,-.10,1.24),(-1.02,-.12,1.12),.170),
+ ((.03,-.50,1.02),(.24,-.86,1.00),(.44,-.66,.56),.165),((.08,-.44,1.07),(.56,-.74,1.06),(.72,-.52,.46),.205),((.12,-.30,1.10),(.78,-.46,1.14),(.98,-.30,.56),.200),((.12,-.10,1.12),(.64,-.22,1.36),(.80,-.18,1.08),.175),
+ ((.10,-.20,1.00),(-.20,-.34,1.34),(-.52,-.28,1.52),.235),((.22,-.16,1.00),(.42,-.24,1.30),(.26,-.18,1.50),.215),((.10,.16,1.02),(.14,.20,1.36),(-.18,.26,1.44),.230),((-.10,-.34,1.06),(-.42,-.60,1.22),(-.76,-.52,.98),.190),((.02,-.34,1.08),(.26,-.56,1.24),(.62,-.44,1.02),.180)]
+VH+=[((x*.35,.16,1.10),(x*.92,.80+.22*(1-x*x),1.02),(x*.94+.03,.60+.40*(1-x*x),.16-.10*(i%2)),.285) for i,x in enumerate(np.linspace(-.95,.95,8))]
+VH+=[((s*.30,.0,1.10),(s*.96,.12,1.0),(s*.86,.24,.34),.22) for s in(-1,1)]
+def orbfx(p):pass
+def vael(ac,p):
+    c=K;G=body(c,p);P=ac.parts;ac.begin();r=c['head'];headparts(P,G,c);wv=p['wind']
+    hcap(P,G,r,'under',1.045,lambda b:(-.52 if sin(b)>.25 else np.interp(sin(b),[-1,-.42,-.30,.05,.25],[.80,.62,.10,-.12,-.52])));hcap(P,G,r,'hair',1.13,lambda b:np.interp(sin(b),[-1,-.5,0,1],[.72,.62,.46,.34]))
+    for i,(b,m,t,w) in enumerate(VH):blade(P,G,r,b,m,t,w,'hair',.36,wv*(.075+.04*sin(i*2.1+p['wt'])))
+    H=G['HM'];ho=lambda v:G['hc']+H@(A(v,float)*r);P['ear'].add(*ring(ho((.735,.10,-.05)),r*.060,r*.024,H@RX(PI/2),14,6));P['ear'].add(*ring(ho((.615,.0,-.50)),r*.075,r*.026,H@RY(PI/2),14,6))
+    S=G['SP'];pt=[a for a,_ in S];CM=G['CM'];fw=CM@A([0,1.,0]);hx=G['HMx'];ex=G['ch']+CM@A([0,.004,.028]);L=lambda i,f:pt[i]+(pt[i+1]-pt[i])*f
+    # mock neck shirt
+    P['shirt'].add(*tube([L(0,.1),pt[1],pt[2],pt[3],pt[4],pt[5],pt[6],ex],[(.122,.090),(.118,.087),(.120,.089),(.128,.096),(.140,.104),(.150,.106),(.138,.092),(.076,.068)],fw,30,False));P['shirt'].add(*tube([ex-CM@A([0,0,.012]),G['nk']+CM@A([0,.006,.012])],[(.076,.071),(.066,.064)],fw,22,False))
+    # cropped bomber, open
+    JP=[L(1,.35),L(1,.75),pt[2],L(2,.9),L(3,.85),L(4,.8),L(5,.7),pt[6]+CM@A([0,0,.012]),ex+CM@A([0,0,-.002])];jr=A([(.156,.120),(.162,.126),(.180,.142),(.184,.146),(.186,.146),(.188,.144),(.180,.132),(.140,.106),(.092,.082)]);op=A([.50,.50,.52,.53,.52,.50,.46,.44,.55])
+    P['jack'].add(*shell(JP,jr,-PI/2+op-2*PI,-PI/2-op,.014,fw,40));P['jin'].add(*shell(JP,jr-.0165,-PI/2+op-2*PI,-PI/2-op,.004,fw,40));sf=Surf(JP,jr,fw)
+    for s in(1,-1):
+        ed=[sf.at(t,-PI/2+s*np.interp(t,range(9),op),.001)[0] for t in np.linspace(0,7.6,12)];P['trimj'].add(*tube(ed,[.0068]*12,fw,6));an=lambda a:-PI/2+s*a
+        strip(P,'blue',sf,[(4.75,an(.62)),(5.55,an(.98)),(4.75,an(1.42))],.0075,.004);strip(P,'blue',sf,[(2.25,an(1.25)),(3.65,an(.86))],.0085,.005)
+        strip(P,'trimj',sf,[(1.35,an(op[0]+.02)),(1.35,an(1.6)),(1.35,an(PI-.05))],.0022,.003)
+    strip(P,'trimj',sf,[(5.2,-PI/2+1.75),(5.4,PI/2),(5.2,-PI/2-1.75+2*PI)],.0022,.003)
+    for i_,L_ in enumerate(([(5.6,-PI/2+.62),(4.4,-PI/2+1.0),(3.2,-PI/2+1.30)],[(4.9,-PI/2+.72),(3.9,-PI/2+1.06)],[(4.6,-PI/2-1.45),(3.2,-PI/2-1.05),(2.2,-PI/2-.80)],[(5.4,-PI/2-.70),(4.7,-PI/2-1.02)])):strip(P,'scuffp',sf,L_,np.concatenate([np.linspace(.0008,.0058,5*(len(L_)-1)//2),np.linspace(.0058,.0008,5*(len(L_)-1)+1-5*(len(L_)-1)//2)]),.003,.0035 if p['scf']>i_/4 else -.012)
+    collar(P,'jack','jin','trimj',ex+CM@A([0,.0,.0]),CM,(.094,.084),(.158,.108),.118,2.30,.030)
+    for Ls in'LR':
+        g=G[Ls];s=1 if Ls=='L' else -1;q=curve3(g['sh'],g['el'],g['h']-nz(g['h']-g['el'])*.028,15,.26);n=len(q);sr=np.interp(np.linspace(0,1,n),[0,.12,.38,.55,.80,.93,1],[.072,.074,.064,.064,.071,.066,.050]);P['sleeve'].add(*tube(q,sr,fw,22))
+        ss=Surf(q,np.stack([sr,sr],1),fw);mid=(g['sh']+g['h'])/2;ou=nz(CM@A([s*1.,.10,.05])+nz(q[7]-mid+1e-6)*.3)
+        def aa(t):i=int(min(n-1,max(0,round(t))));return np.arctan2(ou@ss.U[i],ou@ss.S[i])
+        a0=aa(4);strip(P,'blue',ss,[(3.6,a0-1.15),(3.6,a0),(3.6,a0+1.15)],.0125,.004)
+        strip(P,'stripe',ss,[(t,aa(t)) for t in(4.6,6,8,10,12,13.2)],.0165,.004,.002,3)
+        e=q[-1];d=nz(q[-1]-q[-3]);P['cuff'].add(*tube([e-d*.036,e-d*.030,e+d*.010,e+d*.014],[(.050,)*2,(.056,)*2,(.052,)*2,(.044,)*2],fw,18,False));P['glove'].add(*tube([e,g['h']+g['f']*.004],[.036,.036],fw,12))
+        hand(P['glove'],g['h']+g['f']*.030,g['f'],g['n'],c['hs'],p['k'+Ls],Ls=='L',P['fing'])
+        # high-tops
+        f=g['FM']@A([0,-1.,0]);uu=g['FM']@A([0,0,1.]);so=g['sole'];fs=c['fs'];shoe(P['shoe'],P['shoeb'],so,f,uu,fs);an_=g['an'];u=nz(g['kn']-an_);P['shoe'].add(*tube([an_-u*.03-f*.004,an_+u*.012,an_+u*.045],[.058,.060,.058],f,16,False))
+        for k in range(4):
+            y=.142-.027*k;z=np.interp(y,[.05,.10,.145],[.156,.130,.115]);ce=so+f*y*fs+uu*z*fs;x=np.cross(f,uu);P['shoeb'].add(*tube([ce-x*.036,ce+uu*.010+f*.004,ce+x*.036],[.0085]*3,uu,6))
+        P['shoeb'].add(*tube([so-f*.094*fs+uu*.045*fs,so-f*.078*fs+uu*.105*fs],[(.030,.018),(.024,.014)],f,10))
+        # cargo pants, baggy, gathered at the cuff
+        pp=curve3(g['hj'],g['kn'],an_+u*.085,15,.28);pr=np.interp(np.linspace(0,1,15),[0,.2,.46,.60,.82,.94,1],[.092,.090,.077,.080,.086,.072,.050]);P['pants'].add(*tube(pp,pr,G['RT']@A([0,-1.,0]),22));P['cuffp'].add(*tube([an_+u*.035,an_+u*.05,an_+u*.098,an_+u*.11],[.046,.050,.053,.048],G['RT']@A([0,-1.,0]),16,False))
+        ps=Surf(pp,np.stack([pr,pr],1),G['RT']@A([0,-1.,0]));X=G['RT']@A([s*1.,0,0]);k_=5;pc,pn=ps.at(4.3,np.arctan2((X+G['RT']@A([0,-.25,0]))@ps.U[4],(X+G['RT']@A([0,-.25,0]))@ps.S[4]),-.004);td=nz(g['kn']-g['hj']);xx=np.cross(-td,pn)
+        plate(P,'pock',pc,xx,-td,[(-.044,.060),(.044,.060),(.044,-.070),(-.044,-.070)],.026,2.,None);plate(P,'pock',pc+pn*.020-td*.040,xx,-td,[(-.050,.026),(.050,.026),(.050,-.020),(-.050,-.020)],.014,2.,None)
+        if Ls=='R':strip(P,'belt',ps,[(4.6,a) for a in np.linspace(-PI,PI,9)],.0125,.006)
+        for dz in(.0,):strip(P,'cuffp',ps,[(7.6,-PI/2+PI-.9+0),(8.1,PI/2),(7.6,PI/2+.9)],.0022,.004)
+    P['pants'].add(*tube([pt[0]+hx@A([0,0,z]) for z in(.052,.02,-.02,-.055,-.080,-.092)],[(.124,.094),(.134,.102),(.140,.108),(.118,.092),(.075,.062),(.02,.02)],fw,26,False))
+    bs=Surf([pt[0]+hx@A([0,0,z]) for z in(-.06,-.02,.02,.045,.07)],[(.145,.112),(.143,.110),(.138,.105),(.132,.100),(.126,.095)],fw);P['belt'].add(*tube([pt[0]+hx@A([0,0,.028]),pt[0]+hx@A([0,0,.056])],[(.136,.105),(.131,.100)],fw,28,False));strip(P,'belt',bs,[(1.9,-PI+.10),(1.2,-PI/2-.4),(.55,-PI/2+.55),(.35,.05)],.0125,.006);strip(P,'belt',bs,[(1.9,-PI+.10),(1.5,-PI-.8),(.9,-PI-1.9),(.35,-2*PI+.05)],.0125,.006)
+    y0=-.104;plate(P,'buck',pt[0]+hx@A([0,y0,.042]),hx@A([1.,0,0]),hx@A([0,0,1.]),[(-.027,-.020),(.027,-.020),(.027,.020),(-.027,.020)],.014);b_,n_=bs.at(.78,-PI/2+.32,.006);plate(P,'buck',b_,np.cross(A([0,0,1.]),n_),hx@A([.25,0,1.]),[(-.020,-.019),(.020,-.019),(.020,.019),(-.020,.019)],.008)
+    return G,ac.end()
+# ---------------------------------------------------------------- MORVATH
+T=dict(name='morvath',hipz=.985,th=.455,sh=.435,torso=.620,neck=.108,nw=1.02,ua=.305,fa=.285,shx=.262,hx=.108,head=.148,hs=1.22,fs=1.40)
+TM=dict(head='mface',skin='white',neck='obsid',hair='obsh',red='crimh',shirt='obsid',coat='wcoat',lin='obsid',colin='coatd',lapel='wlapel',trimb='bronze',sash='sashg',sash2='sashg2',torn='obsid',scar='scarr',gold2='forged',goldt='forged2',brac='graph2',bracg='forged',wrap='wrapb',glove='gloved',pants='graph',boot='bootk',bootp='bootp',strap='wrapb')
+MH=[((.02,-.50,1.00),(-.44,-.98,1.10),(-.52,-.70,-.40),.205,'red'),((-.02,-.46,1.03),(-.30,-.94,1.02),(-.30,-.80,.52),.120,'red'),
+ ((-.10,-.36,1.06),(-.86,-.80,1.02),(-.76,-.56,.06),.205),((-.16,-.20,1.08),(-1.00,-.46,.98),(-.92,-.34,-.10),.210),((-.18,-.10,1.09),(-1.02,-.24,1.08),(-1.02,-.18,.36),.200),((-.16,-.02,1.10),(-.72,-.10,1.24),(-1.04,-.10,1.10),.175),
+ ((.06,-.46,1.03),(.30,-.76,1.22),(.52,-.48,1.10),.200),((.10,-.44,1.04),(.52,-.74,1.02),(.74,-.46,.92),.195),((.14,-.34,1.06),(.72,-.60,1.00),(.95,-.34,.80),.200),((.20,-.30,1.0),(.80,-.50,.76),(.94,-.30,.50),.170),
+ ((.08,-.24,1.00),(-.22,-.40,1.36),(-.55,-.22,1.60),.245),((.20,-.18,1.00),(.46,-.28,1.32),(.26,-.12,1.60),.225),((.14,-.12,1.10),(.66,-.18,1.24),(.68,-.06,1.26),.180),((.05,.14,1.02),(.14,.24,1.38),(-.02,.46,1.44),.235),((.02,-.44,1.04),(.10,-.76,1.24),(-.12,-.50,1.34),.190),((-.10,-.38,1.05),(-.50,-.66,1.26),(-.70,-.44,1.30),.190)]
+MH+=[((x*.35,.16,1.08),(x*.94,.88+.2*(1-x*x),1.0),(x*1.02,.78+.36*(1-x*x),.42-.14*(i%2)),.290) for i,x in enumerate(np.linspace(-.95,.95,8))]
+MH+=[((x*.5,.40,.7),(x*.80,.84+.1*(1-x*x),.40),(x*.74,.62+.22*(1-x*x),-.22),.265) for x in np.linspace(-.9,.9,6)]
+def pushout(P,parts,n0,segs,rad):   # cloth never sinks into the legs
+    for k in parts:
+        for i in range(n0[k],len(P[k].V)):
+            V=np.array(P[k].V[i],float)
+            for a,b in segs:
+                d=b-a;t=np.clip(((V-a)@d)/(d@d),0,1.15);q=a+t[:,None]*d;e=V-q;l=np.linalg.norm(e,axis=1)+1e-9;f=np.where(l<rad,rad/l,1.);V=q+e*f[:,None]
+            P[k].V[i]=V
+def morvath(ac,p):
+    c=T;G=body(c,p);P=ac.parts;ac.begin();r=c['head'];headparts(P,G,c);wv=p['wind']
+    hcap(P,G,r,'hair',1.05,lambda b:(-.50 if sin(b)>.25 else np.interp(sin(b),[-1,-.42,-.30,.05,.25],[.72,.56,.0,-.16,-.50])));hcap(P,G,r,'hair',1.12,lambda b:np.interp(sin(b),[-1,-.5,0,1],[.74,.62,.44,.10]))
+    for i,h in enumerate(MH):blade(P,G,r,h[0],h[1],h[2],h[3],h[4] if len(h)>4 else 'hair',.36,wv*(.07+.035*sin(i*1.9+p['wt'])),10,(.30,1.0,.95,.58,.0) if len(h)>4 else (.95,1.08,.95,.58,.0))
+    S=G['SP'];pt=[a for a,_ in S];CM=G['CM'];fw=CM@A([0,1.,0]);hx=G['HMx'];ex=G['ch']+CM@A([0,.006,.034]);L=lambda i,f:pt[i]+(pt[i+1]-pt[i])*f
+    P['shirt'].add(*tube([pt[3],pt[4],pt[5],pt[6],ex],[(.18,.13),(.20,.140),(.21,.142),(.18,.122),(.098,.088)],fw,28,False));P['shirt'].add(*tube([ex-CM@A([0,0,.012]),G['nk']+CM@A([0,.008,-.004])],[(.098,.090),(.080,.078)],fw,22,False))
+    # war-coat: body
+    CPb=[L(0,.55),pt[1],pt[2],pt[3],pt[4],pt[5],pt[6]+CM@A([0,0,.004]),ex+CM@A([0,0,-.004])];cr=A([(.166,.128),(.168,.130),(.186,.144),(.212,.160),(.230,.168),(.232,.164),(.196,.136),(.112,.098)]);op=A([.0,.0,.0,.04,.20,.42,.56,.78])+.004
+    P['coat'].add(*shell(CPb,cr,-PI/2+op-2*PI,-PI/2-op,.014,fw,44));sf=Surf(CPb,cr,fw)
+    # wide lapels folded back, bronze edged; closing line runs across to his right
+    for s in(1,-1):
+        X=[sf.at(t,-PI/2+s*a,.020) for t,a in((2.75,.02 if s>0 else .10),(4.0,.20),(5.0,.40),(5.75,.56),(6.05,.98),(5.15,1.02),(4.75,.80),(3.9,.62))];k=len(X);V=[x for x,_ in X]+[x-n*.024 for x,n in X];V[:k]=[x+n*(.010 if s>0 else .004) for x,n in X];cn=A(V[:k]).mean(0)+X[2][1]*.004
+        P['lapel'].add(A(V+[cn]),[(i,(i+1)%k,2*k) for i in range(k)]+[((i+1)%k,i,k+i,k+(i+1)%k) for i in range(k)]);E_=[]
+        for i in range(k):a_,b_=V[i],V[(i+1)%k];E_+=[a_*.96+b_*.04,a_*.5+b_*.5,a_*.04+b_*.96]
+        P['trimb'].add(*tube(E_+[E_[0]],[.0070]*(len(E_)+1),fw,6))
+    strip(P,'trimb',sf,[(2.75,-PI/2+.10),(1.6,-PI/2+.26),(.2,-PI/2+.32)],.0062,.006)
+    for t,a in((2.3,.02),(1.4,.10)):x,n=sf.at(t,-PI/2+a,.004);P['trimb'].add(*sphere(x,(.010,)*3,CM,6,8))
+    strip(P,'lin',sf,[(5.1,-PI/2+1.9),(4.7,PI/2),(5.1,-PI/2-1.9+2*PI)],.0020,.003);strip(P,'lin',sf,[(4.7,PI/2),(1.2,PI/2)],.0020,.003)
+    collar(P,'coat','colin','trimb',ex,CM,(.106,.094),(.190,.130),.128,2.25,.045,.014,.035)
+    # sash with a hanging tail
+    ss=Surf([L(0,-.25),L(0,.1),L(0,.45),L(0,.85),L(1,.2)],[(.176,.138),(.180,.142),(.178,.140),(.176,.138),(.174,.136)],fw);P['sash'].add(*tube([L(0,-.15),L(0,-.05),L(0,.45),L(0,.95),L(1,.08)],[(.170,.132),(.180,.142),(.178,.140),(.177,.139),(.168,.130)],fw,30,False))
+    for t0,t1,k_ in((.3,2.4,'sash2'),(2.8,1.2,'sash2'),(1.6,3.3,'sash2')):strip(P,k_,ss,[(t0,-PI),(t0*.7+t1*.3,-PI/2-.5),(t1,-.1),(t0*.4+t1*.6,PI/2),(t0,PI)],.0030,.004)
+    k0,n0=ss.at(1.6,-PI/2-.42,.012);P['sash'].add(*sphere(k0,(.034,.020,.040),hx,8,12));tail=[k0,k0+hx@A([.012,-.03,-.12])+wv*.12,k0+hx@A([.020,-.035,-.27])+wv*.42,k0+hx@A([.024,-.030,-.40])+wv*.8];V=[]
+    P['sash'].add(*tube(tail,[(.034,.008),(.042,.008),(.045,.008),(.043,.007)],hx@A([0,-1.,0]),8,False,.9));k1=[a+hx@A([.030+.010*i,.012,.035*i]) for i,a in enumerate(tail)];P['sash2'].add(*tube(k1,[(.026,.007),(.032,.007),(.034,.007),(.030,.006)],hx@A([0,-1.,0]),8,False,.9))
+    # coat skirt: open in front, split at the back, bronze hem
+    KP=[L(0,.1),pt[0]+hx@A([0,.0,-.08])+wv*.05,pt[0]+hx@A([0,.01,-.19])+wv*.22,pt[0]+hx@A([0,.02,-.32])+wv*.48,pt[0]+hx@A([0,.03,-.430])+wv*.75];kr=A([(.180,.142),(.236,.194),(.278,.238),(.312,.272),(.340,.298)]);kf=Surf(KP,kr,fw)
+    for s in(1,-1):
+        a0=A([.10,.22,.36,.46,.52]);a1=A([PI-.004,PI-.004,PI-.06,PI-.16,PI-.24]);n0={k:len(P[k].V) for k in('coat','lin','trimb')};lo=(-PI/2+a0) if s>0 else(-PI/2-a1);hi=(-PI/2+a1) if s>0 else(-PI/2-a0);P['coat'].add(*shell(KP,kr,lo,hi,.012,fw,24));P['lin'].add(*shell(KP,kr-.0145,lo,hi,.003,fw,24))
+        an=lambda a:-PI/2+s*a;strip(P,'trimb',kf,[(0,an(.10)),(1,an(.22)),(2,an(.36)),(3,an(.46)),(4,an(.52))],.0095,.006,.001,3);strip(P,'trimb',kf,[(3.93,an(.52)),(3.93,an(1.2)),(3.93,an(2.0)),(3.93,an(PI-.24))],.0095,.006,.001,5);strip(P,'trimb',kf,[(4,an(PI-.24)),(3,an(PI-.16)),(2,an(PI-.06))],.0085,.006,.001,3);sg_=[(G[L_]['hj'],G[L_]['kn']) for L_ in'LR'];pushout(P,('coat',),n0,sg_,.122);pushout(P,('lin',),n0,sg_,.112);pushout(P,('trimb',),n0,sg_,.126)
+    P['coat'].add(*tube([L(0,.0)+hx@A([-.02,-.128,0]),pt[0]+hx@A([-.035,-.170,-.09])+wv*.05,pt[0]+hx@A([-.055,-.200,-.20])+wv*.2],[(.050,.006),(.044,.006),(.010,.005)],hx@A([0,-1.,0]),6,False))
+    for Ls in'LR':
+        g=G[Ls];s=1 if Ls=='L' else -1;q=curve3(g['sh'],g['el'],g['h'],17,.24);n=len(q);u=np.linspace(0,1,n);mr=np.interp(u,[0,.10,.20,.36,.47,.54,.64,.80,1],[.088,.098,.092,.086,.070,.066,.072,.056,.044]);mr2=np.interp(u,[0,.10,.20,.36,.47,.54,.64,.80,1],[.084,.092,.086,.074,.064,.062,.064,.050,.042]);P['skin'].add(*tube(q,np.stack([mr2,mr],1),CM@A([s*1.,.2,0]),22));asf=Surf(q,np.stack([mr2,mr],1),CM@A([s*1.,.2,0]))
+        # ragged black arm-hole
+        for i in range(11):a=2*PI*i/11;b=g['sh']+CM@A([s*.012,cos(a)*.092,sin(a)*.100]);tp=b+CM@A([s*(.018+.020*(i%2)),cos(a)*.026,sin(a)*.022]);P['torn'].add(*tube([b-CM@A([s*.05,0,0]),b,tp],[(.036,.012),(.034,.010),(.004,.004)],CM@A([0,cos(a),sin(a)]),6,False))
+        d=nz(g['h']-g['el']);wr=q[-7:];P['wrap'].add(*tube([g['h']-d*.150,g['h']-d*.03],[.064,.053],fw,14,False))
+        for k in range(4):e=g['h']-d*(.135-.032*k);P['glove'].add(*tube([e-d*.007,e+d*.007],[.067-.0035*k]*2,fw,14,False))
+        o=nz(CM@A([s*1.,-.12,0])-d*((CM@A([s*1.,-.12,0]))@d));xx=np.cross(-d,o)*1.;ce=g['h']-d*.088+o*.050
+        plate(P,'brac',ce,xx,-d,[(-.036,-.082),(.036,-.082),(.056,-.03),(.052,.050),(.0,.100),(-.052,.050),(-.056,-.03)],.024,5.,'bracg',.0075,0,.010)
+        bare=Ls=='R';hand(P['skin' if bare else 'glove'],g['h']+g['f']*.028,g['f'],g['n'],c['hs'],p['k'+Ls],Ls=='L',None if bare else P['skin'])
+        if bare:
+            for L_ in([(3.0,.9),(4.6,1.5),(5.6,1.1)],[(4.2,2.0),(4.6,1.5)],[(5.6,1.1),(6.8,1.8),(7.6,1.4)],[(8.4,.7),(9.6,1.5),(10.4,1.2)],[(9.6,1.5),(10.2,2.1)],[(2.6,2.3),(4.0,2.7),(5.0,2.3)]):strip(P,'scar',asf,L_,.0036,.003,.001,3)
+            k=g['h']+g['f']*.03;P['scar'].add(*tube([k-g['n']*.052*1.0+d*(-.03),k-g['n']*.053+d*.01],[.0035]*2,fw,5))
+        else:
+            # forged gold pauldron: high fin, dome, two lames
+            up=nz(CM@A([.42,0,.92]));out=nz(CM@A([1.,0,.05]));fr=CM@A([0,-1.,0]);b=g['sh']+CM@A([.022,0,.030]);sv=CM@A([0,1.,0])
+            z_=CM@A([0,0,1.]);x_=CM@A([1.,0,0]);cc=b+x_*.018+z_*.012;v,f_=sphere(A([0,0,0]),(.118,.122,.108),np.eye(3),7,12);P['gold2'].add(v@A([x_,sv,z_])+cc,f_)
+            for k in range(3):bb=cc+x_*(.052+.016*k)-z_*(.050+.052*k);P['gold2'].add(*tube([bb+z_*.040-x_*.010,bb-z_*.022+x_*.006],[(.120-.010*k,.074),(.128-.010*k,.082)],sv,12,False));P['goldt'].add(*tube([bb-z_*.018+x_*.006,bb-z_*.030+x_*.008],[(.131-.010*k,.085)]*2,sv,12,False))
+            fc=cc-x_*.058+z_*.060;plate(P,'gold2',fc,sv,nz(z_-x_*.12),[(-.112,-.05),(.105,-.05),(.112,.030),(.060,.075),(-.030,.150),(-.095,.060)],.024,2.,'goldt',.0065,0,.008)
+            for w_,h_,pn in((.040,.016,'goldt'),(.026,.026,'gold2')):P['%s'%pn].add(*tube([cc+fr*.095-x_*.012+z_*.004,cc+fr*(.112+h_)-x_*.012+z_*.004],[w_,w_*.9],z_,14,False))
+            e=q[4];P['torn'].add(*tube([q[4],q[5]],[.090,.086],fw,16,False))
+        an_=g['an'];u_=nz(g['kn']-an_);f=g['FM']@A([0,-1.,0]);uu=g['FM']@A([0,0,1.]);shoe(P['boot'],P['strap'],g['sole'],f,uu,c['fs'])
+        P['boot'].add(*tube([an_-u_*.03,an_+u_*.06,an_+u_*.19,an_+u_*.285,an_+u_*.300],[.062,.064,.078,.086,.080],G['RT']@A([0,-1.,0]),18,False));kf_=nz(G['RT']@A([0,-1.,0])-u_*((G['RT']@A([0,-1.,0]))@u_));xs=np.cross(u_,kf_)
+        plate(P,'bootp',an_+u_*.175+kf_*.068,xs,u_,[(-.030,-.125),(.030,-.125),(.052,.02),(.066,.120),(.0,.088),(-.066,.120),(-.052,.02)],.020,4.,None,.006,0,.014);plate(P,'bootp',g['sole']+f*.090*c['fs']+uu*.088*c['fs'],xs,nz(f*.9-uu*.35),[(-.050,-.05),(.050,-.05),(.046,.045),(-.046,.045)],.014,5.,None,0,0,.006)
+        for z in(.075,.235):e=an_+u_*z;P['strap'].add(*tube([e-u_*.012,e+u_*.012],[.073+.05*z*1.0]*2,G['RT']@A([0,-1.,0]),16,False))
+        pp=curve3(g['hj'],g['kn'],an_+u_*.27,15,.28);P['pants'].add(*tube(pp,np.interp(np.linspace(0,1,15),[0,.2,.5,.72,.90,1],[.098,.100,.094,.110,.112,.080]),G['RT']@A([0,-1.,0]),22))
+    P['pants'].add(*tube([pt[0]+hx@A([0,0,z]) for z in(.05,.02,-.03,-.07,-.105,-.120)],[(.150,.116),(.156,.120),(.160,.122),(.140,.108),(.09,.075),(.02,.02)],fw,26,False))
+    return G,ac.end()
+# ---------------------------------------------------------------- THE ARCHON TITAN
+B=dict(name='titan',hipz=1.02,th=.47,sh=.45,torso=.66,neck=.085,nw=1.35,ua=.335,fa=.31,shx=.335,hx=.140,head=.125,hs=1.45,fs=1.62)
+BM_=dict(neck='tframe',frameF='tframe',body='tframe',plateA='alab',plateB='alab2',halo='halog',visf='tframe2',vis='visg',blade='tframe2',bladeg='halog',banner='bannerc',beltl='wrapb',hand='tframe',fing='alab2')
+def oct_(w,h,c_=.3):return [(-w,-h*(1-c_)),(-w*(1-c_),-h),(w*(1-c_),-h),(w,-h*(1-c_)),(w,h*(1-c_)),(w*(1-c_),h),(-w*(1-c_),h),(-w,h*(1-c_))]
+def titan(ac,p):
+    c=B;G=body(c,p);P=ac.parts;ac.begin();r=c['head'];wv=p['wind'];H=G['HM'];ho=lambda v:G['hc']+H@(A(v,float)*r);ff=H@A([0,-1.,0])
+    # helmet
+    P['frameF'].add(*tube([ho((0,.05,-.8)),ho((0,-.04,-.35)),ho((0,0,.2)),ho((0,.05,.75)),ho((0,.10,1.05))],[(r*.42,r*.50),(r*.62,r*.72),(r*.70,r*.80),(r*.58,r*.70),(r*.22,r*.30)],H@A([0,1.,0]),14))
+    P['plateA'].add(*tube([ho((0,.32,.30)),ho((0,.26,.85)),ho((0,.12,1.20))],[(r*.80,r*.64),(r*.70,r*.66),(r*.24,r*.36)],H@A([0,1.,0]),12))
+    for s in(1,-1):
+        plate(P,'plateA',ho((s*.60,-.30,-.28)),H@A([s*.35*1,-1.,0]) if s>0 else H@A([.35,1.,0]),H@A([0,0,1.]),[(x*r,z*r) for x,z in((-.50,-.55),(.10,-.92),(.42,-.55),(.34,-.02),(.42,.42),(-.10,.78),(-.55,.40))],r*.16,0,None,.006,0,r*.06)
+        plate(P,'halo',ho((s*.80,.16,.55)),H@A([0,-s*1.,0]),H@A([s*.18,.30,1.]),[(x*r,z*r) for x,z in((-.26,-.40),(.26,-.40),(.18,.35),(.04,1.25),(-.16,.30))],r*.12,0,None,.005,0,r*.05)
+    P['plateA'].add(*tube([ho((0,-.60,-.62)),ho((0,-.70,-1.0))],[(r*.34,r*.16),(r*.16,r*.10)],ff,8,False))
+    vk=max(.04,p['vis']);vz=-.02;plate(P,'visf',ho((0,-.70,.10)),H@A([1.,0,0]),H@A([0,0,1.]),[(x*r,z*r) for x,z in((-.30,-.62),(0,-.95),(.30,-.62),(.34,-.10),(.46,.24),(.30,.80),(0,.98),(-.30,.80),(-.46,.24),(-.34,-.10))],r*.10,.6/r*.25,None,.004,0,r*.05)
+    plate(P,'vis',ho((0,-.84,.10)),H@A([1.,0,0]),H@A([0,0,1.]),[(x*r*(.25+.75*vk),z*r) for x,z in((0,-.88),(.055,-.22),(.26,0),(.055,.22),(0,.88),(-.055,.22),(-.26,0),(-.055,-.22))],r*.05,0,None,.004,0,r*.02)
+    # halo behind the head
+    hc=G['hc']+G['CM']@A([0,.20,.0]);HM_=G['CM']@RY(p['glow']);R0=.395;MH_=HM_@RX(PI/2);P['halo'].add(*ring(hc,R0,.0135,MH_,56,8));P['halo'].add(*ring(hc,R0*.80,.0100,MH_,56,8))
+    for i in range(8):
+        a=PI/2+i*PI/4;d=HM_@A([cos(a),0,sin(a)]);t_=HM_@A([-sin(a),0,cos(a)]);y=HM_@A([0,-1.,0]);l_=.150 if i%2==0 else .085;w_=.034 if i%2==0 else .030;m=hc+d*R0;V=[m+d*l_,m+t_*w_,m-d*l_*.72,m-t_*w_,m+y*.020,m-y*.020];P['halo'].add(A(V),[(0,1,4),(1,2,4),(2,3,4),(3,0,4),(1,0,5),(2,1,5),(3,2,5),(0,3,5)])
+    # torso
+    S=G['SP'];pt=[a for a,_ in S];CM=G['CM'];hx=G['HMx'];fw=CM@A([0,1.,0]);ex=G['ch']+CM@A([0,0,.05]);P['body'].add(*tube([pt[0],pt[1],pt[2],pt[3],pt[4],pt[5],pt[6],ex],[(.150,.118),(.158,.124),(.180,.136),(.215,.155),(.245,.168),(.262,.170),(.235,.140),(.105,.095)],fw,20,False));P['neck'].add(*tube([ex,G['hc']+H@A([0,.0,-r*.5])],[(.092,.088),(.075,.075)],fw,14,False))
+    f3=lambda i,x,y,z:pt[i]+S[i][1]@A([x,y,z])
+    for s in(1,-1):
+        M=S[5][1]@RZ(s*.34);plate(P,'plateA',f3(5,s*.118,-.150,-.052),M@A([1.,0,0]),M@A([0,0,1.]),[(x*s if s>0 else -x*1.,z) for x,z in((-.112,-.075),(.02,-.112),(.108,-.050),(.128,.045),(.085,.105),(-.108,.095))][::1] if s>0 else [(-x,z) for x,z in((-.112,-.075),(.02,-.112),(.108,-.050),(.128,.045),(.085,.105),(-.108,.095))][::-1],.050,1.6,None,.005,1.2,.022)
+        M=S[3][1]@RZ(s*.75);plate(P,'plateA',f3(3,s*.150,-.105,-.02),M@A([1.,0,0]),M@A([0,0,1.]),[(-.070,-.02),(-.02,-.085),(.060,-.045),(.070,.060),(-.06,.075)],.034,2.,None,.005,0,.014)
+        for j in range(2):M=S[1][1];plate(P,'frameF',f3(1+j,s*.052,-.120-.012*j,.02),M@A([1.,0,0]),M@A([0,0,1.]),oct_(.044,.040),.026,2.,None,.004,0,.010)
+        plate(P,'plateA',f3(6,s*.115,-.075,.035),nz(CM@A([1.,s*.25,-s*.35])),CM@A([0,-.4,1.]),oct_(.095,.045),.040,1.,None,.005,0,.014)
+        plate(P,'plateB',f3(5,s*.110,.140,-.02),CM@A([-1.,0,0]),CM@A([0,0,1.]),oct_(.110,.130),.045,1.4,None,.005,0,.018)
+        # waist guards
+        M=hx@RZ(s*.95);sw_=0;plate(P,'plateA',pt[0]+hx@A([s*.150,-.095,-.09]),M@A([1.,0,0]),M@A([0,0,1.]),[(-.055,-.13),(.030,-.155),(.070,-.02),(.052,.090),(-.045,.095),(-.065,0)],.026,1.8,None,.005,0,.014)
+    M=S[3][1];plate(P,'plateB',f3(3,0,-.150,.03),M@A([1.,0,0]),M@A([0,0,1.]),[(-.085,.045),(-.030,-.040),(0,-.075),(.030,-.040),(.085,.045)],.030,2.,None,.004,0,.012)
+    P['beltl'].add(*tube([pt[0]+hx@A([0,0,.005]),pt[0]+hx@A([0,0,.062])],[(.172,.138)]*2,fw,20,False));plate(P,'plateA',pt[0]+hx@A([0,-.140,.030]),hx@A([1.,0,0]),hx@A([0,0,1.]),[(-.050,.0),(0,-.062),(.050,.0),(.036,.044),(-.036,.044)],.024,0,None,.004,0,.014)
+    for sg,ln in((-1,.52),(1,.46)):
+        n,m=8,11;V=[]
+        for o in(0,.008):
+            for i in range(n):
+                q_=i/(n-1)
+                for j in range(m):x=(2*j/(m-1)-1);rg=(.14*((j*5)%4)/3+.10*abs(x))*(q_>.99);V.append(pt[0]+hx@A([x*(.072+.018*q_),sg*(.140+.045*q_+.018*q_*sin(j*1.3+p['wt']*.3)+o),-.01-(ln*(q_-rg))])+wv*q_**1.6*.8)
+        ix=lambda o,i,j:(o*n+i)*m+j;F=[]
+        for i in range(n-1):
+            for j in range(m-1):F+=[(ix(0,i,j),ix(0,i,j+1),ix(0,i+1,j+1),ix(0,i+1,j)),(ix(1,i,j),ix(1,i+1,j),ix(1,i+1,j+1),ix(1,i,j+1))]
+        P['banner'].V.append(A(V))
+        if not P['banner'].done:P['banner'].F+=[tuple(x+P['banner'].n for x in f) for f in F]
+        P['banner'].n+=len(V)
+    P['body'].add(*tube([pt[0]+hx@A([0,0,z]) for z in(.02,-.03,-.08,-.12,-.14)],[(.165,.128),(.170,.132),(.140,.112),(.085,.075),(.02,.02)],fw,20,False))
+    for Ls in'LR':
+        g=G[Ls];s=1 if Ls=='L' else -1;q=curve3(g['sh'],g['el'],g['h'],13,.24);P['body'].add(*tube(q,np.interp(np.linspace(0,1,13),[0,.3,.5,.62,1],[.098,.096,.074,.076,.052]),fw,16));d=nz(g['h']-g['el'])
+        # big faceted shoulder
+        U=nz(CM@A([s*.55,0,.84]));b=g['sh']+CM@A([s*.040,0,.010]);sv=CM@A([0,1.,0]);dn=nz(CM@A([s*.35,0,-1.]))
+        P['plateA'].add(*tube([b-CM@A([s*.085,0,-.085]),b+CM@A([-s*.02,0,.085]),b+CM@A([s*.060,0,.035]),b+CM@A([s*.105,0,-.060]),b+CM@A([s*.118,0,-.130])],[(.070,.026),(.118,.066),(.134,.080),(.134,.066),(.118,.036)],sv,12,False));P['frameF'].add(*tube([b+CM@A([-s*.02,-.115,-.030]),b+CM@A([-s*.02,-.148,-.030])],[.036,.034],CM@A([0,0,1.]),12,False));P['frameF'].add(*tube([b+CM@A([-s*.02,.115,-.030]),b+CM@A([-s*.02,.148,-.030])],[.036,.034],CM@A([0,0,1.]),12,False))
+        P['plateA'].add(*tube([g['h']-d*.265,g['h']-d*.215,g['h']-d*.115,g['h']-d*.035,g['h']-d*.022],[(.070,.070),(.098,.094),(.090,.084),(.072,.068),(.060,.056)],fw,8,False));o=nz(CM@A([s*1.,0,0])-d*(CM@A([s*1.,0,0])@d));plate(P,'plateB',g['h']-d*.17+o*.070,np.cross(-d,o),-d,[(-.036,-.11),(.036,-.11),(.050,.02),(.010,.180),(-.044,.06)],.030,3.,None,.005,0,.014)
+        hand(P['hand'],g['h']+g['f']*.030,g['f'],g['n'],c['hs'],p['k'+Ls],Ls=='L',P['fing'])
+        if Ls=='R' and p['bld']>0:   # gauntlet blade along the forearm
+            fn_=nz(G['CM']@A([0,-1.,.25])-d*(G['CM']@A([0,-1.,.25])@d));bx=np.cross(d,fn_);bo=g['h']-d*.17+o*.120+fn_*.085;L_=.30+.62*p['bld'];pl=[(-.045,-.10),(.055,-.10),(.078,.02),(.056,.10),(.066,L_*.60),(.036,L_*.86),(.0,L_+.10),(-.036,L_*.80),(-.052,L_*.55),(-.044,.12),(-.066,.03)];plate(P,'bladeg',bo,bx,d,pl,.026,0,None,.004,0,.003);plate(P,'blade',bo-np.cross(bx,d)*.007,bx,d,[(x*.60,z*.90+.004) for x,z in pl],.040,0,None,.004,0,.003);plate(P,'vis',bo-o*.0+np.cross(bx,d)*.040,bx,d,[(0,-.04),(.018,.03),(0,.12),(-.018,.03)],.006,0,None,.003,0,.004)
+        an_=g['an'];u=nz(g['kn']-an_);ft=G['RT']@A([0,-1.,0]);f=g['FM']@A([0,-1.,0]);uu=g['FM']@A([0,0,1.]);so=g['sole'];fs=c['fs'];pp=curve3(g['hj'],g['kn'],an_,13,.26);P['body'].add(*tube(pp,np.interp(np.linspace(0,1,13),[0,.3,.5,.65,1],[.100,.096,.076,.080,.056]),ft,16))
+        td=nz(g['kn']-g['hj']);P['plateA'].add(*tube([g['hj']+td*.10,g['hj']+td*.16,g['hj']+td*.30,g['hj']+td*.375],[(.104,.104),(.134,.130),(.126,.122),(.110,.106)],ft,8,False));P['plateA'].add(*tube([an_+u*.02,an_+u*.07,an_+u*.24,an_+u*.33,an_+u*.355],[(.066,.066),(.076,.078),(.106,.104),(.100,.098),(.080,.078)],ft,8,False))
+        kd=nz(ft-u*(ft@u));plate(P,'plateB',g['kn']+kd*.070,np.cross(u,kd),u,[(-.058,-.03),(-.032,-.10),(.032,-.10),(.058,-.03),(.046,.075),(-.046,.075)],.036,4.,None,.005,2.,.018);plate(P,'plateA',an_+u*.19+kd*.090,np.cross(u,kd),u,[(-.040,-.12),(.040,-.12),(.055,.05),(.0,.11),(-.055,.05)],.022,3.,None,.005,0,.014)
+        P['plateA'].add(*tube([so-f*.075*fs+uu*.045*fs,so+f*.02*fs+uu*.060*fs,so+f*.10*fs+uu*.046*fs,so+f*.155*fs+uu*.030*fs],[(.052*fs,.044*fs),(.060*fs,.052*fs),(.062*fs,.040*fs),(.044*fs,.024*fs)],uu,8,False));P['frameF'].add(*tube([an_-u*.02,an_+u*.05],[.070,.066],ft,10,False));P['plateB'].add(*tube([so+f*.085*fs+uu*.062*fs,so+f*.12*fs+uu*.055*fs],[(.066*fs,.034*fs)]*2,uu,8,False))
+    k=p['scl'];o=ac.end();R=p['root']
+    if k!=1:o={a:(v-R)*k+R for a,v in o.items()};G['hc']=(G['hc']-R)*k+R;G['halo']=(hc-R)*k+R
+    else:G['halo']=hc
+    return G,o

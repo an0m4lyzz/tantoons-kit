@@ -3,6 +3,8 @@ name: tantoons-bible
 description: Permanent production rules for every Tantoons / Mr. Boater YouTube Short (format, canonical design, rigs, z-order, acting, captions, mandatory visual QA). Read before writing, staging, rendering or delivering any Tantoons episode.
 ---
 
+> **New episodes (Dec 2026 on) use `blender-engine/`, not Remotion.** Read `blender-engine/README.md` and `blender-engine/PRODUCTION_SPEC.txt` first. Where this file disagrees with them (Remotion-only, 30 fps, Mr. Boater as lead, 58-64 s), they win. The rest still applies.
+
 # Tantoons Bible
 
 These rules apply to every episode. A render that breaks one of them is not finished.

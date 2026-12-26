@@ -1,0 +1,74 @@
+================================================================================
+TANTOONS — CLAUDE 3D ANIMATION, RENDER & QA ENGINEERING SPEC (PERMANENT RULES)
+Lock every rule below as non-negotiable production law for ALL Tantoons Shorts.
+================================================================================
+
+1. FORMAT, TWO-ENGINE PIPELINE & SEAMLESS HANDOFF
+- Export Spec: 9:16 Vertical (1080x1920), 60fps, clean H.264 MP4, loud crisp stereo mix (-14 LUFS target).
+- Engine A (Blender Hero Opening, 0:00.0–0:05.0): Full 2D-in-3D cel-shaded hero render with crisp cloth/hair sims, complex debris/shatter physics, and cinematic lighting.
+- Seamless Handoff Wipe (0:04.7–0:05.1): Mask the Engine A -> Engine B switch with a 100% edge-to-edge foreground sweep lasting 3–4 full frames using REAL textured 3D/2D foreground debris (jagged glass shard, swirling dust wall, sparks, bamboo/rain curtain).
+  * STRICT BAN: NEVER use a flat solid-color screen flash (e.g., flat red/white block) as an engine wipe.
+- Engine B (Fast 3D Cel Engine, 0:05.1–end): Must 100% color-match Engine A's LUT, camera FOV, cel shadow hardness, exact Hex Color Palette, and ink outline weight (#0D0D12) with zero visible seam.
+
+2. ZERO-DEFECT AUDIO, TTS & MIXING PIPELINE (CRITICAL)
+- NO FRONT-CLIPPED WORDS: NEVER run aggressive front/back silence trimming (`silenceremove`) that eats starting consonants or words. Pad every raw TTS voice clip with 150ms of clean silence at the start and end BEFORE trimming or placing on the timeline.
+- 100% WORD-FOR-WORD CLARITY AUDIT: Listen/verify every single generated voice clip before final render. Re-generate immediately if:
+  * Any opening syllable or word is clipped (e.g., "Against", "Yet", "Your", "Still", "Hit").
+  * Any ending consonant is swallowed or slurred (e.g., "rank" sounding like "range").
+  * Any word in the script is skipped or mispronounced.
+  * Any stray bleed-in syllable or artifact exists before/after a line.
+- SIDECHAIN DUCKING: Automatically duck background music and heavy sub-bass SFX by -3dB to -4dB whenever ANY voice speaks. Never let an explosion bass drop bury the start of a narrator line—offset VO by ~0.20–0.25s after peak transients if needed.
+- EXACT 0.40s DEAD-SILENCE DROP: Right before the episode's biggest twist/counter, mute 100% of voice, music, wind, and ambience to pure digital silence (0.000 amplitude) for 0.35–0.45 seconds so the reveal impact hits with chills.
+- 100% MONETIZATION-SAFE AUDIO: Use ONLY original procedural SFX and 100% royalty-free/original music (zero copyrighted tracks, especially critical for Shorts over 60s).
+
+3. CAPTION TIMING & SHORTS SAFE ZONE LOCK
+- Safe Zone: Keep ALL faces, eyes, weapons, macro VFX, impact points, and UI strictly inside X: 8%–84%, Y: 14%–78% (clears YouTube Shorts right-side buttons and bottom channel bar).
+- Caption Styling: Sentence case, bold clean sans-serif, Pure White (#FFFFFF) with crisp #0D0D12 4px stroke, anchored strictly at Y: 70%–74% (centered inside X: 10%–82%), with EXACTLY ONE [GOLD] (#FACC15) keyword per line.
+- ZERO CAPTION BLEED ACROSS CUTS: Terminate every caption on the EXACT frame the speaker finishes the final word of that chunk. Never let a caption linger over a scene cut, wipe transition, or hold silently at the end of the video.
+- 100% AUDIO-TEXT MATCH: On-screen captions must match spoken audio verbatim word-for-word.
+
+4. RIGGING, PROPORTIONS & MODEL FIDELITY (MATCH REFERENCE SHEETS)
+- House Shader: Bold matte-black outlines (#0D0D12), flat 2-tone cel shading ONLY (1 base + 1 crisp hard-edged shadow tone; ZERO muddy gradients or soft airbrushing), clean bright cel faces, heroic 6.5-to-7-head anime-action proportions.
+- Anatomy & Rig Checks (Fix Before Animating):
+  * NECKS: Keep necks compact and athletic with a crisp dark cel shadow under the jawline—NEVER stretch necks into long thin cylinders in close-ups or low angles.
+  * HAIR: Root all bangs and loose hair strands flush to the scalp/hairline—NEVER leave detached floating black strips or tubes hovering off the forehead.
+  * ARMOR & CLOTHING: Match the Turnaround Sheet silhouettes cleanly (sleek layered angular armor plates, NOT puffy glossy spheres/balloons; clean jacket collars/shoulders, NOT random jagged spikes before damage occurs).
+  * ENERGY ANCHORS: Whenever a tether, chain, beam, or aura connects to a character's body, model a visible glowing lock-ring or emitter anchor on the chest/gauntlet—NEVER poke raw VFX straight out of flat fabric.
+- PROGRESSIVE BATTLE DAMAGE (ZERO BLOOD / GORE): Start outfits clean. After major hits/crashes, progressively add visible dark soot scuffs, singed/frayed clothing hems, dust plumes, and loosened hair so viewers FEEL the physical toll. Strictly ZERO blood, wounds, or gore.
+
+5. ACTING, CHOREOGRAPHY, HIT-STOPS & VFX CLARITY
+- ZERO DEAD FRAMES: Run 3 continuous motion channels EVERY second: (1) foreground air/particles (sparks, dust, rain, speed lines), (2) reactive environment (swaying props, rotating machinery, billowing cloth/hair), and (3) continuous camera motion (dolly pushes, 360° orbits, whip-pans, crane drops, Dutch tilts, impact shake).
+- ANTI-STIFFNESS ACTING LAW:
+  * Never stand characters straight-legged, square-shouldered, or symmetrical during dialogue/reactions. Offset hip weight, angle shoulders 20–30° off-camera, animate natural hands/fists (no stiff claw-hands or symmetrical "jazz hands").
+  * Ban stiff "invisible lawn-chair" floating poses, mannequin-straight attack poses, "patty-cake" upright punching, and T-pose knockbacks. Twist hips, coil shoulders, snap heads, and sell real athletic momentum.
+  * STRICT EMOTION MATCH: Match facial rigs strictly to line tone (`SMIRK`, `LAUGH`, `ANGRY`, `SHOCKED`, `TALKING`, `FOCUSED`). NEVER put a friendly/cheerful grin on a villain threatening death or a fighter straining under pressure. Blend facial transitions smoothly (no rigid frame-snapping between grin and frown).
+- 3-STEP SOLD IMPACT (EVERY MAJOR HIT):
+  1) 2–3 frame razor-sharp high-contrast B&W + Accent Ink Hit-Stop Flash (Ink Black #0D0D12 + Pure White #FFFFFF + Accent Gold/Crimson + radial manga smear/speed lines).
+     * STRICT BAN: NEVER replace the final KO hit-stop with a washed-out milky bloom haze that obscures the punch/strike connection.
+  2) Clear high-velocity launch/knockback trajectory with zero fist-into-face mesh clipping.
+  3) Physically sold aftermath (slumped shoulders, dropped chin, scuffed/singed outfit, heavy dust plume, dazed/SHOCKED face).
+- MUTE-READABLE IQ TWIST STAGING: Every physics/tactical twist MUST be 100% readable with the sound OFF in 3 distinct wide/mid beats: (1) Setup/Block -> (2) Visible Energy/Mechanism Transfer -> (3) Charged Counter Payoff. Never hide the key payoff inside an unreadable ultra-tight crop or behind giant foreground smoke blobs.
+- CLEAN VFX PARTICLES: Use sharp directional sparks, angular shards, and ash streaks—NEVER floating cartoon O-rings/donuts or giant opaque cloud blobs blocking the center of combat.
+
+6. CONTINUITY & RETENTION PACING ARCHITECTURE
+- FRAME 1 HOOK (0:00.0): ZERO fade-in, ZERO black frames, ZERO static standing. Frame 1 must ALREADY be mid-impact, mid-shatter, or mid-velocity.
+- KILL THE 0:03–0:10 CLIFF: Immediately after the opening hook, trigger a sharp visual threat/escalation by 0:05 and a major power demonstration or impact by 0:09. Zero slow exposition pockets.
+- SPATIAL & PROP CONTINUITY:
+  * If a window, pillar, or floor shatters, KEEP IT SHATTERED in every following shot from that angle.
+  * Keep sky/lighting palette consistent across cuts (no sudden off-palette color flips).
+  * Match flashback/rewind scenes strictly to the exact environment where the characters are actually standing.
+  * Match every visual claim 1:1 (if VO says "split 3 and 3", "gauntlet recoil", or "boulders plummet", visually depict the exact source and count clearly).
+  * Bracket any flashback/rewind with crisp 4-frame pure white flashes (#FFFFFF) + reverse/forward snap whooshes.
+- HARD-CUT OUTRO / REPLAY LOOP: End the video 0.3–0.5 seconds after the final KO/punchline—ZERO lingering victory poses, slow fades, or dead tail frames. Where scripted, match the final frame's motion/audio into Frame 1 for a seamless loop.
+
+7. MANDATORY PRE-EXPORT QA AUDIT (VERIFY EVERY ITEM BEFORE DELIVERING MP4)
+[ ] Scrub 100% of audio: Zero clipped first syllables, zero swallowed words, zero stray audio artifacts, clean -3 to -4dB ducking under all voices, exact 0.40s digital silence drop intact.
+[ ] Scrub every caption cut: Zero caption bleed across scene changes, 100% word-for-word audio sync, strictly inside Y: 70%–74%, Sentence case, 1 [GOLD] word per line.
+[ ] Check 0:04.7–0:05.1 handoff wipe: Real textured foreground debris sweep (NO flat solid-color flash) and exact color match into Engine B.
+[ ] Inspect every close-up rig: Normal compact neck proportions, hair bangs grounded to scalp, angular armor/clean outfits matching Turnaround Sheet, visible energy anchors, progressive battle damage.
+[ ] Inspect every climax hit & IQ reveal: Razor-sharp B&W+accent ink hit-stop (NO milky white haze), zero mesh clipping, zero view-blocking smoke blobs, 100% mute-readable twist.
+[ ] Verify continuity & ending: Consistent sky/broken props/locations, exact prop counts matching VO, hard cut 0.3–0.5s after final payoff with zero dead tail.
+8. AUTOMATED PYTHON QA GATE (MANDATORY)
+- Audio: 2.5-3.2 words/sec cap; at least 150 ms before every hard cut; clean ramp-in on every clip; no overlapping voices; 0.35-0.45 s dead silence below -60 dB; transcribe the final mix and diff it word for word against the script, redo any mismatch.
+- Visual: labelled 4x4 qa_sheet.png (0:00.0, 0:04.85, 0:05.2, character close-ups, every hit-stop peak, the 3 twist beats, final frame). Inspect for neck stretching, detached bangs, solid-colour wipes, milky KO haze, caption bleed, safe-zone violations.
+- Cover: exact timestamp and a crisp caption-free PNG of the best hero frame, both fighters sharp.
