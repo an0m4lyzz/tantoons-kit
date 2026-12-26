@@ -1,6 +1,7 @@
 # AUTOMATIC QA GATE.  qa.py <film.mp4>   reads the finished file, not the project. Any FAIL exits with code 1, so nothing ships by accident.
-import sys,json,subprocess,re,os,wave;sys.path.insert(0,'audio')
+import sys,json,subprocess,re,os,wave;sys.path[:0]=['audio','.']
 import numpy as np,cv2
+from audio_gate import sirens,floor
 from fps import FPS,DUR,NF
 from lines import L
 F=sys.argv[1];SR=48000;R=[];OUT=os.path.dirname(F) or '.'
@@ -22,6 +23,14 @@ for q in seg:
 ck('150 ms clean padding front and back, no sample-0 starts',all(f<-50 and b<-50 for _,f,b in sil),f'loudest padding {max(max(f,b) for _,f,b in sil):.0f} dB')
 SC=[c for c in CUTS if True];bad=[(q['name'],c) for q in seg for c in SC if q['e']<=c<q['e']+.149];ck('at least 150 ms between the end of a line and a hard cut',not bad,str(bad) if bad else '')
 dk=np.load('audio/stems.npz')['duck'];ck('-3.5 dB ducking under every voice',all(abs(20*np.log10(dk[int((q['s']+.1)*100):int((q['e']-.1)*100)].max())+3.5)<.15 for q in seg))
+# room bed, dead air, sirens
+w=wave.open('audio/amb.wav');am=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,2)/32768;quiet=np.ones(len(am),bool)
+for q in seg:quiet[int(max(0,q['s']-.2)*SR):int((q['e']+.2)*SR)]=0
+quiet[int(57.55*SR):int(58.05*SR)]=0;bl_=db(am[quiet].reshape(-1));ck('vault rumble + magma bed at -22 dB, except the silence',abs(bl_+22)<1 and abs(am[int(57.6*SR):int(58*SR)]).max()==0,f'{bl_:.1f} dB')
+sr_=sirens(m);ck('no siren or pitch-bent whine anywhere',not sr_,str(sr_[:4]) if sr_ else 'no sliding tone longer than 0.3 s')
+fl=floor(m);ck('no dead air outside the scripted silence',fl[0][0]>-32,f'quietest quarter second {fl[0][0]:.1f} dB at {fl[0][1]} s')
+ck('"Three hundred" starts at least 0.20 s after the 59.25 impact',min(q['s'] for q in seg if q['name']=='cannon')>=59.45)
+lp_=m[int(67.70*SR):int(67.97*SR)];ck('rising spark-whoosh into the loop',db(lp_[-3000:])>db(m[int(67.2*SR):int(67.4*SR)])+3)
 # speech to text on the finished mix
 import sherpa_onnx,glob
 d=(os.environ.get('ASR') or '/home/claude/asr/sm/sherpa-onnx-whisper-small.en').rstrip('/')+'/';g=lambda k:glob.glob(d+'*'+k)[0];rec=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=g('encoder.int8.onnx'),decoder=g('decoder.int8.onnx'),tokens=g('tokens.txt'),num_threads=2)
@@ -42,13 +51,14 @@ for (n,who,at,lim,txt,_),q in zip(L,seg):
 ck('speech-to-text of every voice clip equals the script',not mis,str(mis) if mis else f'{len(L)} lines, {len(W)} words')
 ck('speech-to-text of the finished mix equals the script',len(mm)<=0,str(mm) if mm else 'heard clearly through music and effects')
 # ---------------- 3 captions
-J=json.load(open('caps.json'));ck('captions are the spoken words, in order',' '.join(j['text'] for j in J).split()==[w['w'] for w in W]);nl=[len(re.findall(r'\[',c)) for l in L for c in l[5]];ck('exactly one gold word per caption line',all(n==1 for n in nl) and sum(len(j['gold']) for j in J)==len(nl),f'{len(nl)} lines')
+J=json.load(open('caps.json'));ck('captions are the spoken words, in order',' '.join(j['text'] for j in J).split()==[w['w'] for w in W]);ck('exactly one gold word in EVERY displayed block',all(len(j['gold'])==1 for j in J) and len(J)==sum(len(l[5]) for l in L),f'{len(J)} blocks')
+ck('"And the knight hadn\'t even swung." is on screen in full',any(j['text']=="And the knight hadn't even swung." for j in J))
 ck('captions end on the frame the phrase ends, none over the silence',all(j['b']<=np.ceil(j['spoken_end']*FPS)/FPS+.6*(k+1<len(J) and J[k+1]['a']-j['b']<.02)+.001 for k,j in enumerate(J)) and not any(j['a']<SIL[1] and j['b']>SIL[0] for j in J))
 bl=[(j['text'],c) for j in J for c in CUTS if j['a']+.02<c<j['b']-.02 and c>=j['spoken_end']];ck('no caption bleeds across a cut after its words are over',not bl,str(bl) if bl else '')
 # ---------------- 4 picture: every frame of the finished file
 import post
 cap=cv2.VideoCapture(F);black=[];flatf=[];froz=[];capY=[];prev=None;keep={};lum=[];i=0
-want={round(t*FPS):l for t,l in ((0,'0:00.0 mid-spark'),(4.85,'0:04.85 debris wipe'),(5.2,'0:05.2 engine match'),(8.0,'0:08.0 sword slam'),(18.55,'0:18.5 wrist catch'),(21.5,'0:21.5 dagger snap'),(31.4,'0:31 anchor 1 backplate'),(36.4,'0:37 anchor 2 pulley'),(43.0,'0:43 anchor 3 crossguard'),(50.5,'0:50.5 smirk'),(55.05,'0:55 wedge shatter'),(57.75,'0:57.8 dead silence'),(59.2167,'0:59.22 ink hit-stop'),(61.0,'1:01 throne shatter'),(65.0,'1:05 aftermath'),(67.9,'1:07.9 last frames'))}
+want={round(t*FPS):l for t,l in ((.2,'0:00.2 dive + short daggers'),(4.2,'0:04.2 caption: SWUNG'),(4.85,'0:04.85 debris wipe'),(7.3167,'0:07.3 two-hand slam'),(12.0,'0:12.0 brawler stance'),(13.5,'0:13.5 smirk, no puck, streak'),(21.5,'0:21.5 dagger snap'),(35.0,'0:35.0 anchor on back plate'),(38.0,'0:38.0 cable round pillar'),(44.5,'0:44.5 the whole trap'),(50.9,'0:50.9 cornered smirk'),(57.2,'0:57.2 Varkos across arena'),(59.18,'0:59.18 full-size sword'),(59.2167,'0:59.22 ink hit-stop'),(64.0,'1:04.0 ruin + greatsword'),(67.5,'1:07.5 exhale + embers'))};assert len(want)==16
 while 1:
     ok,f=cap.read()
     if not ok:break
@@ -64,11 +74,12 @@ while 1:
 ck('no black frames, no fade-in',not black,str(black[:5]) if black else f'darkest frame {min(lum):.0f}/255');ck('no flat solid-colour frames',not flatf,str(flatf[:5]) if flatf else '');zs=[f for f in froz if not SIL[0]*FPS<=f<SIL[1]*FPS];ck('no frozen frames outside the hit-stops and the scripted freeze',len(zs)==0,str([round(z/FPS,2) for z in zs[:8]]) if zs else f'{i} frames read')
 w=[keep[k] for k in keep if want[k].startswith('0:04.85')][0];ck('debris wipe covers the whole lens',cv2.resize(w,(54,96),interpolation=cv2.INTER_AREA).max(2).mean()>20 and (w.max(2)<6).mean()<.02)
 b,gg,r=[w[...,k].astype(int) for k in range(3)]
-# caption box measured from the rendered subtitles alone
-bx=[]
-for j in J:
-    t=(j['a']+j['b'])/2;q=subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=c=0x404040:s=1080x1920:r=60:d=0.05','-vf',f'setpts=PTS+{t}/TB,ass=cap.ass:fontsdir=.','-frames:v','1','-f','rawvideo','-pix_fmt','gray','-'],capture_output=True).stdout;z=np.frombuffer(q,np.uint8).reshape(1920,1080).astype(int);y,xx=np.where(abs(z-z[0,0])>70);bx.append((xx.min()/10.8,xx.max()/10.8,y.min()/19.2,y.max()/19.2))
-bx=np.array(bx);ck('captions inside X 8-84 %, Y 70-74 %',bx[:,0].min()>=8 and bx[:,1].max()<=84 and bx[:,2].min()>=69.95 and bx[:,3].max()<=74.05,f'X {bx[:,0].min():.1f}-{bx[:,1].max():.1f}, Y {bx[:,2].min():.1f}-{bx[:,3].max():.1f}')
+# caption box and baseline measured from the rendered subtitles alone
+import caps
+bx=[];H=open('cap.ass').read();sz=int(re.search(r'Lilita One,(\d+)',H).group(1));py=set(re.findall(r'\\pos\(([\d.]+),(\d+)\)',H))
+for j in J:b_=caps.ink(sz,int(list(py)[0][1]),j['text']);bx.append((b_[0]/10.8,b_[1]/10.8))
+base=caps.ink(sz,int(list(py)[0][1]),'HEN',0)[3]+1
+ck('caption baseline locked to Y 72 %, one size, X 8-84 %',len(py)==1 and abs(base/19.2-72)<.1 and min(b[0] for b in bx)>=8 and max(b[1] for b in bx)<=84 and '\\t(' not in H,f'baseline {base/19.2:.2f} %, X {min(b[0] for b in bx):.1f}-{max(b[1] for b in bx):.1f}, {len(py)} position')
 T=[]
 for k in sorted(want):
     q=cv2.resize(keep[k],(405,720),interpolation=cv2.INTER_AREA);cv2.rectangle(q,(0,0),(405,30),(18,13,13),-1);cv2.putText(q,want[k],(8,21),cv2.FONT_HERSHEY_SIMPLEX,.55,(21,204,250),1,cv2.LINE_AA);T.append(q)

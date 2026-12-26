@@ -9,10 +9,10 @@ rig.D0.update(dgL=0,dgR=0)
 G_=dict(gloss=0.)
 # ---------------------------------------------------------------- palette (exact hexes from the brief; names in the sheets)
 mat('rface','#F2D2BD','#CFA38A',soft=.55,tex=1,recv=0,rim=.35);mat('rskin','#F2D2BD','#CFA38A',soft=.12,recv=.05,rim=.6);mat('rneck','#F2D2BD','#CFA38A',soft=.1,recv=0,rim=.3);mat('rnshade','#B98A72','#A87A63',soft=1,recv=0,rim=0)
-mat('rhair','#14141C','#0D0D12',rim=.9);mat('rshine','#3a3d52','#23242f',rim=.4);mat('rfade','#2b2b36','#1d1d26',rim=.6);mat('rviol','#8B5CF6','#6636d0',soft=.15,rim=.5)
-mat('rhood','#252834','#161822');mat('rhood2','#343849','#1f2230');mat('rlin','#5B34B8','#3b1f80',rim=.4);mat('rshirt','#16171e','#0f1015');mat('rstrap','#12131a','#0d0d12');mat('rmetal','#7a8090','#4a4f5e',gloss=.7);mat('rpant','#1A1B24','#101118');mat('rpant2','#262834','#181a22');mat('rboot','#1A1B24','#101118',gloss=.12);mat('rboot2','#2b2d39','#1a1b24');mat('rglove','#17181f','#0f1014');mat('rhouse','#4a4d5c','#2c2e3a',gloss=.4)
-mat('vglow','#8B5CF6',em=1,k=1.25);mat('vcore','#DDD6FE',em=1,k=1.1);mat('dblade','#121218','#0b0b10',gloss=.8,rim=1.);mat('dspine','#2a2b36','#191a22');mat('soot','#0f0e10','#0b0a0c',rim=0);mat('dust1','#5f5a58','#3f3b3c',rim=.2)
-mat('vcrim','#991B1B','#5C0F0F');mat('vcrim2','#b52a26','#6d1412');mat('vgun','#2E323D','#1A1D24');mat('vgun2','#565c6b','#2f333f');mat('vgun3','#7d8494','#454a58');mat('vmail','#1b1c22','#111216');mat('vleath','#3a2620','#221512');mat('vplume','#B91C1C','#7a1010',rim=.5);mat('vplume2','#8a1414','#560a0a',rim=.3);mat('vhorn','#8d8372','#5b5247',rim=.8);mat('vhorn2','#6d6354','#443c33');mat('vslot','#08080b',em=1)
+mat('rhair','#17171f','#0D0D12',rim=.0);mat('rshine','#34374a','#23242f',rim=.0);mat('rfade','#2b2b36','#1d1d26',rim=.6);mat('rviol','#8B5CF6','#6636d0',soft=.15,rim=.0)
+mat('rhood','#252834','#161822',rim=.42);mat('rcol','#252834','#161822',rim=.0);mat('rhood2','#343849','#1f2230',rim=.25);mat('rlin','#5B34B8','#3b1f80',rim=.4);mat('rshirt','#16171e','#0f1015',rim=.12);mat('rstrap','#12131a','#0d0d12',rim=.15);mat('rmetal','#5a5f6d','#3a3e4a',gloss=.4,rim=.2);mat('rpant','#1A1B24','#101118',rim=.42);mat('rpant2','#262834','#181a22',rim=.25);mat('rboot','#1A1B24','#101118',gloss=.12,rim=.45);mat('rboot2','#2b2d39','#1a1b24',rim=.25);mat('rglove','#17181f','#0f1014',rim=.3);mat('rhouse','#4a4d5c','#2c2e3a',gloss=.4,rim=.35)
+mat('vglow','#8B5CF6',em=1,k=1.25);mat('vcore','#DDD6FE',em=1,k=1.1);mat('dblade','#1b1b24','#0e0e14',gloss=.8,rim=.6);mat('dsteel','#8b90a0','#4d5160',gloss=.5,rim=.4);mat('dspine','#2a2b36','#191a22');mat('soot','#0f0e10','#0b0a0c',rim=0);mat('dust1','#5f5a58','#3f3b3c',rim=.2)
+mat('vcrim','#991B1B','#5C0F0F',rim=.0);mat('vcrim2','#991B1B','#5C0F0F',rim=.0);mat('vgun','#2E323D','#1A1D24',rim=.34);mat('vgun2','#444957','#262a34',rim=.34);mat('vgun3','#646b7a','#383d49',rim=.34);mat('vmail','#1b1c22','#111216',rim=.25);mat('vleath','#3a2620','#221512',rim=.2);mat('vplume','#B91C1C','#7a1010',rim=.12);mat('vplume2','#8a1414','#560a0a',rim=.0);mat('vhorn','#8d8372','#5b5247',rim=.8);mat('vhorn2','#6d6354','#443c33');mat('vslot','#08080b',em=1)
 mat('eye','#FF9E00',em=1,k=1.25);mat('eyec','#FFE7A0',em=1,k=1.3);mat('eyedim','#8a4300',em=1);mat('vcloth','#6b1212','#3d0909',rim=.4);mat('scorch','#8B5CF6','#4a2a9a',soft=.6,rim=0);mat('crackd','#0b0a0e',em=1)
 mat('mag','#FF5500',em=1,k=1.25);mat('maghot','#FFAE00',em=1,k=1.3);mat('sblade','#23212b','#141219');mat('sedge','#9aa0ae','#575c6b');mat('sguard','#3a3e4a','#20232c')
 class Fig:
@@ -56,20 +56,24 @@ def sheet(P,part,grid,N,th):   # thick plate from a grid of points [rows][cols],
 # ================================================================ RIVEN
 RV=dict(name='riven',hipz=.865,th=.395,sh=.385,torso=.505,neck=.070,nw=.98,ua=.262,fa=.246,shx=.182,hx=.086,head=.134,hs=.86,fs=1.02)
 RVM={k:k for k in()}
-RVM=dict(head='rface',skin='rskin',neck='rneck',nshade='rnshade',fade='rfade',hair='rhair',shine='rshine',streak='rviol',hood='rhood',lin='rlin',seam='rhood2',shirt='rshirt',strap='rstrap',metal='rmetal',pants='rpant',pock='rpant2',boot='rboot',boot2='rboot2',glove='rglove',hand='rskin',house='rhouse',glow='vglow',core='vcore',lace='rhood2',soot='soot',dust='dust1')
+RVM=dict(col='rcol',head='rface',skin='rskin',neck='rneck',nshade='rnshade',fade='rfade',hair='rhair',shine='rshine',streak='rviol',hood='rhood',lin='rlin',seam='rhood2',shirt='rshirt',strap='rstrap',metal='rmetal',pants='rpant',pock='rpant2',boot='rboot',boot2='rboot2',glove='rglove',hand='rskin',house='rhouse',glow='vglow',core='vcore',lace='rhood2',soot='soot',dust='dust1')
 RVI=dict(shine=0,seam=.35,glow=.3,core=0,nshade=0,lace=.5,soot=0,dust=0,metal=.7,pock=.7,streak=.9,skin=.85,strap=.6,house=.8,fade=.3)
-K1=(1.05,1.10,.92,.55,.0);K2=(1.15,1.05,.80,.42,.0)
+K1=(1.05,1.10,.92,.55,.0);K3=(1.0,1.05,.86,.50,.0);K2=(1.15,1.05,.80,.42,.0)
 # base, bend, tip (head units; -y is the face), width, part. Bangs start inside the cap, on the hairline
-RH_=[((.02,-.40,1.04),(-.38,-1.22,1.00),(-.53,-.82,-.30),.205,'streak',(.9,1.05,.95,.58,0.)),((.06,-.44,1.0),(-.14,-1.06,.90),(-.20,-.88,.12),.150,'hair',K1),
- ((-.12,-.40,1.0),(-.66,-.94,.88),(-.80,-.62,-.12),.185,'hair',K1),((.12,-.44,1.02),(.14,-1.04,.92),(.06,-.88,.24),.165,'hair',K1),((.16,-.40,1.02),(.52,-.96,.94),(.54,-.78,.16),.190,'hair',K1),((.20,-.30,1.04),(.88,-.70,.96),(.90,-.52,.14),.190,'hair',K1),
- ((-.18,-.22,1.02),(-.98,-.56,.88),(-1.00,-.40,-.10),.200,'hair',K1),((-.16,-.05,1.04),(-1.04,-.20,1.00),(-1.24,-.14,.38),.195,'hair',K1),((.18,-.08,1.04),(1.00,-.16,1.02),(1.22,-.10,.46),.195,'hair',K1)]
-def _rcrown():
-    q=np.random.RandomState(4);L=[]
-    for n,rt,zt,w,ph,lift in((8,1.20,.86,.34,.30,.12),(7,.92,1.34,.36,.65,.06),(4,.50,1.58,.34,.2,-.06)):
-        for i in range(n):
-            a=2*PI*(i+ph+.32*q.uniform(-1,1))/n;c_,s_=cos(a),sin(a);e=q.uniform(.90,1.10);L.append(((c_*.22,s_*.24,.62),(c_*rt*.74+.02,s_*rt*.74,max(zt,.98)+lift),(c_*rt*e+.10,s_*rt*e*.92+.12,zt+q.uniform(-.08,.10)),w,'hair',K2))
-    return L
-RH_+=_rcrown()+[((x*.5,.42,.80),(x*.84,.86,.52),(x*.80,.72+.10*(1-x*x),.02),.230,'hair',K1) for x in np.linspace(-.92,.92,6)]
+RH_=[((-.16,-.50,1.02),(-.58,-1.14,.98),(-.60,-.84,-.12),.215,'streak',(.85,1.05,1.0,.60,0.)),((-.34,-.40,1.0),(-.84,-1.00,.92),(-.84,-.66,.06),.215,'hair',K1),
+ ((-.02,-.52,1.0),(-.24,-1.14,.98),(-.28,-.94,.22),.205,'hair',K1),((.14,-.52,1.0),(.10,-1.14,.98),(-.02,-.94,.34),.200,'hair',K1),((.26,-.46,1.0),(.42,-1.08,.98),(.28,-.92,.26),.215,'hair',K1),((.36,-.36,1.0),(.76,-.94,.96),(.64,-.76,.26),.220,'hair',K1),((.44,-.20,.98),(.96,-.66,.92),(.86,-.52,.12),.220,'hair',K1),
+ ((-.46,-.18,.98),(-1.00,-.56,.86),(-.94,-.40,-.02),.220,'hair',K1),((-.50,.06,.96),(-1.02,-.18,.86),(-.99,-.10,.16),.230,'hair',K1),((.50,.06,.96),(1.02,-.20,.86),(.99,-.12,.18),.230,'hair',K1)]
+# the volume itself is one shell (hcap); these are only the sharp tips that break its outline, combed towards his left
+_TIP=[(.05,-.62,1.18,.52,-.94,1.12),(-.34,-.58,1.16,-.72,-.86,1.20),(.38,-.34,1.24,.92,-.46,1.30),(-.22,-.16,1.32,-.40,-.34,1.58),(.16,.04,1.34,.50,-.02,1.60),(-.56,-.12,1.14,-1.02,-.22,1.24),(.68,-.10,1.08,1.20,-.12,1.08),(-.42,.30,1.22,-.80,.46,1.40),(.40,.36,1.24,.88,.48,1.36),(.0,.45,1.28,.12,.86,1.40),
+ (-.80,.12,.88,-1.24,.12,.84),(.84,.18,.82,1.26,.24,.72),(-.66,.56,.90,-1.02,.86,.84),(.62,.62,.90,.96,.92,.82),(.0,.84,.96,.04,1.20,.88),(-.88,.02,.58,-1.14,.0,.38),(.90,.06,.56,1.16,.08,.36),(-.72,.62,.58,-.96,.84,.38),(.70,.66,.58,.94,.88,.38)]
+RH_+=[((x*.55,y*.55,z*.80),(x*1.02,y*1.02,z*1.02),(x1,y1,z1),.32 if z>1.05 else .27,'hair',K3) for x,y,z,x1,y1,z1 in _TIP]+[((x*.6,.50,.80),(x*.86,.88,.50),(x*.80,.82+.08*(1-x*x),.06),.230,'hair',K1) for x in np.linspace(-.90,.90,6)]
+def hairshell(P,G,r):   # rounded, slightly lifted volume above the undercut
+    m,n=44,10;V=[]
+    for i in range(n):
+        f=i/(n-1)*pi/2*.985
+        for j in range(m):
+            b=2*PI*j/m;lo=np.interp(sin(b),[-1,-.5,0,1],[.78,.64,.40,.18]);v=hsec(min(.55,lo),b);k=1.10*cos(f)**.72;V.append(A([v[0]*k,(v[1]-.03)*k+.03,lo+(1.36-lo)*sin(f)+.035*sin(b*5+1.)*sin(2*f)]))
+    P['hair'].add((A(V)*r)@G['HM'].T+G['hc'],gridf(n,m))
 def bootR(P,G,g,c):
     an_=g['an'];u_=nz(g['kn']-an_);f=g['FM']@A([0,-1.,0]);uu=g['FM']@A([0,0,1.]);so=g['sole'];fs=c['fs'];ft=G['RT']@A([0,-1.,0]);shoe2(P['boot'],P['boot2'],so,f,uu,fs,1.08)
     P['boot'].add(*tube([an_-u_*.03,an_+u_*.05,an_+u_*.13,an_+u_*.165,an_+u_*.175],[.056,.057,.062,.067,.062],ft,18,False));bt=Surf([an_-u_*.03,an_+u_*.05,an_+u_*.13,an_+u_*.165],[(.056,)*2,(.057,)*2,(.062,)*2,(.067,)*2],ft)
@@ -80,12 +84,12 @@ def bootR(P,G,g,c):
 def riven(ac,p,torn=0,dmg=0):
     c=RV;G=body(c,p);P=ac.parts;ac.begin();r=c['head'];headparts(P,G,c);chinshade(P,'nshade',G,c);wv=p['wind'];wt=p['wt']
     # undercut: dark fade on the sides and back, chunky top on a cap that sits on the skull
-    hcap(P,G,r,'fade',1.030,lambda b:(-.55 if sin(b)>.25 else np.interp(sin(b),[-1,-.42,-.30,.05,.25],[.78,.64,.06,-.10,-.55])));hcap(P,G,r,'hair',1.12,lambda b:np.interp(sin(b),[-1,-.5,0,1],[.76,.66,.46,.24]))
+    hcap(P,G,r,'fade',1.030,lambda b:(-.55 if sin(b)>.25 else np.interp(sin(b),[-1,-.42,-.30,.05,.25],[.78,.64,.06,-.10,-.55])));hairshell(P,G,r)
     lo_=.10 if dmg>1 else 0
     for i,h in enumerate(RH_):
         tp=A(h[2],float)
-        if dmg>1 and i<8:tp=tp+A([.03*(-1)**i,-.02,-.12-.05*(i%3)])   # loosened by the beating, still rooted
-        blade(P,G,r,h[0],h[1],tuple(tp),h[3],h[4],.40,wv*(.085+.05*sin(i*2.1+wt)),10,h[5])
+        if dmg>1 and i<10:tp=tp+A([.02*(-1)**i if i else -.03,-.02,-.07-.04*(i%3)])   # loosened by the beating, still rooted
+        blade(P,G,r,h[0],h[1],tuple(tp),h[3],h[4],.26 if h[5] is K3 else .34,wv*(.085+.05*sin(i*2.1+wt)),10,h[5])
     H_=lambda v:G['hc']+G['HM']@(A(v,float)*r)
     for x,z,l_ in((.16,.92,.20),(.34,.86,.24),(.42,.92,.14),(-.72,.72,.20),(.78,.70,.22),(.04,.98,.12)):
         q=[A([x*.94,-.60-.36*(1-x*x),z+.12]),A([x,-.66-.38*(1-x*x),z]),A([x*1.05,-.68-.36*(1-x*x),z-l_])];P['shine'].add(*tube([H_(v) for v in q],[(.0008,.0008),(.0036,.0014),(.0006,.0006)],G['HM']@A([0,-1.,0]),6))
@@ -105,12 +109,12 @@ def riven(ac,p,torn=0,dmg=0):
     bc=G['ch']+CM@A([0,.092,.055]);sg=wv*.10
     P['hood'].add(*tube([bc+CM@A([-.150,-.045,.010]),bc+CM@A([-.105,.012,.000])+sg*.4,bc+CM@A([0,.046,-.030])+sg,bc+CM@A([.105,.012,.000])+sg*.4,bc+CM@A([.150,-.045,.010])],[(.034,.050),(.050,.074),(.058,.096),(.050,.074),(.034,.050)],CM@A([0,0,1.]),16))
     strip2=[bc+CM@A([x,.046+.056-.35*x*x*6*.35,.030-.02*abs(x)*6])+sg for x in np.linspace(-.12,.12,9)];P['seam'].add(*tube(strip2,[.004]*9,fw,6))
-    collar(P,'hood','lin','seam',ex+CM@A([0,.004,-.012]),CM,(.092,.084),(.172,.128),.086,2.16,.035,.016,.016)
+    collar(P,'col','lin','col',ex+CM@A([0,.010,-.020]),CM,(.104,.092),(.150,.118),.070,2.30,.020,.022,.012)
     for s in(1,-1):   # drawstrings
         a=ex+CM@A([s*.050,-.092,.006]);q=[a,a+CM@A([s*.006,-.030,-.05]),a+CM@A([s*.004,-.034,-.11])+wv*.10,a+CM@A([s*.0,-.034,-.165])+wv*.25];P['lace'].add(*tube(q,[.0052]*4,fw,6));P['metal'].add(*tube([q[-1],q[-1]+nz(q[-1]-q[-2])*.022],[.0066,.0066],fw,6))
     # asymmetrical utility strap: over the right shoulder, buckle on the sternum, second band under the arm
     dg=[(6.3,an(-1,1.25)),(5.4,an(-1,.98)),(4.4,an(-1,.55)),(3.5,an(1,.02)),(2.4,an(1,.62)),(1.4,an(1,1.15)),(1.0,an(1,1.7)),(1.3,an(1,2.4)),(3.0,an(1,PI)),(5.0,an(1,PI+1.0)),(6.3,an(1,2*PI-1.45))];strip(P,'strap',sf,dg,.0165,.008,.006);strip(P,'strap',sf,[(3.45,an(-1,.02)),(2.5,an(-1,.70)),(1.9,an(-1,1.4)),(2.0,an(-1,2.2)),(3.0,an(-1,PI))],.0135,.007,.005)
-    x_,n_=sf.at(3.5,an(1,.0),.012);up=CM@A([.55,0,.83]);plate(P,'metal',x_,np.cross(up,n_),up,[(-.030,-.022),(-.012,-.036),(.012,-.036),(.030,-.022),(.030,.022),(.012,.036),(-.012,.036),(-.030,.022)],.010);x2,n2=sf.at(3.0,an(1,PI),.012);plate(P,'metal',x2,CM@A([1.,0,0]),CM@A([0,0,1.]),[(-.026,-.018),(0,-.034),(.026,-.018),(.026,.018),(0,.034),(-.026,.018)],.010)
+    x2,n2=sf.at(3.0,an(1,PI),.012);plate(P,'metal',x2,CM@A([1.,0,0]),CM@A([0,0,1.]),[(-.026,-.018),(0,-.034),(.026,-.018),(.026,.018),(0,.034),(-.026,.018)],.010)
     x_,n_=sf.at(5.2,an(-1,.92),.012);plate(P,'strap',x_,np.cross(CM@A([.5,0,.85]),n_),CM@A([.5,0,.85]),[(-.024,-.034),(.024,-.034),(.024,.034),(-.024,.034)],.016)
     if dmg:   # soot and dust, never blood
         soots(P,'soot',sf,(([(5.0,an(1,.70)),(3.4,an(1,1.0))],.046),([(2.4,an(-1,1.0)),(.9,an(-1,1.3))],.050),([(4.6,an(-1,2.3)),(2.6,an(-1,2.7))],.056))[:3 if dmg>1 else 2],.0030);soots(P,'dust',sf,(([(3.6,an(1,1.35)),(2.2,an(1,1.7))],.034),([(1.6,an(1,.75)),(.5,an(1,1.0))],.030)),.0042)
@@ -145,20 +149,19 @@ def riven(ac,p,torn=0,dmg=0):
     P['strap'].add(*tube([L(0,.06),L(0,.12),L(0,.56),L(0,.62)],[(.132,.104),(.139,.111),(.137,.109),(.130,.103)],fw,28,False));x0=pt[0]+hx@A([0,-.114,.034]);plate(P,'metal',x0,hx@A([1.,0,0]),hx@A([0,0,1.]),[(-.030,-.022),(.030,-.022),(.030,.022),(-.030,.022)],.010);plate(P,'strap',x0+hx@A([0,-.009,0]),hx@A([1.,0,0]),hx@A([0,0,1.]),[(-.016,-.012),(.016,-.012),(.016,.012),(-.016,.012)],.008)
     return G,ac.end()
 # ---------------------------------------------------------------- daggers (origin in the fist, blade along +z, cutting edge +x)
+DL=.300   # tip of the blade above the fist: short and straight, like the sheet
 def dagger(kind='full'):
-    m=_dagger(kind);P=m.P.copy();P[:,2]=np.where(P[:,2]>.036,.036+(P[:,2]-.036)*1.32,P[:,2]);P[:,0]*=1.16;return Mesh.remake(m,P)
-def _dagger(kind='full'):
-    b=Build();jag=[(-.017,.150),(-.004,.166),(.004,.150),(.012,.172),(.018,.160)]
-    out=[(-.016,.045),(.013,.045),(.021,.10),(.024,.22),(.012,.31),(-.012,.375),(-.018,.25),(-.017,.12)]
-    if kind=='half':out=[(-.016,.045),(.013,.045),(.021,.10),(.018,.160),(.012,.172),(.004,.150),(-.004,.166),(-.017,.150)]
-    if kind=='tip':out=[(-.017,.150),(-.004,.166),(.004,.150),(.012,.172),(.018,.160),(.024,.22),(.012,.31),(-.012,.375),(-.018,.25)]
-    def slab(o,th,m,ink):n=len(o);cx,cz=np.mean(o,0);V=[(x,y*th*(.2 if 1 else 1),z) for y in(-1,1) for x,z in o]+[(cx-.002,-th,cz),(cx-.002,th,cz)];b.add(V,[((i+1)%n,i,2*n) for i in range(n)]+[(n+i,n+(i+1)%n,2*n+1) for i in range(n)]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],m,ink)
-    slab(out,.0075,'dblade',.8)
-    ed={'full':[(.0125,.055),(.021,.10),(.024,.22),(.012,.31),(-.012,.378)],'half':[(.0125,.055),(.021,.10),(.020,.156)],'tip':[(.020,.164),(.024,.22),(.012,.31),(-.012,.378)]}[kind]
-    v,f=tube([(x+.002,0,z) for x,z in ed],[(.0065,.0045)]*len(ed),(0,1,0),6);b.add(v,f,'vglow',.35,False);v,f=tube([(x+.0045,0,z) for x,z in ed],[(.003,.005)]*len(ed),(0,1,0),6);b.add(v,f,'vcore',0,False)
+    b=Build();cut=.165;W=.0195;zs=dict(full=(.040,DL),half=(.040,cut),tip=(cut,DL))[kind];sh=DL-.062   # straight edges, then a plain point
+    def slab(o,th,m,ink):n=len(o);cx,cz=np.mean(o,0);V=[(x,y*th*.18,z) for y in(-1,1) for x,z in o]+[(0.,-th,cz),(0.,th,cz)];b.add(V,[((i+1)%n,i,2*n) for i in range(n)]+[(n+i,n+(i+1)%n,2*n+1) for i in range(n)]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],m,ink)
+    lo=[(-W,zs[0]),(W,zs[0])] if kind!='tip' else [(-W,cut-.010),(-.004,cut+.007),(.006,cut-.004),(W,cut+.009)]
+    hi=[(W,sh),(0.,DL),(-W,sh)] if kind!='half' else [(W,cut+.009),(.006,cut-.004),(-.004,cut+.007),(-W,cut-.010)]
+    slab(lo+hi,.0085,'dblade',.9)
+    e=[(W,z) for z in(max(zs[0]+.006,.046),min(sh,zs[1]))] if kind!='tip' else [(W,cut+.012),(W,sh)]
+    if kind!='half':e.append((.001,DL-.002))
+    v,f=tube([(x,0,z) for x,z in e],[(.0050,.0042)]*len(e),(0,1,0),6);b.add(v,f,'vglow',.3,False);v,f=tube([(x+.0022,0,z) for x,z in e],[(.0020,.0046)]*len(e),(0,1,0),6);b.add(v,f,'vcore',0,False)
     if kind!='tip':
-        v,f=tube([(-.030,0,.040),(-.012,0,.034),(.012,0,.034),(.034,0,.046)],[(.007,.010),(.010,.012),(.010,.012),(.006,.008)],(0,1,0),8);b.add(v,f,'rhouse',.7);v,f=tube([(0,0,.036),(0,0,-.055)],[.0115,.0115],(0,1,0),8,False);b.add(v,f,'rstrap',.6);v,f=sphere((0,0,-.062),.015,n=5,m=7);b.add(v,f,'rhouse',.7)
-    m=b.mesh();return m
+        v,f=tube([(-.040,0,.036),(.040,0,.036)],[(.0085,.013)]*2,(0,1,0),8);b.add(v,f,'rhouse',.7);v,f=tube([(0,0,.036),(0,0,-.055)],[.0115,.0115],(0,1,0),8,False);b.add(v,f,'rstrap',.6);v,f=sphere((0,0,-.062),.015,n=5,m=7);b.add(v,f,'rhouse',.7)
+    return b.mesh()
 # ================================================================ VARKOS
 VK=dict(name='varkos',hipz=1.17,th=.545,sh=.525,torso=.640,neck=.075,nw=1.3,ua=.370,fa=.335,shx=.300,hx=.132,head=.158,hs=1.42,fs=1.55)
 VKM=dict(crim='vcrim',crim2='vcrim2',gun='vgun',gun2='vgun2',gun3='vgun3',mail='vmail',leath='vleath',plume='vplume',plume2='vplume2',horn='vhorn',horn2='vhorn2',slot='vslot',eye='eye',eyec='eyec',cloth='vcloth',hexg='vgun3',scorch='scorch',crk='crackd',line='ink')
@@ -277,7 +280,9 @@ def greatsword():
     v,f=tube([(0,0,.49),(0,0,.525),(0,0,.575),(0,0,.60)],[.034,.046,.040,.012],(0,1,0),6,False);b.add(v,f,'sguard',1.);return b.mesh()
 def place(m,R,T):
     o=Mesh.__new__(Mesh);R=np.asarray(R,np.float32);o.P=np.ascontiguousarray(m.P@R.T+np.asarray(T,np.float32),np.float32);o.N=np.ascontiguousarray(m.N@R.T,np.float32);o.UV,o.IK,o.T,o.M,o.FL=m.UV,m.IK,m.T,m.M,m.FL;return o
-DAG={k:dagger(k) for k in('full','half','tip')};SWORD=greatsword()
+def _massive(m):   # one mesh, one size, for the whole film: a slab of a blade, as wide as his thigh
+    P=m.P.copy();z=P[:,2];k=np.interp(z,[-1.66,-.18,-.10,.09,.10,.6],[1.46,1.46,1.30,1.30,1.12,1.12]);P[:,0]*=k;P[:,1]*=np.interp(z,[-1.66,-.18,-.10,.6],[1.75,1.75,1.25,1.12]);return Mesh.remake(m,P)
+DAG={k:dagger(k) for k in('full','half','tip')};TIPM=dagger('tip');TIPM=join([TIPM]);TIPM.M=np.where(TIPM.M==MN['dblade'],MN['dsteel'],TIPM.M).astype(np.int16);SWORD=_massive(greatsword())
 FLATV=('crim','crim2','gun','gun2','gun3','mail','hexg','eye','eyec','slot','horn2','crk')
 RIV={(t,d):Fig(RV,RVM,riven,RVI,(),torn=t,dmg=d) for t in(0,1) for d in(0,1,2)};VAR={d:Fig(VK,VKM,varkos,VKI,FLATV,dmg=d) for d in(0,1)}
 def fistframe(g):   # x: cutting edge (away from the palm side), z: blade direction (thumb side)

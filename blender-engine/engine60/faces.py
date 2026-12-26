@@ -6,7 +6,9 @@ SK=hx('#F2D2BD');SH=hx('#CFA38A');VI=(hx('#8B5CF6'),hx('#c4a8ff'),hx('#4c1d95'),
 # eye: open, slant (angry), iris size, pupil look x/y, squeeze from below | brow: height, angle | mouth: width, open, corner lift left/right (viewer), centre lift, teeth 0..1 (clenched), skew
 E={
 'focus':dict(eo=.62,sl=.55,ir=1.,lk=0,ly=0,sq=.12,by=.35,ba=.75,mw=.62,mo=0,cl=-.15,cr=-.15,mc=0,te=0,sk=0,fu=.4,sw=0),
-'smirk':dict(eo=.52,sl=.35,ir=1.,lk=0,ly=0,sq=.22,by=.15,ba=.45,mw=1.05,mo=0,cl=.05,cr=1.0,mc=0,te=0,sk=.25,fu=0,sw=0),
+'smirk':dict(eo=.40,sl=.62,ir=.96,lk=0,ly=0,sq=.38,by=.42,ba=.80,mw=.74,mo=0,cl=-.42,cr=.72,mc=.1,te=0,sk=.42,fu=.55,sw=0),
+'snarl':dict(eo=.42,sl=.80,ir=.94,lk=0,ly=0,sq=.40,by=.55,ba=1.05,mw=.84,mo=.34,cl=-.38,cr=.46,mc=.1,te=1,sk=.30,fu=.95,sw=0),
+'cocky':dict(eo=.27,sl=.66,ir=.96,lk=0,ly=.03,sq=.50,by=.44,ba=.84,mw=.80,mo=.0,cl=-.60,cr=.98,mc=.1,te=0,sk=.60,fu=.62,sw=1),
 'angry':dict(eo=.70,sl=.85,ir=.92,lk=0,ly=0,sq=.25,by=.45,ba=1.1,mw=1.05,mo=.50,cl=-.30,cr=-.30,mc=.1,te=1,sk=0,fu=1,sw=0),
 'shock':dict(eo=1.45,sl=-.30,ir=.66,lk=0,ly=0,sq=-.1,by=-.95,ba=-.55,mw=.62,mo=.95,cl=-.2,cr=-.2,mc=.2,te=0,sk=0,fu=0,sw=1),
 'talk':dict(eo=.70,sl=.42,ir=1.,lk=0,ly=0,sq=.10,by=.15,ba=.55,mw=.70,mo=.45,cl=.05,cr=.35,mc=0,te=0,sk=.1,fu=0,sw=0),
@@ -65,18 +67,16 @@ def facetex(f=None,dmg=0,wipe=0.):
         line(g,[(-.115,.395),(-.150,.44,-.150,.47,-.135,.50)],.010*k+.002,(.62,.42,.40));line(g,[(.105,.395),(.140,.44,.140,.47,.125,.50)],.010*k+.002,(.62,.42,.40))
     mouth(g,f)
     if f['sw']>.5 and not dmg:fill(g,[(.545,.06),(.585,.15,.580,.20,.548,.20),(.512,.20,.512,.15,.545,.06)],(.86,.93,1.),.010)
-    if dmg:   # soot smudges and dust, no cuts
-        so=(.33,.26,.26);du=hx('#a58674')
-        def smear(x,y,a,L,w,c,al=1.):
-            g.save();g.translate(x,y);g.rotate(a);g.set_source_rgba(*c,al)
-            R=np.random.RandomState(int(abs(x*1000+y*77)));n=11;pts=[(math.cos(b)*L*.5*R.uniform(.72,1.12),math.sin(b)*w*1.15*R.uniform(.60,1.15)) for b in np.linspace(0,2*math.pi,n+1)[:-1]]
-            g.move_to((pts[-1][0]+pts[0][0])/2,(pts[-1][1]+pts[0][1])/2)
-            for k in range(n):p=pts[k];q=pts[(k+1)%n];g.curve_to(*p,*p,(p[0]+q[0])/2,(p[1]+q[1])/2)
-            g.fill()
+    if dmg:   # matte charcoal soot: broken, tapering streaks along the cheekbone and jaw, more after every beating. no cuts
+        so=(.17,.155,.17)
+        def streak(x,y,a,L,w,seed,al=1.):   # one dragged smear: ragged edges, thins out, breaks into specks at the end
+            R=np.random.RandomState(seed);g.save();g.translate(x,y);g.rotate(a);g.set_source_rgba(*so,al);n=9;u=np.linspace(-.5,.5,n);e=np.array([.25,.8,1.,.75,.95,.6,.5,.28,.0]);mid=w*.8*np.sin(u*5+seed);up=[(L*p,m-w*k*R.uniform(.55,1.1)) for p,k,m in zip(u,e,mid)];dn=[(L*p,m+w*k*R.uniform(.45,1.05)) for p,k,m in zip(u,e,mid)][::-1]
+            g.move_to(*up[0]);[g.line_to(*p) for p in up[1:]+dn];g.close_path();g.fill()
+            for k in range(4):q=L*(.50+.07*k*R.uniform(.7,1.3));z=w*(.42-.08*k);y0=R.uniform(-1.2,1.2)*w;g.move_to(q-z*1.6,y0);g.line_to(q,y0-z*.6);g.line_to(q+z*1.9,y0);g.line_to(q,y0+z*.6);g.close_path();g.fill()
             g.restore()
-        if wipe<1:smear(.36,.335,-.30,.24*(1-.75*wipe),.070*(1-.5*wipe),so)
-        smear(-.40,.42,.35,.17,.05,so if dmg>1 else du);smear(.22,-.33,.15,.16,.045,so)
-        if dmg>1:smear(-.05,.86,.05,.18,.045,so);smear(-.50,.12,1.2,.13,.04,du);smear(.47,.56,-.8,.15,.045,du);smear(.05,.30,-.1,.10,.022,du)
+        streak(.38,.335,-.42,.25,.021,3)
+        if dmg>1:streak(.42,.415,-.36,.15,.013,8);streak(-.16,-.38,-.14,.20,.019,17);streak(.26,.80,2.7,.15,.014,19)
+        if dmg>2:streak(-.44,.45,2.55,.17,.017,23);streak(.045,.20,.35,.12,.013,29);streak(-.50,.30,2.8,.12,.012,37)
     o=np.frombuffer(s.get_data(),np.uint8).reshape(CH,s.get_stride()//4,4)[:,:CW,2::-1];return np.ascontiguousarray(o)
 if __name__=='__main__':
     import cv2;cv2.imwrite('faces.jpg',np.hstack([cv2.resize(facetex(E[k],i%3),(288,420)) for i,k in enumerate(E)])[:,:,::-1])

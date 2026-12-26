@@ -30,12 +30,13 @@ cp -r blender-engine/engine60 ~/epNN && cd ~/epNN
 ```bash
 (cd audio && python3 spans.py && python3 build_voice.py && python3 mix.py) && python3 caps.py
 python3 strip.py look.jpg 8 270 0 5 .1        # quick contact sheet: columns, width, from, to, step
+python3 hl.py head.jpg R smirk 1               # head turntable: R or V, expression, damage 0-2
 python3 check.py                              # every frame: pops, stretched limbs, feet under the floor, camera in walls
 mkdir -p hero && SPP=8 TH=1 $BPY bl.py 0 295  # Blender opening, 0:00-0:04.9, safe to stop and resume
 python3 post.py frames 0 4080                 # everything else (after the hero frames), one file per second of film
 mkdir -p deliver && python3 post.py final "deliver/Episode.mp4"
 python3 qa.py "deliver/Episode.mp4"           # QA GATE: exit code 1 = do not ship
-python3 post.py still 2.55 deliver/cover.png   # caption-free cover frame
+python3 post.py still .3334 deliver/cover.png  # caption-free cover frame
 ```
 On 2 CPU cores: about 0.6 s per frame in the fast engine and 10-25 s per frame in Blender, so a 68 s episode is about 2 h.
 
@@ -45,7 +46,18 @@ To change one shot, delete its `chunks/cNNN.mkv` (NNN = the second it covers) an
 Both draw the same meshes with the same formula: two flat tones, one shadow, crisp rims, inverted-hull ink in `#0D0D12`. `cel.c` does it in C, `cel.osl` does it inside Blender Cycles. `python3 cmp.py <frame>` compares a finished Blender frame with the fast one (Ep 16: 0.7/255 average difference). The hand-off sits under the debris wipe at 0:04.7-0:05.1.
 
 ## The QA gate (`qa.py`)
-Reads the finished MP4, not the project: format, exact length, loudness, silence under -60 dB, 2.5-3.2 words/s, no overlaps, 150 ms padding and 150 ms before cuts, ducking, speech-to-text of every clip and of the final mix against the script, captions word for word with one gold word and inside the safe zone, no black, flat or frozen frames, and a full-lens wipe. Writes `qa_sheet.png` and `qa_report.txt` next to the film. The sheet's timestamps are the `want=` line. Still look at the sheet and watch the film: the gate cannot judge acting.
+Reads the finished MP4, not the project: format, exact length, loudness, silence under -60 dB, 2.5-3.2 words/s, no overlaps, 150 ms padding and 150 ms before cuts, ducking, room bed at -22 dB, no sirens or sliding tones, no dead air outside the scripted silence, a rising loop whoosh, speech-to-text of every clip and of the final mix against the script, captions word for word with one gold word in every block and one locked baseline (Y 72 %), no black, flat or frozen frames, and a full-lens wipe. The sound detectors live in `audio_gate.py`. Writes `qa_sheet.png` and `qa_report.txt` next to the film. The sheet's timestamps are the `want=` line. Still look at the sheet and watch the film: the gate cannot judge acting.
+
+## Lessons from the Heavy Crown polish patch (apply to every episode)
+- **Score:** taiko, distorted sub, low brass, bowed strings. No plucks, mallets or ticking.
+- **Tension:** steel creaks, bowstring groans, heartbeat. Never a rising oscillator: viewers hear a siren.
+- **No dead air:** every gap between lines gets reactive sound (steps, cloth, scrapes, breathing, stone, magma).
+- **Speed lines** stay thin, tapered, at the edges, and never cross a face. No thick horizontal bars.
+- **Acting:** no idle standing. Every beat needs anticipation, a small overshoot and a settle. `pk()` does this for pose keys. Smirks are narrow-eyed and one-sided (`faces.py`: `smirk`, `cocky`, `snarl`).
+- **Arms and feet:** `sockets()` and `plant()` in `show.py` keep arms at their real length and feet on the floor. Check with `check.py`.
+- **Damage is permanent:** broken pillars, a collapsed throne and dropped weapons stay that way until the last frame. One mesh per weapon for the whole film.
+- **Lips** follow the real word times (`viseme()` in `show.py`), with brow and head accents on the stressed word.
+- `hp` in a pose: positive = chin down, negative = chin up.
 
 ## Notes
 - Voices: ElevenLabs `eleven_v4`. Narrator Liam `TX3LPaxmHKxFdv7VOQHJ`, Jax and Riven Harry `SOYHLrjzK2X1ezoPC6cr`, Aurelius George `JBFqnCBsd6RMkjVDRZzb`. Keep the same narrator in every episode. Credit ElevenLabs in the description.

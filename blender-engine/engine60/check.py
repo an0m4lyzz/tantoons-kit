@@ -4,7 +4,7 @@ import show
 J=[];ST2=[];ST=[];LO=[];CAMB=[];prev={};seg=lambda t:sum(t>=c-1e-6 for c in CUTS);faces=[]
 for f in range(NF):
     t=hold(f/FPS+1e-6);S=dict();
-    C.fr=Frame();C.F=C.fr.fx;S=shot(t);p=A(S['cam'][0],float);sk=S['skip'];C.cam=camera(p,S['cam'][1],S['cam'][2],S['roll'])
+    C.fr=Frame();C.F=C.fr.fx;S=shot(t);show.fix(S,t);p=A(S['cam'][0],float);sk=S['skip'];C.cam=camera(p,S['cam'][1],S['cam'][2],S['roll'])
     for (s,y) in PIL:
         if (s,y) in sk or (s==-1 and y==2.3 and t>3.7 and p[2]>1.3):continue
         if abs(p[0]-s*3.8)<.62 and abs(p[1]-y)<.62:CAMB.append(round(t,2))

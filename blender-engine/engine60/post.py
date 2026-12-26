@@ -5,11 +5,11 @@ from show import *
 import show
 W,H=1080,1920;HERO=4.90   # Blender up to the peak of the debris wipe, the fast engine from there
 # hit-stops: (first moment, frames, accent, where the lines point)
-INKS=((.05,2,'#8B5CF6',(.62,.40)),(2.80,3,'#DC2626',(.52,.42)),(3.6667,2,'#FFAE00',(.35,.42)),(7.95,2,'#FF7A00',(.62,.66)),(21.50,2,'#8B5CF6',(.50,.40)),(24.6167,2,'#FFAE00',(.55,.45)),(34.95,2,'#FF7A00',(.35,.45)),(55.0,2,'#8B5CF6',(.55,.68)),(59.20,3,'#8B5CF6',(.55,.45)),(60.45,2,'#FFAE00',(.5,.42)))
+INKS=((.05,2,'#8B5CF6',(.55,.42)),(2.5833,3,'#DC2626',(.52,.42)),(3.6667,2,'#FFAE00',(.45,.42)),(7.30,2,'#FF7A00',(.50,.62)),(21.50,2,'#8B5CF6',(.50,.45)),(24.6167,2,'#FFAE00',(.55,.45)),(34.95,2,'#FF7A00',(.45,.50)),(55.0,2,'#8B5CF6',(.52,.62)),(59.20,3,'#8B5CF6',(.52,.42)),(60.45,2,'#FFAE00',(.5,.42)))
 INKF={round(a*FPS)+k:(k if n==3 else (0,1)[k],ac,c) for a,n,ac,c in INKS for k in range(n)}
 show.HOLD=tuple((round(a*FPS)/FPS,(round(a*FPS)+n)/FPS-.0005) for a,n,_,_ in INKS)
 WHIP={};
-for t0,L_ in((2.95,(10,22,34,44)),(3.0167,(40,26,14,6)),(40.0,(46,40,30,20,12,6)),(54.5167,(40,34,24,14,6)),(58.62,(26,16,8))):
+for t0,L_ in((2.8833,(10,22,34,44)),(2.95,(40,26,14,6)),(40.0,(46,40,30,20,12,6)),(54.5167,(40,34,24,14,6)),(58.46,(30,18,8)),(58.82,(30,18,8)),(23.50,(30,18,8))):
     for k,w in enumerate(L_):WHIP[round(t0*FPS)+k]=w
 ACCM=[MN[k] for k in('vglow','vcore','mag','maghot','eye','eyec','cabv','cabc','cabh','rviol')if k in MN]
 def inkrender(t,k,ac):   # the same moment drawn as a manga panel: pure ink, pure paper, one accent

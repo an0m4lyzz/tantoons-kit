@@ -88,8 +88,12 @@ def pillar(cx,cy,seed,kind='whole'):
     if kind=='whole' or kind=='cracked':
         for z0,z1,m in((.50,1.75,'pil'),(1.77,3.05,'pil3'),(3.07,4.35,'pil'),(4.37,5.6,'pil3')):stack(b,cx,cy,[(z0,r),(z0+.03,r+.012),(z1-.03,r+.012),(z1,r)],m)
         stack(b,cx,cy,[(5.6,.50),(5.72,.58),(5.95,.58),(6.15,.74),(6.4,.74)],'pil2');vein(b,cx,cy,r+.013,seed)
-    if kind=='broken':
-        stack(b,cx,cy,[(.50,r),(.53,r+.012),(1.0,r+.012),(1.22,r*.92)],'pil',1.,.055,4);stack(b,cx,cy,[(4.65,r*.7),(4.9,r+.01),(5.6,r)],'pil',1.,.05,5);stack(b,cx,cy,[(5.6,.50),(5.72,.58),(5.95,.58),(6.15,.74),(6.4,.74)],'pil2')
+    if kind=='broken':   # a splintered stump, not a cut box: leaning spikes of basalt round a hollow, fractures glowing below
+        q=random.Random(9);stack(b,cx,cy,[(.50,r),(.53,r+.012),(.66,r+.01),(.74,r*.80)],'pil',1.,.05,4)
+        for i in range(11):
+            a_=2*pi*i/11+q.uniform(-.15,.15);R_=r*q.uniform(.62,.96);h_=(.38,.95,.55,.24,.70,.30,.48,1.12,.34,.62,.26)[i];w_=q.uniform(.15,.24);c_=A([cx+math.cos(a_)*R_,cy+math.sin(a_)*R_,.56]);t_=A([-math.sin(a_),math.cos(a_),0]);n_=A([math.cos(a_),math.sin(a_),0]);tip=c_+A([0,0,h_])+n_*q.uniform(-.04,.10)+t_*q.uniform(-.08,.08);m1=c_+A([0,0,h_*.55])
+            V=[c_-t_*w_-n_*.10,c_+t_*w_-n_*.10,c_+t_*w_+n_*.07,c_-t_*w_+n_*.07,m1-t_*w_*.66-n_*.07,m1+t_*w_*.80-n_*.07,m1+t_*w_*.80+n_*.05,m1-t_*w_*.66+n_*.05,tip];b.add(V,[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,8),(5,6,8),(6,7,8),(7,4,8)],'pil' if i%3 else 'pil3',1.)
+        stack(b,cx,cy,[(4.65,r*.7),(4.9,r+.01),(5.6,r)],'pil',1.,.05,5);stack(b,cx,cy,[(5.6,.50),(5.72,.58),(5.95,.58),(6.15,.74),(6.4,.74)],'pil2')
     return b.mesh()
 def pbcracks(k=1.):   # the deep fractures Riven's body leaves in the second pillar (west face)
     b=Build();q=random.Random(8);cx,cy=PB;cz=1.25
@@ -150,8 +154,17 @@ def throne(kind='whole'):
         for s in(1,-1):boxr(b,(x0+s*.72,y0-.02,z0+.62),(.24,1.05,.92),'obs');boxr(b,(x0+s*.72,y0-.06,z0+1.12),(.32,1.20,.12),'obs2');bk([(s*.72-.13,1.2),(s*.72+.13,1.2),(s*.72,1.62)],-.50,.20,'obs2')
         for L in(((-.10,2.5),(.02,2.1),(-.08,1.75),(.10,1.4),(.02,1.0)),((.02,2.1),(.20,1.9),(.26,1.6)),((-.08,1.75),(-.28,1.55),(-.33,1.2))):
             n=len(L);w=[.022*(1-.8*i/n) for i in range(n)];b.add([(x0+x-w_,y0+.366,z0+z) for (x,z),w_ in zip(L,w)]+[(x0+x+w_,y0+.366,z0+z) for (x,z),w_ in zip(L,w)],[(i,n+i,n+i+1,i+1) for i in range(n-1)],'mag',0,True,False)
-    else:
-        bk([(-.72,.1),(.72,.1),(.76,.75),(.45,1.05),(.30,.72),(.02,.88),(-.22,.55),(-.50,.95),(-.74,.62)],.55,.24,'obs');boxr(b,(x0-.72,y0,z0+.42),(.24,1.0,.52),'obs',rig.RY(.10));boxr(b,(x0,y0+.2,z0+.58),(1.0,.6,.08),'obs2',rig.RX(-.16))
+    return b.mesh()
+def shard(b,c,w,h,th,R,m,seed):   # jagged slab of obsidian: broken outline, real thickness
+    q=random.Random(seed);n=9;P=[]
+    for i in range(n):a=2*pi*i/n+q.uniform(-.2,.2);r=q.uniform(.72,1.12)*(1. if i%2 else .84);P.append((math.cos(a)*w/2*r,math.sin(a)*h/2*r*(1.25 if i==2 else 1.)))
+    V=A([(x+q.uniform(-.02,.02)*(y_>0),y_*th/2,z) for y_ in(-1,1) for x,z in P]);b.add(V@A(R).T+A(c),[tuple(range(n)),tuple(range(n,2*n))[::-1]]+[((i+1)%n,i,n+i,n+(i+1)%n) for i in range(n)],m,1.)
+def ruin():   # what is left of the throne: no seat, no back, only collapsed slabs
+    b=Build();x0,y0,z0=TH;X,Y,Z=rig.RX,rig.RY,rig.RZ
+    for i,(c,w,h,th,R) in enumerate((((-.62,.62,.62),1.15,1.75,.24,Z(.25)@X(-.62)@Y(.42)),((.50,.70,.50),1.05,1.45,.24,Z(-.30)@X(-.78)@Y(-.55)),((.05,.95,.86),.80,1.50,.22,X(-.40)@Y(.16)),
+        ((1.12,.10,.24),.95,1.20,.22,Z(-.7)@X(-1.18)@Y(.2)),((-1.18,-.05,.26),1.0,1.15,.24,Z(.6)@X(-1.12)@Y(-.25)),((.30,-.35,.12),1.15,1.0,.18,Z(.3)@X(-1.44)),((-.45,-.42,.13),1.05,.95,.18,Z(-.4)@X(-1.40)@Y(.12)),((.0,.25,.30),1.3,1.0,.24,Z(.12)@X(-1.22)@Y(-.10)),
+        ((1.55,-.55,.02),.70,.80,.16,Z(.9)@X(-1.36)),((-1.62,-.60,.0),.75,.70,.16,Z(-.8)@X(-1.38)),((.86,1.0,.42),.55,1.25,.20,Z(.2)@X(-.25)@Y(-.80)),((-1.15,.95,.45),.55,1.20,.20,Z(-.2)@X(-.30)@Y(.85)))):shard(b,(x0+c[0],y0+c[1],z0+c[2]),w,h,th,R,'obs2' if i%3 else 'obs',i+3)
+    for i,(x,z,L_,a) in enumerate(((-.5,.75,.5,.6),(.35,.62,.45,-.5))):b.add([(x0+x,y0+.18,z0+z-.4),(x0+x+.03,y0+.18,z0+z-.4),(x0+x+.02+a*L_*.3,y0+.40,z0+z-.05),(x0+x+a*L_*.3,y0+.40,z0+z-.05)],[(0,1,2,3)],'mag',0,True,False)
     return b.mesh()
 # ---- chunks: every flying piece has a full path and a resting place, so debris stays where it lands
 _rq=np.random.RandomState(0)
@@ -170,7 +183,7 @@ class Chunks:
         P,an=s.at(t);R=rotv(s.ax,an);V=np.einsum('nij,nkj->nki',R,s.B*grow)+P[:,None];return Mesh(V.reshape(-1,3),s.T,s.m,s.ink,True)
 def heap(n,seed,c,ex,size,m='rub'):return Chunks(n,seed,lambda q,n:np.c_[c[0]+q.normal(0,ex[0],n),c[1]+q.normal(0,ex[1],n),np.full(n,.0)],lambda q,n,p:np.zeros((n,3)),size,m).mesh(9.)
 print('building the vault...',end=' ',flush=True)
-FLOOR=floor();MAGMA=magma();SHELL=shellg();DAISM=dais();PIL={(s,y):pillar(s*3.8,y,int(y*10)+s*3) for s in(1,-1) for y in ROWS};PABR=pillar(*PA,3,'broken');PBCR=pbcracks();THR=throne();THRB=throne('broken')
+FLOOR=floor();MAGMA=magma();SHELL=shellg();DAISM=dais();PIL={(s,y):pillar(s*3.8,y,int(y*10)+s*3) for s in(1,-1) for y in ROWS};PABR=pillar(*PA,3,'broken');PBCR=pbcracks();THR=throne();THRB=ruin()
 HEAPS=join([heap(16,40+i,c,e,s) for i,(c,e,s) in enumerate((((7.4,-3.),(.4,.8),(.12,.7)),((-7.5,-4.2),(.35,.8),(.12,.65)),((-7.3,4.),(.4,.6),(.1,.7)),((7.3,4.6),(.4,.6),(.1,.7)),((-7.,-10.),(.8,.5),(.15,.8)),((6.8,-10.),(.8,.5),(.15,.8)),((-5.6,8.6),(.7,.7),(.12,.6)),((5.5,8.4),(.7,.7),(.12,.6))))])
 def world(fr,pa='whole',pb='whole',th='whole',skip=()):
     fr.add(FLOOR);fr.add(MAGMA);fr.add(SHELL);fr.add(DAISM);fr.add(HEAPS)

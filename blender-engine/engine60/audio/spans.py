@@ -5,7 +5,7 @@ for w,p in {"riven's":'R IH V AH N Z','riven':'R IH V AH N','unarmed':'AH N AA R
     if D.lookup_word(w) is None:D.add_word(w,p,True)
 def db(x,t,h=.01):q=x[max(0,int((t-h)*SR)):int((t+h)*SR)];return 20*np.log10(np.sqrt((q**2).mean()+1e-12)) if len(q) else -99
 O={}
-for k in('N0','N1','R0','R1'):
+for k in('N0','N1','R0','R1','R2'):
     x=load(f'raw_{k}.mp3');W=[(w['text'],w['start'],w['end']) for w in json.load(open(f'raw_{k}.json')) if w['text'].strip()];
     # words without the [direction] tags
     V=[];tag=0
