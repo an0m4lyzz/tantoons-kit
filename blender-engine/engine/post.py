@@ -1,7 +1,9 @@
 # finishing: glow, crisp upscale, impact flashes, speed lines, captions, sound.  post.py <out.mp4> | post.py --still f1,f2,...
 import cv2,numpy as np,subprocess,sys,os,math,random
-import cairocffi as C
-NF=2340;W,H=1080,1920
+try:import cairocffi as C
+except (ImportError,OSError):import cairo as C   # Windows: pycairo brings its own cairo
+FF=os.environ.get('FFMPEG','ffmpeg')
+NF=int(os.environ.get('NF','2340'));W,H=1080,1920
 F_=lambda t:int(math.floor(t*30+1e-6))+1
 G0=lambda t:int(round(t*30))
 FL={};TINT={}
@@ -98,9 +100,9 @@ if __name__=='__main__':
     if sys.argv[1]=='--still':
         os.makedirs('st',exist_ok=True)
         for f in map(int,sys.argv[2].split(',')):
-            cv2.imwrite(f'st/a.png',grade(f,sys.argv[3] if len(sys.argv)>3 else 'out'));subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-t','0.04','-i','st/a.png','-vf',f'setpts=PTS+{f/30}/TB,ass=cap.ass:fontsdir=.','-frames:v','1',f'st/f{f:04d}.png'],check=True)
+            cv2.imwrite(f'st/a.png',grade(f,sys.argv[3] if len(sys.argv)>3 else 'out'));subprocess.run([FF,'-v','error','-y','-loop','1','-t','0.04','-i','st/a.png','-vf',f'setpts=PTS+{f/30}/TB,ass=cap.ass:fontsdir=.','-frames:v','1',f'st/f{f:04d}.png'],check=True)
         os.remove('st/a.png')
     else:
-        p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-i','audio/mix.wav','-vf','ass=cap.ass:fontsdir=.,format=yuv420p','-c:v','libx264','-preset','medium','-b:v','13M','-maxrate','20M','-bufsize','28M','-profile:v','high','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-movflags','+faststart','-t','78.0',sys.argv[1]],stdin=subprocess.PIPE)
+        p=subprocess.Popen([FF,'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-i','audio/mix.wav','-vf','ass=cap.ass:fontsdir=.,format=yuv420p','-c:v','libx264','-preset','medium','-b:v','13M','-maxrate','20M','-bufsize','28M','-profile:v','high','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-movflags','+faststart','-t',f'{NF/30:.4f}',sys.argv[1]],stdin=subprocess.PIPE)
         for f in range(NF):p.stdin.write(cv2.cvtColor(grade(f),cv2.COLOR_BGR2RGB).tobytes())
-        p.stdin.close();print('exit',p.wait())
+        p.stdin.close();rc=p.wait();print('exit',rc);sys.exit(rc)

@@ -1,0 +1,4 @@
+{"title": "The Equalizer", "frames": 2340, "passes": [
+  {"out": "out", "first": 0, "last": 2339},
+  {"out": "outB", "first": 1755, "last": 1835, "env": {"SIDE": "1"}}
+]}

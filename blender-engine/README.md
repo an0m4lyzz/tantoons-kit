@@ -30,6 +30,12 @@ python3 post.py "deliver/Episode.mp4"     # make the deliver/ folder first
 ```
 About 6 s per frame on 2 CPU cores: a 45 s episode is about 2.3 h at 30 fps and 4.5 h at 60 fps.
 
+## Render on a Windows laptop with an NVIDIA GPU
+`laptop/` holds double-click files that render without Claude or a terminal. To build the folder: copy `laptop/` to `Tantoons/`, copy a finished episode folder (with `audio/mix.wav`, `cap.ass` and `episode.json`) to `Tantoons/episodes/ep15`, and zip it. `episode.json` lists the frame count and render passes.
+- `GPU=1` uses an NVIDIA card if there is one, `GPU=force` stops if there is none, unset renders on the CPU as before.
+- Use one device per episode: the grain can differ slightly between CPU and GPU frames.
+- Tested on Linux with the CPU only. The `.bat` files and GPU speed still need a first run on Windows.
+
 ## Not done yet
 - **60 fps.** This engine still works in 30 fps frames: `t=f/30` in `main.py`, the frame tables, `NF` and `-r 30` in `post.py`, `caps.py`, and the mouth track in `build_voice.py`. Convert these first in the next episode.
 - **QA gate**: pacing 2.5-3.2 words/s, 150 ms before cuts, silence under -60 dB, transcript diff, 4x4 `qa_sheet.png`, cover frame PNG with its timestamp. Still to be written.

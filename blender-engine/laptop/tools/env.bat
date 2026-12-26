@@ -1,0 +1,15 @@
+@echo off
+rem Keeps everything Tantoons needs inside this folder.
+set "T=%~dp0"
+set "UV_PYTHON_INSTALL_DIR=%T%python"
+set "UV_CACHE_DIR=%T%cache"
+set "UV_PYTHON_INSTALL_BIN=0"
+set "UV_PYTHON_INSTALL_REGISTRY=0"
+set "UV_PYTHON_PREFERENCE=only-managed"
+set "BLENDER_USER_RESOURCES=%T%blender"
+set "PYTHONUTF8=1"
+if not exist "%T%temp" mkdir "%T%temp"
+if not exist "%T%blender" mkdir "%T%blender"
+set "TEMP=%T%temp"
+set "TMP=%T%temp"
+set "PY=%T%env\Scripts\python.exe"

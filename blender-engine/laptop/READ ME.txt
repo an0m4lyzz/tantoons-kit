@@ -1,0 +1,17 @@
+TANTOONS LAPTOP RENDER
+
+1. Unzip so this folder is C:\Tantoons
+2. Double-click "1 SETUP" once. It must say GPU FOUND at the end.
+3. Double-click "2 TEST 10 seconds". The video lands in the "videos" folder.
+4. Double-click one of these for the whole episode:
+     3 RENDER gentle   one frame at a time, low priority, while someone uses the laptop
+     4 RENDER night    full speed, when nobody is using it
+
+- The window is called "Tantoons render" and stays in the taskbar.
+- To stop: double-click "STOP render", or close that window. Finished frames
+  are kept, and the next render continues from there.
+- The laptop won't go to sleep by itself while a render runs. Closing the lid
+  can still put it to sleep.
+- Claude does not need to be open.
+- To remove everything: stop the render, then delete this folder. Only small
+  graphics driver cache files stay behind.

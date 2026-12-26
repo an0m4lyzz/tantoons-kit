@@ -155,5 +155,17 @@ r.use_persistent_data=True;r.image_settings.file_format='JPEG' if os.environ.get
 try:r.image_settings.compression=20
 except Exception:pass
 c=S.cycles;c.device='CPU';c.samples=int(os.environ.get('SPP','6'));c.use_denoising=not os.environ.get('NODN');c.denoiser='OPENIMAGEDENOISE';c.denoising_quality='FAST';c.denoising_prefilter='NONE';c.max_bounces=3;c.diffuse_bounces=0;c.glossy_bounces=1;c.transmission_bounces=0;c.transparent_max_bounces=14;c.caustics_reflective=c.caustics_refractive=False;c.use_adaptive_sampling=False;c.sample_clamp_indirect=3
+if os.environ.get('GPU'):   # GPU=1: render on an NVIDIA card (OptiX, then CUDA). GPU=force: stop instead of falling back to the CPU
+    _p=bpy.context.preferences.addons['cycles'].preferences;_g=[]
+    for _t in('OPTIX','CUDA'):
+        try:_p.compute_device_type=_t;_p.refresh_devices()
+        except Exception as e:print('GPU',_t,'not available:',e,flush=True);continue
+        _g=[x for x in _p.devices if x.type==_t]
+        if _g:break
+    if _g:
+        for x in _p.devices:x.use=x.type==_t
+        c.device='GPU';c.denoising_use_gpu=True;print('DEVICE GPU',_t,', '.join(x.name for x in _g),flush=True)
+    elif os.environ['GPU']=='force':sys.exit('DEVICE NONE: Blender found no NVIDIA GPU. Update the NVIDIA driver, or render on the CPU.')
+    else:print('DEVICE CPU (no NVIDIA GPU found)',flush=True)
 S.view_settings.view_transform='Standard'
 def shoot(fn):r.filepath=fn;bpy.ops.render.render(write_still=True)
