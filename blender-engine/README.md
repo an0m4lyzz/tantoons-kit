@@ -1,6 +1,10 @@
 # Tantoons Blender engine
 
-The full-Blender engine behind the Tantoons anime-fight Shorts (Ep 10 onwards). `engine/` is the newest version (Ep 15, "The Equalizer") and the starting point for every new episode. `episodes/` keeps the code of Ep 10-14 so their characters and sets can be reused.
+The engine behind the Tantoons anime-fight Shorts (Ep 10 onwards).
+
+- **`engine60/` is the newest version (Ep 16, "The Heavy Crown") and the starting point for every new episode.** 60 fps, a Blender opening, a colour-matched fast cel engine for the rest, and the automatic QA gate.
+- `engine/` is the older 30 fps, all-Blender version (Ep 15, "The Equalizer"). Keep it for its characters and sets.
+- `episodes/` keeps the code of Ep 10-14 for the same reason.
 
 ## Rules that win
 1. The episode brief from the channel owner: follow it as written (names, props, script).
@@ -9,33 +13,43 @@ The full-Blender engine behind the Tantoons anime-fight Shorts (Ep 10 onwards). 
 
 ## Start a new episode
 ```bash
-bash blender-engine/setup.sh            # once per workspace; then run the export line it prints
-cp -r blender-engine/engine ~/epNN && cd ~/epNN
+bash blender-engine/setup.sh                  # once per workspace; then run the export line it prints
+cp -r blender-engine/engine60 ~/epNN && cd ~/epNN
 ```
 | Step | File | What to change |
 |---|---|---|
-| Voices | `audio/build_voice.py` | lines, speaker, start time, latest end. Raw takes are `audio/raw_*.mp3`; writes `voice.wav`, `words.json`, `segments.json`, `talk.json` (mouths) |
-| Characters | `rig.py`, `faces.py`, `core.py` | outfits, hair, colours, faces. `rig.pose()` lists every pose control |
-| Sets, props, effects | `world.py`, `tools.py`, `gfx.py`, `fxl.py`, `cosmos.py` | |
-| Shots | `show.py` (cuts, light, camera shake, speed ramps), `shots1.py`, `shots2.py` | `scene(t)` returns who stands where, camera and light |
-| Score and SFX | `audio/mix.py` | `M_(time, sound, level, pan)` music, `E_(...)` effects. All synthesised, nothing sampled |
-| Captions | `caps.py` | the lines, with the one gold word in `[brackets]`; writes `cap.ass` |
-| Finishing | `post.py` | flashes, ink hit-stops, speed lines, split screen, final encode |
+| Speed and length | `fps.py` | `FPS`, `DUR`. Nothing else in the project holds a frame rate |
+| Voices | `audio/lines.py`, `audio/build_voice.py` | lines, speaker, start time, latest end, caption chunks. Raw takes are `audio/raw_*.mp3` with their word times in `.json` |
+| Characters | `cast.py`, `rig.py`, `faces.py` | outfits, damage states, faces. `rig.pose()` lists every pose control |
+| Sets, props, effects | `world.py`, `fx.py` | |
+| Shots | `show.py` (cuts, light, camera shake, hit-stop holds), `shots_a.py`, `shots_b.py`, `shots_c.py` | `shot(t)` returns who stands where, camera and light, for any time in seconds |
+| Score and SFX | `audio/mix.py` | all synthesised, nothing sampled |
+| Captions | `caps.py` | writes `cap.ass` and `caps.json` |
+| Finishing | `post.py` | ink hit-stops (`INKS`), debris wipe, grade, final encode |
 
 ```bash
-(cd audio && python3 build_voice.py && python3 mix.py) && python3 caps.py
-bash pv.sh 0-300:20 look.jpg 8            # quick preview sheet
-HD=1 SPP=4 TH=2 $BPY main.py out 0-2339   # final frames, safe to stop and resume
-python3 post.py "deliver/Episode.mp4"     # make the deliver/ folder first
+(cd audio && python3 spans.py && python3 build_voice.py && python3 mix.py) && python3 caps.py
+python3 strip.py look.jpg 8 270 0 5 .1        # quick contact sheet: columns, width, from, to, step
+python3 check.py                              # every frame: pops, stretched limbs, feet under the floor, camera in walls
+mkdir -p hero && SPP=8 TH=1 $BPY bl.py 0 295  # Blender opening, 0:00-0:04.9, safe to stop and resume
+python3 post.py frames 0 4080                 # everything else (after the hero frames), one file per second of film
+mkdir -p deliver && python3 post.py final "deliver/Episode.mp4"
+python3 qa.py "deliver/Episode.mp4"           # QA GATE: exit code 1 = do not ship
+python3 post.py still 2.55 deliver/cover.png   # caption-free cover frame
 ```
-About 6 s per frame on 2 CPU cores: a 45 s episode is about 2.3 h at 30 fps and 4.5 h at 60 fps.
+On 2 CPU cores: about 0.6 s per frame in the fast engine and 10-25 s per frame in Blender, so a 68 s episode is about 2 h.
 
-## Not done yet
-- **60 fps.** This engine still works in 30 fps frames: `t=f/30` in `main.py`, the frame tables, `NF` and `-r 30` in `post.py`, `caps.py`, and the mouth track in `build_voice.py`. Convert these first in the next episode.
-- **QA gate**: pacing 2.5-3.2 words/s, 150 ms before cuts, silence under -60 dB, transcript diff, 4x4 `qa_sheet.png`, cover frame PNG with its timestamp. Still to be written.
+To change one shot, delete its `chunks/cNNN.mkv` (NNN = the second it covers) and run the `frames` line again.
+
+## How the two engines match
+Both draw the same meshes with the same formula: two flat tones, one shadow, crisp rims, inverted-hull ink in `#0D0D12`. `cel.c` does it in C, `cel.osl` does it inside Blender Cycles. `python3 cmp.py <frame>` compares a finished Blender frame with the fast one (Ep 16: 0.7/255 average difference). The hand-off sits under the debris wipe at 0:04.7-0:05.1.
+
+## The QA gate (`qa.py`)
+Reads the finished MP4, not the project: format, exact length, loudness, silence under -60 dB, 2.5-3.2 words/s, no overlaps, 150 ms padding and 150 ms before cuts, ducking, speech-to-text of every clip and of the final mix against the script, captions word for word with one gold word and inside the safe zone, no black, flat or frozen frames, and a full-lens wipe. Writes `qa_sheet.png` and `qa_report.txt` next to the film. The sheet's timestamps are the `want=` line. Still look at the sheet and watch the film: the gate cannot judge acting.
 
 ## Notes
-- Voices: ElevenLabs `eleven_v4`. Narrator Liam `TX3LPaxmHKxFdv7VOQHJ`, Jax Harry `SOYHLrjzK2X1ezoPC6cr`, Aurelius George `JBFqnCBsd6RMkjVDRZzb`. Keep the same narrator in every episode. Credit ElevenLabs in the description.
+- Voices: ElevenLabs `eleven_v4`. Narrator Liam `TX3LPaxmHKxFdv7VOQHJ`, Jax and Riven Harry `SOYHLrjzK2X1ezoPC6cr`, Aurelius George `JBFqnCBsd6RMkjVDRZzb`. Keep the same narrator in every episode. Credit ElevenLabs in the description.
+- `bpy` 5.3.1 prints an `oslquery` / `CyclesRender.__del__` error when `bl.py` starts. It is harmless.
 - ElevenLabs word times can be up to 0.3 s late. `audio/align.py` finds the real ones.
 - Paths inside `episodes/` still point at the old workspace. They are for reference, not ready to run.
 - Caption font: Lilita One (SIL Open Font License 1.1).

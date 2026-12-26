@@ -6,3 +6,6 @@ qa_out/
 __pycache__/
 *.lock
 blender-engine/bpyenv/
+blender-engine/asr/
+*.so
+*.oso

@@ -1,0 +1,82 @@
+# Riven's face, painted fresh for every frame, so eyes, brows and mouth move continuously. Units: head half-height = 1, y down, x to the viewer's right.
+import cairocffi as C,numpy as np,math
+CW,CH,U=720,1050,500.;INK=(.051,.051,.071)
+hx=lambda h:tuple(int(h[i:i+2],16)/255 for i in(1,3,5))
+SK=hx('#F2D2BD');SH=hx('#CFA38A');VI=(hx('#8B5CF6'),hx('#c4a8ff'),hx('#4c1d95'),hx('#1c0a3a'));BR=hx('#1b1b26')
+# eye: open, slant (angry), iris size, pupil look x/y, squeeze from below | brow: height, angle | mouth: width, open, corner lift left/right (viewer), centre lift, teeth 0..1 (clenched), skew
+E={
+'focus':dict(eo=.62,sl=.55,ir=1.,lk=0,ly=0,sq=.12,by=.35,ba=.75,mw=.62,mo=0,cl=-.15,cr=-.15,mc=0,te=0,sk=0,fu=.4,sw=0),
+'smirk':dict(eo=.52,sl=.35,ir=1.,lk=0,ly=0,sq=.22,by=.15,ba=.45,mw=1.05,mo=0,cl=.05,cr=1.0,mc=0,te=0,sk=.25,fu=0,sw=0),
+'angry':dict(eo=.70,sl=.85,ir=.92,lk=0,ly=0,sq=.25,by=.45,ba=1.1,mw=1.05,mo=.50,cl=-.30,cr=-.30,mc=.1,te=1,sk=0,fu=1,sw=0),
+'shock':dict(eo=1.45,sl=-.30,ir=.66,lk=0,ly=0,sq=-.1,by=-.95,ba=-.55,mw=.62,mo=.95,cl=-.2,cr=-.2,mc=.2,te=0,sk=0,fu=0,sw=1),
+'talk':dict(eo=.70,sl=.42,ir=1.,lk=0,ly=0,sq=.10,by=.15,ba=.55,mw=.70,mo=.45,cl=.05,cr=.35,mc=0,te=0,sk=.1,fu=0,sw=0),
+'strain':dict(eo=.40,sl=.70,ir=.95,lk=0,ly=0,sq=.45,by=.55,ba=.85,mw=.95,mo=.40,cl=-.35,cr=-.20,mc=.1,te=1,sk=0,fu=1,sw=1),
+'pain':dict(eo=.02,sl=.30,ir=1.,lk=0,ly=0,sq=.6,by=.65,ba=.45,mw=.95,mo=.45,cl=-.35,cr=-.35,mc=.1,te=1,sk=0,fu=1,sw=0),
+'pant':dict(eo=.55,sl=.25,ir=1.,lk=0,ly=0,sq=.15,by=.05,ba=.25,mw=.60,mo=.42,cl=-.15,cr=-.15,mc=.1,te=0,sk=0,fu=.4,sw=1),
+'exhale':dict(eo=.46,sl=.10,ir=1.,lk=0,ly=.05,sq=.12,by=-.1,ba=.12,mw=.55,mo=.16,cl=.05,cr=.45,mc=0,te=0,sk=.15,fu=0,sw=0)}
+def mixf(a,b,u):return {k:a[k]*(1-u)+b[k]*u for k in a}
+def P_(g,L,close=0):
+    g.move_to(*L[0])
+    for q in L[1:]:g.curve_to(*q) if len(q)>2 else g.line_to(*q)
+    if close:g.close_path()
+def fill(g,L,c,ink=0):
+    P_(g,L,1);g.set_source_rgb(*c)
+    if ink:g.fill_preserve();g.set_source_rgb(*INK);g.set_line_width(ink);g.stroke()
+    else:g.fill()
+def line(g,L,w,c=INK):P_(g,L);g.set_source_rgb(*c);g.set_line_width(w);g.stroke()
+m_=lambda L,s:[tuple(v*s if i%2==0 else v for i,v in enumerate(q)) for q in L]
+def eye(g,s,f):
+    o=max(0,f['eo']);h=.155*o;sl=f['sl']*.10;i_=(.165,.085+sl*.55);o_=(.520,.025-sl*.40);t1=(.225,.035-h*.95+sl*.75);t2=(.400,.000-h*1.12-sl*.10);b1=(.455,.060+h*.45-.05*f['sq']);b2=(.265,.098+h*.40-.05*f['sq'])
+    up=[i_,(*t1,*t2,*o_)]
+    if o<.10:   # shut tight
+        L=m_([(.160,.070+sl),(.27,.105,.43,.085,.535,.020)],s);line(g,L,.034);line(g,m_([(.44,.105),(.52,.080)],s),.012);line(g,m_([(.20,.035),(.17,-.01)],s),.012);return
+    al=m_([*up,(*b1,*b2,*i_)],s);P_(g,al,1);g.set_source_rgb(1,1,1);g.fill();g.save();P_(g,al,1);g.clip();r=.094*f['ir'];cx=s*.342+f['lk']*.075;cy=.030-min(h,.12)*.18+f['ly']*.05
+    disc=lambda x,y,a,b:(g.save(),g.translate(x,y),g.scale(a,b),g.arc(0,0,1,0,7),g.restore())
+    disc(cx,cy,r,r*1.20);g.set_source_rgb(*VI[0]);g.fill();g.save();disc(cx,cy,r,r*1.2);g.clip();disc(cx,cy+r*.85,r*.95,r*.80);g.set_source_rgb(*VI[1]);g.fill();g.rectangle(cx-.3,cy-.4,.6,.4-r*.42);g.set_source_rgb(*VI[2]);g.fill();g.restore();disc(cx,cy,r,r*1.2);g.set_source_rgb(*VI[2]);g.set_line_width(.024);g.stroke();disc(cx,cy,r*.40,r*.50);g.set_source_rgb(*VI[3]);g.fill();disc(cx+r*.36,cy-r*.45,r*.28,r*.30);g.set_source_rgb(1,1,1);g.fill();disc(cx-r*.42,cy+r*.45,r*.13,r*.13);g.fill();g.restore()
+    # crisp lid shadow on the white, heavy upper lash with a wing, fine lower line
+    g.save();P_(g,al,1);g.clip();P_(g,m_(up,s));g.set_source_rgba(.42,.36,.60,.60);g.set_line_width(.050);g.stroke();g.restore();w=.036
+    fill(g,m_([(i_[0]-.014,i_[1]+.006),(t1[0],t1[1]-.006,t2[0],t2[1]-.014,o_[0]+.050,o_[1]-.040),(o_[0]+.022,o_[1]+.004),(o_[0],o_[1]+.014),(t2[0]-.01,t2[1]+w*1.5,t1[0]+.01,t1[1]+w*1.05,i_[0]-.014,i_[1]+.006)],s),INK)
+    line(g,m_([(o_[0]+.004,o_[1]+.012),(o_[0]-.012,o_[1]+.05+h*.12,b1[0],b1[1]+.004,b1[0]-.07,b1[1]+.018)],s),.014);line(g,m_([(b1[0]-.11,b1[1]+.018),(b2[0]+.02,b2[1]+.004)],s),.009,(.42,.30,.34));line(g,m_([(t1[0]+.02,t1[1]-.040),(t2[0]-.04,t2[1]-.048,t2[0]+.03,t2[1]-.036,o_[0],o_[1]-.070)],s),.009,(.55,.38,.36))
+def brow(g,s,f):
+    y=f['by']*.075;a=f['ba']*.085
+    fill(g,m_([(.110,-.120+y+a),(.23,-.200+y+a*.35,.37,-.250+y-a*.55,.47,-.240+y-a*.85),(.54,-.215+y-a*.75,.590,-.120+y-a*.40,.590,-.120+y-a*.40),(.50,-.185+y-a*.60,.38,-.185+y-a*.45,.125,-.062+y+a*1.05)],s),BR,.014)
+def mouth(g,f):
+    w=.205*f['mw'];o=f['mo'];sk=f['sk']*.10;y0=.605-.03*f['mc'];L=(-w+sk*.4,y0-.060*f['cl']);R=(w+sk,y0-.075*f['cr'])
+    if o<.05:
+        line(g,[L,(L[0]+w*.7,y0+.028,R[0]-w*.6,y0+.022,*R)],.022)
+        if f['cr']>.5:line(g,[(R[0]-.012,R[1]-.030),(R[0]+.026,R[1]-.012,R[0]+.026,R[1]+.016,R[0]+.016,R[1]+.028)],.014)
+        line(g,[(-.055+sk*.4,.705),(0+sk*.4,.722,.03+sk*.4,.722,.075+sk*.4,.703)],.014,SH);return
+    d=.235*o;T=[L,(L[0]+w*.55,y0-.018-.05*o*(1-f['te']),R[0]-w*.55,y0-.018-.05*o*(1-f['te']),*R)];q=f['te'];B=[(R[0]+w*(.10*q),R[1]+d*.65,R[0]-w*(.45-.25*q),y0+d,sk*.6,y0+d),(L[0]+w*(.45-.25*q),y0+d,L[0]-w*(.10*q),L[1]+d*.65,*L)];M=T+B;fill(g,M,hx('#4a1626'));g.save();P_(g,M,1);g.clip()
+    if q>.5:
+        g.rectangle(-1,0,2,2);g.set_source_rgb(1,1,1);g.fill();ym=y0+d*.46;line(g,[(-w*1.2,ym+.005),(-w*.4,ym-.008,w*.4,ym-.008,w*1.3,ym+.005)],.013)
+        for x in(-.66,-.30,.06,.42,.76):line(g,[(x*w+sk*.6,y0-.05),(x*w*.97+sk*.6,y0+d+.02)],.0075,(.52,.46,.56))
+    else:
+        g.rectangle(-1,y0-.3,2,.3+.030+.012*o);g.set_source_rgb(1,1,1);g.fill();g.save();g.translate(sk*.6,y0+d*1.02);g.scale(w*.62,d*.42+.01);g.arc(0,0,1,0,7);g.restore();g.set_source_rgb(*hx('#c2606a'));g.fill()
+    g.restore();P_(g,M,1);g.set_source_rgb(*INK);g.set_line_width(.022);g.stroke();line(g,[(-.05+sk*.4,y0+d+.050),(0+sk*.4,y0+d+.066,.03+sk*.4,y0+d+.066,.06+sk*.4,y0+d+.050)],.013,SH)
+def facetex(f=None,dmg=0,wipe=0.):
+    f=f or E['focus'];s=C.ImageSurface(C.FORMAT_RGB24,CW,CH);g=C.Context(s);g.set_source_rgb(*SK);g.paint();g.translate(CW/2,CH/2);g.scale(U,U);g.set_line_cap(1);g.set_line_join(1)
+    # crisp shadow under the fringe and the nose
+    fill(g,[(-.75,-.95),(.75,-.95),(.75,-.30),(.52,-.34),(.44,-.22),(.30,-.36),(.16,-.24),(.02,-.38),(-.12,-.25),(-.26,-.33),(-.40,-.16),(-.52,-.30),(-.75,-.22)],SH)
+    fill(g,[(.004,.10),(.020,.36),(.010,.425),(-.085,.418),(-.035,.33),(-.028,.20)],SH);line(g,[(-.040,.432),(-.010,.458),(.026,.462),(.052,.438)],.015)
+    for q in(-1,1):eye(g,q,f);brow(g,q,f)
+    if f['fu']>.05:
+        k=f['fu']
+        for q in(-1,1):line(g,m_([(.045,-.135),(.040,-.08,.052,-.05,.060,-.02+.02*k)],q),.012*k+.003,(.55,.36,.34))
+        line(g,[(-.115,.395),(-.150,.44,-.150,.47,-.135,.50)],.010*k+.002,(.62,.42,.40));line(g,[(.105,.395),(.140,.44,.140,.47,.125,.50)],.010*k+.002,(.62,.42,.40))
+    mouth(g,f)
+    if f['sw']>.5 and not dmg:fill(g,[(.545,.06),(.585,.15,.580,.20,.548,.20),(.512,.20,.512,.15,.545,.06)],(.86,.93,1.),.010)
+    if dmg:   # soot smudges and dust, no cuts
+        so=(.33,.26,.26);du=hx('#a58674')
+        def smear(x,y,a,L,w,c,al=1.):
+            g.save();g.translate(x,y);g.rotate(a);g.set_source_rgba(*c,al)
+            R=np.random.RandomState(int(abs(x*1000+y*77)));n=11;pts=[(math.cos(b)*L*.5*R.uniform(.72,1.12),math.sin(b)*w*1.15*R.uniform(.60,1.15)) for b in np.linspace(0,2*math.pi,n+1)[:-1]]
+            g.move_to((pts[-1][0]+pts[0][0])/2,(pts[-1][1]+pts[0][1])/2)
+            for k in range(n):p=pts[k];q=pts[(k+1)%n];g.curve_to(*p,*p,(p[0]+q[0])/2,(p[1]+q[1])/2)
+            g.fill()
+            g.restore()
+        if wipe<1:smear(.36,.335,-.30,.24*(1-.75*wipe),.070*(1-.5*wipe),so)
+        smear(-.40,.42,.35,.17,.05,so if dmg>1 else du);smear(.22,-.33,.15,.16,.045,so)
+        if dmg>1:smear(-.05,.86,.05,.18,.045,so);smear(-.50,.12,1.2,.13,.04,du);smear(.47,.56,-.8,.15,.045,du);smear(.05,.30,-.1,.10,.022,du)
+    o=np.frombuffer(s.get_data(),np.uint8).reshape(CH,s.get_stride()//4,4)[:,:CW,2::-1];return np.ascontiguousarray(o)
+if __name__=='__main__':
+    import cv2;cv2.imwrite('faces.jpg',np.hstack([cv2.resize(facetex(E[k],i%3),(288,420)) for i,k in enumerate(E)])[:,:,::-1])

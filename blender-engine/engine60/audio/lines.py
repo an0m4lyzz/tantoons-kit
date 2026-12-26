@@ -1,0 +1,17 @@
+# (name, who, onset, latest end, exact words, caption chunks with the [gold] word)
+L=[('scratch','N',.20,2.24,"His blades couldn't even scratch the armor.",["His blades couldn't even [scratch] the armor."]),
+('swung','N',2.60,4.55,"And the knight hadn't even swung.",["And the knight hadn't even [swung.]"]),
+('dropped','N',5.50,9.10,"Seeing the gap, the warden dropped his three-hundred-pound blade.",["Seeing the gap, the warden [dropped]","his three-hundred-pound [blade.]"]),
+('bare','N',9.80,12.40,"He chose to finish this bare-handed.",["He chose to finish this [bare-handed.]"]),
+('tin','R',12.80,14.70,"Big mistake, tin can.",["Big mistake, [tin] can."]),
+('faster','N',15.40,18.20,"Even unarmed, the warden was faster.",["Even unarmed, the warden was [faster.]"]),
+('grip','N',20.40,23.50,"One grip shattered Riven's best weapon.",["One grip [shattered] Riven's best weapon."]),
+('mine','R',25.20,27.60,"Fine. Then I won't use mine.",["Fine. Then I won't use [mine.]"]),
+('pierce','N',28.40,32.20,"Riven stopped trying to pierce the plate.",["Riven stopped trying to [pierce] the plate."]),
+('hidden','N',34.40,38.80,"Every dodge was just winding a hidden trap.",["Every dodge was just winding a [hidden] trap."]),
+('loaded','N',40.40,45.20,"Every step the knight took loaded his own sword.",["Every step the knight took [loaded]","his own [sword.]"]),
+('smiled','N',46.50,49.50,"Cornered at the edge, Riven smiled.",["Cornered at the edge, Riven [smiled.]"]),
+('this','R',50.00,51.60,"You dropped this.",["You [dropped] this."]),
+('stone','N',52.40,56.80,"He threw his last blade at the stone.",["He threw his last blade at the [stone.]"]),
+('cannon','N',59.60,62.60,"Three hundred pounds of steel hit like a cannon.",["Three hundred pounds of steel hit like a [cannon.]"]),
+('crown','N',63.40,67.45,"Never drop your crown—or your enemy will wear it.",["Never drop your [crown—]","or your enemy will [wear] it."])]
