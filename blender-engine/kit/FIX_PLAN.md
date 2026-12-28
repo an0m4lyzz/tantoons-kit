@@ -3,7 +3,7 @@
 | Flaw we keep making | Fix in the next video | Who checks |
 |---|---|---|
 | Viewers leave at 0:05-0:08 | Put the first big hit or reversal at 0:05, with a new angle on the same frame. The threat line plays over action, never over a stand | `retention.py` (movement at 0:04.5-0:08) and by eye |
-| Too long (56-78 s) | Lock the script at 38-48 s before animating. About 90-110 words. Cut any line that explains what the picture already shows | `retention.py` |
+| Too long (56-78 s) | Lock the script at 38-48 s before animating. About 65-95 spoken words, so the action has room. Cut any line that explains what the picture already shows | `retention.py` |
 | Too much explaining | One trick, one sentence, said while it happens. If a friend cannot repeat it after one viewing, simplify it | By eye, at script stage |
 | Too dark | Light the fighters first: strong key light plus coloured rim, background one step darker than the skin. Check a still at phone size before animating | `retention.py` (first 8 s and whole film) |
 | Washed-out one-colour screens | Flashes last 2-3 frames. Haze stays behind the fighters | `retention.py` |
