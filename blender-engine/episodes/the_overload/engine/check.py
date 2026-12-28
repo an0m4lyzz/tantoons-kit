@@ -19,7 +19,7 @@ def grp(L):
         else:o.append([t,t,b,k,d])
     return [f'{a:.2f}-{c:.2f} {b} {k} {d}' for a,c,b,k,d in o]
 if __name__=='__main__':
-    with Pool(2) as p:R=p.map(one,range(NF),30)
+    with Pool(2) as p:R=p.map(one,(range(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else range(NF)),30)
     J=[];ST=[];LO=[];SL=[];prev=None
     for f,o in R:
         t=round(f/FPS,2)

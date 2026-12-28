@@ -1,20 +1,19 @@
 {
 "free": {
-"take": "B1"
+"take": "B3",
+"pitch": 1.07
 },
 "stores": {
 "take": "N0",
 "tempo": 1.0
 },
 "ounce": {
-"take": "B0",
-"cap": 0.05,
-"tempo": 1.05,
-"at": 1935
+"take": "B3",
+"pitch": 1.07
 },
 "right": {
-"take": "B0",
-"at": 2097
+"take": "B3",
+"pitch": 1.07
 },
 "eats": {
 "take": "N0",
@@ -29,27 +28,35 @@
 "tempo": 0.953
 },
 "anymore": {
-"take": "N0",
-"tempo": 0.953
+"take": "N3"
 },
 "full": {
-"take": "N0",
-"tempo": 0.953
+"take": "N3"
 },
 "blow": {
-"take": "N0",
-"tempo": 0.953
+"take": "N3"
 },
 "more": {
-"take": "B0",
-"tempo": 0.953
+"take": "B3",
+"pitch": 1.07
 },
 "brighter": {
-"take": "N0",
-"hold": [
-0.53,
-0.64,
-1.8
-]
+"take": "N3"
+},
+"budge": {
+"take": "B3",
+"pitch": 1.07,
+"at": 118
+},
+"limit": {
+"take": "B3",
+"pitch": 1.07
+},
+"split": {
+"take": "N3"
+},
+"faster": {
+"take": "B3",
+"pitch": 1.07
 }
 }

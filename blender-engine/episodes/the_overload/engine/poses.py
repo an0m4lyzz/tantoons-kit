@@ -4,17 +4,18 @@ ST=dict(FL=(.20,-.36,0),FR=(-.24,.38,0),fyL=.10,fyR=-.80,fpR=.24,knL=(.32,-1,0),
 GD=P(**{**ST,**dict(bend=.26,twist=-.30,hyaw=-.10,side=.03,hy=.34,hp=-.10,HL=(.12,-.40,-.05),HR=(-.17,-.27,-.10),fL=(-.15,-.35,.95),fR=(.10,-.30,.95),nL=(-.95,.25,-.05),nR=(.95,.25,-.05),kL='fist',kR='fist',eL=(.75,.35,-.9),eR=(-.75,.35,-.9))})
 def V_(b,**k):o=dict(b);o.update({a:(A(v,float) if isinstance(v,(tuple,list)) and a not in('kL','kR') else v) for a,v in k.items()});return o
 _n=dict(fL=None,fR=None)
-RXW=V_(GD,twist=-.66,hyaw=-.22,hip=(-.02,.05,-.24),bend=.24,hy=.62,HR=(-.36,.00,-.12),fR=(.05,-.75,.55),HL=(.10,-.42,-.03),eR=(-.8,.8,-.3))
-RXH=V_(GD,twist=.62,hyaw=.34,hip=(.02,-.17,-.24),bend=.24,hy=-.72,fpR=.55,HR=(-.12,-.58,-.02),HL=(.20,-.14,-.16),fL=(-.2,-.4,.9),eR=(-1.,.15,-.1),nR=(.3,0,-1.),fR=None)
-LHW=V_(GD,twist=.46,hyaw=.20,hip=(.03,.02,-.23),bend=.26,hy=-.42,HL=(.44,-.06,-.14),fL=(-.1,-.8,.4),eL=(1.,.5,.0),HR=(-.15,-.27,-.06))
-LHH=V_(GD,twist=-.60,hyaw=-.34,hip=(-.02,-.13,-.24),bend=.26,hy=.66,HL=(.06,-.52,-.04),eL=(1.,.1,.25),fL=None,nL=(-.4,.1,-.9),HR=(-.18,-.22,-.08))
+RXW=V_(GD,twist=-.72,hyaw=-.46,hip=(-.03,.13,-.28),bend=.26,hy=.62,HR=(-.36,.00,-.12),fR=(.05,-.75,.55),HL=(.10,-.42,-.03),eR=(-.8,.8,-.3))
+RXH=V_(GD,twist=.58,hyaw=.62,hip=(.03,-.24,-.24),bend=.30,hy=-.86,fpR=.95,fyR=-.25,HR=(-.12,-.58,-.02),HL=(.20,-.14,-.16),fL=(-.2,-.4,.9),eR=(-1.,.15,-.1),nR=(.3,0,-1.),fR=None)
+LHW=V_(GD,twist=.50,hyaw=.42,hip=(.04,.10,-.28),bend=.26,hy=-.42,HL=(.44,-.06,-.14),fL=(-.1,-.8,.4),eL=(1.,.5,.0),HR=(-.15,-.27,-.06))
+LHH=V_(GD,twist=-.58,hyaw=-.58,hip=(-.04,-.20,-.24),bend=.30,hy=.80,fyL=-.45,fpL=.35,HL=(.06,-.52,-.04),eL=(1.,.1,.25),fL=None,nL=(-.4,.1,-.9),HR=(-.18,-.22,-.08))
 RHW=mir(LHW);RHH=mir(LHH)
 for q in(RHW,RHH):
-    for k in('FL','FR','fyL','fyR','fpL','fpR','knL','knR'):q[k]=GD[k]
+    for k in('FL','FR','fyL','fpL','knL','knR'):q[k]=GD[k]
+RHW['fyR'],RHW['fpR']=GD['fyR'],GD['fpR'];RHH['fyR'],RHH['fpR']=-.25,.95
 LGW=V_(GD,twist=.40,hyaw=.20,hip=(.03,.05,-.36),bend=.50,hy=-.36,hp=-.34,HL=(.36,-.02,-.40),fL=(-.05,-.8,-.1),eL=(.9,.9,-.2),HR=(-.14,-.30,-.02))
-LGH=V_(GD,twist=-.56,hyaw=-.30,hip=(-.02,-.14,-.33),bend=.44,hy=.58,hp=-.36,HL=(.06,-.52,-.20),eL=(.9,.4,-.7),fL=None,HR=(-.17,-.25,-.02))
-RUW=V_(GD,twist=-.56,hyaw=-.22,hip=(-.03,.07,-.46),bend=.52,hy=.50,hp=-.40,HR=(-.30,.02,-.44),fR=(.0,-.8,-.2),eR=(-.8,.9,-.2),HL=(.12,-.36,-.02))
-RUH=V_(GD,twist=.56,hyaw=.34,hip=(.02,-.16,-.16),bend=.12,hy=-.62,hp=-.18,fpR=.6,HR=(-.10,-.50,-.06),eR=(-.6,.5,-1.),nR=(0,.9,.3),fR=None,HL=(.20,-.12,-.16))
+LGH=V_(GD,twist=-.56,hyaw=-.52,hip=(-.02,-.14,-.33),bend=.44,hy=.58,hp=-.36,HL=(.06,-.52,-.20),eL=(.9,.4,-.7),fL=None,HR=(-.17,-.25,-.02))
+RUW=V_(GD,twist=-.56,hyaw=-.42,hip=(-.03,.07,-.46),bend=.52,hy=.50,hp=-.40,HR=(-.30,.02,-.44),fR=(.0,-.8,-.2),eR=(-.8,.9,-.2),HL=(.12,-.36,-.02))
+RUH=V_(GD,twist=.56,hyaw=.58,hip=(.02,-.16,-.16),bend=.12,hy=-.62,hp=-.18,fpR=.6,HR=(-.10,-.50,-.06),eR=(-.6,.5,-1.),nR=(0,.9,.3),fR=None,HL=(.20,-.12,-.16))
 LUW=mir(RUW);LUH=mir(RUH)
 for q in(LUW,LUH):
     for k in('FL','FR','fyL','fyR','fpL','knL','knR'):q[k]=GD[k]
@@ -25,15 +26,15 @@ def combo(t,t0,hits,base=GD,end=None):   # chains punches with real wind-ups; re
         W_,H_,L,xz,k,up=KIND[kd] if isinstance(kd,str) else kd;K+=[(max(lt_+.05,h-.13),W_,'s'),(h,H_,'i'),(h+.075,H_)];lt_=h+.075;w=sm(t,h-.055,h)*(1-sm(t,h+.075,h+.17))
         if w>0:act.append((L,xz,w,up))
     K.append((lt_+.26,end or base));return pk(t,K),act
-def touch(act,lung=1.,lim=.34):   # step in or out so the arm meets the shell at its natural length, then lock the knuckles on it
+def touch(act,lung=1.,lim=.62):   # step in or out so the arm meets the shell at its natural length, then lock the knuckles on it
     def f(GK,p):
         for L,xz,w,up in act:
-            R,T=p['xf'];G=rig.body(cast.BR,dict(p));sh=R@G[L]['sh']+T;c=GK['cp'](*xz);d=np.linalg.norm(c-sh);e=(d-.625)*w*lung;p['xf']=(R,T+A([max(-lim,min(lim,e)),0,0]));hitB(p,GK,L,xz,w,up=up)
+            R,T=p['xf'];G=rig.body(cast.BR,dict(p));sh=R@G[L]['sh']+T;c=GK['cp'](*xz);v_=c-sh;fl_=max(.08,.625**2-v_[1]**2-v_[2]**2)**.5;e=(v_[0]-fl_)*w*lung;p['xf']=(R,T+A([max(-lim,min(lim,e)),0,0]));hitB(p,GK,L,xz,w,up=up)
     return f
 def reg(hits):
     for h,kd in hits:_,_,_,xz,k,_u=KIND[kd] if isinstance(kd,str) else kd;HITS.append((h,xz[0],xz[1],k))
 LUNGE=P(hip=(.0,-.06,-.22),hyaw=.30,hpit=.08,bend=.22,twist=.36,side=-.04,hy=-.58,hp=-.10,FL=(.30,.44,0),FR=(-.16,-.50,0),fyL=.95,fyR=.10,fpL=.30,knL=(.8,-.7,0),knR=(-.2,-1.,0),HL=(.22,-.14,-.20),HR=(-.12,-.60,.00),fL=(-.2,-.5,.8),nL=(-1.,.2,0),nR=(.3,0,-1.),kL='fist',kR='fist',eL=(.9,.7,-.6),eR=(-1.,.2,-.1))
-SHOCKED=V_(LUNGE,twist=.10,hyaw=.16,hip=(.02,.10,-.18),bend=.02,hy=-.20,hp=-.16,HR=(-.22,-.30,-.08),fR=(.1,-.7,.6),HL=(.24,-.26,-.10),fL=(-.1,-.6,.7))
+SHOCKED=V_(GD,hip=(.0,.10,-.32),bend=.36,twist=-.30,hyaw=-.12,hy=.30,hp=-.24,HL=(.14,-.38,.02),HR=(-.20,-.20,-.02),FL=(.22,-.40,0),FR=(-.24,.42,0))   # stunned, but still in a low fighting guard
 BLOCK=V_(LUNGE,twist=.0,hyaw=.10,hip=(.02,.06,-.30),bend=.34,hy=.0,hp=.02,HL=(-.03,-.34,.06),HR=(.03,-.30,.00),fL=(-.22,-.10,1.),fR=(.22,-.10,1.),nL=(.1,1.,.1),nR=(-.1,1.,.1),eL=(1.,-.1,-.7),eR=(-1.,-.1,-.7))
 FLY=P(hip=(0,.20,-.20),hyaw=.16,hpit=.30,bend=.72,twist=.16,hp=-.52,hy=-.16,side=-.06,FL=(.19,-.46,.16),FR=(-.16,-.20,.02),fyL=.12,fyR=-.12,fpL=-.55,fpR=-.25,knL=(.45,-1,.7),knR=(-.35,-1,.6),HL=(.30,-.42,.06),HR=(-.26,-.46,-.10),fL=(-.1,-.7,.6),fR=(.1,-.7,.5),nL=(.1,1.,.1),nR=(-.1,1.,.1),kL='fist',kR='fist',eL=(1.,.2,-.4),eR=(-1.,.2,-.4))
 SKID=V_(FLY,hip=(0,.10,-.50),hpit=.42,bend=.50,twist=-.24,hyaw=.10,hy=.10,hp=-.72,side=-.04,FL=(.24,-.56,0),FR=(-.26,.34,0),fpL=-.12,fpR=.55,fyL=.30,fyR=-.45,HL=(.36,-.34,-.06),HR=(-.24,-.30,-.60),fR=(-.1,-.5,-.9),kR='claw',knL=(.5,-1,.3),knR=(-.5,-1,-.1),eR=(-1.,.3,.2))
@@ -45,10 +46,10 @@ LEAPE=P(hip=(0,0,-.02),hyaw=.30,hpit=.10,bend=.18,twist=.60,side=-.10,hy=-.55,hp
 LEAPW=V_(LEAPE,twist=-.35,hyaw=-.15,hy=.30,HR=(-.30,-.06,.05),fR=(.3,-.4,.8),eR=(-.9,.4,.2),HL=(.20,-.42,.02),bend=.06,FR=(-.14,-.34,.50))
 LAND=P(hip=(0,.02,-.44),hyaw=-.10,bend=.58,twist=-.18,hp=-.42,hy=.18,FL=(.30,-.30,0),FR=(-.28,.30,0),fyL=.25,fyR=-.7,fpR=.35,knL=(.5,-1,0),knR=(-.8,-.8,0),HL=(.26,-.32,-.34),HR=(-.36,.04,-.30),kL='fist',kR='fist',fL=(-.1,-.7,.3),fR=(.1,-.6,.1),eL=(.9,.5,-.3),eR=(-.8,.9,-.2))
 DUCK=V_(GD,hip=(0,.05,-.50),bend=.66,twist=-.20,hp=-.46,HL=(.13,-.33,.05),HR=(-.14,-.27,.03),side=.10)
-HANGP=P(hip=(0,0,0),hyaw=.0,hpit=-.05,bend=.10,twist=-.20,side=-.22,hp=.0,hy=.15,HL=(.26,-.04,.46),HR=(-.36,-.12,-.26),kL='relax',kR='fist',fL=(-.1,0,1.),nL=(0,-1.,0),fR=(.1,-.6,.5),eL=(1.,.2,.1),eR=(-.9,.6,-.4),FL=(.14,-.10,.12),FR=(-.13,.16,.26),fpL=.75,fpR=1.0,knL=(.3,-1,.1),knR=(-.3,-1,.1),cen=1.0)
-HANGK=V_(HANGP,FL=(.17,-.36,.36),FR=(-.16,-.06,.20),bend=.36,side=-.10,hp=-.10)
-HANGW=V_(HANGP,twist=-.70,HR=(-.52,.12,.06),bend=.02,fR=(.1,-.4,.9),FL=(.18,.20,.26),FR=(-.16,-.20,.16),hy=.50)
-HANGH=V_(HANGP,twist=.45,side=-.10,HR=(.10,-.30,.46),bend=.12,FL=(.16,-.24,.22),FR=(-.14,.26,.30),hy=-.10,hp=-.24,eR=(-.9,-.3,.4),fR=(.5,-.2,.8))
+HANGP=P(hip=(0,0,0),hyaw=.0,hpit=-.05,bend=.16,twist=-.20,side=-.14,hp=.0,hy=.15,HL=(.24,-.16,.33),HR=(-.36,-.16,-.24),kL='relax',kR='fist',fL=(-.1,0,1.),nL=(0,-1.,0),fR=(.1,-.6,.5),eL=(1.,.1,-.5),eR=(-.9,.6,-.4),FL=(.17,-.34,.40),FR=(-.16,-.10,.34),fpL=.35,fpR=.75,knL=(.4,-1,.4),knR=(-.4,-1,.3),cen=1.0)
+HANGK=V_(HANGP,FL=(.18,-.40,.50),FR=(-.17,-.26,.42),bend=.34,side=-.08,hp=-.12)
+HANGW=V_(HANGP,twist=-.74,HR=(-.52,.12,.02),bend=.10,fR=(.1,-.4,.9),FL=(.18,-.30,.46),FR=(-.17,.02,.36),hy=.50)
+HANGH=V_(HANGP,twist=.42,side=-.20,HR=(-.16,-.46,.30),bend=.18,FL=(.17,-.38,.46),FR=(-.16,-.06,.44),hy=-.05,hp=-.30,hr=.14,eR=(-1.,-.6,-.35),fR=(.35,-.5,.8))
 SHOVEW=V_(GD,twist=.0,hyaw=.0,hip=(0,.08,-.34),bend=.40,hy=.0,hp=-.22,HL=(.20,-.16,-.16),HR=(-.20,-.16,-.16),kL='open',kR='open',fL=(0,-.35,1.),fR=(0,-.35,1.),nL=(0,-1.,-.2),nR=(0,-1.,-.2),eL=(.9,.7,-.5),eR=(-.9,.7,-.5))
 SHOVEH=V_(SHOVEW,hip=(0,-.20,-.22),bend=.34,HL=(.15,-.56,-.02),HR=(-.15,-.56,-.02),fpR=.6,eL=(1.,.2,-.5),eR=(-1.,.2,-.5))
 COIL=P(hip=(-.04,.12,-.42),hyaw=-.35,hpit=.05,bend=.40,twist=-.62,side=.10,hp=-.24,hy=.46,FL=(.22,-.52,0),FR=(-.26,.40,0),fyL=.05,fyR=-.95,fpR=.20,knL=(.25,-1,0),knR=(-.9,-.6,0),HL=(.10,-.42,-.10),HR=(-.42,.18,-.10),kL='fist',kR='fist',fL=(-.15,-.4,.9),fR=(.0,-.75,.5),nL=(-1.,.2,0),nR=(1.,.2,0),eL=(.8,.4,-.8),eR=(-.7,1.,-.1))
@@ -76,7 +77,7 @@ KSWF=V_(KSW,twist=.82,HR=(.24,-.66,-.36),fR=(.9,-.45,-.1),hy=-.55)
 KFL=V_(K0,bend=.10,twist=.02,hp=-.16,hip=(0,.14,-.16),HL=(.90,.06,-.26),HR=(-.70,-.10,-.34),kL='claw',kR='claw',hr=.08)
 KROAR=V_(K0,bend=.02,hp=-.34,hip=(0,.08,-.20),HL=(.78,-.10,-.20),HR=(-.78,-.10,-.20),fL=(.35,-.55,.6),fR=(-.35,-.55,.6))
 KSLW=V_(K0,bend=-.10,hp=-.10,hip=(0,.10,-.10),HL=(.17,-.16,.76),HR=(-.17,-.10,.76),fL=(-.25,.35,.9),fR=(.25,.35,.9),nL=(-1.,-.2,0),nR=(1.,-.2,0),eL=(1.,-.3,.2),eR=(-1.,-.3,.2),twist=0.,hyaw=0.,hy=0.)
-KSL=V_(KSLW,bend=.30,hp=.10,hip=(0,-.04,-.28),HL=(.13,-.74,.20),HR=(-.13,-.74,.20),fL=(-.10,-.90,-.35),fR=(.10,-.90,-.35),eL=(1.,.1,.2),eR=(-1.,.1,.2))
+KSL=V_(KSLW,bend=.26,hp=.10,hip=(0,-.04,-.24),HL=(.13,-.74,.34),HR=(-.13,-.74,.34),fL=(-.10,-.90,-.35),fR=(.10,-.90,-.35),eL=(1.,.1,.2),eR=(-1.,.1,.2))
 KREC=V_(KSL,bend=.10,hip=(0,.14,-.20),HL=(.40,-.64,.22),HR=(-.36,-.66,.18),hp=-.20,FR=(-.50,.40,0))
 KST=V_(K0,bend=.06,hip=(0,.16,-.16),hp=-.12,twist=.12,HL=(.86,.08,-.28),HR=(-.72,-.10,-.36),FR=(-.44,.44,0),fL=(.1,-.8,-.1),fR=(-.1,-.8,-.1),kL='claw',kR='claw')
 KSOW=V_(K0,twist=-.60,hyaw=-.2,bend=.10,hy=.42,HR=(-.80,.10,.26),fR=(-.2,-.2,1.),nR=(.8,-.6,0),eR=(-1.,.4,0),hip=(0,.04,-.16))
@@ -92,13 +93,19 @@ KPIS=V_(K0,bend=.06,hip=(0,.12,-.20),HL=(.90,.06,-.30),HR=(-.72,-.22,-.38),kL='c
 KGUW=V_(K0,bend=.20,twist=0.,hyaw=0.,hy=0.,hip=(0,.08,-.22),HL=(.60,-.44,-.10),HR=(-.60,-.44,-.10),fL=(-.2,-.2,1.),fR=(.2,-.2,1.),nL=(0,1.,0),nR=(0,1.,0),eL=(1.,-.1,-.6),eR=(-1.,-.1,-.6))
 KGU=V_(KGUW,bend=.30,HL=(-.10,-.62,-.20),HR=(.10,-.50,-.22),fL=(-.42,-.05,1.),fR=(.42,-.05,1.),hp=.12,eL=(1.,-.3,-.5),eR=(-1.,-.3,-.5))
 KGB=V_(KGUW,bend=-.06,HL=(.90,-.14,.16),HR=(-.90,-.12,.10),fL=(.5,-.1,.8),fR=(-.5,-.1,.8),hip=(0,.20,-.18),hp=-.36,kL='claw',kR='claw',eL=(1.,.4,.0),eR=(-1.,.4,0))
-KBU=V_(KPIS,hip=(0,.10,-.34),bend=.30,hp=.10,knL=(.2,-1,0),knR=(-.3,-1,0),HL=(.88,.02,-.40),HR=(-.72,-.20,-.46),fyR=-.35)
-KBU2=V_(KBU,hip=(0,.12,-.10),bend=.02,hp=-.24,fpL=.45,fpR=.55,HL=(.92,.06,-.20),HR=(-.82,-.12,-.26))
+KBU=V_(KPIS,hip=(0,.06,-.50),bend=.40,hp=.16,knL=(.2,-1,0),knR=(-.3,-1,0),HL=(.88,.02,-.40),HR=(-.72,-.20,-.46),fyR=-.35)
+KBU2=V_(KBU,hip=(0,.10,-.02),bend=-.10,hp=-.46,fpL=.70,fpR=.80,HL=(.92,.06,-.20),HR=(-.82,-.12,-.26))
 KOPEN=V_(K0,bend=-.12,twist=0.,hyaw=0.,hy=0.,hip=(0,.16,-.24),hp=-.26,HL=(.92,-.06,-.12),HR=(-.92,-.04,-.16),kL='claw',kR='claw',fL=(.6,-.5,.2),fR=(-.6,-.5,.2),FL=(.52,-.18,0),FR=(-.52,.22,0),eL=(.9,.6,0),eR=(-.9,.6,0))
-KHW=V_(K0,bend=.12,twist=-.76,hyaw=-.35,hy=.52,hp=.02,hip=(-.03,.08,-.22),HR=(-.76,.30,.06),fR=(-.2,-.3,.9),eR=(-.8,.9,.1),HL=(.46,-.60,-.22),fL=(-.2,-.8,.4))
+KHW=V_(K0,bend=.12,twist=-.76,hyaw=-.35,hy=.52,hp=.02,hip=(-.03,.08,-.22),HR=(-.76,.30,.06),fR=(-.2,-.3,.9),eR=(-.8,.9,.1),HL=(.86,.10,-.40))
 KHA=V_(K0,bend=.34,twist=.22,hyaw=.12,hy=-.10,hp=.06,hip=(0,-.14,-.26),HR=(-.16,-.92,-.06),fR=(.25,-.95,-.10),nR=(.6,.2,-.8),eR=(-1.,.1,.4),HL=(.72,.12,-.36))
 KHF=V_(KHA,twist=.62,HR=(.34,-.74,-.06),fR=(.95,-.4,-.05),hy=-.70,side=.10,bend=.34)
 KUP=P(FL=(.34,-.40,.30),FR=(-.32,-.06,.10),fpL=.7,fpR=.9,fyL=.3,fyR=-.3,knL=(.4,-1,.3),knR=(-.4,-1,.2),hip=(0,.0,0),bend=-.42,twist=.18,hp=-.70,hr=.12,HL=(.70,-.44,-.16),HR=(-.74,-.34,.02),kL='claw',kR='claw',fL=(.3,-.8,-.4),fR=(-.3,-.8,-.2),nL=(-.5,-.2,-.8),nR=(.5,-.2,-.8),eL=(.9,.5,.2),eR=(-.9,.5,.2),cen=1.2)
-def jk(p,t,k=1.):   # add the jolt of every landed punch
-    b,tw,y=jolt(t);p=dict(p);p['bend']=p['bend']-.26*b*k;p['twist']=p['twist']-.22*tw*k;p['hip']=A(p['hip'],float)+A([0,.07*b*k,-.03*b*k]);p['hp']=p['hp']-.22*b*k;return p
+def jk(p,t,k=1.):   # every landed punch snaps him: torso first, then the head whips after it. From 0:20.4 the shell no longer soaks it up
+    b,tw,y=jolt(t);b2,_,_=jolt(t-.045);w=1. if t<20.4 else 2.2;p=dict(p);b=b*k*w;p['bend']=p['bend']-.24*b;p['twist']=p['twist']-.22*tw*k*min(w,1.6);p['hip']=A(p['hip'],float)+A([0,.075*b,-.045*b]);p['hp']=p['hp']-.26*b2*k*w;p['hr']=p['hr']+.10*tw*k*(w-1);p['HL']=A(p['HL'],float)+A([.03*b,-.05*b,.05*b]);p['HR']=A(p['HR'],float)+A([-.03*b,-.05*b,.05*b]);return p
 def heave(p,t,k=1.,sp=3.):b=math.sin(t*sp)*k;p=dict(p);p['bend']=p['bend']+.022*b;p['HL']=A(p['HL'],float)+A([.010*b,0,.014*b]);p['HR']=A(p['HR'],float)+A([-.010*b,0,.014*math.sin(t*sp+.5)*k]);p['hip']=A(p['hip'],float)+A([0,0,-.008*b]);return p
+
+DIVE=P(hip=(0,.02,-.02),hyaw=.18,hpit=.04,bend=-.02,twist=.55,side=-.06,hp=-.62,hy=-.34,FL=(.15,.16,.10),FR=(-.15,.36,.34),fpL=1.0,fpR=1.0,fyL=.1,fyR=-.1,knL=(.25,-1,.1),knR=(-.3,-1,.2),HL=(.34,.06,-.26),HR=(-.20,-.12,.22),kL='fist',kR='fist',fL=(-.1,-.7,.2),fR=(.55,.35,-.5),nR=(.6,.4,.3),eL=(.8,.9,-.2),eR=(-.5,-1.1,1.))
+TUCK=P(hip=(0,.08,-.05),hpit=.20,bend=.95,twist=.05,hp=.42,FL=(.17,-.46,.46),FR=(-.17,-.40,.52),fpL=.4,fpR=.5,knL=(.35,-1,.5),knR=(-.35,-1,.5),HL=(.34,-.42,-.20),HR=(-.36,-.34,-.24),kL='claw',kR='claw',fL=(-.1,-.7,.3),fR=(.1,-.7,.3),eL=(1.,.2,-.2),eR=(-1.,.2,-.2))
+def swat(p,L,t,K,ex=.215):   # drive one giant fist through world points: K=[(t,(x,y,z)),..]. The point is the middle of the fist
+    c=kf(t,[(a,b,'l') for a,b in K]);c0=kf(t-.012,[(a,b,'l') for a,b in K]);R,T=p['xf'];sh=R@rig.body(cast.KG,dict(p))[L]['sh']+T;f=nz(c-sh);p['w'+L]=R.T@(c-f*ex-T);p['f'+L]=R.T@f;v=c-c0;p['n'+L]=R.T@nz(np.cross(f,A([0,0,1.])) if np.linalg.norm(v)<1e-5 else v);return p
+def headof(p):R,T=p['xf'];return R@rig.body(cast.BR,dict(p))['hc']+T

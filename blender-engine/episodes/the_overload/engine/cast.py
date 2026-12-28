@@ -63,10 +63,12 @@ def ears(P,G,r,part):
         E_=lambda v:G['hc']+G['HM']@(A([s*v[0],v[1],v[2]])*r);X=G['HM']@A([1.,0,0]);P['skin'].add(*tube([E_(v) for v in((.575,.02,-.46),(.650,.05,-.36),(.720,.09,-.16),(.745,.11,.02),(.700,.10,.12),(.640,.08,.12))],[(r*.04,r*.04),(r*.085,r*.045),(r*.115,r*.05),(r*.105,r*.05),(r*.070,r*.045),(r*.03,r*.03)],X,14))
         P[part].add(*tube([E_(v) for v in((.665,-.010,-.30),(.735,.020,-.12),(.725,.040,.03),(.665,.030,.06))],[(r*.010,r*.012),(r*.050,r*.016),(r*.046,r*.016),(r*.008,r*.01)],X,8))
         P['nink'].add(*tube([E_(v) for v in((.790,.018,-.14),(.790,.030,-.02),(.745,.030,.07),(.690,.022,.05))],[(r*.002,r*.004),(r*.011,r*.006),(r*.011,r*.006),(r*.002,r*.004)],X,6))
-def chinink(P,G,r,J):   # solid ink crescent under the jaw, as on the sheet
-    z=A([-.60,-.68,-.78,-.88,-.95,-1.0]);x=np.interp(z,*J);d=A([.002,.010,.023,.036,.046,.050]);y=A([-.10,-.16,-.22,-.28,-.32,-.34]);L=[]
+def chinink(P,G,r,J,k=1.):   # solid ink crescent under the jaw, as on the sheet
+    z=A([-.60,-.68,-.78,-.88,-.95,-1.0]);x=np.interp(z,*J);d=A([.002,.010,.020,.030,.036,.038])*(.02+.98*k);y=A([-.10,-.16,-.22,-.28,-.32,-.34]);L=[]
     for i in range(6):n=nz(A([x[i],z[i]+.40]));L.append((A([x[i],y[i],z[i]])+A([n[0],0,n[1]])*(d[i]/2-.012),d[i]/2))
-    R=[(q*A([-1,1,1]),w) for q,w in L];L=L+[(A([0,-.35,-1.0-.062/2+.010]),.031)]+R[::-1];P['nink'].add(*tube([G['hc']+G['HM']@(q*r) for q,_ in L],[(w*r,r*.02) for _,w in L],G['HM']@A([0,1.,0]),8))
+    R=[(q*A([-1,1,1]),w) for q,w in L];L=L+[(A([0,-.35,-1.0-.046/2+.010]),.023*(.02+.98*k))]+R[::-1]   # from the side the outline draws the jaw by itself: the crescent is tucked away inside the head
+    IN=A([.55,.0,.62]) if k<.12 else 1.
+    P['nink'].add(*tube([G['hc']+G['HM']@(q*r*IN) for q,_ in L],[(w*r,r*.02) for _,w in L],G['HM']@A([0,1.,0]),8))
 def armhole(P,part,g,s,CM,r=.084):
     o=g['sh']+CM@A([s*.002,0,.004]);ad=nz(g['el']-g['sh']);ah=nz(CM@A([s*1.,0,.12])*1.3+ad*.55);sv=CM@A([0,1.,0]);P[part].add(*tube([o-ah*.075,o-ah*.040,o-ah*.012,o-ah*.004],[(.078,.064),(r,r*.95),(r,r),(r*.94,r*.94)],sv,18,False));return o,ah
 def tallboot(P,G,g,c,h,lace=0):
@@ -98,9 +100,9 @@ def sheet(P,part,grid,N,th):   # thick plate from a grid of points [rows][cols],
     P[part].n+=len(V)
 # ================================================================ BRANT
 BR=dict(name='brant',hipz=1.000,th=.462,sh=.448,torso=.520,neck=.074,nw=1.16,ua=.292,fa=.268,shx=.240,hx=.098,head=.132,hs=1.10,fs=.98)
-_bp='skin neck line nshade nink hair hair2 shine fade tank tank2 jack jin red red2 gold gold2 belt buck pant pant2 boot sole lace cuff cuff2 rivet scuff scuffb'.split()
-BRM=dict(head='bface',**{k:'b'+k for k in _bp});BRM.update(nshade='bshade',nink='nink')
-BRI=dict(nshade=0,nink=0,line=0,shine=0,hair2=0,fade=.35,tank2=0,red2=0,gold=.45,gold2=0,pant2=0,sole=.6,lace=.25,cuff2=0,rivet=0,scuff=0,scuffb=0,skin=.95,jin=.5,buck=.6)
+_bp='skin neck line nshade nink hair fringe hair2 shine fade tank tank2 jack jin red red2 gold gold2 belt buck pant pant2 boot sole lace cuff cuff2 rivet scuff scuffb'.split()
+BRM=dict(head='bface',**{k:'b'+k for k in _bp});BRM['fringe']='bhair';BRM.update(nshade='bshade',nink='nink')
+BRI=dict(nshade=0,nink=0,line=0,shine=0,hair2=0,fringe=.45,fade=.35,tank2=0,red2=0,gold=.45,gold2=0,pant2=0,sole=.6,lace=.25,cuff2=0,rivet=0,scuff=0,scuffb=0,skin=.95,jin=.5,buck=.6)
 BRF=('buck',)
 BH=[]   # hair: (4 curve points, width, facing). Tips traced from the front view: swept up and back, falling to his left
 for x,z,cx,cz,w,y in((-1.00,.50,-.90,.66,.17,-.02),(-1.02,.84,-.90,.80,.20,.0),(-.86,1.20,-.90,.98,.23,.02),(-.52,1.50,-.76,1.18,.24,.02),(-.10,1.62,-.46,1.34,.25,.04),(.30,1.66,-.06,1.44,.25,.04),(.70,1.50,.36,1.42,.25,.02),(1.00,1.22,.70,1.24,.23,.0),(1.14,.88,.90,1.00,.20,-.02),(1.06,.54,.90,.74,.17,-.04)):
@@ -122,14 +124,14 @@ def bshell(P,G,r):
         for j in range(m):b=2*PI*j/m;lo=np.interp(sin(b),[-1,-.5,0,1],[.555,.56,.40,.14]);v=hsec(min(.55,lo),b);k=(1.03+.10*sin(min(f*2.2,PI/2)))*cos(f)**.60;V.append(A([v[0]*k+.02*sin(f),(v[1]-.03)*k+.03,lo+(1.14-lo)*sin(f)]))
     P['hair'].add((A(V)*r)@G['HM'].T+G['hc'],gridf(n,m))
 def brant(ac,p,dmg=0):
-    rig.ZW=JAWK;c=BR;G=body(c,p);P=ac.parts;ac.begin();r=c['head'];headparts(P,G,c);ears(P,G,r,'line');chinink(P,G,r,JAWK);chinshade(P,'nshade',G,c,1.10,.36);wv=p['wind'];wt=p['wt']
+    rig.ZW=JAWK;c=BR;G=body(c,p);P=ac.parts;ac.begin();r=c['head'];headparts(P,G,c);ears(P,G,r,'line');chinink(P,G,r,JAWK,p.get('front',1.));chinshade(P,'nshade',G,c,1.10,.36);wv=p['wind'];wt=p['wt']
     hcap(P,G,r,'fade',1.028,lambda b:(-.50 if sin(b)>.25 else np.interp(sin(b),[-1,-.42,-.30,.05,.25],[.80,.66,.02,-.12,-.50])));bshell(P,G,r);sag=lambda i:wv*(.060+.035*sin(i*2.1+wt))
     for i,(q,w,fc) in enumerate(BH):flame(P,G,r,q,w,'hair',.42 if fc is None else .74,sag(i),None,fc)
-    fr_=p.get('front',1.)
-    for q,w in BS_:flame(P,G,r,q,w*fr_,'shine',.30,0,None,(0,-1,.3),(.0,.7,1.,.55,.25,.0))
-    for q,w in BD_:flame(P,G,r,q,w*fr_,'hair2',.30,0,None,(0,-1,.3),(.0,.7,1.,.55,.25,.0))
+    fr_=p.get('front',1.);sk=1. if fr_>.02 else .3;zq=lambda q:tuple(tuple(c*sk for c in v) for v in q)
+    for q,w in BS_:flame(P,G,r,zq(q),w*fr_,'shine',.30,0,None,(0,-1,.3),(.0,.7,1.,.55,.25,.0))
+    for q,w in BD_:flame(P,G,r,zq(q),w*fr_,'hair2',.30,0,None,(0,-1,.3),(.0,.7,1.,.55,.25,.0))
     for i,(x0,x1,z1,w) in enumerate(BT):   # short, flat points of the hairline that lie on his brow
-        h_=lambda z,x,k:(lambda v:(v[0]*k,v[1]*k,z))(hsec(z,-PI/2+x));flame(P,G,r,(h_(.80,x0,1.10),h_(.66,x0*.9+x1*.1,1.10),h_(.52,x0*.5+x1*.5,1.045),h_(z1,x1,1.022)),w,'hair',.16,0,None,(sin(x0)*.8,-1,.15),(1.,1.,.80,.48,.22,.0))
+        h_=lambda z,x,k:(lambda v:(v[0]*k,v[1]*k,z))(hsec(z,-PI/2+x));flame(P,G,r,(h_(.80,x0,1.10),h_(.66,x0*.9+x1*.1,1.10),h_(.52,x0*.5+x1*.5,1.045),h_(z1,x1,1.022)),w,'fringe',.16,0,None,(sin(x0)*.8,-1,.15),(1.,1.,.80,.48,.22,.0))
     S=G['SP'];pt=[a for a,_ in S];CM=G['CM'];fw=CM@A([0,1.,0]);hx=G['HMx'];ex=G['ch']+CM@A([0,.004,.028]);L=lambda i,f:pt[i]+(pt[i+1]-pt[i])*f;an=lambda s,a:-PI/2-s*a
     # ---- neck, collar bones
     P['skin'].add(*tube([pt[4],pt[5],pt[6],ex],[(.160,.116),(.170,.116),(.144,.084),(.082,.070)],fw,30,False))
@@ -167,7 +169,7 @@ def brant(ac,p,dmg=0):
     for s in(1,-1):
         g=G['L' if s>0 else 'R'];a=G['ch']+CM@A([s*.062,.010,.014]);b=g['sh']+CM@A([-s*.010,.004,.030]);P['red'].add(*tube([a,(a+b)/2+CM@A([0,.002,.006]),b],[(.046,.088),(.056,.098),(.060,.092)],fw,18,False))
     G['collar']=ex
-    if dmg:soots(P,'scuff',sf,(([(5.0,an(1,1.7)),(3.6,an(1,2.1))],.036),([(3.4,an(-1,1.5)),(2.0,an(-1,1.9))],.032),([(4.6,an(-1,2.4)),(3.0,an(-1,2.6))],.040),([(3.2,an(1,2.7)),(2.2,an(1,3.0))],.034)),.008);soots(P,'scuff',ts,(([(2.3,an(1,.30)),(1.5,an(1,.05))],.018),),.004)
+    if dmg:soots(P,'scuff',ts,(([(2.3,an(1,.30)),(1.5,an(1,.05))],.018),),.004)
     # ---- belt and jeans top
     w0=[L(0,-.10),L(0,-.04),L(0,.30),L(0,.36)];wr=[(.148,.112),(.156,.120),(.155,.118),(.146,.110)];P['belt'].add(*tube(w0,wr,fw,32,False));plate(P,'buck',pt[0]+hx@A([0,-.1165,.012]),hx@A([1.,0,0]),hx@A([0,0,1.]),[(-.034,-.026),(.034,-.026),(.034,.026),(-.034,.026)],.012)
     ws=Surf(w0,wr,fw)
@@ -196,9 +198,11 @@ def brant(ac,p,dmg=0):
         bq=[an_-u*.035,an_+u*.05,an_+u*.150,an_+u*.182,an_+u*.190];P['boot'].add(*tube(bq,[.058,.060,.069,.073,.067],ft,18,False));P['sole'].add(*tube([so-f*.074*fs+uu*.030*fs,so-f*.055*fs+uu*.030*fs],[(.040,.018),(.044,.020)],uu,10))
         lf=nz(f*.8+uu*.6)
         for k in range(6):
-            if k<2:e=so+f*(.118-.030*k)*fs+uu*(.098+.020*k)*fs;w_=.024+.002*k;up=nz(uu+f*.5)
-            else:e=an_+u*(-.002+.036*(k-2))+ft*(.0605+.0028*(k-2));w_=.030;up=ft
-            sg=1 if k%2 else -1;P['lace'].add(*tube([e-x*w_-u*.007*sg,e+up*.004,e+x*w_+u*.007*sg],[.0046]*3,up,6));P['lace'].add(*tube([e-x*w_+u*.009*sg,e+up*.002,e+x*w_-u*.009*sg],[.0040]*3,up,6))
+            if k<2:e=so+f*(.122-.032*k)*fs+uu*(.104+.020*k)*fs;w_=.030+.002*k;up=nz(uu+f*.5)
+            else:e=an_+u*(-.002+.034*(k-2))+ft*(.0585+.0030*(k-2));w_=.040;up=ft
+            for sg in(1,-1):P['lace'].add(*tube([e-x*w_-u*.011*sg-up*.013,e-x*w_*.55-u*.006*sg+up*.004,e+up*.0085,e+x*w_*.55+u*.006*sg+up*.004,e+x*w_+u*.011*sg-up*.013],[.0050,.0068,.0070,.0068,.0050],up,7))
+        kn_=an_+u*.142+ft*.074
+        for sg in(1,-1):P['lace'].add(*tube([kn_,kn_+x*sg*.030+u*.016+ft*.012,kn_+x*sg*.052+u*.002+ft*.014,kn_+x*sg*.034-u*.012+ft*.012,kn_],[(.0050,.0040)]*5,ft,6));P['lace'].add(*tube([kn_,kn_+x*sg*.018-u*.024+ft*.012,kn_+x*sg*.024-u*.046+ft*.006],[.0046,.0044,.0036],ft,6))
         # tapered jeans with stitched knee pads
         pp=curve3(g['hj'],g['kn'],an_+u*.166,17,.28);pr=np.interp(np.linspace(0,1,17),[0,.18,.44,.58,.78,.92,1],[.090,.118,.107,.104,.106,.098,.076]);pr=pr*(1+.012*np.sin(np.arange(17)*2.3+s));P['pant'].add(*tube(pp,pr,ft,24));ps=Surf(pp,np.stack([pr,pr],1),ft)
         kf=nz(g['kn']-(g['hj']+an_)/2+ft*.10);
@@ -226,8 +230,8 @@ def chy(x,z,dn=()):
         d=math.hypot(x-dx,z-dz);y+=-dep*math.exp(-(d/.115)**2)+dep*.42*math.cos(d*26-ph)*math.exp(-(d/.26)**2)*sm_(d,.05,.16)
     return y
 def sm_(x,a,b):x=min(1.,max(0.,(x-a)/(b-a)));return x*x*(3-2*x)
-def _net():   # crack network on the chest front, grown outwards from the first pop on his right rib. Each branch: points, birth, width
-    q=np.random.RandomState(12);o=A([-.105,-.115]);B=[];lim=lambda p:abs(p[0])<.40 and -.35<p[1]<.17
+def _net(seed=12,o=(-.105,-.115),dirs=((1.15,11),(.05,13),(2.45,9),(-.75,9),(-2.2,7),(3.35,8),(.60,12))):   # crack network on the chest front, grown outwards from the first pop on his right rib. Each branch: points, birth, width
+    q=np.random.RandomState(seed);o=A(o);B=[];lim=lambda p:abs(p[0])<.40 and -.35<p[1]<.17
     def walk(p,a,n,b0,w,dep):
         L=[A(p,float)];
         for i in range(n):
@@ -235,10 +239,10 @@ def _net():   # crack network on the chest front, grown outwards from the first 
             if not lim(r):break
             L.append(r)
             if dep<3 and q.random()<(.34 if dep<2 else .20):walk(r,a+q.choice([-1,1])*q.uniform(.6,1.15),int(n*.62),b0+(i+1)*.030,w*.66,dep+1)
-        if len(L)>2:B.append((A(L),b0,w))
-    for a,n in((1.15,11),(.05,13),(2.45,9),(-.75,9),(-2.2,7),(3.35,8),(.60,12)):walk(o,a,n,0. if a==1.15 else .10+.03*len(B)%.12,.0135,0)
+        if len(L)>2:B.append((A(L),b0,w,dep))
+    for a,n in dirs:walk(o,a,n,0. if a==1.15 else .10+.03*len(B)%.12,.0135,0)
     return B
-KNET=[(B*A([-1.,1.]),b0,w) for B,b0,w in _net()]   # his own left, the side the camera sees
+KNET=[(B*A([-1.,1.]),b0,w,dep) for B,b0,w,dep in _net()];KNET2=[(B,b0,w*.9,dep) for B,b0,w,dep in _net(31,(-.150,.030),((2.7,8),(3.7,9),(4.6,9),(1.9,6),(.5,5)))]   # his own left, the side the camera sees
 def knuckles(P,G,g,c_,f,n,s,curl,left,K):   # heavy armoured fist or grabbing hand. c_ = palm centre. curl 0 open .. 1 fist
     f=nz(f);n=nz(n-f*(n@f));x=np.cross(f,n)*(1 if left else -1);w=.052*s;bk=-n
     P['dark'].add(*tube([c_-f*.085*s,c_-f*.02*s,c_+f*.060*s],[(.090*s,.056*s),(.104*s,.060*s),(.100*s,.052*s)],n,16,True,.6))
@@ -251,8 +255,8 @@ def knuckles(P,G,g,c_,f,n,s,curl,left,K):   # heavy armoured fist or grabbing ha
     o=c_+x*.092*s-f*.030*s+n*.018*s;Q=[o,o+x*.030*s+f*.052*s+n*.030*s,o+f*.095*s+n*(.075+.0*curl)*s-x*.010*s,o+f*.085*s+n*.100*s-x*.070*s] if curl>.5 else [o,o+x*.050*s+f*.030*s+n*.010*s,o+x*.085*s+f*.085*s+n*.030*s,o+x*.080*s+f*.130*s+n*.070*s]
     P['dark'].add(*tube(Q[:2],[w*.52,w*.50],n,8))
     for a_,b_,rr in((Q[0]*.4+Q[1]*.6,Q[2]*.92+Q[1]*.08,.56),(Q[2],Q[3],.50)):d_=nz(b_-a_);P['shell'].add(*tube([a_,a_+d_*.010*s,b_-d_*.010*s,b_],[w*rr*.85,w*rr,w*rr*.95,w*rr*.75],n,12,False,.6))
-def krag(ac,p):
-    c=KG;G=body(c,p);P=ac.parts;ac.begin();r=c['head'];S=G['SP'];pt=[a for a,_ in S];CM=G['CM'];hx=G['HMx'];HM=G['HM'];fw=CM@A([0,1.,0]);wt=p['wt'];ck=float(p.get('crk',0.));vz=p.get('vz',(0.,0.,0.,0.));dn=p.get('dent',());H_=lambda v:G['hc']+HM@(A(v,float)*r);L=lambda i,f:pt[i]+(pt[i+1]-pt[i])*f;br=float(p.get('brk',0.))
+def krag(ac,p,brk=0):   # brk: the outer shell is gone, the dark undersuit and its cracked core show
+    c=KG;G=body(c,p);P=ac.parts;ac.begin();r=c['head'];S=G['SP'];pt=[a for a,_ in S];CM=G['CM'];hx=G['HMx'];HM=G['HM'];fw=CM@A([0,1.,0]);wt=p['wt'];ck=float(p.get('crk',0.));vz=p.get('vz',(0.,0.,0.,0.));dn=p.get('dent',());H_=lambda v:G['hc']+HM@(A(v,float)*r);L=lambda i,f:pt[i]+(pt[i+1]-pt[i])*f;SH_='dark' if brk else 'shell'
     # ---------------- helm: smooth dome, faceted mask, one slit
     m=36;zs=np.concatenate([np.linspace(-1.06,-.5,7),np.linspace(-.36,1.0,14),[1.06,1.08]]);P['shell'].add(A([H_(hk(z,2*PI*j/m)) for z in zs for j in range(m)]),gridf(len(zs),m))
     def patch(part,edge,k=1.02,th=0.):   # closed outline of (z,b) points laid on the helm, triangulated from its middle
@@ -260,8 +264,8 @@ def krag(ac,p):
     def band(part,top,bot,b0,b1,k,n=15):
         a=np.linspace(b0,b1,n);V=[H_(hk(top(q),q,k)) for q in a]+[H_(hk(bot(q),q,k)) for q in a];P[part].add(A(V),[(j,j+1,n+j+1,n+j) for j in range(n-1)])
     ang,tall,hot,flk=vz   # angry, shocked, orange, flicker
-    vc=lambda q:.02+(.030+.16*ang)*(abs(q)/.95)**1.2-.03*tall;vh=lambda q:(.070+.115*tall)*(1-.62*(abs(q)/.98)**(2.2 if tall>.4 else 1.6))*(1-.55*flk)+.004
-    band('vb',lambda q:vc(q)+vh(q)+.060,lambda q:vc(q)-vh(q)-.060,-1.06,1.06,1.022);band('vo' if hot>.5 else 'vis',lambda q:vc(q)+vh(q),lambda q:vc(q)-vh(q),-.98,.98,1.034);band('vow' if hot>.5 else 'visw',lambda q:vc(q)+vh(q)*(.44+.22*tall),lambda q:vc(q)-vh(q)*(.44+.22*tall),-.84+.16*tall,.84-.16*tall,1.044)
+    vc=lambda q:.0+(.075+.13*ang)*(abs(q)/.95)**1.25-.015*tall;vh=lambda q:(.066+.036*tall)*(1-.74*(abs(q)/.98)**1.7)*(1-.45*flk)+.004
+    band('vb',lambda q:vc(q)+vh(q)+.060,lambda q:vc(q)-vh(q)-.060,-1.06,1.06,1.022);band('vo' if hot>.5 else 'vis',lambda q:vc(q)+vh(q),lambda q:vc(q)-vh(q),-.98,.98,1.034);band('vow' if hot>.5 else 'visw',lambda q:vc(q)+vh(q)*(.44+.22*min(1.,tall)),lambda q:vc(q)-vh(q)*(.44+.22*min(1.,tall)),-.86,.86,1.044)
     for s in(1,-1):
         patch('dark',[(-.20,s*b) for b in(.80,1.10,1.38)]+[(-.52,s*1.36),(-.86,s*1.16),(-.84,s*.94),(-.50,s*.72)][::1],1.022)   # dark cheek vents
         for z0,z1,b0,b1 in((1.02,.22,.34,.62),(.20,-.20,1.62,1.50),(-.20,-1.0,1.50,1.40)):Q=[H_(hk(z0+(z1-z0)*u,s*(b0+(b1-b0)*u),1.012)) for u in np.linspace(0,1,9)];P['seam'].add(*tube(Q,[(.0036,.0030)]*9,HM@A([s*.6,-1.,0]),5))
@@ -271,22 +275,23 @@ def krag(ac,p):
     for s in(1,-1):Q=[H_(hk(z,s*b,1.014)) for z,b in((-.12,.62),(-.40,.56),(-.68,.48))];P['seam'].add(*tube(Q,[(.0040,.0030)]*3,HM@A([0,-1.,0]),5))
     # ---------------- neck and collar ring
     P['dark'].add(*tube([pt[6]-CM@A([0,0,.06]),G['nk']+CM@A([0,.0,.02]),H_((0,.16,-.52))],[(.22,.19),(.155,.145),(.125,.125)],fw,22,False))
-    n=19;aa=np.linspace(-2.45,2.45,n);gr=[[G['ch']+CM@A([sin(a)*rx,cos(a)*ry+.02,h+.03*cos(a)]) for a in aa] for h,rx,ry in((-.045,.262,.215),(.050,.250,.215),(.125,.232,.205),(.150,.216,.190))];sheet(P,'shell',gr,[[nz(CM@A([sin(a),cos(a),.1])) for a in aa]]*4,.030)
+    n=19;aa=np.linspace(-2.45,2.45,n)
+    if not brk:gr=[[G['ch']+CM@A([sin(a)*rx,cos(a)*ry+.02,h+.03*cos(a)]) for a in aa] for h,rx,ry in((-.045,.262,.215),(.050,.250,.215),(.125,.232,.205),(.150,.216,.190))];sheet(P,'shell',gr,[[nz(CM@A([sin(a),cos(a),.1])) for a in aa]]*4,.030)
     # ---------------- barrel of the torso
     f0=S[4][0];M5=S[4][1];cp=lambda x,z,o=0.:f0+M5@A([x,-(chy(x,z,dn)+o),z+.045]);G['cp']=cp;G['cM']=M5
-    up=M5@A([0,1.,0]);TB=[f0+M5@A([0,.0,z+.045]) for z in(-.40,-.30,-.15,0.,.12,.20,.245)];P['shell'].add(*tube(TB,[(.350,.215),(.430,.250),(.485,.275),(.492,.285),(.455,.265),(.360,.220),(.24,.17)],up,40,False,.12))
+    up=M5@A([0,1.,0]);TB=[f0+M5@A([0,.0,z+.045]) for z in(-.40,-.30,-.15,0.,.12,.20,.245)];P[SH_].add(*tube(TB,A([(.350,.215),(.430,.250),(.485,.275),(.492,.285),(.455,.265),(.360,.220),(.24,.17)])*(.88 if brk else 1.),up,40,False,.12))
     nx,nz_=41,25;X=np.linspace(-1,1,nx);Z=np.linspace(CZ0,CZ1,nz_);V=[]
     for z in Z:
         u=(z-CZ0)/(CZ1-CZ0);rx=CX*np.interp(u,[0,.25,.6,.85,1],[.72,.90,1.,.95,.74])*.985
-        for x in X:V.append(cp(x*rx,z))
+        for x in X:V.append(cp(x*rx*(.90 if brk else 1.),z,-.05 if brk else 0.))
     V=A(V);I_=V+up*.10;o=len(V);F=[(i*nx+j,i*nx+j+1,(i+1)*nx+j+1,(i+1)*nx+j) for i in range(nz_-1) for j in range(nx-1)]+[(o+i*nx+j,o+(i+1)*nx+j,o+(i+1)*nx+j+1,o+i*nx+j+1) for i in range(nz_-1) for j in range(nx-1)]
-    F+=[(j+1,j,o+j,o+j+1) for j in range(nx-1)]+[((nz_-1)*nx+j,(nz_-1)*nx+j+1,o+(nz_-1)*nx+j+1,o+(nz_-1)*nx+j) for j in range(nx-1)];P['shell'].add(np.concatenate([V,I_]),F)
+    F+=[(j+1,j,o+j,o+j+1) for j in range(nx-1)]+[((nz_-1)*nx+j,(nz_-1)*nx+j+1,o+(nz_-1)*nx+j+1,o+(nz_-1)*nx+j) for j in range(nx-1)];P[SH_].add(np.concatenate([V,I_]),F)
     def line(L_,w,part='seam',o=.0035,sub=4):
         Q=[]
         for (x0,z0),(x1,z1) in zip(L_,L_[1:]):Q+=[(x0+(x1-x0)*i/sub,z0+(z1-z0)*i/sub) for i in range(sub)]
         Q.append(L_[-1]);k=len(Q);ww=w*np.sin(np.linspace(.35,PI-.35,k));P[part].add(*tube([cp(x,z,o) for x,z in Q],np.stack([ww,ww*.45],1),up,6))
-    line([(0,.15),(0,0),(0,-.17)],.0075)
-    for s in(1,-1):
+    if not brk:line([(0,.15),(0,0),(0,-.17)],.0075)
+    for s in((1,-1) if not brk else ()):
         line([(s*.004,-.17),(s*.12,-.215),(s*.27,-.205),(s*.40,-.12)],.0085);line([(s*.40,-.12),(s*.43,.0),(s*.39,.11)],.0065);line([(s*.05,.16),(s*.17,.135),(s*.30,.15)],.0050);line([(s*.12,-.215),(s*.13,-.30),(s*.10,-.37)],.0060)
         # teal shock-gel blocks between collar and shoulder, and round the ribs
         c0=cp(s*.262,.165,.0);X1=M5@A([1.,0,0]);Zt=nz(M5@A([0,.75,1.]))
@@ -299,7 +304,7 @@ def krag(ac,p):
         for t0,t1 in((.45,1.35),(1.55,2.55),(2.75,3.8)):
             a0,a1=.82,1.95;panel(P,'teal',wf,[(t0,*sorted((-PI/2+s*a0,-PI/2+s*a1))),(t1,*sorted((-PI/2+s*a0,-PI/2+s*a1)))],.026,.030,None,k=11,sub=2)
             for e in np.linspace(a0+.14,a1-.14,5):strip(P,'teal2',wf,[(t0+.06,-PI/2+s*e),(t1-.06,-PI/2+s*e)],.0042,.030,.001,3)
-        panel(P,'shell',wf,[(.1,*sorted((-PI/2+s*2.05,-PI/2+s*PI))),(3.9,*sorted((-PI/2+s*2.05,-PI/2+s*PI)))],.034,.040,None,k=9,sub=5)
+        panel(P,SH_,wf,[(.1,*sorted((-PI/2+s*2.05,-PI/2+s*PI))),(3.9,*sorted((-PI/2+s*2.05,-PI/2+s*PI)))],.034,.040,None,k=9,sub=5)
     # pelvis
     pz=lambda x,y,z:pt[0]+hx@A([x,y,z]);P['shell'].add(*tube([pz(0,0,.075),pz(0,0,.045),pz(0,0,-.03),pz(0,0,-.09),pz(0,0,-.15)],[(.300,.215),(.322,.235),(.316,.232),(.225,.190),(.10,.12)],fw,32,False,.15))
     plate(P,'shell2',pz(0,-.236,-.015),hx@A([1.,0,0]),hx@A([0,.10,1.]),[(-.105,.065),(.105,.065),(.120,.010),(.050,-.120),(-.050,-.120),(-.120,.010)],.026,2.,peak=.012)
@@ -311,15 +316,18 @@ def krag(ac,p):
         ot=CM@A([s*1.,0,0]);uv=CM@A([0,0,1.]);ax=nz(ot*.80+uv*.66-u0*.22);fr_=nz(-yy-ax*(-yy@ax));sd_=np.cross(ax,fr_);C0=sh+ax*.012;m=28;aa=np.arange(m)*2*PI/m
         def dome(R_,th,k=(1.,1.10)):   # polar angle th from the axis, around angle a (0 = front)
             return [C0+(ax*cos(th)*.98+(fr_*cos(a)*k[1]+sd_*sin(a)*k[0])*sin(th))*R_*(1+.05*abs(cos(2*a))) for a in aa]
-        TH=[.05,.30,.60,.90,1.18,1.42,1.60,1.72];V=[]
-        for th in TH:V+=dome(.232 if th<1.55 else .232-.10*(th-1.55),th)
-        for th in TH[::-1]:V+=dome(.206,th)
-        P['shell'].add(A(V),gridf(2*len(TH),m))
-        V=[]   # the lower lame peeking out underneath
-        for R_,th in((.214,1.60),(.222,1.74),(.214,1.92),(.196,1.92),(.194,1.62)):V+=dome(R_,th)
-        P['shell2'].add(A(V),[(i*m+j,i*m+(j+1)%m,((i+1)%5)*m+(j+1)%m,((i+1)%5)*m+j) for i in range(5) for j in range(m)])
-        bn=nz(ax*.36+fr_*.93);bq=C0+bn*.243;P['bolt'].add(*tube([bq-bn*.02,bq+bn*.012,bq+bn*.016],[.036,.036,.028],ax,14,False))
-        for a_ in(.75,-.75):Q=[C0+(ax*cos(th)*.98+(fr_*cos(a_)*1.10+sd_*sin(a_))*sin(th))*.2355*(1+.05*abs(cos(2*a_))) for th in(.45,.75,1.05,1.35,1.55)];P['seam'].add(*tube(Q,[(v,v*.7) for v in(.0008,.0040,.0046,.0044,.0036)],ax,5))
+        g['dome']=(C0,ax,fr_,sd_)
+        if brk:P['dark'].add(*tube([sh-ot*.06,sh+ot*.02,sh+ot*.09,sh+ot*.13],[.15,.17,.14,.07],yy,20,True));P['grey'].add(*tube([sh+ot*.10,sh+ot*.145],[.075,.06],yy,14,True))
+        else:
+            TH=[.05,.30,.60,.90,1.18,1.42,1.60,1.72];V=[]
+            for th in TH:V+=dome(.232 if th<1.55 else .232-.10*(th-1.55),th)
+            for th in TH[::-1]:V+=dome(.206,th)
+            P['shell'].add(A(V),gridf(2*len(TH),m))
+            V=[]   # the lower lame peeking out underneath
+            for R_,th in((.214,1.60),(.222,1.74),(.214,1.92),(.196,1.92),(.194,1.62)):V+=dome(R_,th)
+            P['shell2'].add(A(V),[(i*m+j,i*m+(j+1)%m,((i+1)%5)*m+(j+1)%m,((i+1)%5)*m+j) for i in range(5) for j in range(m)])
+            bn=nz(ax*.36+fr_*.93);bq=C0+bn*.243;P['bolt'].add(*tube([bq-bn*.02,bq+bn*.012,bq+bn*.016],[.036,.036,.028],ax,14,False))
+            for a_ in(.75,-.75):Q=[C0+(ax*cos(th)*.98+(fr_*cos(a_)*1.10+sd_*sin(a_))*sin(th))*.2355*(1+.05*abs(cos(2*a_))) for th in(.45,.75,1.05,1.35,1.55)];P['seam'].add(*tube(Q,[(v,v*.7) for v in(.0008,.0040,.0046,.0044,.0036)],ax,5))
         # big club forearm
         ob=nz(-g['n']+d*(g['n']@d));P['shell'].add(*tube([el+d*.035,el+d*.060,el+d*.150,el+d*.290,h-d*.055,h-d*.035],[(.118,.118),(.150,.152),(.178,.186),(.176,.182),(.142,.146),(.120,.124)],ob,26,False,.30));fs_=Surf([el+d*.060,el+d*.150,el+d*.290,h-d*.055],[(.150,.152),(.178,.186),(.176,.182),(.142,.146)],ob)
         plate(P,'shell2',el+d*.190+ob*.176,np.cross(-d,ob),-d,[(-.070,-.130),(.070,-.130),(.094,-.02),(.066,.120),(0,.155),(-.066,.120),(-.094,-.02)],.026,2.2,peak=.012);P['grey'].add(*tube([el-d*.045-u0*.0,el+d*.030],[.128,.122],ob,18,True))
@@ -327,7 +335,17 @@ def krag(ac,p):
         if ck>.45:   # late cracks run down the forearms
             q_=min(1.,(ck-.45)/.35);rs=np.random.RandomState(3+(Ls=='L'))
             for a,t0 in((1.0,2.75),(2.1,2.5),(4.6,2.7)):
-                m_=3+int(5.99*q_);L_=[(t0-.30*i,a+.10*i*(1 if a<2 else -1)*.6+rs.uniform(-.13,.13)) for i in range(9)][:m_];n_=5*(m_-1)+1;ww=.0105*(.6+.4*q_)*np.linspace(1,0,n_)**.6*(1+.2*np.sin(np.arange(n_)*2.1))+.0005;strip(P,'cr',fs_,L_,ww,.004,.003);strip(P,'crw',fs_,L_,ww*.42,.003,.0062)
+                m_=3+int(5.99*q_);L_=[(t0-.30*i,a+.10*i*(1 if a<2 else -1)*.6+rs.uniform(-.13,.13)) for i in range(9)][:m_];n_=5*(m_-1)+1;ww=.0105*(.6+.4*q_)*(1+.6*float(p.get('heat',.2)))*np.linspace(1,0,n_)**.6*(1+.2*np.sin(np.arange(n_)*2.1))+.0005;strip(P,'cr',fs_,L_,ww,.004,.003);strip(P,'crw',fs_,L_,ww*.42,.003,.0062)
+            xo=np.cross(-d,ob);hz=float(p.get('heat',.2))   # and break across the guard plate he hides behind
+            def FP_(a,q,o):w_=.182*sin(a);return el+d*q+xo*w_*(1 if Ls=='L' else -1)+ob*((.2135 if abs(w_)<.088 else .186*cos(a))+o)
+            for t0,Q in((0.,((.80,.06),(.52,.10),(.40,.15),(.13,.18),(.20,.235),(-.10,.275),(-.24,.335))),(.25,((.13,.18),(-.20,.165),(-.42,.115),(-.78,.095))),(.40,((.20,.235),(.44,.262),(.58,.32),(.86,.33))),(.55,((-.10,.275),(-.40,.255),(-.72,.29),(-1.0,.275)))):
+                gq=min(1.,max(0.,(q_-t0)/.40))
+                if gq<=0:continue
+                m_=len(Q);cut=max(1.05,1+(m_-1)*gq);K_=[i for i in range(m_) if i<=cut-1];fr2=cut-1-K_[-1];q2=[Q[i] for i in K_]
+                if fr2>.02 and K_[-1]+1<m_:u_,v_=Q[K_[-1]],Q[K_[-1]+1];q2.append((u_[0]+(v_[0]-u_[0])*fr2,u_[1]+(v_[1]-u_[1])*fr2))
+                if len(q2)<2:continue
+                ww=np.array([.0092 if (i or t0) else .002 for i in range(len(q2))])*np.linspace(1.1,.7,len(q2))*(.75+.35*q_+.4*hz);ww[-1]=.0015
+                P['cr'].add(*tube([FP_(a_,b_,.004) for a_,b_ in q2],np.stack([ww,ww*.45],1),ob,6));P['crw'].add(*tube([FP_(a_,b_,.011) for a_,b_ in q2],np.stack([ww*.5,ww*.25],1),ob,6))
         P['dark'].add(*tube([h-d*.060,h+d*.010],[(.112,.112),(.100,.090)],ob,16,False))
         if ck>.30 and Ls=='L' and p.get('wr',0.)>0:   # the wrist seam Brant breaks
             pass
@@ -347,20 +365,49 @@ def krag(ac,p):
         P['dark'].add(*tube([so+f*x*k+uu*.010*k for x in(-.095,0,.10,.185)],[(w*k,.012*k) for w in(.060,.076,.080,.056)],uu,16,True,.5))
     # ---------------- overload cracks: born on his ribs, forking outwards. ck 0..1
     if ck>0:
-        R_=1.22*ck**.80
-        for B,b0,w in KNET:
-            a=R_-b0*2.2
-            if a<=0.02:continue
-            seg=np.linalg.norm(np.diff(B,axis=0),axis=1);cum=np.concatenate([[0],np.cumsum(seg)]);m_=min(cum[-1],a*.62)
-            if m_<.012:continue
-            q=np.linspace(0,m_,max(4,int(m_/.016)));Q=np.stack([np.interp(q,cum,B[:,k]) for k in(0,1)],1);u=q/m_;W_=w*(.55+.75*ck)*(1-u)**.55*(1+.18*np.sin(np.arange(len(q))*2.4))+.0006
-            for part,kk,o in(('crd',1.55,.0030),('cr',1.12,.0052),('crw',.42+.30*ck,.0078)):P[part].add(*tube([cp(x,z,o) for x,z in Q],np.stack([W_*kk,W_*kk*.22+.0004],1),up,6))
-        G['core']=cp(.105,-.115,.02)
-        if ck>.55:   # it climbs over helm and mask
+        ht=float(p.get('heat',.2));wm=(1.+.75*ht)*np.interp(ck,[.1,.3,.6,.85,1.],[.85,1.,1.15,1.6,1.9]);cw=min(.80,.34+.12*ck+.32*ht);bo=-.05 if brk else 0.;roots=[k for k,q in enumerate(KNET) if q[3]==0];nr=1 if ck<.15 else 4 if ck<.46 else 99
+        def seam_(Q,w_,n_=6):   # one molten fissure: dark lip, orange body, white-hot middle
+            for part,kk,o in(('crd',1.24,.0004),('cr',1.,.0052),('crw',cw,.0084)):P[part].add(*tube([cp(x,z,o+bo) for x,z in Q],np.stack([w_*kk,w_*kk*.10+.0004],1),up,n_))
+        wk=np.interp(ck,[.1,.3,.6,.85,1.],[.72,.95,.98,1.20,1.45])*(1+.38*ht)
+        for N_,b_ in((KNET,0.),(KNET2,.50)):   # from stage three it covers both sides of the chest
+            if ck<=b_:continue
+            for kb,(B,b0,w,dep) in enumerate(N_):
+                if b_==0 and dep==0 and roots.index(kb)>=nr:continue
+                if dep==1 and ck<.30 or dep>1 and ck<.80:continue
+                if b_==0 and nr<99 and dep>0 and next(j for j in roots if j>=kb) not in roots[:nr]:continue
+                seg=np.linalg.norm(np.diff(B,axis=0),axis=1);cum=np.concatenate([[0],np.cumsum(seg)]);full=cum[-1];g_=ck-b_
+                m_=min(full,.20 if ck<.15 else (.16+1.05*max(0,ck-.15) if dep==0 else 1.15*max(0,ck-.28-.05*dep)) if b_==0 else 1.9*max(0,g_-.06*dep))
+                if m_<.012:continue
+                q=np.linspace(0,m_,max(4,int(m_/.016)));Q=np.stack([np.interp(q,cum,B[:,k]) for k in(0,1)],1);u=q/m_;W_=w*wk*(1. if dep==0 else .8)*(1.7 if .10<ck<.15 else 1.)*(1-u)**.55*(1+.18*np.sin(np.arange(len(q))*2.4))+.0006;seam_(Q,W_)
+        if ck>.88:   # stage four: whole flakes are open
+            q_=min(1.,(ck-.88)/.10);rs=np.random.RandomState(44)
+            for i in range(15):
+                x0,z0=rs.uniform(-.36,.36),rs.uniform(-.30,.13);n_=rs.randint(5,7);a_=np.sort(rs.uniform(0,2*PI,n_));rr=rs.uniform(.022,.050)*q_*rs.uniform(.7,1.2,n_)
+                for part,k_,o in(('crd',1.18,.0020),('cr',1.,.0060),('crw',.62,.0092)):V=[cp(x0+cos(a)*b*k_,z0+sin(a)*b*k_*.8,o+bo) for a,b in zip(a_,rr)];P[part].add(A(V+[cp(x0,z0,o+bo+.002)]),[(i_,(i_+1)%n_,n_) for i_ in range(n_)])
+        G['core']=cp(.105,-.115,.02+bo)
+        if ck>.50 and not brk:   # over the shoulders
+            q_=min(1.,(ck-.50)/.32)
+            for Ls in'LR':
+                C0,ax,fr_,sd_=G[Ls]['dome'];rs=np.random.RandomState(8+(Ls=='L'))
+                for a0,t0 in((.25,1.45),(-.65,1.40),(1.05,1.35)):
+                    m_=3+int(4.99*q_);Q=[];a_=a0
+                    for i in range(m_):th=t0-.17*i;a_+=rs.uniform(-.24,.24);Q.append(C0+(ax*cos(th)*.98+(fr_*cos(a_)*1.10+sd_*sin(a_))*sin(th))*.2365*(1+.05*abs(cos(2*a_))))
+                    ww=.0105*wm*.72*np.linspace(1,.05,m_)**.7
+                    for part,kk,o in(('crd',1.2,-.001),('cr',1.,.0025),('crw',cw,.005)):P[part].add(*tube([v+nz(v-C0)*o for v in Q],np.stack([ww*kk,ww*kk*.3+.0004],1),ax,6))
+        if ck>.62:   # down the belly
+            q_=min(1.,(ck-.62)/.30)
+            for a0,s_ in((-.42,1),(.10,-1),(.50,1),(-.05,1)):
+                m_=3+int(4.99*q_);L_=[(3.7-.42*i,-PI/2+a0+.11*(i%2)*s_+.03*i*s_) for i in range(m_)];n_=5*(m_-1)+1;ww=.0095*wm*.8*np.linspace(1,.05,n_)**.6;strip(P,'cr',wf,L_,ww,.004,.040);strip(P,'crw',wf,L_,ww*cw,.003,.0432)
+        if ck>.55:   # it climbs over helm and mask, and along the jaw
             q_=min(1.,(ck-.55)/.35)
-            for s,L_ in((1,((-.95,.30),(-.70,.42),(-.45,.36),(-.25,.52))),(-1,((-1.0,-.10),(-.74,-.26),(-.52,-.20),(-.34,-.36))),(1,((.30,.95),(.48,.80),(.66,.95),(.86,.70)))):
+            for s,L_ in((1,((.30,.95),(.48,.80),(.66,.95),(.86,.70))),(-1,((.34,.30),(.52,.44),(.70,.30)))):
                 n_=2+int(2.99*q_);Q=[H_(hk(z,b,1.030)) for z,b in L_[:n_]]
-                if len(Q)>1:P['cr'].add(*tube(Q,[(v,v*.4) for v in np.linspace(.0085,.0015,len(Q))],HM@A([0,-1.,0]),6));P['crw'].add(*tube([H_(hk(z,b,1.042)) for z,b in L_[:n_]],[(v,v*.4) for v in np.linspace(.0036,.0008,len(Q))],HM@A([0,-1.,0]),6))
+                if len(Q)>1:P['cr'].add(*tube(Q,[(v,v*.4) for v in np.linspace(.0085,.0015,len(Q))],HM@A([0,-1.,0]),6));P['crw'].add(*tube([H_(hk(z,b,1.042)) for z,b in L_[:n_]],[(v,v*.4) for v in np.linspace(.0040,.0008,len(Q))],HM@A([0,-1.,0]),6))
+        if ck>.86:   # the jaw seam itself
+            q_=min(1.,(ck-.86)/.10)
+            for sg in(1,-1):
+                J_=[(-.22,.66),(-.36,.60),(-.46,.63),(-.60,.52),(-.71,.50),(-.82,.40),(-.94,.40),(-1.00,.24),(-1.04,.0)];kk_=[1.03,1.03,1.03,1.03,1.05,1.10,1.115,1.115,1.115];ww=q_*np.array([.001,.008,.0115,.0125,.0140,.0150,.0150,.0140,.0130])
+                for part,kk,o in(('cr',1.,.006),('crw',.60,.020)):P[part].add(*tube([H_(hk(z,sg*b,k+o)) for (z,b),k in zip(J_,kk_)],np.stack([ww*kk,ww*kk*.4],1),HM@A([0,-1.,0]),6))
     return G,ac.end()
-KRAG=Fig(KG,KGM,krag,KGI,('shell2','bolt'),0)
+KRAG=Fig(KG,KGM,krag,KGI,('shell2','bolt'),0);KRAGB=Fig(KG,KGM,krag,KGI,('shell2','bolt'),0,brk=1)   # the same giant with his outer shell blown off
 kbase=dict(HL=(.62,-.12,-.72),HR=(-.62,-.12,-.72),nL=(-1.,.25,0),nR=(1.,.25,0),kL='fist',kR='fist',FL=(.30,-.06,0),FR=(-.30,.06,0),fyL=.35,fyR=-.35,eL=(.8,.8,-.2),eR=(-.8,.8,-.2),bend=.26,hp=-.05,hip=(0,.03,-.06),wt=1.,cen=1.1)

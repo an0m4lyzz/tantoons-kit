@@ -115,9 +115,9 @@ def facetex(w='K',f=None,dmg=0):
     mouth(g,f,d)
     if dmg:   # soot: broken tapering smears on the cheekbone and jaw. No cuts
         def streak(x,y,a,L,w_,seed):
-            R=np.random.RandomState(seed);g.save();g.translate(x,y);g.rotate(a);g.set_source_rgb(.17,.155,.17);n=9;u=np.linspace(-.5,.5,n);e=A_([.25,.8,1.,.75,.95,.6,.5,.28,.0]);mid=w_*.8*np.sin(u*5+seed);up=[(L*p,m-w_*q*R.uniform(.55,1.1)) for p,q,m in zip(u,e,mid)];dn=[(L*p,m+w_*q*R.uniform(.45,1.05)) for p,q,m in zip(u,e,mid)][::-1]
+            R=np.random.RandomState(seed);g.save();g.translate(x,y);g.rotate(a);g.set_source_rgb(*(.66*x for x in hx(d['SK'])));n=9;u=np.linspace(-.5,.5,n);e=A_([.25,.8,1.,.75,.95,.6,.5,.28,.0]);mid=w_*.8*np.sin(u*5+seed);up=[(L*p,m-w_*q*R.uniform(.55,1.1)) for p,q,m in zip(u,e,mid)];dn=[(L*p,m+w_*q*R.uniform(.45,1.05)) for p,q,m in zip(u,e,mid)][::-1]
             g.move_to(*up[0]);[g.line_to(*p) for p in up[1:]+dn];g.close_path();g.fill();g.restore()
-        streak(.40,.335,-.42,.25,.021,3);streak(-.36,.42,.40,.20,.017,23);streak(.26,.86,2.7,.15,.014,19)
+        streak(.40,.335,-.42,.17,.013,3);streak(-.36,.42,.40,.13,.011,23)
     o=np.frombuffer(s.get_data(),np.uint8).reshape(CH,s.get_stride()//4,4)[:,:CW,2::-1];return np.ascontiguousarray(o)
 _BL=np.zeros((CH,CW,3),np.uint8)
 def atlas(fk=None,fv=None,dk=0,dv=0):return np.ascontiguousarray(np.hstack([facetex('K',fk,dk),_BL]))

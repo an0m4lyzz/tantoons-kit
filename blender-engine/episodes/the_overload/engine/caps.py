@@ -4,7 +4,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[HERE,HERE+'/audio'
 from fps import FPS,EP
 from lines import L
 from PIL import ImageFont
-FT=HERE+'/Poppins-Black.ttf';X0,X1=.10*1080,.82*1080;CX=(X0+X1)/2;Y0,Y1=.70*1920,.74*1920;CY=(Y0+Y1)/2;PX,PY=14,6;OUT=5
+FT=HERE+'/Poppins-Black.ttf';X0,X1=.10*1080,.82*1080;CX=(X0+X1)/2;Y0,Y1=.70*1920,.75*1920;CY=(Y0+Y1)/2;PX,PY=14,6;OUT=5
 BIG=int(EP.get('caption_size',88));LEAST=int(EP.get('caption_min',76))   # libass font sizes on a 1920-high frame
 GOLD='&H15CCFA&'   # #FACC15
 W=json.load(open(HERE+'/audio/words.json',encoding='utf-8'))
@@ -27,13 +27,24 @@ def blocks():
             R.append(q)
         assert j==len(ws);o.append((n,R,math.floor(ws[0]['s']*FPS+.3)/FPS,math.ceil(ws[-1]['e']*FPS-.3)/FPS))
     return o
-def split(R,room,join):   # one long row -> two balanced rows, never a lone word
-    if len(R)>1 or width(join(R[0]),LEAST)<=room:return R
-    q=R[0];return min(([q[:k],q[k:]] for k in range(1,len(q))),key=lambda p:max(width(join(x),50) for x in p)+(60 if min(map(len,p))<2 else 0))
+def split(q,room,join,sz):   # words of one line -> phrases that each fit one BIG row, shown one after the other as they are spoken
+    n=len(q);fits=lambda w:width(join(w),sz)*1.012<=room;best=None
+    for m in range(1<<(n-1)):
+        P=[];p=[q[0]]
+        for k in range(1,n):
+            if m>>(k-1)&1:P.append(p);p=[]
+            p.append(q[k])
+        P.append(p)
+        if not all(map(fits,P)):continue
+        dur=[(P[k+1][0][2] if k+1<len(P) else P[k][-1][3])-P[k][0][2] for k in range(len(P))];c=len(P)*100+max(width(join(x),50) for x in P)*.1+sum(max(0,.34-d)*900 for d in dur)-sum(18 for x in P[:-1] if x[-1][0][-1] in ',.!?')
+        if best is None or c<best[0]:best=(c,P)
+    assert best,('a word is wider than the caption box',join(q));return best[1]
 def main(out='cap.ass'):
-    B=blocks();join=lambda q:''.join(w+('' if w.endswith('—') else ' ') for w,_,_,_ in q).strip();room=X1-X0-2*PX-2*OUT
-    B=[(n,split(R,room/1.012,join),a,b) for n,R,a,b in B]
-    sz=min(BIG,min(int(BIG*room/(max(width(join(q),BIG),1)*1.012)) for _,R,_,_ in B for q in R))   # one size for the whole film, longest row fits
+    B=blocks();join=lambda q:''.join(w+('' if w.endswith('—') else ' ') for w,_,_,_ in q).strip();room=X1-X0-2*PX-2*OUT;sz=BIG;C_=[]
+    for n,R,a,b in B:
+        P=split([w for r in R for w in r],room,join,sz)
+        for k,p in enumerate(P):C_.append((n,[p],a if k==0 else math.floor(p[0][2]*FPS+.3)/FPS,b if k==len(P)-1 else math.floor(P[k+1][0][2]*FPS+.3)/FPS))
+    B=C_
     asc=.5;lh=sz*.66;h=['[Script Info]','ScriptType: v4.00+','PlayResX: 1080','PlayResY: 1920','ScaledBorderAndShadow: yes','WrapStyle: 2','YCbCr Matrix: TV.709','[V4+ Styles]','Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
      f'Style: C,Poppins Black,{sz},&H00FFFFFF,&H00FFFFFF,&H00120D0D,&H00120D0D,0,0,0,0,100,100,0,0,1,{OUT},0,5,0,0,0,1','Style: P,Poppins Black,20,&H59120D0D,&H59120D0D,&H00120D0D,&H00120D0D,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1','[Events]','Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text'];J=[]
     for n,R,a,b in B:

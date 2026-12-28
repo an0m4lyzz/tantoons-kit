@@ -31,6 +31,7 @@ for i,(n,who,a0,b0,txt,_) in enumerate(L):
     if 'hold' in c:   # hold one soft consonant a few hundredths longer: [from, to, how much], crossfaded at both ends
         i_,j_,f_=int(c['hold'][0]*SR),int(c['hold'][1]*SR),c['hold'][2];m_=int(.012*SR);p=y[i_-m_:j_+m_];z=ff(np.pad(p,(4800,4800)),'-af',f'rubberband=tempo={1/f_:.4f}:pitchq=quality');c_=int(4800*f_);z=z[c_:c_+int(len(p)*f_)].copy();w=np.linspace(0,1,m_);z[:m_]=z[:m_]*w+p[:m_]*(1-w);z[-m_:]=z[-m_:]*(1-w)+p[-m_:]*w;y=np.concatenate([y[:i_-m_],z,y[j_+m_:]])
     tp=c.get('tempo',1.);assert 1/1.05-1e-6<=tp<=1.05+1e-6,(n,tp)
+    if c.get('pitch'):y=ff(y,'-af',f"rubberband=pitch={c['pitch']}:pitchq=quality:transients=crisp,highshelf=f=3200:g=2.5");y[:144]*=np.linspace(0,1,144);y[-480:]*=np.linspace(1,0,480)   # Brant: younger and brighter than the narrator
     if tp!=1:y=ff(y,'-af',f'rubberband=tempo={tp:.4f}:pitchq=quality:transients=crisp:formant=preserved');y[:144]*=np.linspace(0,1,144);y[-480:]*=np.linspace(1,0,480)
     rms=np.sqrt((y[np.abs(y)>.02]**2).mean());y=np.clip(y*(.165/rms),-.98,.98)
     clip=np.concatenate([np.zeros(PN),y,np.zeros(PN)]);w=wave.open(f'clips/{n}.wav','wb');w.setparams((1,2,SR,0,'NONE',''));w.writeframes((clip*32767).astype('<i2').tobytes())

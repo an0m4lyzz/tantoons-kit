@@ -41,9 +41,9 @@ for q in SEG:
 ck('speech-to-text of every clip equals the script',not mis,str(mis) if mis else f'{len(SEG)} lines');ck('speech-to-text through the finished mix equals the script',not mm,str(mm) if mm else 'every word heard over music and effects')
 # ---------------------------------------------------------------- captions
 if os.path.exists('caps.json'):
-    J=json.load(open('caps.json',encoding='utf-8'));sp={q['name']:[w for w in W if w['seg']==q['name']] for q in SEG};ck('captions equal the spoken words',all(' '.join(' '.join(j['rows']).replace('—','— ').split())==' '.join(toks(TX[j['name']])) for j in J) and len(J)==len(SEG))
-    ck('captions on and off within one frame of the speech',all(abs(j['fa']-sp[j['name']][0]['s']*FPS)<=1.05 and abs(j['fb']-sp[j['name']][-1]['e']*FPS)<=1.05 for j in J));ck('one gold word each, 2 lines and 40 characters at most',all(len(j['gold'])==1 and len(j['rows'])<=2 and max(map(len,j['rows']))<=40 for j in J))
-    ck('pill inside X 10-82 %, centred on Y 72 %',all(j['box'][0]>=108-1 and j['box'][2]<=885.6+1 and abs((j['box'][1]+j['box'][3])/38.4-72)<.3 for j in J));ck('no caption over the silence',not any(j['a']<S1 and j['b']>S0 for j in J))
+    J=json.load(open('caps.json',encoding='utf-8'));sp={q['name']:[w for w in W if w['seg']==q['name']] for q in SEG};BY={n:[j for j in J if j['name']==n] for n in sp};ck('captions equal the spoken words',all(' '.join(' '.join(r for j in BY[n] for r in j['rows']).replace('—','— ').split())==' '.join(toks(TX[n])) for n in sp))
+    ck('captions on and off within one frame of the speech, no gap between phrases',all(abs(BY[n][0]['fa']-sp[n][0]['s']*FPS)<=1.05 and abs(BY[n][-1]['fb']-sp[n][-1]['e']*FPS)<=1.05 and all(a['fb']==b['fa'] for a,b in zip(BY[n],BY[n][1:])) for n in sp));ck('one gold word per line, one row at a time',all(sum(len(j['gold']) for j in BY[n])==1 for n in sp) and all(len(j['rows'])==1 for j in J))
+    ck('pill inside X 10-82 % and Y 70-75 %',all(j['box'][0]>=108-1 and j['box'][2]<=885.6+1 and j['box'][1]>=.70*1920-1 and j['box'][3]<=.75*1920+1 for j in J));ck('no caption over the silence',not any(j['a']<S1 and j['b']>S0 for j in J))
 # ---------------------------------------------------------------- picture
 if MODE=='film':
     import cv2,post
@@ -57,7 +57,7 @@ if MODE=='film':
         s=cv2.resize(f,(108,192),interpolation=cv2.INTER_AREA)
         if s.mean()<8:black.append(i)
         if s.reshape(-1,3).std(0).max()<9:flat.append(i)
-        if prev is not None and np.abs(s.astype(int)-prev).mean()<.03 and i not in post.INKF and not S0*FPS<=i<S1*FPS:froz.append(i)
+        if prev is not None and np.abs(s.astype(int)-prev).mean()<.03 and i not in post.INKF and i not in getattr(post,'STOPF',()) and not S0*FPS<=i<S1*FPS:froz.append(i)
         prev=s.astype(int)
         if i in want:keep[i]=f.copy()
         i+=1

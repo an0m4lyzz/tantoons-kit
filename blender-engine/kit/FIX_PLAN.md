@@ -11,7 +11,7 @@
 | Standing, hanging or talking still | A new action every 0.6 s: shift, breath, grip, cloth, head turn. The other fighter reacts during lines | `retention.py`, `qa.py` |
 | Tiny fighters in wide shots | One wide shot to show the trap, 1.5 s at most, then back to a third of the screen or more | By eye on the sheet |
 | Long beam or run shots | Split into three angles under 1.5 s each: front, side, over the shoulder | `cuts` in `episode.json` |
-| Small captions | 88 px with a pill | `caps.py` refuses under 76 |
+| Small captions | 120 px with a pill, one row, phrase by phrase | `caps.py` refuses under 112 |
 | Slow ending | Last hit, one short line, cut within 0.5 s, last frame leads into the first | `retention.py` |
 | Long titles | 4-6 words about what is seen | `retention.py` |
 | Blurry on YouTube | Real 4K at 60 fps, high bitrate, uploaded untouched | `qa.py` |

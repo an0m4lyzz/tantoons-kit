@@ -48,17 +48,17 @@ def sparks(c,t,t0,n=40,d=(0,0,1),sp=.8,v=(2,8),life=.6,seed=1,g=7.,w=.012,col=(E
     V=V[m];L=L[m];P=A(c,float)+V*a*(1-.25*a)+A([0,0,-.5*g*a*a]);W=V+A([0,0,-g*a]);sp_=np.linalg.norm(W,axis=1);k=1-a/L;dist=np.linalg.norm(P-C.cam['pos'],axis=1);ok=(dist>.25)&clear_(P,.17);c_=A([col[i%len(col)] for i in range(n)])[m];darts(P[ok],-W[ok]/sp_[ok][:,None],(.03+sp_[ok]*.030)*(.35+.65*k[ok]),w*np.clip(dist[ok]/3,.35,1.6)*(.3+.7*k[ok]),c_[ok],1.,add,.25)
 def stream(c,d,t,n=70,v=(2,7),sp=.35,life=.45,seed=2,w=.010,col=(EH,WH,EM),rate=1.,g=6.):   # endless grinding sparks
     q=np.random.RandomState(seed);L=life*q.uniform(.4,1,n);ph=q.random(n);a=((t*rate/L+ph)%1)*L;it=np.floor(t*rate/L+ph);q2=np.random.RandomState(7);D=nz(d)+np.sin(it[:,None]*A([12.9,78.2,37.7])+ph[:,None]*A([311.,177,93]))*sp;D/=np.linalg.norm(D,axis=1)[:,None];V=D*q.uniform(*v,n)[:,None];P=A(c,float)+V*a[:,None]+A([0,0,-.5*g])*(a*a)[:,None];W=V+A([0,0,-g])*a[:,None];s_=np.linalg.norm(W,axis=1);k=1-a/L;dist=np.linalg.norm(P-C.cam['pos'],axis=1);k=k*clear_(P,.17);darts(P,-W/s_[:,None],(.02+s_*.026)*(.3+.7*k)*(k>0),w*np.clip(dist/3,.3,1.6)*(.3+.7*k),A([col[i%len(col)] for i in range(n)]),1.,0,.25)
-def lines(t,d,c,n=30,ext=(2.,2.),L=(.6,2.),w=.008,col=WH,a=.8,seed=0,spd=9.,span=6.,add=0,clear=.0):
+def lines(t,d,c,n=30,ext=(2.,2.),L=(.6,2.),w=.008,col=WH,a=.8,seed=0,spd=9.,span=6.,add=0,clear=.0,deep=0.):
     # thin tapered manga lines pointing in from the edges of the frame. They never reach the middle and never touch a face
     if a<.04:return
-    m=int(16+n*.42);q=np.random.RandomState((int(t*24)*7919+seed*101)%2**31);R=C.cam['R'];z=.42;h=math.tan(C.cam['fov']/2)*z;w_=h*1080/1920;b=q.uniform(0,2*pi,m);r0=q.uniform(.90,1.16,m)+.10*(q.random(m)<.5);wd=q.uniform(.0035,.0105,m);cs,sn=np.cos(b),np.sin(b);ok=np.ones(m,bool)
+    m=int((16+n*.42)*(1+deep));q=np.random.RandomState((int(t*24)*7919+seed*101)%2**31);R=C.cam['R'];z=.42;h=math.tan(C.cam['fov']/2)*z;w_=h*1080/1920;b=q.uniform(0,2*pi,m);r0=q.uniform(.90-.34*deep,1.16-.10*deep,m)+.10*(q.random(m)<.5);wd=q.uniform(.0035,.0105,m)*(1+.5*deep);cs,sn=np.cos(b),np.sin(b);ok=np.ones(m,bool)
     for H_ in HEADS:
         v=H_-C.cam['pos'];zz=-(v@R[:,2])
         if zz>.2:hx_=(v@R[:,0])/(zz*w_/z);hy_=(v@R[:,1])/(zz*h/z);rr=.24/(zz*w_/z);ok&=~(np.hypot(cs*r0-hx_,(sn*r0-hy_)*1920/1080)<rr+.08)
     b,r0,wd=b[ok],r0[ok],wd[ok]
     if not len(b):return
     at=lambda r,g:C.cam['pos']-R[:,2]*z+R[:,0]*(np.cos(g)*r*w_)[:,None]+R[:,1]*(np.sin(g)*r*h)[:,None]
-    V=np.stack([at(r0,b),at(np.full(len(b),1.75),b-wd),at(np.full(len(b),1.75),b+wd)],1).reshape(-1,3);C.F.put(V,np.r_[A(col)*1.,min(1.,a*.95)],np.arange(3*len(b)).reshape(-1,3),0)
+    V=np.stack([at(r0+.015,b+.003),at(np.full(len(b),1.75),b-wd*.4),at(np.full(len(b),1.75),b+wd*1.55)],1).reshape(-1,3);C.F.put(V,np.r_[lin('#2b2f55'),min(1.,a*.75)],np.arange(3*len(b)).reshape(-1,3),0);V=np.stack([at(r0,b),at(np.full(len(b),1.75),b-wd),at(np.full(len(b),1.75),b+wd)],1).reshape(-1,3);C.F.put(V,np.r_[A(col)*1.,min(1.,a*.95)],np.arange(3*len(b)).reshape(-1,3),0)
 def slash(c,x,y,R,a0,a1,w,k=1.,col=VI,core=VC,sq=1.,n=30,tail=1.3):   # crescent: solid colour, bright edge, sharp ends. a1 is the leading end
     if k<=0 or abs(a1-a0)<.02:return
     x=nz(x);y=nz(y);N=np.cross(x,y);a=np.linspace(a0,a1,n);u=np.linspace(0,1,n);pr=(u**.75*(1-u)**.42*1.75)*k;rim=lambda r:A(c,float)+np.cos(a)[:,None]*x*r[:,None]+np.sin(a)[:,None]*y*r[:,None]*sq
@@ -137,3 +137,32 @@ class Glass:   # tumbling panes: flat jagged shards
         if t<0:return
         a=np.minimum(t,s.t1);P=s.p+s.v*a[:,None]+A([0,0,-.5*s.g])*(a*a)[:,None];R=rotv(s.ax,s.a0+s.w*a);land=t>=s.t1;R[land]=np.eye(3);P[land,2]=(s.fl or 0)+.012;V=np.einsum('nij,nkj->nki',R,s.B)+P[:,None];d=np.linalg.norm(P-C.cam['pos'],axis=1);ok=(d>near)&clear_(P,.22);V=V[ok];n=len(V)
         if n:o=np.arange(n)[:,None,None]*4;T=np.concatenate([A([t_])+o[:,0] for t_ in((0,1,2),(0,2,3),(2,1,0),(3,2,0))]);[C.fr.add(Mesh(V.reshape(-1,3),T[(np.arange(len(T))%n)%3==k],m_,0.,True,cast=False)) for k,m_ in enumerate(('glass','glass2','glass3')) if ((np.arange(len(T))%n)%3==k).any()];sp=np.sin(s.a0+t*9)[ok]>.80;darts(P[ok][sp]-C.cam['R'][:,0]*.05,C.cam['R'][:,0],.10,.012,WH,1.,0,.5)
+
+def ring(c,t,t0,R=.6,N=(1,0,0),life=.16,w=.030,col=WH,seg=40):   # crisp white shock ring, square to the punch
+    a=(t-t0)/life
+    if not 0<=a<1:return
+    N=nz(N);X=nz(np.cross(N,A([.1,.2,1.])));Y=np.cross(N,X);e=.30+.70*(1-(1-a)**2.4);b=np.linspace(0,2*pi,seg+1);D=X*np.cos(b)[:,None]+Y*np.sin(b)[:,None];r0=R*e;ww=w*(1-a)**.8*(R/.6)
+    V=np.concatenate([A(c)+D*r0,A(c)+D*(r0+ww)]);i=np.arange(seg);C.F.put(V,np.r_[A(col),1.],np.concatenate([np.stack([i,i+seg+1,i+seg+2],1),np.stack([i,i+seg+2,i+1],1)]),0)
+class Plates:   # curved pieces of armour: each one a thick, bent, broken-edged shell plate
+    nv=32
+    def __init__(s,n,seed,p0,v0,size,m='shellc',g=9.8,ink=.9,spin=(3,11)):
+        q=np.random.RandomState(seed);s.n=n;s.p=np.asarray(p0(q,n),float);s.v=np.asarray(v0(q,n),float);sz=q.uniform(0,1,n)**1.5*(size[1]-size[0])+size[0];s.ax=q.normal(size=(n,3));s.ax/=np.linalg.norm(s.ax,axis=1)[:,None];s.w=q.uniform(*spin,n)*np.where(q.random(n)<.5,1,-1);s.a0=q.uniform(0,6,n);s.g=g;s.m=m;s.ink=ink
+        u=np.linspace(-1,1,4);U,W=np.meshgrid(u,u);B=[]
+        for i in range(n):
+            cu=q.uniform(.7,1.25);x=U+q.uniform(-.16,.16,(4,4))*(np.abs(U)>.9);y=W*q.uniform(.7,1.15)+q.uniform(-.20,.20,(4,4))*(np.abs(W)>.9);an=x*cu;X=np.sin(an)/cu;Z=(np.cos(an)-1)/cu;P=np.stack([X,y,Z],-1);Nn=np.stack([np.sin(an),np.zeros((4,4)),np.cos(an)],-1);B.append(np.concatenate([P.reshape(-1,3),(P-Nn*.13).reshape(-1,3)])*sz[i])
+        s.B=A(B);F=[]
+        for i in range(3):
+            for j in range(3):a=i*4+j;F+=[(a,a+1,a+5),(a,a+5,a+4),(16+a,16+a+5,16+a+1),(16+a,16+a+4,16+a+5)]
+        E=[0,1,2,3,7,11,15,14,13,12,8,4]
+        for a,b in zip(E,E[1:]+E[:1]):F+=[(a,16+a,16+b),(a,16+b,b)]
+        s.T=(np.asarray(F)[None]+np.arange(n)[:,None,None]*32).reshape(-1,3).astype(np.int32)
+    def mesh(s,t):
+        P=s.p+s.v*t+A([0,0,-.5*s.g*t*t]);R=rotv(s.ax,s.a0+s.w*t);V=np.einsum('nij,nkj->nki',R,s.B)+P[:,None];return Mesh(V.reshape(-1,3),s.T,s.m,s.ink,True)
+_fk=np.random.RandomState(77);_FK=[(_fk.uniform(-.34,.34),_fk.uniform(-.28,.14),_fk.uniform(0,1),_fk.uniform(.8,1.5),_fk.normal(size=3),_fk.uniform(.020,.052)) for _ in range(26)]
+def flakes(GK,t,k=1.):   # stage four: glowing flakes of shell lift off his chest and burn away
+    n=nz(GK['cM']@A([0,-1.,0]));V=[[],[]]
+    for i,(x,z,ph,sp,ax,sz) in enumerate(_FK[:int(26*k)]):
+        u=(t*sp*.9+ph)%1.;c=GK['cp'](x,z,.02)+n*(.10+.55*u)*u+A([-.10*u,-.08*u,.75*u*u+.10*u]);r=sz*(1-u)**.6*min(1,u*12);a=t*6*sp+i;ca,sa=math.cos(a),math.sin(a);X=nz(ax)*r;Y=nz(np.cross(ax,A([.3,.2,1.])))*r;X,Y=X*ca+Y*sa,Y*ca-X*sa
+        if clear_(c[None],.22)[0]:V[i%2].append((c,X,Y))
+    for j,L_ in enumerate(V):
+        for c,X,Y in L_:poly([c-X-Y*.5,c+X*.3-Y,c+X+Y*.4,c-X*.2+Y],EM if j else VIO*.9,1.);poly([c-X*.55-Y*.3,c+X*.2-Y*.55,c+X*.55+Y*.25,c-X*.1+Y*.55],WH if j else EH,1.)

@@ -138,7 +138,7 @@ def legs(P,G,c,rt,rk,rs,rc,mat='pants'):
     for L in'LR':
         g=G[L];pt=curve3(g['hj'],g['kn'],g['an']+(g['kn']-g['an'])*.02,13,.3);n=len(pt);r=np.interp(np.linspace(0,1,n),[0,.25,.5,.8,1],[rt,rt,rk,rs,rc]);P[mat].add(*tube(pt,r,G['RT']@A([0,-1.,0]),22))
 ZW=([-1.,-.965,-.90,-.78,-.64,-.50,-.30,-.10,.10,.40,.65,.82,.93,1.],[.06,.135,.225,.345,.455,.535,.590,.622,.640,.635,.555,.420,.265,.03])
-ZF=([-1.,-.95,-.80,-.60,-.42,-.20,-.03,.12,.40,.65,.82,.93,1.],[.42,.545,.600,.615,.620,.605,.575,.635,.620,.520,.385,.245,.03])
+ZF=([-1.,-.96,-.88,-.78,-.70,-.66,-.62,-.57,-.50,-.42,-.20,-.05,.12,.24,.40,.65,.82,.93,1.],[.40,.520,.602,.582,.606,.594,.614,.604,.606,.612,.604,.572,.632,.640,.620,.520,.385,.245,.03])   # chin, lower lip, mouth, upper lip, bridge, brow
 ZB=([-1.,-.90,-.75,-.60,-.45,-.25,.0,.30,.55,.75,.90,1.],[-.20,-.10,.08,.26,.44,.60,.70,.735,.690,.570,.380,.03])
 def hsec(z,b,k=1.):   # point on the head at height z, angle b (0 = left side, -pi/2 = face)
     w,f,bk=np.interp(z,*ZW),np.interp(z,*ZF),np.interp(z,*ZB);c_,s_=cos(b),sin(b)
@@ -146,12 +146,12 @@ def hsec(z,b,k=1.):   # point on the head at height z, angle b (0 = left side, -
     else:x=w*np.sign(c_)*abs(c_)**.92;y=bk*s_**.92 if bk>0 else bk*s_
     return A([x*k,y*k,z if k==1 else z*k])
 def headparts(P,G,c,eark='skin'):
-    r=c['head'];zs=np.concatenate([[-1.,-.985,-.955,-.90],np.linspace(-.82,.86,30),[.92,.96,.985,1.]]);m=64;V=[]
+    r=c['head'];zs=np.concatenate([[-1.,-.985,-.955,-.90],np.linspace(-.86,.10,33),np.linspace(.14,.86,13),[.92,.96,.985,1.]]);m=64;V=[]
     for z in zs:
         for j in range(m):
             b=2*PI*j/m;v=hsec(z,b)
-            if v[1]<-.3 and -.52<z<.10:   # nose: thin bridge, sharper tip
-                t=np.interp(z,[-.52,-.44,-.36,-.10,.10],[0,.150,.135,.045,0]);v=v+A([0,-t*np.exp(-(v[0]/(.052 if z>-.3 else .070))**2),0])
+            if v[1]<-.3 and -.53<z<.10:   # nose: thin bridge, soft rounded tip
+                t=np.interp(z,[-.53,-.49,-.45,-.40,-.34,-.24,-.08,.10],[0,.066,.112,.130,.122,.082,.036,0]);v=v+A([0,-t*np.exp(-(v[0]/(.052 if z>-.3 else .074))**2),0])
             V.append(v)
     V=A(V);P['head'].uv0=V.copy();P['head'].add((V*r)@G['HM'].T+G['hc'],gridf(len(zs),m))
     for s in(1,-1):

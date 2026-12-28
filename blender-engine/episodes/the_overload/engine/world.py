@@ -14,7 +14,7 @@ mat('wall','#F4F6F8','#c9d2e2',rim=0);mat('wall2','#dfe6ee','#b4bfd2',rim=0);mat
 mat('winsky','#79bdf7',em=1,fog=0);mat('wincl','#e9f5ff',em=1,fog=0);mat('hoop','#ff7a2e','#c9530f');mat('net','#ffffff','#d5dcea',rim=0);mat('bboard','#ffffff','#d6deec',rim=0);mat('scr','#2c3850','#202a3e',rim=0);mat('scrg','#FACC15',em=1)
 mat('cl1','#ffffff',em=1,fog=0);mat('cl2','#d8ecff',em=1,fog=0);mat('cl3','#b5dcff',em=1,fog=0)
 mat('gap','#4d3018',em=1,fog=.6);mat('mag','#c7480a',em=1,fog=.3);mat('maghot','#FF6B00',em=1,fog=.3);mat('mol','#FF7A1E',em=1,fog=.2,k=1.1);mat('molhot','#FFE7A0',em=1,fog=.2,k=1.1)
-mat('wood1','#e6b878','#b07c3e',rim=.2);mat('wood2','#c98f4c','#94652c',rim=.2);mat('rub','#e6b878','#b07c3e',rim=.2);mat('rub2','#d3a261','#9a6c33',rim=.2);mat('shellc','#625279','#352b49',rim=.8);mat('glass','#F2FBFF',em=1,fog=0);mat('glass2','#BFE3FB',em=1,fog=0);mat('glass3','#8FCBF5',em=1,fog=0);mat('girder','#e4ebf2','#9fb0c6',rim=.3)
+mat('wood1','#e6b878','#b07c3e',rim=.2);mat('wood2','#c98f4c','#94652c',rim=.2);mat('rub','#e6b878','#b07c3e',rim=.2);mat('rub2','#d3a261','#9a6c33',rim=.2);mat('shellc','#625279','#352b49',rim=.8);mat('shellg','#FF6B00',em=1,k=1.1);mat('glass','#F2FBFF',em=1,fog=0);mat('glass2','#BFE3FB',em=1,fog=0);mat('glass3','#8FCBF5',em=1,fog=0);mat('girder','#e4ebf2','#9fb0c6',rim=.3)
 polys=lambda g:[] if g.is_empty else [g] if g.geom_type=='Polygon' else [p for p in g.geoms if p.geom_type=='Polygon']
 def tri2(g):   # any polygon, holes included -> exact triangles, all facing up
     o=[]
@@ -101,20 +101,27 @@ def walls():
     return b.mesh()
 ZR=lambda y:8.6+5.4*max(0.,1-(abs(y)/14.6)**2.1)**.75   # the glass vault
 YR=np.linspace(-14.6,14.6,13);XR=[-17.6+i*3.52 for i in range(11)]
-def roof():
-    b=Build();T=lambda P,r,m='steel',ink=.45,up=(1,0,0):b.add(*rig.tube(P,[r]*len(P),up,6,True,.0),m,ink,False,False)
+def roof(hole=False):   # hole: what is left after a giant went through it
+    b=Build();HK=range(4,12);T=lambda P,r,m='steel',ink=.45,up=(1,0,0):b.add(*rig.tube(P,[r]*len(P),up,6,True,.0),m,ink,False,False)
     for i,x in enumerate(XR):
-        P=[(x,y,ZR(y)) for y in YR];T(P,.15 if i%2==0 else .085)
+        P=[(x,y,ZR(y)) for y in YR]
+        if hole and i in(6,7):   # two arches torn open, ends bent outwards
+            r_=.15 if i%2==0 else .085;T(P[:5]+[(x+(.5 if i==7 else -.4),YR[4]+1.2,ZR(YR[4]+1.2)+.75)],r_);T([(x+(.9 if i==7 else -.7),YR[12]-1.5,ZR(YR[12]-1.5)+.9),P[12]],r_)
+            if i%2==0:Pl=[(x,y,ZR(y)-(1.05 if 0<k<12 else .1)) for k,y in enumerate(YR)];T(Pl[:4]+[(x-.5,YR[3]+1.3,ZR(YR[3])-1.7)],.10,'steel2');T([(x-.6,YR[12]-1.4,ZR(YR[12]-1.4)-.8),Pl[12]],.10,'steel2')
+            continue
+        T(P,.15 if i%2==0 else .085)
         if i%2==0:   # trussed girders
             Pl=[(x,y,ZR(y)-(1.05 if 0<k<12 else .1)) for k,y in enumerate(YR)];T(Pl,.10,'steel2')
             for k in range(12):T([P[k] if k%2 else Pl[k],Pl[k+1] if k%2 else P[k+1]],.055,'steel2',.3)
-    for y in YR:T([(XR[0],y,ZR(y)),(XR[-1],y,ZR(y))],.075,up=(0,1,0))
+    for k,y in enumerate(YR):
+        if hole and 5<=k<=11:q=random.Random(k);T([(XR[0],y,ZR(y)),(XR[6]-1.2,y,ZR(y)),(XR[6]+q.uniform(-.7,.5),y+q.uniform(-.4,.4),ZR(y)+q.uniform(.3,1.1))],.075,up=(0,1,0));T([(XR[7]+q.uniform(-.5,.7),y+q.uniform(-.4,.4),ZR(y)+q.uniform(.3,1.1)),(XR[7]+1.2,y,ZR(y)),(XR[-1],y,ZR(y))],.075,up=(0,1,0))
+        else:T([(XR[0],y,ZR(y)),(XR[-1],y,ZR(y))],.075,up=(0,1,0))
     for i in range(0,10):
         for k in(2,5,8,10):
-            if (i+k)%3==0:T([(XR[i],YR[k],ZR(YR[k])-.05),(XR[i+1],YR[k+1],ZR(YR[k+1])-.05)],.035,'steel2',.25)
+            if (i+k)%3==0 and not(hole and 4<=i<=7):T([(XR[i],YR[k],ZR(YR[k])-.05),(XR[i+1],YR[k+1],ZR(YR[k+1])-.05)],.035,'steel2',.25)
     return b.mesh()
 print('building the atrium...',end=' ',flush=True)
-FLOOR=floor();HALL=join([bleachers(),walls()]);ROOF=roof()
+FLOOR=floor();HALL=join([bleachers(),walls()]);ROOF=roof();ROOFH=roof(True)
 PANES=[(i,k) for i in range(10) for k in range(12)]
 def pane(i,k):
     x0,x1,y0,y1=XR[i]+.10,XR[i+1]-.10,YR[k]+.08,YR[k+1]-.08;return A([(x0,y0,ZR(y0)),(x1,y0,ZR(y0)),(x1,y1,ZR(y1)),(x0,y1,ZR(y1))])
@@ -164,9 +171,17 @@ def wreck():   # the two halves folded in the middle, jagged ends up
         a=q.uniform(0,6.28);p=A([BX-.3+q.uniform(-1.1,1.0),BY+q.uniform(-1.5,1.5),.02]);L=q.uniform(.10,.34);d=A([math.cos(a),math.sin(a),0]);e=A([-d[1],d[0],0])*q.uniform(.015,.045);b.add([p-e,p+e,p+d*L+e*.2,p-e*.4+A([0,0,.05]),p+e+A([0,0,.05]),p+d*L*.9+A([0,0,.03])],[(2,1,0),(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)],'wood1' if i%3 else 'wood2',.6)
     return b.mesh()
 BENCH,WRECK=bench(),wreck()
-def world(fr,cam,w,broke=False,sky_=True):
+def splinters():   # what the bench became: strewn along the front of the bleachers for the rest of the film
+    b=Build();q=random.Random(19)
+    for i in range(74):
+        x=BX+(q.random()**1.3)*11.5-1.6;y=q.uniform(2.3,8.6) if i%5 else q.uniform(1.3,2.4);a=q.uniform(0,6.28);L=q.uniform(.22,.95)*(1. if i%3 else 1.35);w=q.uniform(.045,.11);h=q.uniform(.03,.06);d=A([math.cos(a),math.sin(a),0]);e=A([-d[1],d[0],0])*w;t_=A([0,0,q.uniform(0,.22)]);p=A([x,y,.012]);z=A([0,0,h])
+        V=[p-e,p+e,p+d*L+e*.25+t_,p+d*L*.86-e*.9+t_];b.add(V+[v+z for v in V],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],'wood1' if i%3 else 'wood2',.6)
+    return b.mesh()
+SPL=splinters()
+def world(fr,cam,w,broke=False,sky_=True,hole=False):
     if sky_:sky(fr,cam,w)
-    fr.add(FLOOR);fr.add(HALL);fr.add(ROOF);fr.add(WRECK if broke else BENCH)
+    fr.add(FLOOR);fr.add(HALL);fr.add(ROOFH if hole else ROOF);fr.add(WRECK if broke else BENCH)
+    if broke:fr.add(SPL)
 DAY=dict(foglo='#d7ecff',foghi='#4AA8FF')
 print('done',len(FLOOR.T),len(HALL.T),len(ROOF.T),len(CLOUDS.T))
 if __name__=='__main__':

@@ -1,10 +1,10 @@
 # The Overload (Brant vs. Krag)
 
-40.0 s, 60 fps, 2160x3840, 21 shots, 18 spoken lines. Everything on screen and every sound except the voices is made in code.
+40.0 s, 60 fps, 2160x3840, 21 shots, 18 spoken lines. The picture, the score and most effects are made in code.
 
-- `BRIEF_the_overload.md`: the brief it was built from. `refs/`: the two character sheets.
+- `BRIEF_the_overload.md`: the brief it was built from. `POLISH_PATCH.md`: the 7-section polish patch this version applies. `refs/`: the two character sheets.
 - `engine/cast.py` (both characters), `visage.py` (Brant's face), `world.py` (the sunlit atrium), `poses.py`, `shots.py` (every shot), `show.py` (cuts, faces, visor, cracks, camera shake).
-- `engine/audio/mix.py`: score, effects and Krag's roars, all synthesised. `takes.json`: which voice take each line uses.
+- `engine/audio/mix.py`: score and effects, synthesised. `audio/sfx/`: two roars and one ceramic fracture made with ElevenLabs, layered under every roar and heavy hit. `takes.json`: which voice take each line uses.
 
 Build it: compile the renderer once (`gcc -O3 -march=native -ffast-math -shared -fPIC cel.c -o cel.so -lm`), then
 `python audio/build_voice.py`, `python caps.py`, `python audio/mix.py`, `python qa.py audio`, `python render.py night`, `python qa.py film out/The_Overload.mp4`.

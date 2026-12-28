@@ -26,7 +26,7 @@ To try the tools first: `python3 kit/new_episode.py "Kit Test" --example`.
 | `render.py` | One resumable render for Windows and Linux |
 | `retention.py` | Gate on why viewers leave: length, brightness, first 10 seconds, long shots, standing still, title. Also runs alone: `retention.py film.mp4 episode.json` |
 | `grade.py` | Lifts shadows and mid-tones for phones, keeps ink lines black. Set `"grade"` in `episode.json` (0 off, 0.6 normal, 0.85 for a very dark film). Fix the set lighting first |
-| `caps.py` | Caption pill with the gold word pop at 88 px, never under 76. Long lines split in two by themselves |
+| `caps.py` | Caption pill with the gold word pop at 120 px, never under 112. Long lines are shown phrase by phrase by themselves |
 | `qa.py`, `audio_gate.py` | The full film and sound gate, driven by `episode.json` |
 
 ## 4K for YouTube

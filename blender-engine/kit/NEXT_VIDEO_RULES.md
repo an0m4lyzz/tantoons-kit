@@ -20,7 +20,7 @@
 11. Fighters brighter than the background. Dark hero = light set or a strong rim light. Dark sets are fine, dark people are not.
 12. Fighters fill at least a third of the screen height, except one wide shot that shows the trap.
 13. Weight on one hip, shoulders turned. No hands on hips, no straight legs facing the camera.
-14. Captions 88 px, one gold word.
+14. Captions 120 px, one row at a time, phrase by phrase as spoken, one gold word, always inside Y 70-75 %.
 
 **Title**
 
@@ -35,3 +35,16 @@
 - A shot from one fighter's eyes needs its own straight-on staging; the turned-to-lens staging puts an arm over the other's face.
 - Encode the sound with `-aac_ms 0 -cutoff 18000` when a big hit follows total silence, or the encoder smears the hit back into it.
 - If the speech check mishears a word, hold its soft consonant slightly longer (`hold` in `takes.json`) before touching the speed.
+
+## Added after The Overload polish patch
+- **Contact:** a fist, elbow or palm stops on the surface. If the shell gives, the shell bends; the fist never sinks in. Put the contact on the camera side so the viewer sees it.
+- **Knockback is a body falling**, not a slide: airborne, shoulder first, roll, boots digging in, crash.
+- **No blur, no smears.** Speed is drawn: tapered radial lines, a white shock ring, a 2-frame stop on every hit, ink only on the biggest ones.
+- **Damage only goes forward:** wreckage, missing panes, floor cracks and roof holes stay where they happened, in every later shot. Put them where later cameras will see them.
+- **Glow in stages:** hairline, branches, web, blinding. Set the stage per hit; never one sticker for the whole fight.
+- **The big break swaps the model:** the outer shell comes off and the core shows. Shards are curved plates, not cubes.
+- **No more than two side-on shots in a row.** Next one: hip-high from behind the giant, on the floor tracking, knee-high looking up, or an orbit.
+- **Cocked fists keep moving:** the coil sinks a little every frame until it fires.
+- **The end is the beginning:** last punch has the first frame's angle, side and direction.
+- **Voices:** the hero is younger and brighter than the narrator. The narrator gets faster and more breathless as the fight builds. Never put a hit on top of a line's first consonant (B, P, T): start the line a few frames earlier.
+- **A monster needs a real roar.** Measure it: it should sit 5 dB or more over everything else in 300-2500 Hz.

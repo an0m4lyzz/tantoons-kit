@@ -3,14 +3,14 @@
 import json,os,sys,random
 from world import *;import world as W_
 from fx import *;import fx
-from cast import BRANT,KRAG;import cast
+from cast import BRANT,KRAG,KRAGB;import cast
 from visage import atlas,E as EX,mixf
 from fps import FPS,DUR,NF
 rig=cast.rig;P=rig.pose;PI=math.pi;RX,RY,RZ=rig.RX,rig.RY,rig.RZ
-CUTS=[1.9,3.9,5.4,7.6,9.6,11.6,13.0,15.4,17.08,17.8,20.2,22.6,25.0,27.4,29.8,32.2,34.6,35.0,35.6,36.2,36.6,37.9,39.0]
+CUTS=[1.9,3.9,5.4,7.6,9.6,11.6,13.0,15.4,17.8,20.2,22.6,25.0,27.4,29.8,32.2,34.6,35.0,35.6,36.2,36.6,37.9,39.0]
 CLK=[(0,1.),(36.15,1.),(36.2,.04),(36.58,.04),(36.6,1.),(41,1.)]
 _ts=np.arange(0,DUR+1,1/480);_cw=np.cumsum(np.interp(_ts,[a for a,_ in CLK],[b for _,b in CLK]))/480;clock=lambda t:float(np.interp(t,_ts,_cw));rate=lambda t:float(np.interp(t,[a for a,_ in CLK],[b for _,b in CLK]))
-SHK=[(0.,.16),(2.70,.34),(3.70,.30),(4.20,.08),(4.90,.30),(5.72,.07),(6.12,.09),(6.52,.09),(7.02,.17),(8.30,.44),(11.20,.12),(11.8,.10),(12.3,.12),(14.6,.13),(15.1,.13),(15.7,.08),(16.1,.09),(16.5,.10),(16.9,.12),(18.5,.10),(19.6,.20),(20.4,.12),(20.7,.10),(21.1,.10),(21.5,.11),(21.9,.12),(22.3,.14),(22.8,.12),(23.3,.15),(23.8,.12),(24.4,.13),(24.8,.15),(26.6,.30),(28.7,.14),(29.1,.15),(29.5,.18),(31.5,.22),(34.4,.10),(36.65,.60),(37.4,.18),(38.0,.40),(39.1,.20)]
+SHK=[(0.,.16),(2.70,.34),(3.70,.30),(4.27,.12),(4.90,.30),(5.72,.07),(6.12,.09),(6.52,.09),(7.02,.17),(8.30,.44),(11.20,.12),(11.8,.10),(12.3,.12),(14.6,.13),(15.1,.13),(15.7,.08),(16.1,.09),(16.5,.10),(16.9,.12),(18.5,.10),(19.6,.20),(20.4,.12),(20.7,.10),(21.1,.10),(21.5,.11),(21.9,.12),(22.3,.14),(22.8,.12),(23.3,.15),(23.8,.12),(24.4,.13),(24.8,.15),(26.6,.30),(28.7,.14),(29.1,.15),(29.5,.18),(31.5,.22),(34.4,.10),(36.65,.60),(37.4,.18),(38.0,.40),(39.1,.20)]
 nse=lambda t,s:math.sin(t*37.1+s)*.6+math.sin(t*61.7+s*2.3)*.4
 def shake(t):
     if 36.2<=t<36.6:return A([0,0,0.]),0.
@@ -76,7 +76,8 @@ def mir(p):   # left-right mirrored pose
 def light(cam,side=-1,key=1.,keyc='#fffaf0',shade='#c6cdea',rk=.85,r2k=.45,r2='#D8C7FF',fog=(24,95,.35),focus=None,sh=5.5,pts=(),up=.80):
     M=cam['R'];r,u,b=M[:,0],M[:,1],M[:,2];return dict(key=r*.46*side+A([0,0,1.])*up+u*.08+b*.56,keyc=lin(keyc)*key,shade=shade,rim=-r*.78*side+A([0,0,1.])*.52-b*.45,rimc='#ffffff',rimk=rk,rim2=r*.75*side-b*.45,rim2c=r2,rim2k=r2k,foglo='#d7ecff',foghi='#4AA8FF',fog=fog,focus=cam['look'] if focus is None else focus,shadow=sh,pts=list(pts),inkw=.0046,inkb=.0004)
 # ---- Brant's face
-FKB=[(0,'yell'),(.42,'grin'),(1.12,'shock'),(1.85,'shock'),(2.38,'strain'),(2.70,'shock'),(3.2,'strain'),(3.9,'strain'),(4.12,'angry'),(4.6,'yell'),(5.05,'grin'),(5.5,'grin'),(7.08,'smirk'),(7.6,'angry'),(8.1,'yell'),(8.75,'grin'),(11.6,'grin'),(13.0,'grin'),(14.0,'strain'),(14.45,'angry'),(15.4,'grin'),(17.2,'angry'),(18.0,'strain'),(18.95,'angry'),(19.55,'yell'),(20.05,'grin'),(20.6,'angry'),(22.6,'yell'),(25.0,'yell'),(27.4,'focus'),(28.6,'yell'),(29.8,'grin'),(31.35,'yell'),(32.2,'focus'),(33.0,'angry'),(34.6,'strain'),(35.0,'focus'),(35.6,'focus'),(36.2,'angry'),(36.6,'yell'),(37.9,'angry'),(39.0,'focus'),(39.28,'grin'),(39.66,'yell')]
+FKB=[(0,'yell'),(.42,'angry'),(1.12,'strain'),(1.60,'angry'),(1.85,'angry'),(2.38,'strain'),(2.70,'shock'),(3.2,'strain'),(3.9,'strain'),(4.12,'angry'),(4.5,'yell'),(5.05,'grin'),(5.5,'angry'),(5.66,'yell'),(5.86,'angry'),(6.06,'yell'),(6.26,'grin'),(6.46,'yell'),(6.70,'angry'),(6.96,'yell'),(7.2,'smirk'),(7.6,'angry'),(8.1,'yell'),(8.75,'grin'),(11.6,'angry'),(11.76,'yell'),(12.0,'grin'),(12.26,'yell'),(12.6,'grin'),(13.0,'grin'),(13.45,'strain'),(14.45,'angry'),(14.56,'yell'),(14.80,'angry'),(15.06,'yell'),(15.3,'angry'),
+ (15.4,'angry'),(15.64,'yell'),(15.84,'strain'),(16.04,'yell'),(16.24,'grin'),(16.44,'yell'),(16.64,'angry'),(16.84,'yell'),(17.10,'grin'),(17.30,'shock'),(17.58,'strain'),(18.0,'strain'),(18.95,'angry'),(19.45,'yell'),(20.05,'grin'),(20.5,'angry'),(20.66,'yell'),(20.88,'angry'),(21.06,'yell'),(21.28,'strain'),(21.46,'yell'),(21.68,'angry'),(21.86,'yell'),(22.08,'strain'),(22.26,'yell'),(22.6,'angry'),(22.76,'yell'),(23.0,'strain'),(23.26,'yell'),(23.5,'angry'),(23.76,'yell'),(24.0,'strain'),(24.36,'yell'),(24.58,'angry'),(24.76,'yell'),(25.0,'yell'),(27.4,'focus'),(27.9,'angry'),(28.6,'yell'),(28.86,'strain'),(29.06,'yell'),(29.28,'strain'),(29.46,'yell'),(29.8,'grin'),(30.9,'angry'),(31.40,'yell'),(32.2,'focus'),(33.0,'angry'),(34.3,'strain'),(35.0,'focus'),(35.6,'angry'),(36.2,'angry'),(36.6,'yell'),(37.9,'angry'),(39.0,'focus'),(39.24,'grin'),(39.62,'yell')]
 BLKB=[1.05,5.45,7.35,10.4,17.0,27.95,30.6,33.4,34.92]
 LN=[]
 _PH=dict(didnt='D IH D N T',even='IY V AH N',budge='B AH JH',eat='IY T',more='M AO R',of='AH V',this='DH IH S',found='F AW N D',your='Y AO R',limit='L IH M IH T',let='L EH T',go='G OW',**{'break':'B R EY K'},free='F R IY',faster='F AE S T ER',tear='T EH R',it='IH T',open='OW P AH N',take='T EY K',every='EH V R IY',ounce='AW N S',ive='AY V',got='G AA T',right='R AY T',there='DH EH R')
@@ -137,7 +138,9 @@ def visor(t):
     if t>28 and t<36.2:f=max(f,.45*(math.sin(t*31)>.75))
     v[3]=f;return tuple(v)
 # ---- damage that never heals: overload level of the shell
-CKK=[(7.0,0.),(7.05,.075),(8.30,.075),(8.38,.17),(11.20,.18),(11.30,.27),(12.3,.28),(12.36,.31),(14.6,.32),(14.66,.36),(15.1,.36),(15.16,.40),(15.7,.40),(16.95,.48),(19.6,.48),(20.7,.50),(22.4,.60),(22.8,.60),(24.9,.76),(26.6,.76),(26.7,.84),(28.7,.85),(29.6,.94),(31.5,.95),(31.7,1.),(41,1.)]
+CKK=[(7.0,0.),(7.05,.06),(8.30,.06),(8.38,.11),(11.20,.12),(11.30,.25),(12.3,.26),(12.36,.29),(14.6,.29),(14.66,.33),(15.1,.33),(15.16,.36),(15.7,.36),(16.95,.43),(19.6,.44),(20.7,.47),(22.4,.53),(22.8,.54),(24.9,.72),(26.6,.73),(26.7,.79),(28.7,.81),(29.6,.87),(29.95,.90),(31.5,.95),(31.7,1.),(41,1.)]
+HT=[(7.,.35),(7.6,.15),(11.2,.40),(11.8,.18),(20.4,.22),(22.6,.30),(27.62,.34),(27.74,.95),(28.5,.62),(29.8,.85),(31.5,1.),(41,1.)]
+def heat(t):return float(np.interp(t,[a for a,_ in HT],[b for _,b in HT]))*(1+.10*math.sin(t*19))
 def crk(t):return 0. if t<7. else float(np.interp(t,[a for a,_ in CKK],[b for _,b in CKK]))
 HITS=[]   # (time, chest x, chest z, strength) filled in by the shots
 def dents(t):   # early on the shell drinks punches like rubber; once it is cracked it no longer gives
@@ -145,7 +148,7 @@ def dents(t):   # early on the shell drinks punches like rubber; once it is crac
     for h,x,z,k in HITS:
         a=t-h
         if -1e-6<=a<.9:
-            if h<1.:dep=.105*(1-sm(a,.15,.80));o.append((x,z,dep,a*16.))
+            if h<1.:dep=.090*(1-sm(a,.15,.80));o.append((x,z,dep,a*16.))
             else:
                 soft=1-sm(h,5.4,20.);dep=(.030+.045*soft)*k*math.exp(-a*(9-4*soft));
                 if dep>.002:o.append((x,z,dep,a*26.))
@@ -166,7 +169,7 @@ def shot(t):
     [f for a,f in SHOTS if t>=a-1e-7][-1](t,S);return S
 def chunk(c,t,near=1.4):   # flying pieces, minus the ones that would block the lens
     if t<0:return
-    m=c.mesh(t);X=np.asarray(m.P).reshape(-1,8,3);k=X.mean(1);d=k-C.cam['pos'];z=-(d@C.cam['R'][:,2]);r=np.linalg.norm(X-k[:,None],axis=2).max(1);bad=((np.linalg.norm(d,axis=1)<near+r*3)&(z>-r*2))|~clear_(k,.24);X=X.copy();X[bad]=k[bad][:,None];m.P=X.reshape(-1,3).astype(np.asarray(m.P).dtype);C.fr.add(m)
+    m=c.mesh(t);X=np.asarray(m.P).reshape(-1,getattr(c,'nv',8),3);k=X.mean(1);d=k-C.cam['pos'];z=-(d@C.cam['R'][:,2]);r=np.linalg.norm(X-k[:,None],axis=2).max(1);bad=((np.linalg.norm(d,axis=1)<near+r*3)&(z>-r*2))|~clear_(k,.24);X=X.copy();X[bad]=k[bad][:,None];m.P=X.reshape(-1,3).astype(np.asarray(m.P).dtype);C.fr.add(m)
 HOLD=()   # filled in by post.py: the picture freezes inside every hit-stop
 def hold(t):
     for a,b in HOLD:
@@ -194,9 +197,9 @@ def permanent(t):   # what stays broken
     if t>=36.6:cracks((4.2,.0),2.3,eo(t,36.6,37.),15,21,.042,z=.014)
     if t>=39.1:cracks((4.05,-.05),1.1,eo(t,39.1,39.4),10,25,.030,z=.016)
 def trails(t):   # his heels score the maple
-    if t<2.78 or 17.08<=t<17.8:return
-    u=eo(t,2.85,3.70,1.6)
-    for y,x0 in((-.13,-1.55),(.16,-1.35)):
+    if t<3.40:return
+    u=eo(t,3.40,3.70,1.2)
+    for y,x0 in((-.13,-3.75),(.16,-3.60)):
         x1=x0+(-4.95-x0)*u;n=max(3,int((x0-x1)*6));X=np.linspace(x0,x1,n);w=.030*np.minimum(1,np.minimum((x0-X)*4+.2,(X-x1)*4+.25));Y=y+.012*np.sin(X*7)
         for k,c_,z in((1.,'#a87c48',.014),(.45,'#fff3d8',.016)):V=np.concatenate([np.c_[X,Y-w*k,np.full(n,z)],np.c_[X,Y+w*k,np.full(n,z)]]);C.F.put(V,np.r_[lin(c_),1.],[(i,i+1,n+i+1) for i in range(n-1)]+[(i,n+i+1,n+i) for i in range(n-1)],0)
     if t>=22.8:   # and Krag's boots, driven backwards down the lane
@@ -210,22 +213,32 @@ def sunbeams(k):   # crisp shafts from the skylights, and their patches on the f
     if k<=0:return
     for i,(x,y,w) in enumerate(BEAM):
         g=A([x,y,.02]);t_=g-SUN*13.;e=A([w*.5,0,0]);C.F.put(A([g-e,g+e,t_+e*.8,t_-e*.8]),np.r_[1.,.97,.86,.115*k],[(0,1,2),(0,2,3)],0);q=[g+A([-w*.5,-.55,0]),g+A([w*.5,-.55,0]),g+A([w*.5+.5,.75,0]),g+A([-w*.5+.5,.75,0])];C.F.put(A(q),np.r_[1.,.98,.88,.34*k],[(0,1,2),(0,2,3)],0)
-def panes(t):   # skylight glass: faint, with a few bright glints. Broken ones are simply gone
-    gone={(4,6),(5,7)} if t>=9.1 else set()
-    if t>=38.0:gone|={(6,5),(6,6),(6,7),(5,6),(7,6),(7,7),(5,5),(7,5)}
+HOLEP={(i,k) for i in(5,6,7) for k in range(4,12)}
+def panes(t):   # skylight glass: faint, with a few bright glints. Broken ones stay gone, jagged teeth left in the frame
+    gone={(4,10),(5,11)} if t>=9.1 else set()
+    if t>=38.0:gone=gone|HOLEP
     for i,k in PANES:
-        if (i,k) in gone:continue
-        V=pane(i,k);C.F.put(V,np.r_[1.,1.,1.,.09],[(0,1,2),(0,2,3)],0)
+        V=pane(i,k)
+        if (i,k) in gone:
+            if (i,k) in HOLEP and i==6 and 4<k<11:continue
+            q=np.random.RandomState(i*13+k);cm=V.mean(0)
+            for a,b in zip(V,V[[1,2,3,0]]):
+                n=5
+                for m in range(n):
+                    if q.random()<.25:continue
+                    u0,u1=m/n,(m+1)/n;p,r_=a+(b-a)*u0,a+(b-a)*u1;tp=(p+r_)/2+(cm-(p+r_)/2)*q.uniform(.14,.42);C.F.put(A([p,r_,tp]),np.r_[lin('#EAF7FF'),.92],[(0,1,2)],0);C.F.put(A([p+(r_-p)*.55,r_,tp]),np.r_[lin('#8FCBF5'),.95],[(0,1,2)],0)
+            continue
+        C.F.put(V,np.r_[1.,1.,1.,.13],[(0,1,2),(0,2,3)],0)
         if (i*3+k*5)%7<2:q=lambda u,v:V[0]*(1-u)*(1-v)+V[1]*u*(1-v)+V[2]*u*v+V[3]*(1-u)*v;a=.15+.2*((i+k)%3);C.F.put(A([q(a,0),q(a+.16,0),q(a+.34,1),q(a+.18,1)]),np.r_[1.,1.,1.,.34],[(0,1,2),(0,2,3)],0)
 def motes(w,c,e,n):   # gold dust drifting in the sun
     q=np.random.RandomState(3);u=q.random((n,3));X=np.stack([c[k]+(((u[:,k]+w*(.02,.015,.03)[k]*q.uniform(.4,1.6,n)*(1 if k<2 else -1))%1)*2-1)*e[k] for k in range(3)],1);d=np.linalg.norm(X-C.cam['pos'],axis=1);m=(d>.9)&clear_(X,.24);s=np.clip(d[m]/3,.4,1.7)*q.uniform(.006,.014,n)[m];darts(X[m]-A([0,0,1.])*s[:,None],A([0,0,1.]),s*2,s*.8,np.where((np.arange(n)[m]%3==0)[:,None],WH,MOTE),.95,0,.5)
 def setf(t):
     real=t;t=hold(t);C.t=t;C.real=real;fr=Frame();C.fr=fr;C.F=fr.fx;HEADS[:]=[];S=shot(t);w=clock(t);pos,look,fov=S['cam'];pos=A(pos,float);look=A(look,float);d=np.linalg.norm(look-pos);sh,rs=shake(t);k=min(1.4,d/4)*S['shk'];cp_=pos+sh*k;cp_[2]=max(cp_[2],min(pos[2],.12));cam=camera(cp_,look+sh*k*.75,fov,S['roll']+rs*S['shk']);C.cam=cam
-    world(fr,cam,w,real>=3.70);G={'B':None,'K':None}
+    world(fr,cam,w,real>=3.70,hole=real>=38.);G={'B':None,'K':None}
     if S['K'] is not None:
-        p=S['K'];p.setdefault('crk',crk(t));p.setdefault('vz',visor(t));p['dent']=dents(t)
+        p=S['K'];p.setdefault('crk',crk(t));p.setdefault('heat',heat(t));p.setdefault('vz',visor(t));p['dent']=dents(t)
         if not S['kair']:plant(p,cast.KG)
-        sockets(p,cast.KG);G['K'],L=KRAG.pose(p);[fr.add(m) for m in L]
+        sockets(p,cast.KG);G['K'],L=(KRAGB if S.get('kb') else KRAG).pose(p);[fr.add(m) for m in L]
     if S['B'] is not None:
         p=S['B'];ac_=accent('B',t);p['hp']=p['hp']-.05*ac_
         if S['post']:S['post'](G['K'],p)

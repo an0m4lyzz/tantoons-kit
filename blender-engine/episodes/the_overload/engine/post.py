@@ -7,14 +7,13 @@ from fps import EP,HERO_F
 GR=float(EP.get('grade',0))   # brighter shadows for phones, never touches ink frames
 SS=int(os.environ.get('SS',str(EP.get('supersample',3))));W=int(os.environ.get('WIDTH',EP.get('width',2160)));H=W*16//9;K=W/1080;HERO=HERO_F/FPS   # K: everything measured in pixels is multiplied by this   # Blender up to the middle of the debris wipe, the fast engine from there
 # hit-stops: (first moment, frames, accent, where the lines point)
-INKS=((2.70,2,'#FACC15',(.34,.40)),(4.90,2,'#FACC15',(.48,.40)),(8.30,2,'#FF6B00',(.36,.40)),(26.60,2,'#FF6B00',(.24,.54)),(36.60,3,'#FACC15',(.52,.42)))
+INKS=((2.70,2,'#FFFFFF',(.34,.40)),(4.90,2,'#FACC15',(.62,.36)),(8.30,2,'#FFFFFF',(.36,.40)),(26.60,2,'#FF6B00',(.24,.54)),(36.60,3,'#FACC15',(.52,.42)))
 INKF={round(a*FPS)+k:(k if n==3 else (0,1)[k],ac,c) for a,n,ac,c in INKS for k in range(n)}
 INKF.update({2398:(0,'#FACC15',(.70,.40)),2399:(0,'#FACC15',(.70,.40))})   # the sunlit white snap that feeds back into frame one
-show.HOLD=tuple((round(a*FPS)/FPS,(round(a*FPS)+n)/FPS-.0005) for a,n,_,_ in INKS)
-WHIP={};
-for t0,L_ in((2.60,(6,14,24,34,40,44,0,0,30,22,14,8)),(5.40,(26,16,9,4)),(9.60,(20,12,6)),(13.0,(26,16,9,4)),(17.08,(34,22,12,6)),(20.2,(20,12,6)),(22.6,(24,14,8)),(29.8,(18,10,5)),(39.0,(24,14,7))):
-    for k,w in enumerate(L_):
-        if w:WHIP[round(t0*FPS)+k]=w
+STOPS=tuple(h for h,_,_,_ in show.HITS if h>5 and min(abs(h-a) for a,_,_,_ in INKS)>.05)   # every other punch: the whole picture bites for two frames
+show.HOLD=tuple(sorted([(round(a*FPS)/FPS,(round(a*FPS)+n)/FPS-.0005) for a,n,_,_ in INKS]+[(round(h*FPS)/FPS,(round(h*FPS)+2)/FPS-.0005) for h in STOPS]))
+STOPF={round(h*FPS)+k for h in STOPS for k in(0,1)}
+WHIP={}   # no smeared frames at all: speed is drawn with lines
 ACCM=[MN[k] for k in('kvis','kvisw','kvo','kvow','kcr','kcrw','kteal') if k in MN]
 def inkrender(t,k,ac):   # the same moment drawn as a manga panel: pure ink, pure paper, one accent
     n0=[0];w0=show.world
