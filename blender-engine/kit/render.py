@@ -5,7 +5,7 @@ import sys,os,time,subprocess,glob,re
 HERE=os.path.dirname(os.path.abspath(__file__));os.chdir(HERE);sys.path.insert(0,HERE)
 from fps import FPS,NF,EP,HERO_F
 WIN=os.name=='nt';NIGHT=(sys.argv[1:] or ['night'])[0]!='gentle';CORES=os.cpu_count() or 4;CH=60;USE=CORES if NIGHT else max(1,CORES//2);PY=sys.executable;BPY=os.environ.get('BPY') or PY
-env=dict(os.environ,PYTHONUTF8='1',STRICT='1',SS=str(EP.get('supersample',3)),SPP=str(EP.get('blender_samples',24)),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1');out='out/'+re.sub(r'[^A-Za-z0-9]+','_',EP['name'])+'.mp4'
+env=dict(os.environ,PYTHONUTF8='1',STRICT='1',SS=str(EP.get('supersample',2)),SPP=str(EP.get('blender_samples',12)),WIDTH=str(EP.get('width',2160)),PCT=str(round(EP.get('width',2160)/10.8)),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1');out='out/'+re.sub(r'[^A-Za-z0-9]+','_',EP['name'])+'.mp4'
 def say(*a):s=time.strftime('%H:%M:%S ')+' '.join(map(str,a));print(s,flush=True);open('render_log.txt','a',encoding='utf-8').write(s+'\n')
 LK=open('render.lock','a+')   # one render at a time: the system frees this by itself when the program ends
 try:

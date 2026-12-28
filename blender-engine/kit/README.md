@@ -29,9 +29,15 @@ To try the tools first: `python3 kit/new_episode.py "Kit Test" --example`.
 | `caps.py` | Caption pill with the gold word pop at 88 px, never under 76. Long lines split in two by themselves |
 | `qa.py`, `audio_gate.py` | The full film and sound gate, driven by `episode.json` |
 
+## 4K for YouTube
+YouTube compresses every upload again, and 1080p gets the hardest squeeze. So the kit now draws real 2160x3840 at 60 fps (`"width": 2160` in `episode.json`), not an enlarged 1080p. Lines, bursts, blur and captions all scale.
+- Upload the finished MP4 as it is. Metricool stores it untouched. Its limit for YouTube is 500 MB; a 45 s film is about 300 MB. `qa.py` checks this.
+- On 2 cores the fast engine needs about 1-3 s a frame, but Blender needs about a minute a frame. The two look almost the same, so set `"blender_frames": 0` when time is short.
+- Test copy: `"width": 1080`.
+
 ## Notes
 - The speech check needs `sherpa-onnx-whisper-small.en`. Put its folder in `episode.json` as `"whisper"`.
 - `hp` in a pose: positive = chin down, negative = chin up.
 - `cairocffi.py` in the Rail Grind engine is a stand-in for Windows. `new_episode.py` removes it where the real library is installed.
 - Without `cuts`, shot lengths are estimates (`LOOK`), because fast fights hide cuts. Check those by eye.
-- Tested on Linux only: starter, stills, captions, the full gate on The Rail Grind, and a short render without Blender frames. The Windows path of `render.py` has not been run yet.
+- Tested on Linux only: starter, stills, captions, the full gate on The Rail Grind, and a short 4K render with three Blender frames. The Windows path of `render.py` has not been run yet.

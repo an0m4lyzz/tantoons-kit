@@ -25,3 +25,7 @@
 **Title**
 
 15. 4 to 6 words, says what is seen, no promise the video does not keep. 3 hashtags at most.
+
+**Quality**
+
+16. Real 4K (2160x3840) at 60 fps, uploaded untouched. See `FIX_PLAN.md` for how each old flaw gets fixed.

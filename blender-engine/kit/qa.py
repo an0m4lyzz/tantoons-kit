@@ -48,7 +48,7 @@ if os.path.exists('caps.json'):
 if MODE=='film':
     import cv2,post
     p=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_entries','stream=codec_name,codec_type,width,height,r_frame_rate,nb_read_frames,duration,pix_fmt,bit_rate','-of','json',F]))['streams'];v=[s for s in p if s['codec_type']=='video'][0]
-    ck('1080x1920, 60 fps, H.264',(v['width'],v['height'],v['r_frame_rate'],v['codec_name'],v['pix_fmt'])==(1080,1920,'60/1','h264','yuv420p'),f"{int(v.get('bit_rate',0))/1e6:.1f} Mbit/s");ck(f'exactly {NF} frames, {DUR:.2f} s',int(v['nb_read_frames'])==NF and abs(float(v['duration'])-DUR)<.002,f"{v['nb_read_frames']} frames, {v['duration']} s")
+    VW=int(EP.get('width',2160));VH=VW*16//9;ck(f'{VW}x{VH}, 60 fps, H.264',(v['width'],v['height'],v['r_frame_rate'],v['codec_name'],v['pix_fmt'])==(VW,VH,'60/1','h264','yuv420p'),f"{int(v.get('bit_rate',0))/1e6:.1f} Mbit/s");ck(f'exactly {NF} frames, {DUR:.2f} s',int(v['nb_read_frames'])==NF and abs(float(v['duration'])-DUR)<.002,f"{v['nb_read_frames']} frames, {v['duration']} s")
     want=[int(k) for k in EP['sheet']];lab={int(k):v for k,v in EP['sheet'].items()};assert len(want)==16,'episode.json needs 16 sheet frames';want.sort()
     cap=cv2.VideoCapture(F);black=[];flat=[];froz=[];prev=None;keep={};i=0
     while 1:
@@ -62,7 +62,9 @@ if MODE=='film':
         if i in want:keep[i]=f.copy()
         i+=1
     ck('no black frames',not black,str(black[:5]) if black else '');ck('no flat colour frames',not flat,str(flat[:5]) if flat else '');ck('no frozen frames outside hit-stops and the silence',not froz,str(froz[:8]) if froz else f'{i} frames read')
-    w=keep[HERO_F];ck(f'debris wipe covers the whole lens at F{HERO_F}',(w.max(2)<6).mean()<.02);T=[]
+    T=[]
+    if HERO_F in keep:ck(f'debris wipe covers the whole lens at F{HERO_F}',(keep[HERO_F].max(2)<6).mean()<.02)
+    mb=os.path.getsize(F)/1e6;ck('high-quality upload file, under the 500 MB Metricool limit',mb<495 and int(v.get('bit_rate',0))>=(30e6 if VW>=2160 else 12e6),f'{mb:.0f} MB')
     for k in want:q=cv2.resize(keep[k],(540,960),interpolation=cv2.INTER_AREA);cv2.rectangle(q,(0,0),(540,34),(18,13,13),-1);cv2.putText(q,f'F{k:04d}  {k/FPS:05.2f}  {lab[k]}',(10,24),cv2.FONT_HERSHEY_SIMPLEX,.62,(21,204,250),1,cv2.LINE_AA);T.append(q)
     cv2.imwrite('out/qa_sheet.png',np.vstack([np.hstack(T[k:k+4]) for k in range(0,16,4)]))
 if MODE=='film':   # the checks that come from how our real videos performed
