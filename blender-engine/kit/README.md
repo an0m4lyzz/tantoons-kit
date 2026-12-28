@@ -1,0 +1,37 @@
+# The Tantoons kit: start every new episode here
+
+It joins the two best engines: The Rail Grind (newest look, faces, plasma, voices) and the Heavy Crown checks, plus three new things: a brightness grade, bigger captions and a retention gate.
+
+```bash
+python3 kit/new_episode.py "Shadow Duel" --seconds 44   # makes episodes/shadow_duel/engine
+cd episodes/shadow_duel/engine
+gcc -O3 -march=native -ffast-math -shared -fPIC cel.c -o cel.so -lm      # Windows: same, with MinGW gcc
+```
+Then, in this order:
+
+1. **Read `NEXT_VIDEO_RULES.md`.** Plan the first 10 seconds before anything else.
+2. **`episode.json`**: title, seconds, the silence, the QA sheet labels, `cuts` (the list of cut times in seconds; the gate is exact with it and only estimates without it).
+3. **Voices**: `audio/lines.py`, save the ElevenLabs takes as `audio/raw_*.mp3`, then `spans.py`, `takes.json`, `build_voice.py`, `mix.py`.
+4. **Picture**: rewrite `cast.py`, `world.py`, `shots_a.py`, `shots_b.py`, `show.py`, and the `INKS` and `WHIP` tables in `post.py`. They still hold The Rail Grind, as a working example. The shared parts are `rig`, `geo`, `cel.c`, `bl`, `visage` (faces), `plasma` (beams), `fx`, `act`, `look`, `audio/synth`.
+5. `python3 caps.py`, `python3 check.py`, `python3 qa.py audio`
+6. `python3 render.py night` (or `gentle`). Stop and start it whenever you like. It opens no extra windows.
+7. `python3 qa.py film out/<name>.mp4`. Any FAIL means it does not ship. Then watch it in motion.
+
+To try the tools first: `python3 kit/new_episode.py "Kit Test" --example`.
+
+## What is in here
+| File | Job |
+|---|---|
+| `new_episode.py` | Copies the engine, clears the old voices, adds everything below |
+| `render.py` | One resumable render for Windows and Linux |
+| `retention.py` | Gate on why viewers leave: length, brightness, first 10 seconds, long shots, standing still, title. Also runs alone: `retention.py film.mp4 episode.json` |
+| `grade.py` | Lifts shadows and mid-tones for phones, keeps ink lines black. Set `"grade"` in `episode.json` (0 off, 0.6 normal, 0.85 for a very dark film). Fix the set lighting first |
+| `caps.py` | Caption pill with the gold word pop at 88 px, never under 76. Long lines split in two by themselves |
+| `qa.py`, `audio_gate.py` | The full film and sound gate, driven by `episode.json` |
+
+## Notes
+- The speech check needs `sherpa-onnx-whisper-small.en`. Put its folder in `episode.json` as `"whisper"`.
+- `hp` in a pose: positive = chin down, negative = chin up.
+- `cairocffi.py` in the Rail Grind engine is a stand-in for Windows. `new_episode.py` removes it where the real library is installed.
+- Without `cuts`, shot lengths are estimates (`LOOK`), because fast fights hide cuts. Check those by eye.
+- Tested on Linux only: starter, stills, captions, the full gate on The Rail Grind, and a short render without Blender frames. The Windows path of `render.py` has not been run yet.

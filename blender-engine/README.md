@@ -1,5 +1,7 @@
 # Tantoons Blender engine
 
+> **New episode? Start in [`kit/README.md`](kit/README.md).** One command sets up the newest engine with the brightness grade, big captions and the retention gate. Read [`kit/NEXT_VIDEO_RULES.md`](kit/NEXT_VIDEO_RULES.md) first.
+
 The engine behind the Tantoons anime-fight Shorts (Ep 10 onwards).
 
 - **`engine60/` is the newest version (Ep 16, "The Heavy Crown") and the starting point for every new episode.** 60 fps, a Blender opening, a colour-matched fast cel engine for the rest, and the automatic QA gate.
