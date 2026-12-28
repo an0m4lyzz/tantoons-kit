@@ -1,0 +1,55 @@
+{
+"free": {
+"take": "B1"
+},
+"stores": {
+"take": "N0",
+"tempo": 1.0
+},
+"ounce": {
+"take": "B0",
+"cap": 0.05,
+"tempo": 1.05,
+"at": 1935
+},
+"right": {
+"take": "B0",
+"at": 2097
+},
+"eats": {
+"take": "N0",
+"tempo": 1.04
+},
+"holds": {
+"take": "N0",
+"tempo": 1.05
+},
+"snaps": {
+"take": "N0",
+"tempo": 0.953
+},
+"anymore": {
+"take": "N0",
+"tempo": 0.953
+},
+"full": {
+"take": "N0",
+"tempo": 0.953
+},
+"blow": {
+"take": "N0",
+"tempo": 0.953
+},
+"more": {
+"take": "B0",
+"tempo": 0.953
+},
+"brighter": {
+"take": "N0",
+"hold": [
+0.53,
+0.64,
+1.8
+]
+}
+}

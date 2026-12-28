@@ -29,3 +29,9 @@
 **Quality**
 
 16. Real 4K (2160x3840) at 60 fps, uploaded untouched. See `FIX_PLAN.md` for how each old flaw gets fixed.
+
+## Added after The Overload
+- Look at every face at 4K before rendering (`zoom.py`), front, profile and extreme close-up. Contact sheets hide hooks in the hair and ribs in flat locks.
+- A shot from one fighter's eyes needs its own straight-on staging; the turned-to-lens staging puts an arm over the other's face.
+- Encode the sound with `-aac_ms 0 -cutoff 18000` when a big hit follows total silence, or the encoder smears the hit back into it.
+- If the speech check mishears a word, hold its soft consonant slightly longer (`hold` in `takes.json`) before touching the speed.

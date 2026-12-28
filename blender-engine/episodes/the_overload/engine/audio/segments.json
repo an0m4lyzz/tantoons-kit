@@ -1,0 +1,164 @@
+[
+ {
+  "name": "eats",
+  "who": "N",
+  "s": 0.19,
+  "e": 1.827,
+  "words": 5,
+  "tempo": 1.04,
+  "take": "N0"
+ },
+ {
+  "name": "budge",
+  "who": "B",
+  "s": 2.152,
+  "e": 3.388,
+  "words": 3,
+  "tempo": 1.0,
+  "take": "B0"
+ },
+ {
+  "name": "snaps",
+  "who": "N",
+  "s": 3.99,
+  "e": 4.854,
+  "words": 3,
+  "tempo": 0.953,
+  "take": "N0"
+ },
+ {
+  "name": "more",
+  "who": "B",
+  "s": 5.648,
+  "e": 6.842,
+  "words": 4,
+  "tempo": 0.953,
+  "take": "B0"
+ },
+ {
+  "name": "cracked",
+  "who": "N",
+  "s": 8.594,
+  "e": 9.642,
+  "words": 3,
+  "tempo": 1.0,
+  "take": "N0"
+ },
+ {
+  "name": "stores",
+  "who": "N",
+  "s": 9.898,
+  "e": 11.58,
+  "words": 5,
+  "tempo": 1.0,
+  "take": "N0"
+ },
+ {
+  "name": "limit",
+  "who": "B",
+  "s": 11.868,
+  "e": 12.986,
+  "words": 3,
+  "tempo": 1.0,
+  "take": "B0"
+ },
+ {
+  "name": "split",
+  "who": "N",
+  "s": 13.32,
+  "e": 14.6,
+  "words": 4,
+  "tempo": 1.0,
+  "take": "N0"
+ },
+ {
+  "name": "piling",
+  "who": "N",
+  "s": 15.69,
+  "e": 17.008,
+  "words": 4,
+  "tempo": 1.0,
+  "take": "N0"
+ },
+ {
+  "name": "free",
+  "who": "B",
+  "s": 18.132,
+  "e": 20.088,
+  "words": 4,
+  "tempo": 1.0,
+  "take": "B1"
+ },
+ {
+  "name": "anymore",
+  "who": "N",
+  "s": 20.474,
+  "e": 21.854,
+  "words": 5,
+  "tempo": 0.953,
+  "take": "N0"
+ },
+ {
+  "name": "full",
+  "who": "N",
+  "s": 22.894,
+  "e": 24.333,
+  "words": 5,
+  "tempo": 0.953,
+  "take": "N0"
+ },
+ {
+  "name": "faster",
+  "who": "B",
+  "s": 25.358,
+  "e": 26.996,
+  "words": 4,
+  "tempo": 1.0,
+  "take": "B0"
+ },
+ {
+  "name": "brighter",
+  "who": "N",
+  "s": 27.674,
+  "e": 29.149,
+  "words": 4,
+  "tempo": 1.0,
+  "take": "N0"
+ },
+ {
+  "name": "blow",
+  "who": "N",
+  "s": 30.106,
+  "e": 31.487,
+  "words": 5,
+  "tempo": 0.953,
+  "take": "N0"
+ },
+ {
+  "name": "ounce",
+  "who": "B",
+  "s": 32.27,
+  "e": 34.747,
+  "words": 5,
+  "tempo": 1.05,
+  "take": "B0"
+ },
+ {
+  "name": "right",
+  "who": "B",
+  "s": 35.026,
+  "e": 35.845,
+  "words": 2,
+  "tempo": 1.0,
+  "take": "B0"
+ },
+ {
+  "name": "holds",
+  "who": "N",
+  "s": 38.466,
+  "e": 39.701,
+  "words": 3,
+  "tempo": 1.05,
+  "take": "N0"
+ }
+]

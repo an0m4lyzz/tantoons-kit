@@ -1,0 +1,570 @@
+[
+{
+"line": 0,
+"seg": "eats",
+"who": "N",
+"w": "His",
+"s": 0.19,
+"e": 0.33
+},
+{
+"line": 0,
+"seg": "eats",
+"who": "N",
+"w": "armor",
+"s": 0.33,
+"e": 0.66
+},
+{
+"line": 0,
+"seg": "eats",
+"who": "N",
+"w": "eats",
+"s": 0.66,
+"e": 0.93
+},
+{
+"line": 0,
+"seg": "eats",
+"who": "N",
+"w": "every",
+"s": 0.93,
+"e": 1.29
+},
+{
+"line": 0,
+"seg": "eats",
+"who": "N",
+"w": "punch.",
+"s": 1.29,
+"e": 1.827
+},
+{
+"line": 1,
+"seg": "budge",
+"who": "B",
+"w": "Didn't",
+"s": 2.152,
+"e": 2.43
+},
+{
+"line": 1,
+"seg": "budge",
+"who": "B",
+"w": "even",
+"s": 2.43,
+"e": 2.73
+},
+{
+"line": 1,
+"seg": "budge",
+"who": "B",
+"w": "budge?!",
+"s": 2.73,
+"e": 3.388
+},
+{
+"line": 2,
+"seg": "snaps",
+"who": "N",
+"w": "He",
+"s": 3.99,
+"e": 4.09
+},
+{
+"line": 2,
+"seg": "snaps",
+"who": "N",
+"w": "snaps",
+"s": 4.09,
+"e": 4.47
+},
+{
+"line": 2,
+"seg": "snaps",
+"who": "N",
+"w": "back.",
+"s": 4.47,
+"e": 4.854
+},
+{
+"line": 3,
+"seg": "more",
+"who": "B",
+"w": "Eat",
+"s": 5.648,
+"e": 5.9
+},
+{
+"line": 3,
+"seg": "more",
+"who": "B",
+"w": "more",
+"s": 5.9,
+"e": 6.19
+},
+{
+"line": 3,
+"seg": "more",
+"who": "B",
+"w": "of",
+"s": 6.19,
+"e": 6.32
+},
+{
+"line": 3,
+"seg": "more",
+"who": "B",
+"w": "this!",
+"s": 6.32,
+"e": 6.842
+},
+{
+"line": 4,
+"seg": "cracked",
+"who": "N",
+"w": "Wait,",
+"s": 8.594,
+"e": 8.94
+},
+{
+"line": 4,
+"seg": "cracked",
+"who": "N",
+"w": "it",
+"s": 8.94,
+"e": 9.12
+},
+{
+"line": 4,
+"seg": "cracked",
+"who": "N",
+"w": "cracked!",
+"s": 9.12,
+"e": 9.642
+},
+{
+"line": 5,
+"seg": "stores",
+"who": "N",
+"w": "It",
+"s": 9.898,
+"e": 10.0
+},
+{
+"line": 5,
+"seg": "stores",
+"who": "N",
+"w": "stores",
+"s": 10.0,
+"e": 10.38
+},
+{
+"line": 5,
+"seg": "stores",
+"who": "N",
+"w": "hits,",
+"s": 10.38,
+"e": 10.88
+},
+{
+"line": 5,
+"seg": "stores",
+"who": "N",
+"w": "not",
+"s": 10.88,
+"e": 11.09
+},
+{
+"line": 5,
+"seg": "stores",
+"who": "N",
+"w": "forever.",
+"s": 11.09,
+"e": 11.58
+},
+{
+"line": 6,
+"seg": "limit",
+"who": "B",
+"w": "Found",
+"s": 11.868,
+"e": 12.31
+},
+{
+"line": 6,
+"seg": "limit",
+"who": "B",
+"w": "your",
+"s": 12.31,
+"e": 12.43
+},
+{
+"line": 6,
+"seg": "limit",
+"who": "B",
+"w": "limit!",
+"s": 12.43,
+"e": 12.986
+},
+{
+"line": 7,
+"seg": "split",
+"who": "N",
+"w": "Now",
+"s": 13.32,
+"e": 13.6
+},
+{
+"line": 7,
+"seg": "split",
+"who": "N",
+"w": "the",
+"s": 13.6,
+"e": 13.68
+},
+{
+"line": 7,
+"seg": "split",
+"who": "N",
+"w": "seams",
+"s": 13.68,
+"e": 14.07
+},
+{
+"line": 7,
+"seg": "split",
+"who": "N",
+"w": "split.",
+"s": 14.07,
+"e": 14.6
+},
+{
+"line": 8,
+"seg": "piling",
+"who": "N",
+"w": "He",
+"s": 15.69,
+"e": 15.8
+},
+{
+"line": 8,
+"seg": "piling",
+"who": "N",
+"w": "keeps",
+"s": 15.8,
+"e": 16.15
+},
+{
+"line": 8,
+"seg": "piling",
+"who": "N",
+"w": "piling",
+"s": 16.15,
+"e": 16.58
+},
+{
+"line": 8,
+"seg": "piling",
+"who": "N",
+"w": "on!",
+"s": 16.58,
+"e": 17.008
+},
+{
+"line": 9,
+"seg": "free",
+"who": "B",
+"w": "Let",
+"s": 18.132,
+"e": 18.42
+},
+{
+"line": 9,
+"seg": "free",
+"who": "B",
+"w": "go!",
+"s": 18.42,
+"e": 18.93
+},
+{
+"line": 9,
+"seg": "free",
+"who": "B",
+"w": "Break",
+"s": 19.19,
+"e": 19.5
+},
+{
+"line": 9,
+"seg": "free",
+"who": "B",
+"w": "free!",
+"s": 19.5,
+"e": 20.088
+},
+{
+"line": 10,
+"seg": "anymore",
+"who": "N",
+"w": "It",
+"s": 20.474,
+"e": 20.59
+},
+{
+"line": 10,
+"seg": "anymore",
+"who": "N",
+"w": "can't",
+"s": 20.59,
+"e": 20.93
+},
+{
+"line": 10,
+"seg": "anymore",
+"who": "N",
+"w": "eat",
+"s": 20.93,
+"e": 21.12
+},
+{
+"line": 10,
+"seg": "anymore",
+"who": "N",
+"w": "this",
+"s": 21.12,
+"e": 21.33
+},
+{
+"line": 10,
+"seg": "anymore",
+"who": "N",
+"w": "anymore.",
+"s": 21.33,
+"e": 21.854
+},
+{
+"line": 11,
+"seg": "full",
+"who": "N",
+"w": "He's",
+"s": 22.894,
+"e": 23.04
+},
+{
+"line": 11,
+"seg": "full",
+"who": "N",
+"w": "pushing",
+"s": 23.04,
+"e": 23.4
+},
+{
+"line": 11,
+"seg": "full",
+"who": "N",
+"w": "it",
+"s": 23.4,
+"e": 23.52
+},
+{
+"line": 11,
+"seg": "full",
+"who": "N",
+"w": "past",
+"s": 23.52,
+"e": 23.93
+},
+{
+"line": 11,
+"seg": "full",
+"who": "N",
+"w": "full.",
+"s": 23.93,
+"e": 24.333
+},
+{
+"line": 12,
+"seg": "faster",
+"who": "B",
+"w": "Faster!",
+"s": 25.358,
+"e": 25.91
+},
+{
+"line": 12,
+"seg": "faster",
+"who": "B",
+"w": "Tear",
+"s": 26.14,
+"e": 26.46
+},
+{
+"line": 12,
+"seg": "faster",
+"who": "B",
+"w": "it",
+"s": 26.46,
+"e": 26.53
+},
+{
+"line": 12,
+"seg": "faster",
+"who": "B",
+"w": "open!",
+"s": 26.53,
+"e": 26.996
+},
+{
+"line": 13,
+"seg": "brighter",
+"who": "N",
+"w": "His",
+"s": 27.674,
+"e": 27.85
+},
+{
+"line": 13,
+"seg": "brighter",
+"who": "N",
+"w": "chest",
+"s": 27.85,
+"e": 28.2
+},
+{
+"line": 13,
+"seg": "brighter",
+"who": "N",
+"w": "glows",
+"s": 28.2,
+"e": 28.57
+},
+{
+"line": 13,
+"seg": "brighter",
+"who": "N",
+"w": "brighter!",
+"s": 28.57,
+"e": 29.149
+},
+{
+"line": 14,
+"seg": "blow",
+"who": "N",
+"w": "That",
+"s": 30.106,
+"e": 30.22
+},
+{
+"line": 14,
+"seg": "blow",
+"who": "N",
+"w": "shell's",
+"s": 30.22,
+"e": 30.62
+},
+{
+"line": 14,
+"seg": "blow",
+"who": "N",
+"w": "about",
+"s": 30.62,
+"e": 30.85
+},
+{
+"line": 14,
+"seg": "blow",
+"who": "N",
+"w": "to",
+"s": 30.85,
+"e": 30.95
+},
+{
+"line": 14,
+"seg": "blow",
+"who": "N",
+"w": "blow.",
+"s": 30.95,
+"e": 31.487
+},
+{
+"line": 15,
+"seg": "ounce",
+"who": "B",
+"w": "Take",
+"s": 32.27,
+"e": 33.41
+},
+{
+"line": 15,
+"seg": "ounce",
+"who": "B",
+"w": "every",
+"s": 33.41,
+"e": 33.85
+},
+{
+"line": 15,
+"seg": "ounce",
+"who": "B",
+"w": "ounce",
+"s": 33.85,
+"e": 34.11
+},
+{
+"line": 15,
+"seg": "ounce",
+"who": "B",
+"w": "I've",
+"s": 34.11,
+"e": 34.33
+},
+{
+"line": 15,
+"seg": "ounce",
+"who": "B",
+"w": "got!",
+"s": 34.33,
+"e": 34.747
+},
+{
+"line": 16,
+"seg": "right",
+"who": "B",
+"w": "Right",
+"s": 35.026,
+"e": 35.31
+},
+{
+"line": 16,
+"seg": "right",
+"who": "B",
+"w": "there.",
+"s": 35.31,
+"e": 35.845
+},
+{
+"line": 17,
+"seg": "holds",
+"who": "N",
+"w": "Nothing",
+"s": 38.466,
+"e": 38.93
+},
+{
+"line": 17,
+"seg": "holds",
+"who": "N",
+"w": "holds",
+"s": 38.93,
+"e": 39.23
+},
+{
+"line": 17,
+"seg": "holds",
+"who": "N",
+"w": "forever.",
+"s": 39.23,
+"e": 39.701
+}
+]

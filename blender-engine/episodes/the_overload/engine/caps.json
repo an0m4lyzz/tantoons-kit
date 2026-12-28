@@ -1,0 +1,344 @@
+[
+{
+"name": "eats",
+"a": 0.1833,
+"b": 1.8333,
+"fa": 11,
+"fb": 110,
+"rows": [
+"His armor eats every punch."
+],
+"gold": [
+"eats"
+],
+"box": [
+114,
+1348,
+879,
+1417
+]
+},
+{
+"name": "budge",
+"a": 2.15,
+"b": 3.3833,
+"fa": 129,
+"fb": 203,
+"rows": [
+"Didn't even budge?!"
+],
+"gold": [
+"budge?!"
+],
+"box": [
+220,
+1348,
+773,
+1417
+]
+},
+{
+"name": "snaps",
+"a": 3.9833,
+"b": 4.85,
+"fa": 239,
+"fb": 291,
+"rows": [
+"He snaps back."
+],
+"gold": [
+"snaps"
+],
+"box": [
+283,
+1348,
+711,
+1417
+]
+},
+{
+"name": "more",
+"a": 5.65,
+"b": 6.85,
+"fa": 339,
+"fb": 411,
+"rows": [
+"Eat more of this!"
+],
+"gold": [
+"more"
+],
+"box": [
+268,
+1348,
+725,
+1417
+]
+},
+{
+"name": "cracked",
+"a": 8.5833,
+"b": 9.65,
+"fa": 515,
+"fb": 579,
+"rows": [
+"Wait, it cracked!"
+],
+"gold": [
+"cracked!"
+],
+"box": [
+261,
+1348,
+732,
+1417
+]
+},
+{
+"name": "stores",
+"a": 9.9,
+"b": 11.5833,
+"fa": 594,
+"fb": 695,
+"rows": [
+"It stores hits, not forever."
+],
+"gold": [
+"forever."
+],
+"box": [
+155,
+1348,
+839,
+1417
+]
+},
+{
+"name": "limit",
+"a": 11.8667,
+"b": 12.9833,
+"fa": 712,
+"fb": 779,
+"rows": [
+"Found your limit!"
+],
+"gold": [
+"limit!"
+],
+"box": [
+255,
+1348,
+739,
+1417
+]
+},
+{
+"name": "split",
+"a": 13.3167,
+"b": 14.6,
+"fa": 799,
+"fb": 876,
+"rows": [
+"Now the seams split."
+],
+"gold": [
+"split."
+],
+"box": [
+212,
+1348,
+782,
+1417
+]
+},
+{
+"name": "piling",
+"a": 15.6833,
+"b": 17.0167,
+"fa": 941,
+"fb": 1021,
+"rows": [
+"He keeps piling on!"
+],
+"gold": [
+"piling"
+],
+"box": [
+234,
+1348,
+759,
+1417
+]
+},
+{
+"name": "free",
+"a": 18.1333,
+"b": 20.0833,
+"fa": 1088,
+"fb": 1205,
+"rows": [
+"Let go! Break free!"
+],
+"gold": [
+"Break"
+],
+"box": [
+243,
+1348,
+750,
+1417
+]
+},
+{
+"name": "anymore",
+"a": 20.4667,
+"b": 21.85,
+"fa": 1228,
+"fb": 1311,
+"rows": [
+"It can't eat this anymore."
+],
+"gold": [
+"eat"
+],
+"box": [
+155,
+1348,
+838,
+1417
+]
+},
+{
+"name": "full",
+"a": 22.8833,
+"b": 24.3333,
+"fa": 1373,
+"fb": 1460,
+"rows": [
+"He's pushing it past full."
+],
+"gold": [
+"full."
+],
+"box": [
+171,
+1348,
+823,
+1417
+]
+},
+{
+"name": "faster",
+"a": 25.35,
+"b": 27.0,
+"fa": 1521,
+"fb": 1620,
+"rows": [
+"Faster! Tear it open!"
+],
+"gold": [
+"Faster!"
+],
+"box": [
+218,
+1348,
+776,
+1417
+]
+},
+{
+"name": "brighter",
+"a": 27.6667,
+"b": 29.15,
+"fa": 1660,
+"fb": 1749,
+"rows": [
+"His chest glows brighter!"
+],
+"gold": [
+"brighter!"
+],
+"box": [
+156,
+1348,
+838,
+1417
+]
+},
+{
+"name": "blow",
+"a": 30.1,
+"b": 31.4833,
+"fa": 1806,
+"fb": 1889,
+"rows": [
+"That shell's about to blow."
+],
+"gold": [
+"blow."
+],
+"box": [
+143,
+1348,
+850,
+1417
+]
+},
+{
+"name": "ounce",
+"a": 32.2667,
+"b": 34.75,
+"fa": 1936,
+"fb": 2085,
+"rows": [
+"Take every ounce I've got!"
+],
+"gold": [
+"every"
+],
+"box": [
+141,
+1348,
+853,
+1417
+]
+},
+{
+"name": "right",
+"a": 35.0167,
+"b": 35.85,
+"fa": 2101,
+"fb": 2151,
+"rows": [
+"Right there."
+],
+"gold": [
+"there."
+],
+"box": [
+327,
+1348,
+667,
+1417
+]
+},
+{
+"name": "holds",
+"a": 38.4667,
+"b": 39.7,
+"fa": 2308,
+"fb": 2382,
+"rows": [
+"Nothing holds forever."
+],
+"gold": [
+"forever."
+],
+"box": [
+189,
+1348,
+804,
+1417
+]
+}
+]
