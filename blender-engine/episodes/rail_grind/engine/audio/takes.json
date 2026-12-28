@@ -1,0 +1,13 @@
+{"straight":{"take":"N1"},
+"trapped":{"take":"V0","cap":0.09},
+"midair":{"take":"V0","cap":0.08,"tempo":1.05},
+"riding":{"take":"V1","cap":0.09,"tempo":1.03},
+"down":{"take":"V0","cap":0.09,"tempo":1.03},
+"lethal":{"take":"N1","cap":0.09,"tempo":1.05},
+"blocking":{"take":"N1"},
+"polarity":{"take":"N1","cap":0.09,"tempo":1.05},
+"rail":{"take":"N1"},
+"over":{"take":"N0"},
+"rule":{"take":"N0","at":2300,"tempo":1.05},
+"gap":{"take":"K0","cap":0.09,"tempo":1.05},
+"checkmate":{"take":"K0","cap":0.08,"tempo":1.05,"at":1893}}

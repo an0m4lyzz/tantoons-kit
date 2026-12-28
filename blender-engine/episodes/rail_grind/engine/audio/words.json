@@ -1,0 +1,562 @@
+[
+{
+"line": 0,
+"seg": "straight",
+"who": "N",
+"w": "Never",
+"s": 0.162,
+"e": 0.58
+},
+{
+"line": 0,
+"seg": "straight",
+"who": "N",
+"w": "fire",
+"s": 0.58,
+"e": 1.04
+},
+{
+"line": 0,
+"seg": "straight",
+"who": "N",
+"w": "a",
+"s": 1.04,
+"e": 1.07
+},
+{
+"line": 0,
+"seg": "straight",
+"who": "N",
+"w": "straight",
+"s": 1.07,
+"e": 1.42
+},
+{
+"line": 0,
+"seg": "straight",
+"who": "N",
+"w": "line.",
+"s": 1.42,
+"e": 1.842
+},
+{
+"line": 1,
+"seg": "trapped",
+"who": "V",
+"w": "Run",
+"s": 2.378,
+"e": 2.68
+},
+{
+"line": 1,
+"seg": "trapped",
+"who": "V",
+"w": "all",
+"s": 2.68,
+"e": 2.78
+},
+{
+"line": 1,
+"seg": "trapped",
+"who": "V",
+"w": "you",
+"s": 2.78,
+"e": 2.93
+},
+{
+"line": 1,
+"seg": "trapped",
+"who": "V",
+"w": "want—",
+"s": 2.93,
+"e": 3.44
+},
+{
+"line": 1,
+"seg": "trapped",
+"who": "V",
+"w": "you're",
+"s": 3.44,
+"e": 3.7
+},
+{
+"line": 1,
+"seg": "trapped",
+"who": "V",
+"w": "trapped!",
+"s": 3.7,
+"e": 4.337
+},
+{
+"line": 2,
+"seg": "midair",
+"who": "V",
+"w": "Zero",
+"s": 5.52,
+"e": 5.98
+},
+{
+"line": 2,
+"seg": "midair",
+"who": "V",
+"w": "footing!",
+"s": 5.98,
+"e": 6.4
+},
+{
+"line": 2,
+"seg": "midair",
+"who": "V",
+"w": "Try",
+"s": 6.4,
+"e": 6.74
+},
+{
+"line": 2,
+"seg": "midair",
+"who": "V",
+"w": "dodging",
+"s": 6.74,
+"e": 7.22
+},
+{
+"line": 2,
+"seg": "midair",
+"who": "V",
+"w": "in",
+"s": 7.22,
+"e": 7.3
+},
+{
+"line": 2,
+"seg": "midair",
+"who": "V",
+"w": "midair!",
+"s": 7.3,
+"e": 7.918
+},
+{
+"line": 3,
+"seg": "lethal",
+"who": "N",
+"w": "No",
+"s": 9.12,
+"e": 9.3
+},
+{
+"line": 3,
+"seg": "lethal",
+"who": "N",
+"w": "ground.",
+"s": 9.3,
+"e": 9.89
+},
+{
+"line": 3,
+"seg": "lethal",
+"who": "N",
+"w": "No",
+"s": 9.89,
+"e": 10.1
+},
+{
+"line": 3,
+"seg": "lethal",
+"who": "N",
+"w": "cover.",
+"s": 10.1,
+"e": 10.6
+},
+{
+"line": 3,
+"seg": "lethal",
+"who": "N",
+"w": "Pure",
+"s": 10.6,
+"e": 11.02
+},
+{
+"line": 3,
+"seg": "lethal",
+"who": "N",
+"w": "lethal",
+"s": 11.02,
+"e": 11.45
+},
+{
+"line": 3,
+"seg": "lethal",
+"who": "N",
+"w": "mass.",
+"s": 11.45,
+"e": 12.035
+},
+{
+"line": 4,
+"seg": "blocking",
+"who": "N",
+"w": "Wait.",
+"s": 12.432,
+"e": 12.77
+},
+{
+"line": 4,
+"seg": "blocking",
+"who": "N",
+"w": "He",
+"s": 13.08,
+"e": 13.22
+},
+{
+"line": 4,
+"seg": "blocking",
+"who": "N",
+"w": "is",
+"s": 13.22,
+"e": 13.37
+},
+{
+"line": 4,
+"seg": "blocking",
+"who": "N",
+"w": "not",
+"s": 13.37,
+"e": 13.67
+},
+{
+"line": 4,
+"seg": "blocking",
+"who": "N",
+"w": "blocking",
+"s": 13.67,
+"e": 14.04
+},
+{
+"line": 4,
+"seg": "blocking",
+"who": "N",
+"w": "the",
+"s": 14.04,
+"e": 14.11
+},
+{
+"line": 4,
+"seg": "blocking",
+"who": "N",
+"w": "beam.",
+"s": 14.11,
+"e": 14.548
+},
+{
+"line": 5,
+"seg": "polarity",
+"who": "N",
+"w": "He",
+"s": 15.34,
+"e": 15.44
+},
+{
+"line": 5,
+"seg": "polarity",
+"who": "N",
+"w": "matches",
+"s": 15.44,
+"e": 15.81
+},
+{
+"line": 5,
+"seg": "polarity",
+"who": "N",
+"w": "polarity.",
+"s": 15.81,
+"e": 16.44
+},
+{
+"line": 5,
+"seg": "polarity",
+"who": "N",
+"w": "Plasma",
+"s": 16.44,
+"e": 16.84
+},
+{
+"line": 5,
+"seg": "polarity",
+"who": "N",
+"w": "turns",
+"s": 16.84,
+"e": 17.13
+},
+{
+"line": 5,
+"seg": "polarity",
+"who": "N",
+"w": "solid.",
+"s": 17.13,
+"e": 17.639
+},
+{
+"line": 6,
+"seg": "rail",
+"who": "N",
+"w": "Her",
+"s": 18.794,
+"e": 18.97
+},
+{
+"line": 6,
+"seg": "rail",
+"who": "N",
+"w": "own",
+"s": 18.97,
+"e": 19.29
+},
+{
+"line": 6,
+"seg": "rail",
+"who": "N",
+"w": "beam",
+"s": 19.29,
+"e": 19.55
+},
+{
+"line": 6,
+"seg": "rail",
+"who": "N",
+"w": "becomes",
+"s": 19.55,
+"e": 19.92
+},
+{
+"line": 6,
+"seg": "rail",
+"who": "N",
+"w": "his",
+"s": 19.92,
+"e": 20.08
+},
+{
+"line": 6,
+"seg": "rail",
+"who": "N",
+"w": "rail.",
+"s": 20.08,
+"e": 20.544
+},
+{
+"line": 7,
+"seg": "riding",
+"who": "V",
+"w": "No",
+"s": 21.578,
+"e": 21.78
+},
+{
+"line": 7,
+"seg": "riding",
+"who": "V",
+"w": "way—",
+"s": 21.78,
+"e": 22.1
+},
+{
+"line": 7,
+"seg": "riding",
+"who": "V",
+"w": "he's",
+"s": 22.1,
+"e": 22.45
+},
+{
+"line": 7,
+"seg": "riding",
+"who": "V",
+"w": "riding",
+"s": 22.45,
+"e": 22.86
+},
+{
+"line": 7,
+"seg": "riding",
+"who": "V",
+"w": "my",
+"s": 22.86,
+"e": 23.0
+},
+{
+"line": 7,
+"seg": "riding",
+"who": "V",
+"w": "blast?!",
+"s": 23.0,
+"e": 23.696
+},
+{
+"line": 8,
+"seg": "down",
+"who": "V",
+"w": "Push",
+"s": 24.444,
+"e": 24.73
+},
+{
+"line": 8,
+"seg": "down",
+"who": "V",
+"w": "back!",
+"s": 24.73,
+"e": 25.15
+},
+{
+"line": 8,
+"seg": "down",
+"who": "V",
+"w": "Burn",
+"s": 25.15,
+"e": 25.41
+},
+{
+"line": 8,
+"seg": "down",
+"who": "V",
+"w": "him",
+"s": 25.41,
+"e": 25.56
+},
+{
+"line": 8,
+"seg": "down",
+"who": "V",
+"w": "down!",
+"s": 25.56,
+"e": 26.025
+},
+{
+"line": 9,
+"seg": "gap",
+"who": "K",
+"w": "Too",
+"s": 27.002,
+"e": 27.17
+},
+{
+"line": 9,
+"seg": "gap",
+"who": "K",
+"w": "slow.",
+"s": 27.17,
+"e": 27.76
+},
+{
+"line": 9,
+"seg": "gap",
+"who": "K",
+"w": "Closing",
+"s": 27.76,
+"e": 28.13
+},
+{
+"line": 9,
+"seg": "gap",
+"who": "K",
+"w": "the",
+"s": 28.13,
+"e": 28.2
+},
+{
+"line": 9,
+"seg": "gap",
+"who": "K",
+"w": "gap.",
+"s": 28.2,
+"e": 28.62
+},
+{
+"line": 10,
+"seg": "over",
+"who": "N",
+"w": "Straight",
+"s": 29.378,
+"e": 29.82
+},
+{
+"line": 10,
+"seg": "over",
+"who": "N",
+"w": "over",
+"s": 29.82,
+"e": 30.04
+},
+{
+"line": 10,
+"seg": "over",
+"who": "N",
+"w": "her",
+"s": 30.04,
+"e": 30.22
+},
+{
+"line": 10,
+"seg": "over",
+"who": "N",
+"w": "own",
+"s": 30.22,
+"e": 30.42
+},
+{
+"line": 10,
+"seg": "over",
+"who": "N",
+"w": "guard.",
+"s": 30.42,
+"e": 30.904
+},
+{
+"line": 11,
+"seg": "checkmate",
+"who": "K",
+"w": "Point-blank.",
+"s": 31.606,
+"e": 32.35
+},
+{
+"line": 11,
+"seg": "checkmate",
+"who": "K",
+"w": "Checkmate.",
+"s": 32.35,
+"e": 32.968
+},
+{
+"line": 12,
+"seg": "rule",
+"who": "N",
+"w": "She",
+"s": 38.353,
+"e": 38.533
+},
+{
+"line": 12,
+"seg": "rule",
+"who": "N",
+"w": "broke",
+"s": 38.533,
+"e": 38.933
+},
+{
+"line": 12,
+"seg": "rule",
+"who": "N",
+"w": "one",
+"s": 38.933,
+"e": 39.383
+},
+{
+"line": 12,
+"seg": "rule",
+"who": "N",
+"w": "rule—",
+"s": 39.383,
+"e": 39.681
+}
+]

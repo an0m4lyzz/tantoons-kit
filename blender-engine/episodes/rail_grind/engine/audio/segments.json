@@ -1,0 +1,119 @@
+[
+ {
+  "name": "straight",
+  "who": "N",
+  "s": 0.162,
+  "e": 1.842,
+  "words": 5,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "trapped",
+  "who": "V",
+  "s": 2.378,
+  "e": 4.337,
+  "words": 6,
+  "tempo": 1.0,
+  "take": "V0"
+ },
+ {
+  "name": "midair",
+  "who": "V",
+  "s": 5.52,
+  "e": 7.918,
+  "words": 6,
+  "tempo": 1.05,
+  "take": "V0"
+ },
+ {
+  "name": "lethal",
+  "who": "N",
+  "s": 9.12,
+  "e": 12.035,
+  "words": 7,
+  "tempo": 1.05,
+  "take": "N1"
+ },
+ {
+  "name": "blocking",
+  "who": "N",
+  "s": 12.432,
+  "e": 14.548,
+  "words": 7,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "polarity",
+  "who": "N",
+  "s": 15.34,
+  "e": 17.639,
+  "words": 6,
+  "tempo": 1.05,
+  "take": "N1"
+ },
+ {
+  "name": "rail",
+  "who": "N",
+  "s": 18.794,
+  "e": 20.544,
+  "words": 6,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "riding",
+  "who": "V",
+  "s": 21.578,
+  "e": 23.696,
+  "words": 6,
+  "tempo": 1.03,
+  "take": "V1"
+ },
+ {
+  "name": "down",
+  "who": "V",
+  "s": 24.444,
+  "e": 26.025,
+  "words": 5,
+  "tempo": 1.03,
+  "take": "V0"
+ },
+ {
+  "name": "gap",
+  "who": "K",
+  "s": 27.002,
+  "e": 28.62,
+  "words": 5,
+  "tempo": 1.05,
+  "take": "K0"
+ },
+ {
+  "name": "over",
+  "who": "N",
+  "s": 29.378,
+  "e": 30.904,
+  "words": 5,
+  "tempo": 1.0,
+  "take": "N0"
+ },
+ {
+  "name": "checkmate",
+  "who": "K",
+  "s": 31.606,
+  "e": 32.968,
+  "words": 2,
+  "tempo": 1.05,
+  "take": "K0"
+ },
+ {
+  "name": "rule",
+  "who": "N",
+  "s": 38.353,
+  "e": 39.681,
+  "words": 4,
+  "tempo": 1.05,
+  "take": "N0"
+ }
+]

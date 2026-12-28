@@ -1,0 +1,23 @@
+PASS all 13 lines are in the film
+PASS loudness -14 LUFS +/- 0.5, true peak <= -1 dBTP  [-14.0 LUFS, -1.1 dBTP]
+PASS 0.40 s dead silence, F2016-2040, below -60 dBFS  [rms -74 dB]
+PASS exactly 150 ms digital silence front and back of every clip  [13 clips]
+PASS no overlapping voices, at least 0.15 s apart  [smallest gap 0.40 s after "lethal"]
+PASS no voice stretched over 1.05x
+PASS music and sub ducked -3.5 dB under every voice
+PASS no siren or sliding whine
+PASS no dead air outside the scripted silence  [quietest quarter second -29.1 dB at 4.15 s]
+PASS first stone hit peaks, then clears before the first word  [-11.2 dB then -18.2 dB]
+PASS speech-to-text of every clip equals the script  [13 lines]
+PASS speech-to-text through the finished mix equals the script  [every word heard over music and effects]
+PASS captions equal the spoken words
+PASS captions on and off within one frame of the speech
+PASS one gold word each, 2 lines and 40 characters at most
+PASS pill inside X 10-82 %, centred on Y 72 %
+PASS no caption over the silence
+PASS 1080x1920, 60 fps, H.264  [22.9 Mbit/s]
+PASS exactly 2,400 frames, 40.00 s  [2400 frames, 40.000000 s]
+PASS no black frames
+PASS no flat colour frames
+PASS no frozen frames outside hit-stops and the silence  [2400 frames read]
+PASS debris wipe covers the whole lens at F290

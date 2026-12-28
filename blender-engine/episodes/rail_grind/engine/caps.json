@@ -1,0 +1,250 @@
+[
+{
+"name": "straight",
+"a": 0.1667,
+"b": 1.85,
+"fa": 10,
+"fb": 111,
+"rows": [
+"Never fire a straight line."
+],
+"gold": [
+"straight"
+],
+"box": [
+244,
+1354,
+750,
+1411
+]
+},
+{
+"name": "trapped",
+"a": 2.3667,
+"b": 4.3333,
+"fa": 142,
+"fb": 260,
+"rows": [
+"Run all you want—you're trapped!"
+],
+"gold": [
+"trapped!"
+],
+"box": [
+155,
+1354,
+839,
+1411
+]
+},
+{
+"name": "midair",
+"a": 5.5167,
+"b": 7.9167,
+"fa": 331,
+"fb": 475,
+"rows": [
+"Zero footing! Try dodging in midair!"
+],
+"gold": [
+"midair!"
+],
+"box": [
+140,
+1354,
+854,
+1411
+]
+},
+{
+"name": "lethal",
+"a": 9.1167,
+"b": 12.0333,
+"fa": 547,
+"fb": 722,
+"rows": [
+"No ground. No cover. Pure lethal mass."
+],
+"gold": [
+"lethal"
+],
+"box": [
+113,
+1354,
+880,
+1411
+]
+},
+{
+"name": "blocking",
+"a": 12.4333,
+"b": 14.55,
+"fa": 746,
+"fb": 873,
+"rows": [
+"Wait. He is not blocking the beam."
+],
+"gold": [
+"blocking"
+],
+"box": [
+157,
+1354,
+837,
+1411
+]
+},
+{
+"name": "polarity",
+"a": 15.3333,
+"b": 17.65,
+"fa": 920,
+"fb": 1059,
+"rows": [
+"He matches polarity.",
+"Plasma turns solid."
+],
+"gold": [
+"polarity."
+],
+"box": [
+279,
+1333,
+715,
+1432
+]
+},
+{
+"name": "rail",
+"a": 18.7833,
+"b": 20.55,
+"fa": 1127,
+"fb": 1233,
+"rows": [
+"Her own beam becomes his rail."
+],
+"gold": [
+"rail."
+],
+"box": [
+178,
+1354,
+815,
+1411
+]
+},
+{
+"name": "riding",
+"a": 21.5667,
+"b": 23.7,
+"fa": 1294,
+"fb": 1422,
+"rows": [
+"No way—he's riding my blast?!"
+],
+"gold": [
+"riding"
+],
+"box": [
+186,
+1354,
+807,
+1411
+]
+},
+{
+"name": "down",
+"a": 24.4333,
+"b": 26.0333,
+"fa": 1466,
+"fb": 1562,
+"rows": [
+"Push back! Burn him down!"
+],
+"gold": [
+"down!"
+],
+"box": [
+216,
+1354,
+778,
+1411
+]
+},
+{
+"name": "gap",
+"a": 27.0,
+"b": 28.6167,
+"fa": 1620,
+"fb": 1717,
+"rows": [
+"Too slow. Closing the gap."
+],
+"gold": [
+"gap."
+],
+"box": [
+234,
+1354,
+760,
+1411
+]
+},
+{
+"name": "over",
+"a": 29.3667,
+"b": 30.9,
+"fa": 1762,
+"fb": 1854,
+"rows": [
+"Straight over her own guard."
+],
+"gold": [
+"over"
+],
+"box": [
+206,
+1354,
+787,
+1411
+]
+},
+{
+"name": "checkmate",
+"a": 31.6,
+"b": 32.9667,
+"fa": 1896,
+"fb": 1978,
+"rows": [
+"Point-blank. Checkmate."
+],
+"gold": [
+"Checkmate."
+],
+"box": [
+236,
+1354,
+758,
+1411
+]
+},
+{
+"name": "rule",
+"a": 38.35,
+"b": 39.6833,
+"fa": 2301,
+"fb": 2381,
+"rows": [
+"She broke one rule—"
+],
+"gold": [
+"rule—"
+],
+"box": [
+287,
+1354,
+707,
+1411
+]
+}
+]
