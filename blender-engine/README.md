@@ -1,6 +1,8 @@
 # Tantoons Blender engine
 
 > **New episode? Start in [`kit/README.md`](kit/README.md).** One command sets up the newest engine with the brightness grade, big captions and the retention gate. Read [`kit/NEXT_VIDEO_RULES.md`](kit/NEXT_VIDEO_RULES.md) first.
+>
+> **Staging a shot?** [`motion-studio/README.md`](motion-studio/README.md): look at it as sketch, shape, colour, light and final, and measure it, before the long render.
 
 The engine behind the Tantoons anime-fight Shorts (Ep 10 onwards).
 
