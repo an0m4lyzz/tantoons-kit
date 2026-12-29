@@ -14,6 +14,7 @@ This folder stands alone. It reads an episode and never changes it.
 | `shotcheck.py` | Measures every shot: fighter size, faces behind captions, heads under the YouTube buttons, fighters lost in the background |
 | `motioncheck.py` | Pops, frozen moments, hits with no wind-up, loop. Works before the render and on a finished MP4 |
 | `feel.py` | Springs, late cloth, squash that keeps its volume, cocked fists. For use in `shots.py` |
+| [`example/`](example) | A 5.6 s fight beat built this way, with what each look changed |
 
 ## Use it
 ```bash

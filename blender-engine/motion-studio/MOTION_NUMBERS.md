@@ -40,7 +40,7 @@ hand = late(lambda u: spring(u - 4.4, **BODY), t, 3)   # same move, 3 frames lat
 sx, sy, sz = squash(.2)                         # same volume
 p = mixp(guard, cocked, coil(t, hit=34.6))      # cocked 11 frames, still sinking, gone on the hit
 ```
-`feel.py` numbers were run, not yet used in a finished episode.
+The springs are used in `example/`, not yet in a finished episode.
 
 ## Water, smoke, stone, cloth
 - Big waves are slow, small ones fast. Foam only where water breaks.
