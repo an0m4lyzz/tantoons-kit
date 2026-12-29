@@ -13,6 +13,10 @@ This folder stands alone. It reads an episode and never changes it.
 | `passes.py` | Any moment as sketch, black shapes, colour, light and final on one sheet |
 | `shotcheck.py` | Measures every shot: fighter size, faces behind captions, heads under the YouTube buttons, fighters lost in the background |
 | `motioncheck.py` | Pops, frozen moments, hits with no wind-up, loop. Works before the render and on a finished MP4 |
+| [`ANATOMY.md`](ANATOMY.md) | How bodies stay believable, and the tools below |
+| `anatomy.py` | Every joint in every frame against human limits, limbs inside bodies, balance, twitches |
+| `human.py` | Joint governor for an episode's engine |
+| `alive.py` | Keeps held poses breathing, shifting and drifting |
 | `feel.py` | Springs, late cloth, squash that keeps its volume, cocked fists. For use in `shots.py` |
 | [`example/`](example) | A 5.6 s fight beat built this way, with what each look changed |
 
@@ -22,6 +26,7 @@ cd blender-engine/motion-studio
 python3 passes.py ../episodes/the_wet_fuse --t 1.5,8.4,22.3     # or --shot 3
 python3 shotcheck.py ../episodes/the_wet_fuse                   # about 1 minute on 2 cores
 python3 motioncheck.py ../episodes/the_wet_fuse --from 18 --to 26
+python3 anatomy.py ../episodes/the_wet_fuse_2
 ```
 Needs what the engine needs (`setup.sh`), nothing new. `shotcheck.py` needs `"cuts"` filled in in `episode.json`.
 
