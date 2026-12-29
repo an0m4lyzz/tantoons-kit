@@ -1,0 +1,62 @@
+{
+ "name": "The Wet Fuse",
+ "seconds": 42.0,
+ "fps": 60,
+ "width": 2160,
+ "silence": [
+  34.2,
+  34.6
+ ],
+ "blender_frames": 0,
+ "blender_samples": 12,
+ "supersample": 2,
+ "grade": 0.0,
+ "caption_size": 120,
+ "caption_min": 112,
+ "title": "He Stopped Dodging Her Explosions",
+ "hashtags": [
+  "#anime",
+  "#animation",
+  "#shorts"
+ ],
+ "sheet": {
+  "1": "frame 1 mid-blast",
+  "126": "clue: spray kills spark 0:02.1",
+  "264": "hook hits ribs 0:04.4",
+  "390": "sky bombs",
+  "510": "chained 0:08.5",
+  "576": "point blank",
+  "1000": "breach",
+  "1190": "dead snap",
+  "1332": "knee 0:22.2",
+  "1420": "piling",
+  "1800": "boots locked",
+  "1996": "three bubbles",
+  "2060": "silence",
+  "2090": "KO",
+  "2260": "geyser",
+  "2500": "loop"
+ },
+ "cuts": [
+  1.8,
+  3.6,
+  5.0,
+  7.0,
+  8.8,
+  10.8,
+  12.6,
+  14.0,
+  16.2,
+  18.4,
+  21.0,
+  23.2,
+  25.8,
+  28.4,
+  31.2,
+  34.2,
+  34.6,
+  36.8,
+  39.2
+ ],
+ "same_words": {}
+}

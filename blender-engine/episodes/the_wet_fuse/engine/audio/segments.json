@@ -1,0 +1,146 @@
+[
+ {
+  "name": "bomb",
+  "who": "N",
+  "s": 0.057,
+  "e": 1.822,
+  "words": 7,
+  "tempo": 1.05,
+  "take": "B1"
+ },
+ {
+  "name": "dodging",
+  "who": "Z",
+  "s": 1.982,
+  "e": 3.354,
+  "words": 4,
+  "tempo": 1.05,
+  "take": "Z1"
+ },
+ {
+  "name": "stopped",
+  "who": "N",
+  "s": 3.732,
+  "e": 4.855,
+  "words": 4,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "owned",
+  "who": "N",
+  "s": 5.115,
+  "e": 7.113,
+  "words": 6,
+  "tempo": 1.05,
+  "take": "N1"
+ },
+ {
+  "name": "chained",
+  "who": "N",
+  "s": 7.278,
+  "e": 8.718,
+  "words": 5,
+  "tempo": 1.05,
+  "take": "N2"
+ },
+ {
+  "name": "crazy",
+  "who": "Z",
+  "s": 9.041,
+  "e": 11.053,
+  "words": 5,
+  "tempo": 1.05,
+  "take": "Z1"
+ },
+ {
+  "name": "swim",
+  "who": "C",
+  "s": 11.223,
+  "e": 12.485,
+  "words": 4,
+  "tempo": 1.05,
+  "take": "C2"
+ },
+ {
+  "name": "minefield",
+  "who": "N",
+  "s": 12.657,
+  "e": 14.346,
+  "words": 5,
+  "tempo": 1.04,
+  "take": "N1"
+ },
+ {
+  "name": "underwater",
+  "who": "N",
+  "s": 14.677,
+  "e": 16.242,
+  "words": 4,
+  "tempo": 1.05,
+  "take": "N2"
+ },
+ {
+  "name": "dead",
+  "who": "N",
+  "s": 18.789,
+  "e": 20.707,
+  "words": 6,
+  "tempo": 1.0,
+  "take": "N2"
+ },
+ {
+  "name": "zero",
+  "who": "N",
+  "s": 21.164,
+  "e": 23.102,
+  "words": 4,
+  "tempo": 1.0,
+  "take": "N2"
+ },
+ {
+  "name": "run",
+  "who": "N",
+  "s": 23.74,
+  "e": 25.174,
+  "words": 5,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "desperate",
+  "who": "N",
+  "s": 26.703,
+  "e": 28.513,
+  "words": 5,
+  "tempo": 1.0,
+  "take": "N2"
+ },
+ {
+  "name": "locked",
+  "who": "N",
+  "s": 29.264,
+  "e": 30.568,
+  "words": 5,
+  "tempo": 1.0,
+  "take": "N2"
+ },
+ {
+  "name": "bubbles",
+  "who": "N",
+  "s": 31.62,
+  "e": 33.445,
+  "words": 6,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "ocean",
+  "who": "N",
+  "s": 39.699,
+  "e": 41.409,
+  "words": 6,
+  "tempo": 1.0,
+  "take": "N2"
+ }
+]

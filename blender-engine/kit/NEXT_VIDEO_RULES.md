@@ -48,3 +48,11 @@
 - **The end is the beginning:** last punch has the first frame's angle, side and direction.
 - **Voices:** the hero is younger and brighter than the narrator. The narrator gets faster and more breathless as the fight builds. Never put a hit on top of a line's first consonant (B, P, T): start the line a few frames earlier.
 - **A monster needs a real roar.** Measure it: it should sit 5 dB or more over everything else in 300-2500 Hz.
+
+## Added after The Wet Fuse
+- **Pose the cover, don't grab it.** The best frame of the fight often hides the hero behind his own arm. `cover.py` re-stages that exact moment: throw the punch with the far hand, clear debris off both faces, shock rings behind the fighters.
+- **Check captions against bodies before rendering.** Put the brief's timing in `words.json`, burn the captions on one frame per phrase, and tilt the camera until no face sits at 70-75 %.
+- **A fighter who holds a pose needs a moving camera.** After the big hit the lens leaves with the one who flies away.
+- **Keep the sea in the bed:** wind above, a low hush below. Any quarter second under -32 dB sounds like a mistake, except the scripted silence.
+- **Water kills edges:** everything under the surface is low-passed, and only the last hit cuts through at full brightness.
+- **Record the voices first when the queue is free.** Render every second nobody speaks in while waiting; captions and sound are added at the join.
