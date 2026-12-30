@@ -22,6 +22,7 @@ mat('zsuit','#36363b','#212124',soft=.05,rim=.60);mat('zsuit2','#18181a','#12121
 mat('zbrass','#F59E0B','#a8620a',gloss=.5,soft=.04,rim=.5);mat('zbrass2','#a5640c','#78350F',rim=.2);mat('zjoint','#3a2a1c','#251a11',rim=.2);mat('zvent','#FB923C',em=1,k=1.25);mat('zventw','#FFE3B8',em=1);mat('zglove','#232327','#151517',rim=.45);mat('zscuff','#5c1013','#470c0e',rim=0)
 _Z=rig.ZW[0];JAWK=(_Z,[.07,.155,.245,.375,.490,.560,.612,.640,.655,.655,.595,.455,.300,.03]);JAWV=(_Z,[.05,.110,.190,.318,.438,.525,.588,.620,.636,.640,.580,.445,.290,.03])   # outlines traced from the sheet
 DYN=()
+SK0=5
 class Fig:   # who: which half of the face atlas
     def __init__(s,cfg,mats,fn,ink,flat=(),who=0,**kw):s.ac=rig.Actor(cfg,{k:k for k in mats});s.mats=mats;s.fn=fn;s.ink=ink;s.flat=set(flat);s.T={};s.cfg=cfg;s.kw=kw;s.who=who
     def pose(s,p):
@@ -193,7 +194,7 @@ def cole(ac,p,dmg=0):   # dmg 1: burnt shoulder. dmg 2: and a charred, torn hem
         fn=nz(g['f']);nn=nz(g['n']-fn*(g['n']@fn));hand2(P['skin'],P['skin'],H+fn*.030,fn,nn,c['hs'],p['k'+Ls],Ls=='L','C'+Ls,1.05);G[Ls]['palm']=H+fn*.042+nn*.036;G[Ls]['knuck']=H+fn*.080
         # ---- legs: wide shorts to the knee, bare shin, boot
         an_=g['an'];u=nz(g['kn']-an_);f=g['FM']@A([0,-1.,0]);uu=g['FM']@A([0,0,1.]);so=g['sole'];fs=c['fs'];ft=G['RT']@A([0,-1.,0]);ft=nz(ft-u*(ft@u)+f*.35);x=nz(np.cross(f,uu))
-        pp=curve3(g['hj'],g['kn'],an_+u*.10,17,.26);kr=np.interp(np.linspace(0,1,17),[0,.30,.46,.54,.70,.86,1],[.070,.066,.057,.053,.060,.047,.041]);P['skin'].add(*tube(pp,np.stack([kr*.94,kr],1),ft,18))
+        pp=curve3(g['hj'],g['kn'],an_+u*.10,17,.26);kr=np.interp(np.linspace(0,1,17),[0,.30,.46,.54,.70,.86,1],[.070,.066,.057,.053,.060,.047,.041]);P['skin'].add(*tube(pp[SK0:],np.stack([kr*.94,kr],1)[SK0:],ft,18))   # skin starts under the shorts, so it can never poke through at the hip
         kn_f=nz(g['kn']-(g['hj']+an_)/2+ft*.10);up_=nz(g['hj']-g['kn'])
         P['line'].add(*tube([g['kn']-u*.055+kn_f*.040+x*.020,g['kn']-u*.066+kn_f*.050,g['kn']-u*.055+kn_f*.040-x*.020],[(.0008,.001),(.0028,.002),(.0008,.001)],kn_f,6))
         k_=int(np.argmin(np.linalg.norm(pp-g['kn'],axis=1)));sp=[pp[0]+up_*.01,pp[1],pp[3],pp[5],pp[k_]*.75+pp[k_-1]*.25,pp[k_]*.4+pp[k_+1]*.6];sr=A([.088,.100,.102,.099,.101,.103]);P['short'].add(*tube(sp,np.stack([sr,sr*1.03],1),ft,24,False));ps=Surf(sp,np.stack([sr,sr*1.03],1),ft)
