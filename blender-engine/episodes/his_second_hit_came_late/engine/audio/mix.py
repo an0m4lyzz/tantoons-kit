@@ -69,7 +69,7 @@ def birds(t0,v=1.,n=20):
     for i in range(n):E(t0+.05*i*r.uniform(.6,1.3),bp(nz(.05),900,3600)*np.hanning(int(.05*SR))*r.uniform(.3,.8),v,np.clip(-.6+.06*i+r.uniform(-.2,.2),-1,1))
 # ================================================================ SCORE. E minor, 150 bpm. Under the sun it drives; in the shade it goes thin and patient; the gold hit brings all of it back
 engine(0,1.0,(28,31),.80);hit(0,(28,35,40),.5,.85);hit(1.10,(28,40,43,47),.6,1.2)
-M(1.8,low_((40,43,47),1.6,.1),1.2);[M(1.8+.4*i,subp(28,.34),.8) for i in range(4)];M(2.30,strs((59,66),.9,.15),1.5);swell(3.55,.5,.7)
+M(1.8,low_((40,43,47),1.6,.1),1.2);[M(1.8+.4*i,subp(28,.34),.8) for i in range(4)];M(2.30,strs((59,66),1.3,.15),1.6);M(2.9,low_((28,35),.75,.15),1.5);M(3.1,heart(1.),1.0);swell(3.58,.6,1.0)
 engine(3.6,5.0,(28,31),.78);swell(4.28,.35,.7);hit(4.30,(33,40,45,52),.5,1.2)
 engine(5.0,6.4,(28,31,33),.92);[M(a,brass(ms,.30),.8) for a,ms in((5.35,(40,47,52)),(5.90,(43,50,55)))]
 engine(6.4,7.0,(33,35),1.);[M(6.6+.1*i,snare(.25+.5*i/5),.7) for i in range(5)];swell(7.18,.5,1.);hit(7.20,(24,36,43,48),.8,1.5);[M(7.4+.2*i,taiko(1.,(60,52,70)[i%3]),.8) for i in range(3)]
