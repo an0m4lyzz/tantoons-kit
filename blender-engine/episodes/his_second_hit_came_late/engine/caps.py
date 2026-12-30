@@ -8,6 +8,11 @@ FT=HERE+'/Poppins-Black.ttf';X0,X1=.10*1080,.82*1080;CX=(X0+X1)/2;Y0,Y1=.70*1920
 BIG=int(EP.get('caption_size',88));LEAST=int(EP.get('caption_min',76))   # libass font sizes on a 1920-high frame
 GOLD='&H15CCFA&'   # #FACC15
 W=json.load(open(HERE+'/audio/words.json',encoding='utf-8'))
+for i_,(n_,who_,a_,b_,tx_,_r) in enumerate(L):   # a line without a voice take yet keeps its slot
+    if any(w['seg']==n_ for w in W):continue
+    q_=tx_.split();N_=sum(len(w)+2 for w in q_);x_=a_/FPS
+    for w in q_:d_=(b_-a_)/FPS*(len(w)+2)/N_;W.append(dict(line=i_,seg=n_,who=who_,w=w,s=x_,e=x_+d_*.96));x_+=d_
+W.sort(key=lambda w:w['s'])
 def T(t):c=int(round(t*100));return f'{c//360000}:{c//6000%60:02d}:{c//100%60:02d}.{c%100:02d}'
 def ass_scale(sz):   # libass sizes a font by ascent+descent, PIL by the em square
     return sz*1000/1762   # Poppins: Windows ascent 1135 + descent 627

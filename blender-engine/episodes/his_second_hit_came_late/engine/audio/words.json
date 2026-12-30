@@ -1,650 +1,602 @@
 [
 {
 "line": 0,
-"seg": "bomb",
+"seg": "dodged",
 "who": "N",
-"w": "Every",
-"s": 0.057,
-"e": 0.303
+"w": "He",
+"s": 0.098,
+"e": 0.19
 },
 {
 "line": 0,
-"seg": "bomb",
+"seg": "dodged",
 "who": "N",
-"w": "snap",
-"s": 0.303,
-"e": 0.633
+"w": "dodged",
+"s": 0.19,
+"e": 0.51
 },
 {
 "line": 0,
-"seg": "bomb",
-"who": "N",
-"w": "turned",
-"s": 0.633,
-"e": 0.843
-},
-{
-"line": 0,
-"seg": "bomb",
-"who": "N",
-"w": "air",
-"s": 0.843,
-"e": 1.133
-},
-{
-"line": 0,
-"seg": "bomb",
-"who": "N",
-"w": "into",
-"s": 1.133,
-"e": 1.373
-},
-{
-"line": 0,
-"seg": "bomb",
-"who": "N",
-"w": "a",
-"s": 1.373,
-"e": 1.403
-},
-{
-"line": 0,
-"seg": "bomb",
-"who": "N",
-"w": "bomb.",
-"s": 1.403,
-"e": 1.822
-},
-{
-"line": 1,
-"seg": "dodging",
-"who": "Z",
-"w": "Try",
-"s": 1.982,
-"e": 2.27
-},
-{
-"line": 1,
-"seg": "dodging",
-"who": "Z",
-"w": "dodging",
-"s": 2.27,
-"e": 2.74
-},
-{
-"line": 1,
-"seg": "dodging",
-"who": "Z",
-"w": "this",
-"s": 2.74,
-"e": 3.05
-},
-{
-"line": 1,
-"seg": "dodging",
-"who": "Z",
-"w": "one!",
-"s": 3.05,
-"e": 3.354
-},
-{
-"line": 2,
-"seg": "stopped",
-"who": "N",
-"w": "So",
-"s": 3.732,
-"e": 3.92
-},
-{
-"line": 2,
-"seg": "stopped",
-"who": "N",
-"w": "he",
-"s": 3.92,
-"e": 4.01
-},
-{
-"line": 2,
-"seg": "stopped",
-"who": "N",
-"w": "stopped",
-"s": 4.01,
-"e": 4.35
-},
-{
-"line": 2,
-"seg": "stopped",
-"who": "N",
-"w": "dodging.",
-"s": 4.35,
-"e": 4.855
-},
-{
-"line": 3,
-"seg": "owned",
-"who": "N",
-"w": "She",
-"s": 5.115,
-"e": 5.427
-},
-{
-"line": 3,
-"seg": "owned",
-"who": "N",
-"w": "owned",
-"s": 5.427,
-"e": 5.747
-},
-{
-"line": 3,
-"seg": "owned",
+"seg": "dodged",
 "who": "N",
 "w": "the",
-"s": 5.747,
-"e": 5.837
+"s": 0.51,
+"e": 0.61
 },
 {
-"line": 3,
-"seg": "owned",
+"line": 0,
+"seg": "dodged",
 "who": "N",
-"w": "sky",
-"s": 5.837,
-"e": 6.277
+"w": "punch,",
+"s": 0.61,
+"e": 1.14
 },
 {
-"line": 3,
-"seg": "owned",
+"line": 0,
+"seg": "dodged",
 "who": "N",
-"w": "with",
-"s": 6.277,
-"e": 6.457
+"w": "not",
+"s": 1.14,
+"e": 1.42
 },
 {
-"line": 3,
-"seg": "owned",
+"line": 0,
+"seg": "dodged",
 "who": "N",
-"w": "blasts.",
-"s": 6.457,
-"e": 7.113
+"w": "the",
+"s": 1.42,
+"e": 1.5
 },
 {
-"line": 4,
-"seg": "chained",
+"line": 0,
+"seg": "dodged",
 "who": "N",
-"w": "Until",
-"s": 7.278,
-"e": 7.56
+"w": "shadow.",
+"s": 1.5,
+"e": 1.916
 },
 {
-"line": 4,
-"seg": "chained",
+"line": 2,
+"seg": "before",
+"who": "N",
+"w": "So",
+"s": 3.691,
+"e": 3.847
+},
+{
+"line": 2,
+"seg": "before",
 "who": "N",
 "w": "he",
-"s": 7.56,
-"e": 7.69
+"s": 3.847,
+"e": 3.947
+},
+{
+"line": 2,
+"seg": "before",
+"who": "N",
+"w": "struck",
+"s": 3.947,
+"e": 4.317
+},
+{
+"line": 2,
+"seg": "before",
+"who": "N",
+"w": "before",
+"s": 4.317,
+"e": 4.677
+},
+{
+"line": 2,
+"seg": "before",
+"who": "N",
+"w": "it",
+"s": 4.677,
+"e": 4.737
+},
+{
+"line": 2,
+"seg": "before",
+"who": "N",
+"w": "landed.",
+"s": 4.737,
+"e": 5.147
+},
+{
+"line": 3,
+"seg": "three",
+"who": "N",
+"w": "Three",
+"s": 5.501,
+"e": 5.813
+},
+{
+"line": 3,
+"seg": "three",
+"who": "N",
+"w": "blows.",
+"s": 5.813,
+"e": 6.323
+},
+{
+"line": 3,
+"seg": "three",
+"who": "N",
+"w": "Third",
+"s": 6.323,
+"e": 6.723
+},
+{
+"line": 3,
+"seg": "three",
+"who": "N",
+"w": "hit",
+"s": 6.723,
+"e": 6.933
+},
+{
+"line": 3,
+"seg": "three",
+"who": "N",
+"w": "hardest.",
+"s": 6.933,
+"e": 7.546
 },
 {
 "line": 4,
-"seg": "chained",
+"seg": "lured",
 "who": "N",
-"w": "chained",
-"s": 7.69,
-"e": 8.09
+"w": "He",
+"s": 8.202,
+"e": 8.29
 },
 {
 "line": 4,
-"seg": "chained",
+"seg": "lured",
 "who": "N",
-"w": "them",
-"s": 8.09,
-"e": 8.27
+"w": "lured",
+"s": 8.29,
+"e": 8.57
 },
 {
 "line": 4,
-"seg": "chained",
+"seg": "lured",
 "who": "N",
-"w": "both.",
-"s": 8.27,
-"e": 8.718
+"w": "him",
+"s": 8.57,
+"e": 8.75
+},
+{
+"line": 4,
+"seg": "lured",
+"who": "N",
+"w": "right",
+"s": 8.75,
+"e": 9.01
+},
+{
+"line": 4,
+"seg": "lured",
+"who": "N",
+"w": "inside.",
+"s": 9.01,
+"e": 9.592
 },
 {
 "line": 5,
-"seg": "crazy",
-"who": "Z",
-"w": "Are",
-"s": 9.041,
-"e": 9.097
-},
-{
-"line": 5,
-"seg": "crazy",
-"who": "Z",
-"w": "you",
-"s": 9.097,
-"e": 9.297
-},
-{
-"line": 5,
-"seg": "crazy",
-"who": "Z",
-"w": "crazy?",
-"s": 9.297,
-"e": 10.077
-},
-{
-"line": 5,
-"seg": "crazy",
-"who": "Z",
-"w": "Let",
-"s": 10.287,
+"seg": "sun",
+"who": "N",
+"w": "Straight",
+"s": 10.095,
 "e": 10.527
 },
 {
 "line": 5,
-"seg": "crazy",
-"who": "Z",
-"w": "go!",
+"seg": "sun",
+"who": "N",
+"w": "out",
 "s": 10.527,
-"e": 11.053
+"e": 10.637
 },
 {
-"line": 6,
-"seg": "swim",
-"who": "C",
-"w": "Time",
-"s": 11.223,
-"e": 11.477
-},
-{
-"line": 6,
-"seg": "swim",
-"who": "C",
-"w": "for",
-"s": 11.477,
-"e": 11.687
-},
-{
-"line": 6,
-"seg": "swim",
-"who": "C",
-"w": "a",
-"s": 11.687,
-"e": 11.717
-},
-{
-"line": 6,
-"seg": "swim",
-"who": "C",
-"w": "swim.",
-"s": 11.717,
-"e": 12.485
-},
-{
-"line": 7,
-"seg": "minefield",
+"line": 5,
+"seg": "sun",
 "who": "N",
-"w": "You",
-"s": 12.657,
-"e": 12.797
+"w": "of",
+"s": 10.637,
+"e": 10.697
 },
 {
-"line": 7,
-"seg": "minefield",
-"who": "N",
-"w": "cannot",
-"s": 12.797,
-"e": 13.357
-},
-{
-"line": 7,
-"seg": "minefield",
-"who": "N",
-"w": "outrun",
-"s": 13.357,
-"e": 13.677
-},
-{
-"line": 7,
-"seg": "minefield",
-"who": "N",
-"w": "a",
-"s": 13.677,
-"e": 13.707
-},
-{
-"line": 7,
-"seg": "minefield",
-"who": "N",
-"w": "minefield.",
-"s": 13.707,
-"e": 14.346
-},
-{
-"line": 8,
-"seg": "underwater",
-"who": "N",
-"w": "But",
-"s": 14.677,
-"e": 14.767
-},
-{
-"line": 8,
-"seg": "underwater",
-"who": "N",
-"w": "sparks",
-"s": 14.767,
-"e": 15.257
-},
-{
-"line": 8,
-"seg": "underwater",
-"who": "N",
-"w": "die",
-"s": 15.257,
-"e": 15.617
-},
-{
-"line": 8,
-"seg": "underwater",
-"who": "N",
-"w": "underwater.",
-"s": 15.617,
-"e": 16.242
-},
-{
-"line": 9,
-"seg": "dead",
-"who": "N",
-"w": "Down",
-"s": 18.789,
-"e": 18.983
-},
-{
-"line": 9,
-"seg": "dead",
-"who": "N",
-"w": "here,",
-"s": 18.983,
-"e": 19.373
-},
-{
-"line": 9,
-"seg": "dead",
-"who": "N",
-"w": "her",
-"s": 19.613,
-"e": 19.733
-},
-{
-"line": 9,
-"seg": "dead",
-"who": "N",
-"w": "fire",
-"s": 19.733,
-"e": 20.113
-},
-{
-"line": 9,
-"seg": "dead",
-"who": "N",
-"w": "was",
-"s": 20.113,
-"e": 20.333
-},
-{
-"line": 9,
-"seg": "dead",
-"who": "N",
-"w": "dead.",
-"s": 20.333,
-"e": 20.707
-},
-{
-"line": 10,
-"seg": "zero",
-"who": "N",
-"w": "Flooded",
-"s": 21.164,
-"e": 21.55
-},
-{
-"line": 10,
-"seg": "zero",
-"who": "N",
-"w": "vents.",
-"s": 21.55,
-"e": 22.02
-},
-{
-"line": 10,
-"seg": "zero",
-"who": "N",
-"w": "Zero",
-"s": 22.21,
-"e": 22.62
-},
-{
-"line": 10,
-"seg": "zero",
-"who": "N",
-"w": "spark.",
-"s": 22.62,
-"e": 23.102
-},
-{
-"line": 11,
-"seg": "run",
-"who": "N",
-"w": "No",
-"s": 23.74,
-"e": 24.02
-},
-{
-"line": 11,
-"seg": "run",
-"who": "N",
-"w": "sky",
-"s": 24.02,
-"e": 24.39
-},
-{
-"line": 11,
-"seg": "run",
-"who": "N",
-"w": "left",
-"s": 24.39,
-"e": 24.65
-},
-{
-"line": 11,
-"seg": "run",
-"who": "N",
-"w": "to",
-"s": 24.65,
-"e": 24.74
-},
-{
-"line": 11,
-"seg": "run",
-"who": "N",
-"w": "run.",
-"s": 24.74,
-"e": 25.174
-},
-{
-"line": 12,
-"seg": "desperate",
-"who": "N",
-"w": "She",
-"s": 26.703,
-"e": 26.847
-},
-{
-"line": 12,
-"seg": "desperate",
-"who": "N",
-"w": "tried",
-"s": 26.847,
-"e": 27.127
-},
-{
-"line": 12,
-"seg": "desperate",
-"who": "N",
-"w": "one",
-"s": 27.127,
-"e": 27.547
-},
-{
-"line": 12,
-"seg": "desperate",
-"who": "N",
-"w": "desperate",
-"s": 27.547,
-"e": 28.047
-},
-{
-"line": 12,
-"seg": "desperate",
-"who": "N",
-"w": "snap.",
-"s": 28.047,
-"e": 28.513
-},
-{
-"line": 13,
-"seg": "locked",
-"who": "N",
-"w": "He",
-"s": 29.264,
-"e": 29.34
-},
-{
-"line": 13,
-"seg": "locked",
-"who": "N",
-"w": "locked",
-"s": 29.34,
-"e": 29.65
-},
-{
-"line": 13,
-"seg": "locked",
-"who": "N",
-"w": "his",
-"s": 29.65,
-"e": 29.8
-},
-{
-"line": 13,
-"seg": "locked",
-"who": "N",
-"w": "boots",
-"s": 29.8,
-"e": 30.13
-},
-{
-"line": 13,
-"seg": "locked",
-"who": "N",
-"w": "below.",
-"s": 30.13,
-"e": 30.568
-},
-{
-"line": 14,
-"seg": "bubbles",
-"who": "N",
-"w": "Only",
-"s": 31.62,
-"e": 31.86
-},
-{
-"line": 14,
-"seg": "bubbles",
-"who": "N",
-"w": "three",
-"s": 31.86,
-"e": 32.21
-},
-{
-"line": 14,
-"seg": "bubbles",
-"who": "N",
-"w": "tiny",
-"s": 32.21,
-"e": 32.58
-},
-{
-"line": 14,
-"seg": "bubbles",
-"who": "N",
-"w": "bubbles",
-"s": 32.58,
-"e": 32.96
-},
-{
-"line": 14,
-"seg": "bubbles",
-"who": "N",
-"w": "came",
-"s": 32.96,
-"e": 33.2
-},
-{
-"line": 14,
-"seg": "bubbles",
-"who": "N",
-"w": "out.",
-"s": 33.2,
-"e": 33.445
-},
-{
-"line": 15,
-"seg": "ocean",
-"who": "N",
-"w": "Never",
-"s": 39.699,
-"e": 40.127
-},
-{
-"line": 15,
-"seg": "ocean",
-"who": "N",
-"w": "bring",
-"s": 40.127,
-"e": 40.357
-},
-{
-"line": 15,
-"seg": "ocean",
-"who": "N",
-"w": "sparks",
-"s": 40.357,
-"e": 40.767
-},
-{
-"line": 15,
-"seg": "ocean",
-"who": "N",
-"w": "to",
-"s": 40.767,
-"e": 40.887
-},
-{
-"line": 15,
-"seg": "ocean",
+"line": 5,
+"seg": "sun",
 "who": "N",
 "w": "the",
-"s": 40.887,
-"e": 41.047
+"s": 10.697,
+"e": 10.767
+},
+{
+"line": 5,
+"seg": "sun",
+"who": "N",
+"w": "midday",
+"s": 10.767,
+"e": 11.157
+},
+{
+"line": 5,
+"seg": "sun",
+"who": "N",
+"w": "sun.",
+"s": 11.157,
+"e": 11.601
+},
+{
+"line": 7,
+"seg": "second",
+"who": "N",
+"w": "He",
+"s": 14.502,
+"e": 14.57
+},
+{
+"line": 7,
+"seg": "second",
+"who": "N",
+"w": "waited",
+"s": 14.57,
+"e": 14.97
+},
+{
+"line": 7,
+"seg": "second",
+"who": "N",
+"w": "for",
+"s": 14.97,
+"e": 15.1
+},
+{
+"line": 7,
+"seg": "second",
+"who": "N",
+"w": "the",
+"s": 15.1,
+"e": 15.18
+},
+{
+"line": 7,
+"seg": "second",
+"who": "N",
+"w": "second",
+"s": 15.18,
+"e": 15.6
+},
+{
+"line": 7,
+"seg": "second",
+"who": "N",
+"w": "hit.",
+"s": 15.6,
+"e": 15.902
+},
+{
+"line": 8,
+"seg": "nothing",
+"who": "N",
+"w": "Nothing",
+"s": 16.732,
+"e": 17.0
+},
+{
+"line": 8,
+"seg": "nothing",
+"who": "N",
+"w": "came.",
+"s": 17.0,
+"e": 17.36
+},
+{
+"line": 8,
+"seg": "nothing",
+"who": "N",
+"w": "No",
+"s": 17.64,
+"e": 17.79
+},
+{
+"line": 8,
+"seg": "nothing",
+"who": "N",
+"w": "sun,",
+"s": 17.79,
+"e": 18.24
+},
+{
+"line": 8,
+"seg": "nothing",
+"who": "N",
+"w": "no",
+"s": 18.42,
+"e": 18.56
+},
+{
+"line": 8,
+"seg": "nothing",
+"who": "N",
+"w": "shadow.",
+"s": 18.56,
+"e": 19.023
+},
+{
+"line": 9,
+"seg": "slow",
+"who": "N",
+"w": "Without",
+"s": 19.291,
+"e": 19.557
+},
+{
+"line": 9,
+"seg": "slow",
+"who": "N",
+"w": "his",
+"s": 19.557,
+"e": 19.737
+},
+{
+"line": 9,
+"seg": "slow",
+"who": "N",
+"w": "trick,",
+"s": 19.737,
+"e": 20.197
+},
+{
+"line": 9,
+"seg": "slow",
+"who": "N",
+"w": "he",
+"s": 20.197,
+"e": 20.297
+},
+{
+"line": 9,
+"seg": "slow",
+"who": "N",
+"w": "was",
+"s": 20.297,
+"e": 20.437
+},
+{
+"line": 9,
+"seg": "slow",
+"who": "N",
+"w": "slow.",
+"s": 20.437,
+"e": 20.918
+},
+{
+"line": 11,
+"seg": "planted",
+"who": "N",
+"w": "He",
+"s": 24.152,
+"e": 24.33
+},
+{
+"line": 11,
+"seg": "planted",
+"who": "N",
+"w": "ate",
+"s": 24.33,
+"e": 24.5
+},
+{
+"line": 11,
+"seg": "planted",
+"who": "N",
+"w": "the",
+"s": 24.5,
+"e": 24.6
+},
+{
+"line": 11,
+"seg": "planted",
+"who": "N",
+"w": "graze",
+"s": 24.6,
+"e": 25.06
+},
+{
+"line": 11,
+"seg": "planted",
+"who": "N",
+"w": "and",
+"s": 25.06,
+"e": 25.21
+},
+{
+"line": 11,
+"seg": "planted",
+"who": "N",
+"w": "planted",
+"s": 25.21,
+"e": 25.62
+},
+{
+"line": 11,
+"seg": "planted",
+"who": "N",
+"w": "low.",
+"s": 25.62,
+"e": 25.928
+},
+{
+"line": 12,
+"seg": "again",
+"who": "N",
+"w": "Muscle",
+"s": 26.72,
+"e": 27.05
+},
+{
+"line": 12,
+"seg": "again",
+"who": "N",
+"w": "memory",
+"s": 27.05,
+"e": 27.38
+},
+{
+"line": 12,
+"seg": "again",
+"who": "N",
+"w": "made",
+"s": 27.38,
+"e": 27.57
+},
+{
+"line": 12,
+"seg": "again",
+"who": "N",
+"w": "him",
+"s": 27.57,
+"e": 27.66
+},
+{
+"line": 12,
+"seg": "again",
+"who": "N",
+"w": "swing",
+"s": 27.66,
+"e": 28.03
+},
+{
+"line": 12,
+"seg": "again",
+"who": "N",
+"w": "again.",
+"s": 28.03,
+"e": 28.454
+},
+{
+"line": 13,
+"seg": "clean",
+"who": "N",
+"w": "Same",
+"s": 29.265,
+"e": 29.573
+},
+{
+"line": 13,
+"seg": "clean",
+"who": "N",
+"w": "punch.",
+"s": 29.573,
+"e": 30.013
+},
+{
+"line": 13,
+"seg": "clean",
+"who": "N",
+"w": "Same",
+"s": 30.133,
+"e": 30.503
+},
+{
+"line": 13,
+"seg": "clean",
+"who": "N",
+"w": "clean",
+"s": 30.503,
+"e": 30.823
+},
+{
+"line": 13,
+"seg": "clean",
+"who": "N",
+"w": "duck.",
+"s": 30.823,
+"e": 31.154
+},
+{
+"line": 14,
+"seg": "followed",
+"who": "N",
+"w": "This",
+"s": 31.948,
+"e": 32.15
+},
+{
+"line": 14,
+"seg": "followed",
+"who": "N",
+"w": "time,",
+"s": 32.15,
+"e": 32.7
+},
+{
+"line": 14,
+"seg": "followed",
+"who": "N",
+"w": "nothing",
+"s": 32.7,
+"e": 33.11
+},
+{
+"line": 14,
+"seg": "followed",
+"who": "N",
+"w": "followed.",
+"s": 33.11,
+"e": 33.554
 },
 {
 "line": 15,
-"seg": "ocean",
+"seg": "dark",
 "who": "N",
-"w": "ocean.",
-"s": 41.047,
-"e": 41.409
+"w": "Never",
+"s": 39.72,
+"e": 40.11
+},
+{
+"line": 15,
+"seg": "dark",
+"who": "N",
+"w": "bring",
+"s": 40.11,
+"e": 40.34
+},
+{
+"line": 15,
+"seg": "dark",
+"who": "N",
+"w": "shadows",
+"s": 40.34,
+"e": 40.8
+},
+{
+"line": 15,
+"seg": "dark",
+"who": "N",
+"w": "to",
+"s": 40.8,
+"e": 40.91
+},
+{
+"line": 15,
+"seg": "dark",
+"who": "N",
+"w": "the",
+"s": 40.91,
+"e": 41.0
+},
+{
+"line": 15,
+"seg": "dark",
+"who": "N",
+"w": "dark.",
+"s": 41.0,
+"e": 41.466
 }
 ]

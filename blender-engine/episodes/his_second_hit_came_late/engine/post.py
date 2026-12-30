@@ -7,14 +7,14 @@ from fps import EP,HERO_F
 GR=float(EP.get('grade',0))   # brighter shadows for phones, never touches ink frames
 SS=int(os.environ.get('SS',str(EP.get('supersample',3))));W=int(os.environ.get('WIDTH',EP.get('width',2160)));H=W*16//9;K=W/1080;HERO=HERO_F/FPS   # K: everything measured in pixels is multiplied by this   # Blender up to the middle of the debris wipe, the fast engine from there
 # hit-stops: (first moment, frames, accent, where the lines point)
-INKS=((1.05,2,'#FB923C',(.55,.42)),(4.40,2,'#FACC15',(.62,.44)),(6.65,2,'#FB923C',(.42,.62)),(8.50,2,'#FACC15',(.50,.46)),(9.60,2,'#FB923C',(.36,.50)),(22.20,2,'#22D3EE',(.50,.52)),(23.55,2,'#22D3EE',(.80,.48)),(34.60,3,'#FACC15',(.55,.46)))
+INKS=((1.10,2,'#6366F1',(.58,.48)),(4.30,2,'#84CC16',(.46,.50)),(7.20,3,'#6366F1',(.56,.50)),(34.60,3,'#FACC15',(.50,.46)))
 INKF={round(a*FPS)+k:(k if n==3 else (0,1)[k],ac,c) for a,n,ac,c in INKS for k in range(n)}
-STOPS=tuple(h for h,_,_,_ in show.HITS if h>5 and min(abs(h-a) for a,_,_,_ in INKS)>.05)   # every other punch: the whole picture bites for two frames
+STOPS=tuple(h for h,_,_,_ in show.HITS if min(abs(h-a) for a,_,_,_ in INKS)>.05)   # every other punch: the whole picture bites for two frames
 show.HOLD=tuple(sorted([(round(a*FPS)/FPS,(round(a*FPS)+n)/FPS-.0005) for a,n,_,_ in INKS]+[(round(h*FPS)/FPS,(round(h*FPS)+2)/FPS-.0005) for h in STOPS]))
 import hits;hits.install(show,sys.modules[__name__])   # the plan is "hits" in episode.json; an empty plan is the version of 30 Dec
 STOPF={round(h*FPS)+k for h in STOPS for k in(0,1)}
 WHIP={}   # no smeared frames at all: speed is drawn with lines
-ACCM=[MN[k] for k in('zvent','zventw','csole','zbrass') if k in MN]
+ACCM=[MN[k] for k in('kwrap','vghost') if k in MN]
 def inkrender(t,k,ac):   # the same moment drawn as a manga panel: pure ink, pure paper, one accent
     show.BARE=1
     try:fr,cam,lt,tex,S,G=setf(t)

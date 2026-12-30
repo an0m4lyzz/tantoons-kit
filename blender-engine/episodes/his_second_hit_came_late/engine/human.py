@@ -85,7 +85,7 @@ def human(p,c,zfloor,key=None):
 
 def _one(f):
     import show;show.BARE=1;S,G=show.setf(f/60+1e-6)[4:];o={}
-    for nm in'CZ':
+    for nm in'KV':
         g=G.get(nm)
         if g is None:continue
         for L in'LR':
@@ -99,7 +99,7 @@ if __name__=='__main__':   # bake: look at the whole film once, then let every e
     import show;from fps import NF
     with Pool() as p:R=dict(p.map(_one,range(NF),20))
     cut=[sum(f/60+1e-6>=c-1e-6 for c in show.CUTS) for f in range(NF)];T={}
-    for nm in'CZ':
+    for nm in'KV':
         for b,sg in(('el',3.),('kn',2.5)):
             for L in'LR':
                 k=nm+b+L;M=np.zeros((NF,3));V=[R[f].get(k) for f in range(NF)]

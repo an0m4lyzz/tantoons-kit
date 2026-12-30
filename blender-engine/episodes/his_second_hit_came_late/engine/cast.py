@@ -13,7 +13,7 @@ for n_,a_,b_ in(('k','#F6C39A','#D08C62'),('v','#F6DDCB','#C99E88')):
 mat('nink','#0D0D12','#0D0D12',soft=1,recv=0,rim=0)
 mat('khair','#DC2626','#9a1a20',soft=.08,rim=.20);mat('kshine','#f98a80','#DC2626',soft=.3,rim=0)
 mat('kjack','#F8FAFC','#b9c4da',soft=.05,rim=.12);mat('kjack2','#aebad2','#94a1bd',rim=0);mat('kin','#8f9cb8','#76839f',rim=0);mat('kzip','#8a94a6','#667085',rim=.2)
-mat('kslv','#34435c','#1E293B',soft=.05,rim=.45);mat('kslv2','#17202e','#111824',rim=0);mat('krib','#253248','#18212f',rim=.35);mat('kstr','#F8FAFC','#b9c4da',rim=.1);mat('kscuff','#94A3B8','#7a899f',rim=0)
+mat('kslv','#34435c','#1E293B',soft=.05,rim=.45);mat('kslv2','#17202e','#111824',rim=0);mat('krib','#253248','#18212f',rim=.35);mat('kstr','#F8FAFC','#b9c4da',rim=.1);mat('kscuff','#a9b6c8','#94A3B8',rim=0)
 mat('ktee','#1E293B','#141c29',soft=.05,rim=.3);mat('ktee2','#0f1620','#0b1119',rim=0)
 mat('kpant','#42516a','#334155',soft=.05,rim=.45);mat('kpant2','#232f42','#1b2536',rim=0)
 mat('kshoe','#2d3b52','#1E293B',rim=.4);mat('kshoe2','#17202e','#111824',rim=.1);mat('ksole','#F8FAFC','#b9c4da',rim=.1);mat('klace','#e6ebf3','#aab5c9',rim=0)
@@ -200,7 +200,7 @@ def kova(ac,p,scf=0):   # scf 1: the grey graze on the right sleeve
         for L_ in([(2.2,.3),(2.6,1.2),(2.3,2.2)],[(4.2,3.6),(3.8,4.6),(4.3,5.6)],[(5.2,.6),(4.8,1.7),(5.3,2.7)],[(7.0,2.4),(7.4,3.6),(7.1,4.6)],[(7.6,-.4),(7.9,.7),(7.6,1.8)]):strip(P,'slv2',ss,L_,F_,.002)
         if Ls=='R' and scf:
             o1=oa(2)
-            for t0,a0,t1,a1,w in((.6,-.55,3.9,-.05,.026),(1.2,.42,3.4,.86,.015),(1.9,-.95,4.3,-.52,.013),(.3,.10,1.5,.42,.012)):strip(P,'scuff',ss,[(t0,o1+a0),((t0+t1)/2,o1+(a0+a1)/2+.10),(t1,o1+a1)],w*A([.10,.55,.70,1.,.82,.95,.70,.74,.45,.38,.05]),.003,.0045,5)
+            for t0,a0,t1,a1,w in((.5,.10,4.1,.62,.044),(1.0,1.05,3.6,1.50,.028),(1.6,-.45,4.4,.05,.026),(.2,.70,1.7,1.10,.022)):strip(P,'scuff',ss,[(t0,o1+a0),((t0+t1)/2,o1+(a0+a1)/2+.10),(t1,o1+a1)],w*A([.10,.55,.70,1.,.82,.95,.70,.74,.45,.38,.05]),.003,.0045,5)
         G[Ls]['cuff']=H-d*.06;fn=nz(g['f']);nn=nz(g['n']-fn*(g['n']@fn));hs=c['hs'];hc=H+fn*.030;hand2(P['skin'],P['skin'],hc,fn,nn,hs,p['k'+Ls],Ls=='L','K'+Ls,1.05);G[Ls]['palm']=H+fn*.042+nn*.036;G[Ls]['knuck']=H+fn*.080
         if Ls=='L':   # lime wrap: this hand and thumb only
             x_=np.cross(fn,nn);W_=[hc-fn*.062*hs,hc-fn*.050*hs,hc-fn*.026*hs,hc,hc+fn*.026*hs,hc+fn*.040*hs,hc+fn*.044*hs];Wr=[(.040,.036),(.045,.037),(.055,.0375),(.0605,.0385),(.0600,.0365),(.0575,.0340),(.052,.029)];Wr=[(b*hs,a*hs) for a,b in Wr];P['wrap'].add(*tube(W_,Wr,x_,20,False));Ws=Surf(W_,A(Wr)*1.02,x_)

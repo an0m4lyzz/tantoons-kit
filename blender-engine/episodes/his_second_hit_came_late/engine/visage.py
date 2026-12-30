@@ -29,7 +29,8 @@ E=dict(K=dict(
  yell=ex([(.565,-.002),(.46,-.030),(.30,.004),(.170,.096),(.225,.176),(.48,.184)],(.328,.062,.082,.090),bK((.068,.052),(.25,-.022),(.42,-.122),(.580,-.165),.032),(-.185,.628,.195,.616,.594,.820,.45,0),fu=.95),
  talk=ex([(.575,-.004),(.48,-.044),(.32,-.014),(.195,.084),(.26,.166),(.49,.172)],(.360,.050,.088,.096),bK((.108,.010),(.28,-.052),(.45,-.134),(.605,-.166),.029),(-.130,.662,.145,.646,.632,.735,.4,0),fu=.2),
  dread=ex([(.525,.016),(.44,-.104),(.21,-.108),(.160,.054),(.195,.188),(.430,.196)],(.300,.054,.050,.055),bK((.140,-.205),(.25,-.226),(.38,-.214),(.525,-.130),.024),(-.110,.700,.115,.700,.658,.722,.9,1)),
- strain=ex([(.565,.014),(.46,.008),(.30,.026),(.175,.096),(.23,.154),(.48,.158)],(.338,.062,.080,.088),bK((.074,.052),(.26,-.018),(.43,-.114),(.580,-.158),.032),(-.180,.676,.190,.666,.622,.740,1,1),fu=.85)))
+ strain=ex([(.565,.014),(.46,.008),(.30,.026),(.175,.096),(.23,.154),(.48,.158)],(.338,.062,.080,.088),bK((.074,.052),(.26,-.018),(.43,-.114),(.580,-.158),.032),(-.180,.676,.190,.666,.622,.740,1,1),fu=.85),
+ out=ex([(.565,.014),(.46,.008),(.30,.026),(.175,.096),(.23,.154),(.48,.158)],(.338,.062,.080,.088),bK((.110,-.060),(.27,-.110),(.43,-.120),(.575,-.060),.026),(-.110,.690,.115,.700,.664,.735,.4,0),bl=1.)))
 def mixf(a,b,u):return {k:a[k]*(1-u)+b[k]*u for k in a}
 def P_(g,L,close=0):
     g.move_to(*L[0])
@@ -51,10 +52,12 @@ def eye(g,s,f,d):
         P_(g,[tuple(q) for q in m(up)]);g.set_source_rgb(*hx('#c5bfdb'));g.set_line_width(.062);g.stroke()   # hard lid shadow on the white
         a,b,ring=[hx(c) for c in d['IR']];disc(cx,cy,rx,ry);g.set_source_rgb(*a);g.fill();g.save();disc(cx,cy,rx,ry);g.clip();g.rectangle(cx-.3,cy-.3,.6,.3-ry*.10);g.set_source_rgb(*b);g.fill();g.restore()
         disc(cx,cy,rx,ry);g.set_source_rgb(*ring);g.set_line_width(.014);g.stroke();disc(cx,cy,rx*.34,ry*.36);g.set_source_rgb(*hx(d['PU']));g.fill();disc(cx+rx*.40,cy-ry*.42,rx*.24,ry*.24);g.set_source_rgb(1,1,1);g.fill()
-        if f['lz']>.005:   # the chain-wrapped fist mirrored in her iris, coming up from below
+        if f['lz']>.005:   # the lime-taped palm mirrored in his iris, coming up from below
             disc(cx,cy,rx,ry);g.clip();q=(rx*(.25-.55*(1-f['lz'])),ry*(.55+.8*(1-f['lz'])));fx_,fy_=cx-rx*.45+q[0]*.8,cy+q[1]
             for X_,c_ in(([(-.34,.75),(-.30,.05),(-.12,-.34),(.20,-.38),(.42,-.12),(.40,.75)],INK),([(-.27,.75),(-.23,.08),(-.08,-.26),(.17,-.30),(.34,-.08),(.33,.75)],hx('#F9C595'))):g.move_to(fx_+X_[0][0]*rx*1.7,fy_+X_[0][1]*ry*1.3);[g.line_to(fx_+x*rx*1.7,fy_+y*ry*1.3) for x,y in X_[1:]];g.close_path();g.set_source_rgb(*c_);g.fill()
-            for k_ in range(3):y_=fy_+(.10+.26*k_)*ry*1.3;line(g,[(fx_-.36*rx*1.7,y_+.02),(fx_+.42*rx*1.7,y_-.012)],.020,INK);line(g,[(fx_-.33*rx*1.7,y_+.02),(fx_+.39*rx*1.7,y_-.012)],.011,hx('#8b9bb0'))
+            g.move_to(fx_-.31*rx*1.7,fy_+.75*ry*1.3);[g.line_to(fx_+x*rx*1.7,fy_+y*ry*1.3) for x,y in((-.26,.22),(.37,.12),(.36,.75))];g.close_path();g.set_source_rgb(*hx('#84CC16'));g.fill()
+            for k_ in range(3):x_=fx_+(-.12+.15*k_)*rx*1.7;line(g,[(x_,fy_-.30*ry*1.3),(x_+.005,fy_-.02*ry*1.3)],.010,INK)
+            for k_ in range(2):y_=fy_+(.34+.22*k_)*ry*1.3;line(g,[(fx_-.27*rx*1.7,y_+.014),(fx_+.35*rx*1.7,y_-.010)],.009,hx('#40690a'))
         g.restore()
     # upper lash: thin at the nose, heavy at the outer corner, one clean point
     n=len(up);u=np.linspace(0,1,n);w=d['lash'];tip=O+A_(d['wing']);X=np.vstack([up,(O+tip)/2,tip]);W=np.concatenate([w*(.30+.95*u),[w*.80,.002]]);taper(g,m(X-A_([0,w*.30])),W)

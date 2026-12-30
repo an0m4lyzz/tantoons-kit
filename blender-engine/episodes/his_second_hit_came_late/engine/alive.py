@@ -8,18 +8,17 @@
 # Every stretch fades in and out, so strikes and contacts are untouched. LIFE: who, from, to, kind, amount, parts left alone
 import math,numpy as np
 A=lambda v:np.array(v,float)
-LIFE=[('C',.12,1.02,'guard',1.55),('Z',.08,.62,'guard',1.4),('Z',1.2,1.8,'guard',1.4),('Z',1.8,2.75,'guard',1.24),('Z',3.6,4.36,'guard',1.4),('C',4.52,5.,'strain',1.22),('Z',4.56,5.,'strain',1.35),
- ('C',7.0,7.68,'air',.9),('Z',7.0,8.06,'air',.75,'HR'),('C',8.82,9.55,'strain',1.35),('C',9.70,10.8,'air',.7,'HL HR'),('Z',9.72,10.8,'air',1.,'HL'),('C',12.95,14.,'air',.65,'HL HR'),
- ('C',16.45,18.45,'sink',1.08),('Z',16.6,18.42,'sink',1.08),('C',19.62,20.2,'guard',1.24),('Z',20.3,21.0,'sink',0.6),('Z',21.0,22.1,'sink',0.54),('C',21.5,22.12,'sink',0.72),('C',22.34,23.2,'sink',1.32),('Z',22.42,23.2,'sink',0.96),
- ('Z',23.75,25.0,'strain',1.35),('C',24.6,25.45,'sink',0.72,'HL HR'),('C',25.8,26.24,'guard',1.4),('C',26.48,26.9,'sink',0.84),('C',28.86,29.42,'strain',1.22),('C',29.86,31.2,'strain',0.94),('Z',28.45,31.2,'sink',1.44,'HR HL'),
- ('C',31.2,34.18,'sink',0.34,'FL FR'),('Z',31.2,34.18,'sink',0.41,'HR'),('C',35.3,35.95,'sink',0.96),('Z',34.75,36.8,'limp',.8),('Z',36.8,39.2,'limp',1.),('C',40.75,41.96,'guard',1.4),('Z',39.95,41.96,'breath',1.)]
+LIFE=[('V',.30,1.06,'guard',1.0,'HR'),('K',1.22,1.8,'strain',1.),('V',1.8,2.28,'guard',1.2),('V',2.9,3.6,'guard',1.1),('K',1.8,3.6,'guard',.5),('V',4.45,5.0,'strain',1.2),('K',4.40,5.,'strain',.7),
+ ('K',8.0,8.62,'air',.8,'HR HL'),('K',8.80,9.5,'air',.7),('V',8.05,8.4,'air',.4),('V',8.8,9.5,'air',.8),('V',10.55,11.,'guard',1.1),('K',12.2,12.6,'guard',1.2),('K',12.6,13.05,'guard',1.4),('K',13.5,14.,'guard',1.4),('V',12.95,14.,'guard',1.3),
+ ('V',15.2,16.4,'strain',.55),('K',15.2,16.4,'guard',.9),('V',16.4,18.6,'guard',.55),('K',18.6,19.05,'guard',1.3),('V',18.6,19.2,'guard',1.2),('K',20.55,21.2,'guard',1.),('V',20.55,21.2,'strain',1.1),('V',21.45,21.95,'strain',1.3),('K',21.2,22.2,'guard',1.2),('K',22.85,23.8,'guard',1.),
+ ('K',23.8,24.3,'guard',.9),('K',24.7,26.2,'strain',.6),('V',23.8,26.2,'guard',.8),('K',26.2,28.8,'guard',.7),('V',30.0,31.6,'strain',.6,'HR'),('K',30.0,34.1,'strain',.55),('V',31.6,34.1,'strain',.5),('V',34.9,36.8,'limp',.8),('K',35.2,36.8,'strain',.6),('V',36.8,39.2,'limp',1.),('V',39.8,41.96,'breath',1.),('K',40.95,41.96,'guard',1.2)]
 def fade(t,a,b,q=.16):
     q=min(q,(b-a)/2.5);u=min(1.,max(0.,(t-a)/q))*min(1.,max(0.,(b-t)/q));return u*u*(3-2*u)
 def alive(nm,t,p):
     for q in LIFE:
         w,a,b,k,m=q[:5]
         if w!=nm or not a<t<b:continue
-        no=q[5].split() if len(q)>5 else ();g=m*fade(t,a,b);x=t+(0 if nm=='C' else 1.7);s=lambda f,ph=0.:math.sin(x*f+ph);p=dict(p)
+        no=q[5].split() if len(q)>5 else ();g=m*fade(t,a,b);x=t+(0 if nm=='K' else 1.7);s=lambda f,ph=0.:math.sin(x*f+ph);p=dict(p)
         def add(c,v):
             if c not in no:p[c]=(A(p[c])+A(v)*g) if isinstance(v,tuple) else p[c]+v*g
         if k=='guard':

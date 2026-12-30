@@ -1,19 +1,19 @@
-# THE WET FUSE. shot(t) -> who stands where, camera, light, damage, effects. Pure time in, picture out.
-# Shots 1-8: Zara right (+x) blasting right to left, Cole left (-x). 9-10 the plunge. 11-18 Cole drives left to right and up. 20 lands on the framing of frame one.
+# HIS SECOND HIT CAME LATE. shot(t) -> who stands where, camera, light, damage, effects. Pure time in, picture out.
+# K = Kova (right, faces -x), V = Vane (left, faces +x). Zones: R roof, S stairs, U underpass.
 import json,os,sys,random
 from world import *;import world as W_
-import scenery;W_.SCN=scenery
 from fx import *;import fx
-from cast import COLE,ZARA,brass;import cast
+from cast import KOVA,VANE;import cast
 from visage import atlas,E as EX,mixf
 from fps import FPS,DUR,NF,EP
 from human import human
 from alive import alive
 rig=cast.rig;P=rig.pose;PI=math.pi;RX,RY,RZ=rig.RX,rig.RY,rig.RZ
-CUTS=EP['cuts'];WET=(16.2,36.8)
+CUTS=EP['cuts']
+def zone(t):return 'R' if t<8. or t>=36.8 else 'S' if t<11. else 'U'
 CLK=[(0,1.),(34.15,1.),(34.2,.0),(34.58,.0),(34.6,1.),(43,1.)]
 _ts=np.arange(0,DUR+1,1/480);_cw=np.cumsum(np.interp(_ts,[a for a,_ in CLK],[b for _,b in CLK]))/480;clock=lambda t:float(np.interp(t,_ts,_cw));rate=lambda t:float(np.interp(t,[a for a,_ in CLK],[b for _,b in CLK]))
-SHK=[(0.,.22),(1.05,.26),(3.35,.10),(4.0,.10),(4.40,.26),(5.08,.12),(5.85,.20),(6.25,.20),(6.65,.26),(8.5,.24),(9.6,.30),(10.8,.16),(12.62,.10),(14.55,.10),(15.25,.10),(16.4,.34),(19.75,.05),(22.2,.28),(23.55,.32),(24.5,.08),(25.45,.20),(26.35,.18),(29.5,.10),(34.65,.46),(36.85,.30),(39.42,.30),(40.55,.12),(40.95,.05)]
+SHK=[(1.10,.30),(4.30,.26),(5.35,.12),(5.90,.18),(7.20,.38),(8.20,.22),(8.70,.24),(10.10,.10),(10.75,.12),(12.70,.05),(15.0,.10),(19.30,.10),(19.85,.14),(20.40,.22),(21.40,.26),(22.70,.12),(34.65,.46),(35.50,.34),(39.40,.34),(40.62,.10)]
 nse=lambda t,s:math.sin(t*37.1+s)*.6+math.sin(t*61.7+s*2.3)*.4
 def shake(t):
     if 34.2<=t<34.6:return A([0,0,0.]),0.
@@ -81,7 +81,7 @@ def stride(ph,A_=.50,H=.27,w=.085):
     return o
 def run(ph,lean=.45,**k):
     (fl_,pl),(fr_2,pr)=stride(ph);c_=math.cos(ph);b=dict(FL=fl_,FR=fr_2,fpL=pl,fpR=pr,fyL=.08,fyR=-.08,hip=(0,-.05,-.15+.05*abs(math.sin(ph))),tilt=lean*.45,bend=lean*.5,twist=.30*c_,hy=-.05*c_,hp=-lean*.75,HL=(.29,.02-.30*c_,-.22-.05*c_),HR=(-.29,.02+.30*c_,-.22+.05*c_),kL='fist',kR='fist',eL=(.6,1.,-.3),eR=(-.6,1.,-.3),knL=(.12,-1,.1),knR=(-.12,-1,.1),root=(0,0,.115*min(1,lean/.55)));b.update(k);return P(**b)
-RY_=pi/2;LY_=-pi/2   # Cole faces +x, Zara faces -x
+RY_=pi/2;LY_=-pi/2   # Vane faces +x, Kova faces -x
 def mir(p):   # left-right mirrored pose
     o=dict(p)
     for a,b in(('HL','HR'),('FL','FR'),('wL','wR'),('fL','fR'),('nL','nR'),('eL','eR'),('knL','knR')):
@@ -90,27 +90,28 @@ def mir(p):   # left-right mirrored pose
     o['fyL'],o['fyR']=-p['fyR'],-p['fyL'];o['hip']=A(p['hip'],float)*A([-1.,1,1])
     for k in('hyaw','hroll','side','twist','hy','hr','yaw','roll'):o[k]=-p[k]
     return o
-# ---- light: midday sun over the sea, or sun shafts through clear water
-def light(cam,side=-1,key=1.,keyc=None,shade=None,rk=.85,r2k=.45,r2='#cfeeff',fog=None,focus=None,sh=5.0,pts=(),up=.80,wet=False):
-    M=cam['R'];r,u,b=M[:,0],M[:,1],M[:,2]
-    if wet:return dict(key=r*.34*side+A([0,0,1.])*.95+u*.08+b*.50,keyc=lin(keyc or '#f6ffff')*key,shade=shade or '#a9dcef',rim=-r*.60*side+A([0,0,1.])*.75-b*.35,rimc='#ffffff',rimk=rk,rim2=r*.75*side-b*.45,rim2c='#9FF3FF',rim2k=r2k+.1,fog=fog or (3.5,20,.90),focus=cam['look'] if focus is None else focus,shadow=sh,pts=list(pts),inkw=.0046,inkb=.0004,**SEAW)
-    return dict(key=r*.46*side+A([0,0,1.])*up+u*.08+b*.56,keyc=lin(keyc or '#fffaf0')*key,shade=shade or '#c6cdea',rim=-r*.78*side+A([0,0,1.])*.52-b*.45,rimc='#ffffff',rimk=rk,rim2=r*.75*side-b*.45,rim2c=r2,rim2k=r2k,fog=fog or (40,190,.40),focus=cam['look'] if focus is None else focus,shadow=sh,pts=list(pts),inkw=.0046,inkb=.0004,**DAY)
-FK=dict(C=[],Z=[]);BLK=dict(C=[2.9,7.9,12.42,20.3,24.0,28.9,32.0,39.9],Z=[2.0,3.5,12.2,18.9,20.6,28.0,31.8,38.0])   # filled in by shots.py
+# ---- light: one key per place, and it never changes sides across a cut
+def light(cam,zn,rk=.85,r2k=.42,sh=5.0,pts=(),focus=None,cool=0.,key=1.):
+    M=cam['R'];r,u,b=M[:,0],M[:,1],M[:,2];f=cam['look'] if focus is None else focus;o=dict(focus=f,pts=list(pts),inkw=.0046,inkb=.0004,rimk=rk,rim2k=r2k)
+    if zn=='R':return dict(key=W_.SUN,keyc=lin('#fffaf0')*key,shade='#c2cbe6',rim=nz(-W_.SUN*A([1,1,-.6])),rimc='#ffffff',rim2=r*.75-b*.45,rim2c='#cfeeff',fog=(40,190,.40),shadow=sh,foglo='#c4ebfd',foghi='#38BDF8',**o)
+    if zn=='S':m=lambda a,c:lin(a)*(1-cool)+lin(c)*cool;return dict(key=nz(A([-.35,-.45,.85])),keyc=m('#ffc58a','#c9d6ea'),shade=m('#c98a6a','#8c9cba'),rim=nz(A([.3,.9,.4])),rimc=m('#FFB347','#dfeaf8'),rim2=-r*.75-b*.4,rim2c='#8fb4dc',fog=(9,30,.3),shadow=sh,foglo='#d78a50',foghi='#EA580C',**{**o,'rim2k':.5})
+    return dict(key=nz(A([-.15,-.55,.80])),keyc=lin('#e9f0fb')*key,shade='#b6c2da',rim=nz(A([-.4,.7,.6])),rimc='#d6e4f4',rim2=r*.75-b*.45,rim2c='#94A3B8',fog=(7,30,.55),shadow=0.,foglo='#9fb6cf',foghi='#6f87a6',**{**o,'rim2k':.7})
+FK=dict(K=[],V=[]);BLK=dict(K=[3.3,12.2,13.7,18.8,24.3,26.0,28.0,40.9],V=[1.9,3.45,11.9,13.2,17.6,21.3,26.4])   # filled in by shots.py
 LN=[]
 from importlib.util import spec_from_file_location as _sp,module_from_spec as _ms
 _q=_sp('lines_',HERE+'/audio/lines.py');_m=_ms(_q);_q.loader.exec_module(_m);LN=[(w,tx,a,b) for _,w,a,b,tx,_c in _m.L]
-_PH=dict(try_='T R AY',dodging='D AA JH IH NG',this='DH IH S',one='W AH N',are='AA R',you='Y UW',crazy='K R EY Z IY',let='L EH T',go='G OW',time='T AY M',a='AH',swim='S W IH M',**{'try':'T R AY','for':'F AO R'})
+_PH=dict(you='Y UW',cannot='K AE N AA T',dodge='D AA JH',twice='T W AY S',stand='S T AE N D',still='S T IH L',hitting='HH IH T IH NG',me='M IY',down='D AW N',here='HH IH R',**{'try':'T R AY'})
 _SH=dict(M=(.62,0,0),V=(.66,.14,1),B=(.62,0,0),P=(.60,0,0),F=(.66,.12,1),S=(.86,.22,1),Z=(.84,.22,1),T=(.80,.22,0),D=(.76,.24,0),N=(.74,.20,0),NG=(.74,.24,0),G=(.74,.28,0),K=(.78,.32,0),DH=(.70,.22,0),R=(.50,.30,0),L=(.74,.34,0),W=(.36,.18,0),Y=(.80,.24,0),HH=(.70,.34,0),SH=(.52,.24,1),CH=(.56,.24,1),JH=(.58,.26,1),IH=(.88,.42,0),IY=(1.0,.32,0),EH=(.86,.56,0),EY=(1.0,.46,0),AE=(.98,.66,0),AA=(.76,.74,0),AH=(.74,.52,0),AO=(.52,.66,0),AY=(.86,.70,0),AW=(.80,.72,0),OW=(.44,.60,0),OY=(.46,.58,0),UW=(.36,.32,0),UH=(.48,.34,0),ER=(.52,.36,0))
-_VOW=set('IH IY EH EY AE AA AH AO AY AW OW OY UW UH ER'.split());VIS=dict(C=[],Z=[]);STR=dict(C=[],Z=[])
+_VOW=set('IH IY EH EY AE AA AH AO AY AW OW OY UW UH ER'.split());VIS=dict(K=[],V=[]);STR=dict(K=[],V=[])
 _key=lambda w:''.join(c for c in w.lower() if c.isalpha())
 def _words():
     f=HERE+'/audio/words.json'
-    if os.path.exists(f):return json.load(open(f,encoding='utf-8'))
-    o=[]
+    o=json.load(open(f,encoding='utf-8')) if os.path.exists(f) else [];have={w['line'] for w in o}   # a line without a take yet keeps its slot, so the mouth still moves
     for i,(who,tx,a,b) in enumerate(LN):
+        if i in have:continue
         ws=tx.split();n=sum(len(w)+2 for w in ws);x=a/60
         for w in ws:d=(b-a)/60*(len(w)+2)/n;o.append(dict(line=i,who=who,w=w,s=x,e=x+d*.94));x+=d
-    return o
+    return sorted(o,key=lambda w:w['s'])
 WORDS=_words()
 for w_ in WORDS:
     if w_['who'] not in VIS or _key(w_['w']) not in _PH:continue
@@ -132,7 +133,7 @@ def viseme(w,t):
     if b is None:return (a,1-sm(t,pr[0]+g*.3,nx[0]+.03))
     u=sm(t,pr[0]+g*.18,pr[0]+g*.82);return (tuple(x*(1-u)+y*u for x,y in zip(a,b)),1.)
 def facep(w,t):
-    K=FK[w];ex=EX['K' if w=='C' else 'V'];i=max([0]+[j for j,q in enumerate(K) if t>=q[0]-1e-6]);f=dict(ex[K[i][1]])
+    K=FK[w];ex=EX[w];i=max([0]+[j for j,q in enumerate(K) if t>=q[0]-1e-6]);f=dict(ex[K[i][1]])
     if i and t-K[i][0]<.10 and min(abs(K[i][0]-c) for c in CUTS)>.02:f=mixf(ex[K[i-1][1]],f,sm(t,K[i][0],K[i][0]+.10))
     for b in BLK[w]:
         d=abs(t-b)
@@ -146,15 +147,12 @@ def facep(w,t):
         f['mouth']=q;f['cr']=f['cr']*(1-k)
     c=accent(w,t)
     if c>0:f['brow']=f['brow']+A([[0,.022*c]]*7);f['fu']=min(1.,f['fu']+.3*c)
-    if w=='Z' and 34.2<=t<34.6:f['lz']=sm(t,34.2,34.5)*.99+.01
+    if w=='V' and 34.2<=t<34.6:f['lz']=sm(t,34.2,34.5)*.99+.01
     return f
 HITS=[]   # (time,x,z,strength): moments that freeze for two frames
-def emberk(t):   # how hot the vents burn. The sea puts them out for good
-    return float(np.interp(t,[0,16.4,18.4,19.70,19.76,20.05,20.45,43],[1.,1.,.72,.72,1.,.45,0.,0.]))*(1.-.06*math.sin(t*23)*(t<16.4))
 exec(open(HERE+'/poses.py',encoding='utf-8').read());exec(open(HERE+'/shots.py',encoding='utf-8').read())
-def shot(t):
-    S=dict(C=None,Z=None,cam=None,fx=lambda *a:None,roll=0.,light={},side=-1,shk=1.,amb=1.,ground='',wet=WET[0]<=t<WET[1],nh=0,broke=False,crk=False,top=True,deck=True)
-    [f for a,f in SHOTS if t>=a-1e-7][-1](t,S);return S
+def newS(t):return dict(K=None,V=None,cam=None,fx=lambda *a:None,roll=0.,light={},shk=1.,amb=1.,ground='',zone=zone(t),torn=False,crk=t>=21.4,bend=0.,door=0.,shake=0.,gust=0.,ink=0.,inklag=.30,cool=0.)
+def shot(t):S=newS(t);[f for a,f in SHOTS if t>=a-1e-7][-1](t,S);return S
 def chunk(c,t,near=1.4):   # flying pieces, minus the ones that would block the lens
     if t<0:return
     m=c.mesh(t);X=np.asarray(m.P).reshape(-1,getattr(c,'nv',8),3);k=X.mean(1);d=k-C.cam['pos'];z=-(d@C.cam['R'][:,2]);r=np.linalg.norm(X-k[:,None],axis=2).max(1);bad=((np.linalg.norm(d,axis=1)<near+r*3)&(z>-r*2))|~clear_(k,.24);X=X.copy();X[bad]=k[bad][:,None];m.P=X.reshape(-1,3).astype(np.asarray(m.P).dtype);C.fr.add(m)
@@ -163,7 +161,7 @@ def hold(t):
     for a,b in HOLD:
         if a<=t+1e-6<b:return a
     return t
-CFG=dict(C=cast.CO,Z=cast.ZA);FIGS=dict(C=lambda t:COLE[0 if t<4.05 else 1 if t<9.6 else 2],Z=lambda t:ZARA[(1,1) if t>=34.6 else (0,int(t>=22.2))])
+CFG=dict(K=cast.KO,V=cast.VA);FIGS=dict(K=lambda t:KOVA[int(t>=22.7)],V=lambda t:VANE[int(t<37.6)])
 def wb(w,p):   # where every joint of this pose is, in the world
     G=rig.body(CFG[w],dict(p));R,T=p['xf'];o={k:R@A(G[k],float)+T for k in('ch','nk','hc','hip')}
     for L in'LR':o[L]={k:R@A(G[L][k],float)+T for k in('sh','el','h','hj','kn','an','sole')}
@@ -180,35 +178,39 @@ def sockets(p,c):   # arms keep their real length: a hand that cannot get there 
         if l>m:
             if p.get('w'+L) is None:p['H'+L]=A(p['H'+L],float)-G['CM'].T@(v*(1-m/l))
             else:p['w'+L]=h-v*(1-m/l)
-def shafts(w,k=1.):   # crisp sun shafts leaning through the water, always behind the fighters
-    q=np.random.RandomState(5)
-    for i in range(11):
-        x=-8.5+i*1.75+.35*math.sin(w*.55+i*1.7);y=2.2+q.uniform(0,5.);wd=q.uniform(.25,.75)*(1+.18*math.sin(w*.8+i*2.3));a=q.uniform(.10,.19)*k*(.8+.2*math.sin(w*1.1+i));d=A([-.34,0,-1.]);p=A([x+2.,y,SURF]);e=p+d*(SURF+.4);X=A([1.,0,0]);C.F.put(A([p-X*wd*.5,p+X*wd*.5,e+X*wd*.75,e-X*wd*.75]),np.r_[1.,1.,1.,a],[(0,1,2),(0,2,3)],0)
-def specks(w,c,e,n,wet):   # drifting motes: sea spray glints above, tiny bubbles below
-    q=np.random.RandomState(3);u=q.random((n,3));X=np.stack([c[k]+(((u[:,k]+w*(.03,.015,.06 if wet else -.03)[k]*q.uniform(.4,1.6,n))%1)*2-1)*e[k] for k in range(3)],1);d=np.linalg.norm(X-C.cam['pos'],axis=1);m=(d>.9)&clear_(X,.24);X,d=X[m],d[m]
-    if wet:bubs(X[X[:,2]<SURF-.1],(np.clip(d/3,.4,1.5)*q.uniform(.004,.013,n)[m])[X[:,2]<SURF-.1])
-    else:s=np.clip(d/3,.4,1.7)*q.uniform(.005,.012,n)[m];darts(X-A([0,0,1.])*s[:,None],A([0,0,1.]),s*2,s*.8,WH,.95,0,.5)
+def specks(w,c,e,n,col=WH):   # drifting motes: bright dust in the sun, slow grey dust below
+    q=np.random.RandomState(3);u=q.random((n,3));X=np.stack([c[k]+(((u[:,k]+w*(.03,.015,-.03)[k]*q.uniform(.4,1.6,n))%1)*2-1)*e[k] for k in range(3)],1);d=np.linalg.norm(X-C.cam['pos'],axis=1);m=(d>.9)&clear_(X,.24)&(X[:,2]>.05);X,d=X[m],d[m];s=np.clip(d/3,.4,1.7)*q.uniform(.004,.010,n)[m];darts(X-A([0,0,1.])*s[:,None],A([0,0,1.]),s*2,s*.8,col,.9,0,.5)
 BARE=0   # 1: only fighters and effects, for the ink panels
+def dress(nm,t,p,S,smooth=True):   # the last steps for every pose: life, feet, arms, joints
+    z=S.get('gz',0.);p=alive(nm,t,p)
+    if nm in S['ground']:plant(p,CFG[nm],z)
+    sockets(p,CFG[nm]);p['hp']=p['hp']-.05*accent(nm,t)
+    if smooth:human(p,CFG[nm],z if nm in S['ground'] else None,(nm,min(NF-1,int(round((t-1e-6)*60)))))
+    return p
 def setf(t):
-    real=t;t=hold(t);C.t=t;C.real=real;W_.NOW[0]=t;fr=Frame();C.fr=fr;C.F=fr.fx;HEADS[:]=[];S=shot(t);w=clock(t);pos,look,fov=S['cam'];pos=A(pos,float);look=A(look,float);d=np.linalg.norm(look-pos);sh,rs=shake(t);k=min(1.4,d/4)*S['shk'];cp_=pos+sh*k
-    if not S['wet']:cp_[2]=cp_[2] if pos[2]<0 else max(cp_[2],min(pos[2],.14))
-    cam=camera(cp_,look+sh*k*.75,fov,S['roll']+rs*S['shk']);C.cam=cam;brass(emberk(real))
-    if not BARE:(W_.wet(fr,cam,w,S['crk'],S['top']) if S['wet'] else W_.pier(fr,cam,w,S['nh'],S['broke'],S['deck']))
+    real=t;t=hold(t);C.t=t;C.real=real;fr=Frame();C.fr=fr;C.F=fr.fx;HEADS[:]=[];S=shot(t);C.S=S;w=clock(t);zn=S['zone'];pos,look,fov=S['cam'];pos=A(pos,float);look=A(look,float);d=np.linalg.norm(look-pos);sh,rs=shake(t);k=min(1.4,d/4)*S['shk'];cp_=pos+sh*k
+    if zn!='S':cp_[2]=max(cp_[2],min(pos[2],.14))
+    cam=camera(cp_,look+sh*k*.75,fov,S['roll']+rs*S['shk']);C.cam=cam
+    if not BARE:
+        if zn=='R':W_.roofset(fr,cam,w,t,S['torn'],None,S['gust'])
+        elif zn=='S':W_.stairset(fr,cam,w,t,S['bend'],S['door'],S['shake'])
+        else:W_.underset(fr,cam,w,t,S['crk'],S['torn'])
     G={}
-    for nm in'ZC':
+    for nm in'KV':
         p=S[nm]
         if p is None:G[nm]=None;continue
-        p=S[nm]=alive(nm,t,p)
-        if nm in S['ground']:plant(p,CFG[nm],BT if S['wet'] else 0.)
-        sockets(p,CFG[nm]);p['hp']=p['hp']-.05*accent(nm,t);human(p,CFG[nm],(BT if nm in S['ground'] else None) if S['wet'] else 0.,(nm,min(NF-1,int(round((t-1e-6)*60)))));g_=rig.body(CFG[nm],dict(p));R_,T_=p['xf'];vd=nz(cam['pos']-(R_@g_['hc']+T_));p['front']=float(np.clip((-(R_@g_['HM'])[:,1]@vd-.42)/.3,0.,1.));G[nm],L=FIGS[nm](real).pose(p);[fr.add(m) for m in L]
+        p=S[nm]=dress(nm,t,p,S);g_=rig.body(CFG[nm],dict(p));R_,T_=p['xf'];vd=nz(cam['pos']-(R_@g_['hc']+T_));p['front']=float(np.clip((-(R_@g_['HM'])[:,1]@vd-.42)/.3,0.,1.));G[nm],L=FIGS[nm](real).pose(p)
+        if nm=='V' and zn=='R' and S['ink']>0:
+            for m in L:m.FL=m.FL|4   # his own shadow does not follow the sun: it is drawn by inkfloor()
+        [fr.add(m) for m in L]
     HEADS[:]=[g['hc'] for g in G.values() if g is not None]
-    if not S['wet']:
-        for nm,g in G.items():
+    if zn!='R':
+        for nm,g in G.items():   # a breath of contact under the soles, never a cast shadow
             if g is None:continue
-            for L in'LR':   # contact shadows
-                q=g[L]['sole']
-                if -.1<q[2]<.5 and q[0]>X0:r=.15*(1-max(0,q[2])/.7);C.F.put(A([(q[0]+r*1.3*math.cos(a),q[1]+r*math.sin(a),.012) for a in np.linspace(0,2*pi,17)[:-1]]),np.r_[lin('#5b3f28'),.50],[(0,i,i+1) for i in range(1,15)],0)
-    elif not BARE:shafts(w)
-    if S['amb']>0:e=min(4.,max(1.2,d*.9));specks(w,look*.6+pos*.4,(e,e,e*.9),int(40*S['amb']),S['wet'])
-    S['fx'](G['C'],G['Z'],S);lt=light(cam,S['side'],wet=S['wet'],**S['light']);tex=atlas(facep('C',t),facep('Z',t),0,0);return fr,cam,lt,tex,S,G
+            for L in'LR':
+                q=g[L]['sole'];zf=W_.stz(q[0]) if zn=='S' else 0.;h=q[2]-zf
+                if -.1<h<.4:r=.13*(1-max(0,h)/.5);C.F.put(A([(q[0]+r*1.35*math.cos(a),q[1]+r*.9*math.sin(a),zf+.014) for a in np.linspace(0,2*pi,17)[:-1]]),np.r_[lin('#7a4326' if zn=='S' else '#4d5c74'),.42],[(0,i,i+1) for i in range(1,15)],0)
+    if S['amb']>0 and not BARE:e=min(4.,max(1.2,d*.9));specks(w,look*.6+pos*.4,(e,e,e*.9),int(34*S['amb']),WH if zn=='R' else lin('#FFD9A0') if zn=='S' else lin('#b9c8dd'))
+    if S['ink']>0 and zn!='U':inkfloor(t,S)
+    S['fx'](G['K'],G['V'],S);lt=light(cam,zn,cool=S['cool'],**S['light']);tex=atlas(facep('K',t),facep('V',t),0,0);return fr,cam,lt,tex,S,G
 def frame(t,W=1080,H=1920,ss=2):fr,cam,lt,tex,S,G=setf(t);return draw(fr,cam,lt,tex,W,H,ss)

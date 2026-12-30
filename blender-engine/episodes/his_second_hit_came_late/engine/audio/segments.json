@@ -1,146 +1,119 @@
 [
  {
-  "name": "bomb",
+  "name": "dodged",
   "who": "N",
-  "s": 0.057,
-  "e": 1.822,
+  "s": 0.098,
+  "e": 1.916,
   "words": 7,
   "tempo": 1.05,
-  "take": "B1"
- },
- {
-  "name": "dodging",
-  "who": "Z",
-  "s": 1.982,
-  "e": 3.354,
-  "words": 4,
-  "tempo": 1.05,
-  "take": "Z1"
- },
- {
-  "name": "stopped",
-  "who": "N",
-  "s": 3.732,
-  "e": 4.855,
-  "words": 4,
-  "tempo": 1.0,
   "take": "N1"
  },
  {
-  "name": "owned",
+  "name": "before",
   "who": "N",
-  "s": 5.115,
-  "e": 7.113,
-  "words": 6,
-  "tempo": 1.05,
-  "take": "N1"
- },
- {
-  "name": "chained",
-  "who": "N",
-  "s": 7.278,
-  "e": 8.718,
-  "words": 5,
-  "tempo": 1.05,
-  "take": "N2"
- },
- {
-  "name": "crazy",
-  "who": "Z",
-  "s": 9.041,
-  "e": 11.053,
-  "words": 5,
-  "tempo": 1.05,
-  "take": "Z1"
- },
- {
-  "name": "swim",
-  "who": "C",
-  "s": 11.223,
-  "e": 12.485,
-  "words": 4,
-  "tempo": 1.05,
-  "take": "C2"
- },
- {
-  "name": "minefield",
-  "who": "N",
-  "s": 12.657,
-  "e": 14.346,
-  "words": 5,
-  "tempo": 1.04,
-  "take": "N1"
- },
- {
-  "name": "underwater",
-  "who": "N",
-  "s": 14.677,
-  "e": 16.242,
-  "words": 4,
-  "tempo": 1.05,
-  "take": "N2"
- },
- {
-  "name": "dead",
-  "who": "N",
-  "s": 18.789,
-  "e": 20.707,
-  "words": 6,
-  "tempo": 1.0,
-  "take": "N2"
- },
- {
-  "name": "zero",
-  "who": "N",
-  "s": 21.164,
-  "e": 23.102,
-  "words": 4,
-  "tempo": 1.0,
-  "take": "N2"
- },
- {
-  "name": "run",
-  "who": "N",
-  "s": 23.74,
-  "e": 25.174,
-  "words": 5,
-  "tempo": 1.0,
-  "take": "N1"
- },
- {
-  "name": "desperate",
-  "who": "N",
-  "s": 26.703,
-  "e": 28.513,
-  "words": 5,
-  "tempo": 1.0,
-  "take": "N2"
- },
- {
-  "name": "locked",
-  "who": "N",
-  "s": 29.264,
-  "e": 30.568,
-  "words": 5,
-  "tempo": 1.0,
-  "take": "N2"
- },
- {
-  "name": "bubbles",
-  "who": "N",
-  "s": 31.62,
-  "e": 33.445,
+  "s": 3.691,
+  "e": 5.147,
   "words": 6,
   "tempo": 1.0,
   "take": "N1"
  },
  {
-  "name": "ocean",
+  "name": "three",
   "who": "N",
-  "s": 39.699,
-  "e": 41.409,
+  "s": 5.501,
+  "e": 7.546,
+  "words": 5,
+  "tempo": 1.03,
+  "take": "N1"
+ },
+ {
+  "name": "lured",
+  "who": "N",
+  "s": 8.202,
+  "e": 9.592,
+  "words": 5,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "sun",
+  "who": "N",
+  "s": 10.095,
+  "e": 11.601,
   "words": 6,
   "tempo": 1.0,
-  "take": "N2"
+  "take": "N1"
+ },
+ {
+  "name": "second",
+  "who": "N",
+  "s": 14.502,
+  "e": 15.902,
+  "words": 6,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "nothing",
+  "who": "N",
+  "s": 16.732,
+  "e": 19.023,
+  "words": 6,
+  "tempo": 1.05,
+  "take": "N1"
+ },
+ {
+  "name": "slow",
+  "who": "N",
+  "s": 19.291,
+  "e": 20.918,
+  "words": 6,
+  "tempo": 1.05,
+  "take": "N1"
+ },
+ {
+  "name": "planted",
+  "who": "N",
+  "s": 24.152,
+  "e": 25.928,
+  "words": 7,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "again",
+  "who": "N",
+  "s": 26.72,
+  "e": 28.454,
+  "words": 6,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "clean",
+  "who": "N",
+  "s": 29.265,
+  "e": 31.154,
+  "words": 5,
+  "tempo": 1.05,
+  "take": "N1"
+ },
+ {
+  "name": "followed",
+  "who": "N",
+  "s": 31.948,
+  "e": 33.554,
+  "words": 4,
+  "tempo": 1.0,
+  "take": "N1"
+ },
+ {
+  "name": "dark",
+  "who": "N",
+  "s": 39.72,
+  "e": 41.466,
+  "words": 6,
+  "tempo": 1.0,
+  "take": "N1"
  }
 ]
