@@ -23,6 +23,27 @@ Awkward movement almost never sits in the hit. It sits in the half second before
 10. **Keep them an arm's length apart.** If a leg shows through a coat or a chest hides the other fighter, move them before you touch anything else.
 11. **Talking needs weight.** One hip carries it, the head tilts, the hand arrives a little late, then moves on the stressed word.
 
+## Acting: every blow has a feeling behind it
+Owner's order, 31 Dec 2026: "make the acting have a real emotion", grounded and film-like. Decide the feeling before the pose.
+
+1. **Write one sentence per fighter first.** What does he feel right now, and what does he hide? Example: "Kova is done with this. He is tired, not angry." If the sentence is missing, the punch is only choreography.
+2. **Opposites hit harder.** The bigger the effect, the quieter the man who causes it. A calm half-closed eye inside a lightning storm says more than a scream. Keep yelling for someone who is losing.
+3. **Breath before the blow.** Breathe in, breathe out, shoulders drop, eyes go down, then act. 0.4 s is enough. Music steps back so the breath is heard.
+4. **Eyes lead, then the head, then the body.** A look arrives 3 to 5 frames before the head follows. Half-closed lids mean control, white all round the iris means fear.
+5. **Small changes, one at a time.** Lid, brow, mouth corner. Never switch the whole face at once except for shock.
+6. **Build the blow in close pieces:** face, hand, foot, the victim's eye, the gap, contact. Each piece shows one thing.
+7. **Effortless is a body, not a face.** Low shoulders, loose elbow, short path, no shaking. Afterwards he lowers the arm and looks away before the other one has landed.
+8. **The victim acts too:** sure of himself, then puzzled, then he sees it, then he tries to guard and is late, then nothing.
+9. **Film it like a real camera.** Low and close, a little handheld drift, something in front of the lens. No sweat drops, no symbols, no pose for the viewer.
+
+## Hands and the anatomy of a punch
+1. **No open hands in a fight.** A hitting hand is a closed fist, a guard is two fists, an unconscious hand is half curled (`LOOSE`), never flat. An open hand needs a reason in the story.
+2. **A fist closes finger by finger**, little finger first, thumb last over the front.
+3. **Uppercut, in the order the body fires:** weight sinks on the punching side and the ribs turn away, heel turns, hip turns, ribs follow, elbow stays under the fist, fist rises. Knuckles meet the jaw while the forearm is upright. Then the heels leave the floor.
+4. **The fist turns round one axis only:** palm up at the hip, palm towards himself at the top. Two axes make the elbow flip.
+5. **Check that the fist touches the jaw,** not the scarf or the chest, at full size in the contact frame.
+6. **After the blow the arm comes down in front of him,** elbow under the hand, never across his own face.
+
 ## Rules for the camera
 - Keep each fighter on his side of the screen across cuts.
 - The camera may move past props, but never film through one. Check the foreground for pipes and pillars.
@@ -49,6 +70,7 @@ All in `blender-engine/kit/motion/`: `flow.py`, `stage.py`, `feel.py`, `hq.py`, 
 ## Add to this file
 After each review by the owner, add one line: what she disliked, the real cause, the rule that prevents it.
 - 30 Dec 2026, Ep 18: "one angle, weird movements when being hit". Cause: folding on the spot without travel. Rules 5 and 6.
+- 31 Dec 2026, Ep 18: "close the hands", "make the acting have a real emotion". Cause: an open palm for the last blow and a face without a feeling. Rules in Acting and Hands.
 - 30 Dec 2026, Ep 18: "some of their movement is still awkward". Cause: poses eased to a full stop at every key, and fighters waited for each other. Rules 1 and 2.
 
 ## Lessons, 31 Dec 2026 (black flash on the last blow of "His second hit came late")

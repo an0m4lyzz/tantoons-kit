@@ -142,10 +142,15 @@ for s_ in(-1,1):KH.append((((s_*.46,-.26,.66),(s_*.78,-.38,.58),(s_*.79,-.42,.24
 KB_=[(-.34,.80,-.56,.40,-.640,-.04,.150),(-.22,.86,-.38,.46,-.400,.00,.170),(-.06,.90,-.12,.46,-.150,-.10,.180),(.14,.90,.14,.44,.110,.02,.165),(.30,.86,.38,.44,.360,-.06,.170),(.38,.80,.56,.36,.620,-.02,.145)]   # brow-skimming bangs
 KS_=[(-2.05,.34,.50,.032),(-1.92,.30,.52,.040),(-1.52,.32,.48,.032),(-1.40,.36,.46,.018),(-1.02,.32,.50,.034),(-.90,.36,.48,.020)]
 def thumb(c,f,n,s,kind,left):   # the same thumb hand2 draws, as a line
-    f=nz(f);n=nz(n-f*(n@f));x=np.cross(f,n)*(1 if left else -1);o=c+x*.040*s-f*.012*s;w=.0215*s
-    if (kind in('fist','relax') if isinstance(kind,str) else kind[0]>2):Q=[o,o+x*.022*s+f*.03*s+n*.012*s,o+f*.056*s+n*.05*s-x*.006*s,o+f*.052*s+n*.066*s-x*.04*s]
-    else:Q=[o,o+x*.035*s+f*.016*s+n*.012*s,o+x*.060*s+f*.042*s+n*.022*s,o+x*.072*s+f*.074*s+n*.03*s]
+    f=nz(f);n=nz(n-f*(n@f));x=np.cross(f,n)*(1 if left else -1);w=.0215*s
+    o=c+x*.040*s-f*.012*s;tu=(1. if kind in('fist','relax') else 0.) if isinstance(kind,str) else min(1.,max(0.,(kind[0]-1.2)/2.6));tu=tu*tu*(3-2*tu)
+    P0=[o,o+x*.035*s+f*.016*s+n*.012*s,o+x*.060*s+f*.042*s+n*.022*s,o+x*.072*s+f*.074*s+n*.03*s];P1=[o,o+x*.022*s+f*.03*s+n*.012*s,o+f*.056*s+n*.05*s-x*.006*s,o+f*.052*s+n*.066*s-x*.04*s];Q=[a*(1-tu)+b*tu+n*.022*s*4*tu*(1-tu)*(i>1) for i,(a,b) in enumerate(zip(P0,P1))]
     return A(Q),w
+def fine(P_,R_,n=26):   # the same tube with many thin rings: where cloth meets skin the seam is a clean line, not teeth
+    P_=A([A(v,float) for v in P_]);R_=A([(v,v) if np.isscalar(v) else v for v in R_],float);u=np.linspace(0,1,len(P_));w=np.linspace(0,1,n)
+    def c(X):
+        d=np.gradient(X,u,axis=0);i=np.minimum((w*(len(u)-1)).astype(int),len(u)-2);h=u[1]-u[0];t=((w-u[i])/h)[:,None];return X[i]*(2*t**3-3*t**2+1)+X[i+1]*(3*t**2-2*t**3)+d[i]*h*(t**3-2*t**2+t)+d[i+1]*h*(t**3-t**2)
+    return [v for v in c(P_)],[tuple(v) for v in c(R_)]
 def kova(ac,p,scf=0):   # scf 1: the grey graze on the right sleeve
     rig.ZW=JAWK;c=KO;G=body(c,p);P=ac.parts;ac.begin();r=c['head'];headparts(P,G,c);ears(P,G,r,'line');fr_=p.get('front',1.);chinink(P,G,r,JAWK,fr_);chinshade(P,'nshade',G,c,1.10,.36);wv=p['wind'];wt=p['wt'];g_=p['grav'];flo=p.get('flo',0.)
     hcap(P,G,r,'hair',1.03,lambda b:(-.56 if sin(b)>.25 else np.interp(sin(b),[-1,-.42,-.30,.05,.25],[.62,.56,.14,-.06,-.56])))
@@ -159,9 +164,9 @@ def kova(ac,p,scf=0):   # scf 1: the grey graze on the right sleeve
         X=A([hs_(f0+(f1-f0)*u_,b_+.10*u_)*1.012 for u_ in np.linspace(0,1,7)]);X=(X*r)@G['HM'].T+G['hc'];rr=w*r*np.array([.05,.55,1.,.9,.6,.3,.02]);P['shine'].add(*tube(X,np.stack([rr,rr*.10],1),nz(X[3]-G['hc']),6))
     S=G['SP'];pt=[a for a,_ in S];CM=G['CM'];fw=CM@A([0,1.,0]);hx=G['HMx'];ex=G['ch']+CM@A([0,.004,.026]);L=lambda i,f:pt[i]+(pt[i+1]-pt[i])*f;an=lambda s,a:-PI/2-s*a
     # ---- neck, collar bones
-    fo=CM@A([0,-.012,0]);P['skin'].add(*tube([pt[4]+fo,pt[5]+fo,pt[6]+fo,ex+fo],[(.136,.084),(.146,.086),(.130,.068),(.076,.054)],fw,30,False))
+    fo=CM@A([0,-.012,0]);P['skin'].add(*tube(*fine([pt[4]+fo,pt[5]+fo,pt[6]+fo,ex+fo],[(.136,.084),(.146,.086),(.130,.068),(.076,.054)],24),fw,64,False))
     for s in(1,-1):
-        a=G['ch']+CM@A([s*.042,-.006,.012]);b=G['L' if s>0 else 'R']['sh']+CM@A([-s*.030,.000,.016]);P['skin'].add(*tube([a,(a+b)/2+CM@A([0,.000,.004]),b],[(.040,.052),(.044,.060),(.040,.054)],fw,16))
+        a=G['ch']+CM@A([s*.042,-.006,.012]);b=G['L' if s>0 else 'R']['sh']+CM@A([-s*.030,.000,.016]);P['skin'].add(*tube(*fine([a,(a+b)/2+CM@A([0,.000,.004]),b],[(.040,.052),(.044,.060),(.040,.054)]),fw,44))
         a=G['ch']+CM@A([s*.018,-.068,-.012]);P['line'].add(*tube([a,a+CM@A([s*.048,-.004,.006]),a+CM@A([s*.098,.020,.012])],[(.0020,.003),(.0036,.003),(.0006,.001)],fw,6))
         a=G['ch']+CM@A([s*.034,-.060,.052]);P['line'].add(*tube([a,a+CM@A([-s*.006,-.008,-.026]),a+CM@A([-s*.018,-.010,-.050])],[(.0006,.001),(.0026,.003),(.0006,.001)],fw,6))
     # ---- charcoal crewneck tee, a hand longer than the jacket
@@ -170,13 +175,13 @@ def kova(ac,p,scf=0):   # scf 1: the grey graze on the right sleeve
     for s in(1,-1):strip(P,'tee2',ts,[(5.7,an(s,.08)),(5.35,an(s,.42)),(5.7,an(s,.80))],[.0006]*3+[.0036]*5+[.0008]*3,.002);strip(P,'tee2',ts,[(3.0,an(s,.46)),(2.1,an(s,.20))],[.0006,.003,.0046,.004,.002,.0006],.002);strip(P,'tee2',ts,[(1.0,an(s,.52)),(1.8,an(s,.16)),(2.0,an(s,.03))],[.0006]*3+[.0044]*5+[.0006]*3,.002)
     # ---- open cropped white bomber: charcoal ribs at hem, cuffs and collar
     JP=[L(1,-.10),L(1,.10),L(1,.44),pt[2],L(2,.9),L(3,.85),L(4,.8),L(5,.72),pt[6]+CM@A([0,0,.010]),ex+CM@A([0,0,-.006])];jr=A([(.166,.128),(.169,.131),(.184,.146),(.186,.148),(.189,.149),(.192,.150),(.190,.145),(.178,.130),(.148,.116),(.104,.096)]);op=A([.46,.46,.46,.47,.48,.50,.54,.66,.95,1.35])+.06*min(1.,float(np.linalg.norm(wv))*1.6)+.22*flo*A([1,1,.9,.7,.5,.3,.15,0,0,0])
-    P['jack'].add(*shell(JP[2:],jr[2:],(-PI/2+op-2*PI)[2:],(-PI/2-op)[2:],.014,fw,40));P['rib'].add(*shell(JP[:3],jr[:3]-A([[0,0],[0,0],[.007,.007]]),(-PI/2+op-2*PI)[:3],(-PI/2-op)[:3],.012,fw,40));P['in'].add(*shell(JP,jr-.0160,-PI/2+op-2*PI,-PI/2-op,.004,fw,40));sf=Surf(JP,jr,fw);o_=lambda t:float(np.interp(t,range(10),op))
+    jf_=fine(JP[2:],jr[2:],34);of_=np.interp(np.linspace(0,1,34),np.linspace(0,1,len(op)-2),op[2:]);P['jack'].add(*shell(jf_[0],A(jf_[1]),-PI/2+of_-2*PI,-PI/2-of_,.014,fw,72));P['rib'].add(*shell(JP[:3],jr[:3]-A([[0,0],[0,0],[.007,.007]]),(-PI/2+op-2*PI)[:3],(-PI/2-op)[:3],.012,fw,40));P['in'].add(*shell(JP,jr-.0160,-PI/2+op-2*PI,-PI/2-op,.004,fw,40));sf=Surf(JP,jr,fw);o_=lambda t:float(np.interp(t,range(10),op))
     for a_ in np.linspace(o_(0)+.10,2*PI-o_(0)-.10,34):strip(P,'slv2',sf,[(.12,an(1,a_)),(1.80,an(1,a_))],.0014,.002,.0002,2)
     for s in(1,-1):
         strip(P,'zip',sf,[(t,an(s,o_(t)+.035)) for t in(.05,1.,2.,3.,4.,5.,6.,7.)],.0050,.006,.002,3)
         q=[sf.at(t,an(s,a),.0035)[0] for t,a in((2.9,.98),(3.8,1.14))];xx=nz(q[1]-q[0]);x_,n_=sf.at(3.35,an(s,1.06),.000);P['kpk' if 0 else 'jack2'].add(*tube([q[0],(q[0]+q[1])/2+n_*.001,q[1]],[(.0056,.003)]*3,n_,8));P['tee2'].add(*tube([q[0]*.9+q[1]*.1+n_*.003,q[0]*.1+q[1]*.9+n_*.003],[.0016,.0016],n_,6))   # welt pocket
         strip(P,'jack2',sf,[(2.6,an(s,1.7)),(4.4,an(s,1.62))],[.0006,.003,.0050,.0046,.003,.0006],.003,.001);strip(P,'jack2',sf,[(2.5,an(s,2.45)),(5.0,an(s,2.30))],[.0006,.003,.0050,.0046,.003,.0006],.003,.001);strip(P,'jack2',sf,[(4.6,an(s,.86)),(5.4,an(s,1.24))],[.0006,.003,.0052,.0046,.003,.0006],.003,.001)
-        g=G['L' if s>0 else 'R'];a=G['ch']+CM@A([s*.056,.010,.010]);b=g['sh']+CM@A([-s*.008,.004,.026]);P['slv'].add(*tube([a,(a+b)/2+CM@A([0,.002,.006]),b],[(.034,.070),(.044,.082),(.056,.084)],fw,18,False));P['slv'].add(*sphere(g['sh']+CM@A([-s*.004,.002,.004]),(.080,.088,.078),CM,10,18))
+        g=G['L' if s>0 else 'R'];a=G['ch']+CM@A([s*.056,.010,.010]);b=g['sh']+CM@A([-s*.008,.004,.026]);P['slv'].add(*tube(*fine([a,(a+b)/2+CM@A([0,.002,.006]),b],[(.034,.070),(.044,.082),(.056,.084)]),fw,48,False));P['slv'].add(*sphere(g['sh']+CM@A([-s*.004,.002,.004]),(.080,.088,.078),CM,22,40))
         for e_ in(-1,1):P['str'].add(*tube([a+CM@A([s*.010,.004+e_*.013,.0355]),(a+b)/2+CM@A([0,.002+e_*.013,.0510]),b+CM@A([0,e_*.013,.057])],[(.0050,.0025)]*3,CM@A([0,0,1.]),6))
     nc=21;a_=np.linspace(-2.30,2.30,nc);RC=[]   # ribbed stand collar, open at the throat
     for k,(z,rx,ry) in enumerate(((-.034,.116,.106),(.004,.113,.103),(.044,.107,.097),(.050,.099,.090))):RC.append([ex+CM@A([sin(a)*rx,cos(a)*ry+.010,z-.020*(abs(a)/2.3)**3*(k>0)]) for a in a_])
