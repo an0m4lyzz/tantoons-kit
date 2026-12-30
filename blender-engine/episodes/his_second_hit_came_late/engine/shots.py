@@ -542,15 +542,14 @@ def s30(t,S):   # nothing follows. Under the arm that missed, a palm turns up
     K0=V_(KD2,hip=(0,.0,-.48),bend=.50,hp=-.02,HL=(.30,-.28,-.30),HR=(-.26,-.22,-.26),twist=.44)
     if t<33.0:   # low behind his boots: the bare floor between them, and that grin
         shoot(S,t,[(31.8,(-1.95,-.92,.16),(.05,.02,.62),44,-7.),(33.0,(-1.62,-1.12,.20),(.10,.02,.80),42,1.)]);S['keep']={'K':('hc',)}
-        S['V']=go(put(pk(t,[(31.8,V_(vb,twist=.10,bend=.34,hy=.20,hp=.34)),(32.12,V_(vb,twist=.34,bend=.36,hy=.72,hp=.34,HL=(.36,-.10,-.20)),'o'),(32.46,V_(vb,twist=-.30,bend=.30,hy=-.66,hp=.34,HR=(-.38,-.10,-.18)),'o'),(32.80,V_(vb,twist=.0,bend=.16,hy=.0,hp=.20)),(33.0,V_(vb,bend=.10,hp=.12))]),t,float(kf(t,[(31.8,-.58),(32.12,-.66),(32.46,-.60),(33.0,-.62)])),.0,R=VF_,wind=(-.05,.06,.02)))
-        S['K']=go(put(pk(t,[(31.8,K0),(32.20,V_(K0,hip=(.02,.0,-.52),hp=.22,hr=-.06,HL=(.36,-.24,-.30))),(32.60,V_(K0,hip=(-.02,-.04,-.46),hp=-.10,hr=.08,HL=(.30,-.34,-.24),nL=(-.1,.2,1.),twist=.30)),(33.0,V_(K0,hip=(0,-.06,-.42),hp=-.16,hr=.10,HL=(.24,-.38,-.18),nL=(-.1,.1,1.),twist=.16))]),t,.26,.0,R=KF_));S['live']['K']=('strain',.6)
+        S['V']=go(put(flow(t,[(31.8,V_(vb,twist=.10,bend=.34,hy=.20,hp=.34)),(32.12,V_(vb,twist=.34,bend=.36,hy=.72,hp=.34,HL=(.36,-.10,-.20))),(32.46,V_(vb,twist=-.30,bend=.30,hy=-.66,hp=.34,HR=(-.38,-.10,-.18))),(32.80,V_(vb,twist=.0,bend=.16,hy=.0,hp=.20)),(33.0,V_(vb,bend=.10,hp=.12))]),t,float(kf(t,[(31.8,-.58),(32.12,-.66),(32.46,-.60),(33.0,-.62)])),.0,R=VF_,wind=(-.05,.06,.02)))
+        S['K']=go(put(flow(t,[(31.8,K0),(32.20,V_(K0,hip=(.02,.0,-.52),hp=.22,hr=-.06,HL=(.36,-.24,-.30))),(32.60,V_(K0,hip=(-.02,-.04,-.46),hp=-.10,hr=.08,HL=(.30,-.34,-.24),nL=(-.1,.2,1.),twist=.30)),(33.0,V_(K0,hip=(0,-.06,-.42),hp=-.16,hr=.10,HL=(.24,-.38,-.18),nL=(-.1,.1,1.),twist=.16))]),t,.26,.0,R=KF_));S['live']['K']=('strain',.6)
     else:   # slow: the palm climbs, he sees it, he is too late
-        u=t-33.0;shoot(S,t,[(33.0,(.62,-1.52,.92),(-.16,YK,1.02),46,6.),(33.6,(.42,-1.38,1.02),(-.26,YK,1.24),44,2.),(34.2,(.22,-1.20,1.14),(-.40,YK,1.42),42,-4.)]);S['keep']={'V':('hc',),'K':('hc','Lh')}
-        S['V']=go(put(pk(t,[(33.0,V_(vb,bend=.12,hp=.08)),(33.30,V_(vb,bend=.20,hp=.20,hy=-.06)),(33.62,V_(vb,bend=.02,hp=.16,hip=(.0,.08,-.12),HL=(.34,-.18,-.26),HR=(-.36,-.16,-.30),kL='open',kR='open')),(34.2,V_(vb,bend=-.12,hp=.08,hip=(.0,.16,-.12),HL=(.36,-.22,-.18),HR=(-.40,-.10,-.24),kL='open',kR='open'))]),t,float(kf(t,[(33.0,-.54),(33.5,-.54),(34.2,-.62)])),YK,R=VF_-.20,wind=(-.05,.04,.04+.2*sm(t,33.4,34.1))))
-        S['K']=go(put(pk(t,[(33.0,V_(K0,hip=(0,-.04,-.46),hp=-.10,HL=(.24,-.34,-.30),twist=.30)),(33.5,V_(KPM,hip=(0,-.06,-.38),bend=.34,twist=.10,HL=(.16,-.36,-.10),hp=-.16,hy=.0,fL=(-.05,-.6,.8),nL=(0,-.6,1.))),(34.2,V_(KPM,hip=(0,-.12,-.24),bend=.10,twist=-.30,HL=(.07,-.34,.20),hp=-.30,hy=.24))]),t,float(kf(t,[(33.0,.30),(34.2,.20)])),YK-.10,R=KF_,wind=(.05,.04,.05+.2*sm(t,33.4,34.1))))
+        u=t-33.0;shoot(S,t,[(33.0,(-.10,-1.60,.62),(-.14,YK,.98),50,6.),(33.6,(-.16,-1.36,.70),(-.20,YK,1.10),50,1.),(34.2,(-.20,-1.08,.80),(-.26,YK,1.24),50,-6.)]);S['keep']={'V':('hc',),'K':('hc','Lh')}
+        S['V']=go(put(flow(t,[(33.0,V_(vb,bend=.12,hp=.08)),(33.30,V_(vb,bend=.20,hp=.20,hy=-.06)),(33.62,V_(vb,bend=.02,hp=.16,hip=(.0,.08,-.12),HL=(.34,-.18,-.26),HR=(-.36,-.16,-.30),kL='open',kR='open')),(34.2,V_(vb,bend=-.12,hp=.08,hip=(.0,.16,-.12),HL=(.36,-.22,-.18),HR=(-.40,-.10,-.24),kL='open',kR='open'))]),t,float(kf(t,[(33.0,-.54),(33.5,-.54),(34.2,-.62)])),YK,R=VF_-.20,wind=(-.05,.04,.04+.2*sm(t,33.4,34.1))))
+        S['K']=go(put(flow(t,[(33.0,V_(K0,hip=(0,-.04,-.46),hp=-.10,HL=(.24,-.34,-.34),twist=.30,eL=(.5,.3,-1.))),(33.5,V_(KPM,hip=(0,-.06,-.38),bend=.34,twist=.10,HL=(.18,-.38,-.24),eL=(.3,.3,-1.),hp=-.16,hy=.0,fL=(-.05,-.85,.5),nL=(-.05,-.1,1.))),(34.2,V_(KPM,hip=(0,-.12,-.26),bend=.12,twist=-.14,HL=(.15,-.40,.04),eL=(.3,.3,-1.),fL=(-.05,-.7,.75),nL=(0,-.35,1.),hp=-.30,hy=.10))]),t,float(kf(t,[(33.0,.30),(34.2,.20)])),YK-.10,R=KF_,wind=(.05,.04,.05+.2*sm(t,33.4,34.1))))
     def fx(GK,GV,S):
         gratelight(.8)
-        if t>=33.2:trail([GK['L']['h']+A([.03,-.02,-.05-.42*q*sm(t,33.2,33.9)]) for q in np.linspace(1,0,12)],.012,WH,.55*sm(t,33.3,33.7))
     S['fx']=fx
 # ================================================================ 31. silence
 def s31(t,S):
@@ -558,7 +557,7 @@ def s31(t,S):
 # ================================================================ 32. the palm
 GOLDH='#facc15'
 def z32(t):return float(kf(t,[(34.6,0.),(34.68,.05),(34.98,.50,'l'),(35.36,1.70,'l'),(35.60,4.8,'l')]))
-jl('V',34.60,(-.36,.0,.10),(-.50,.0,.10),(.20,.20,.30),(-.20,.20,.30),(0,-.06,.02),6.,2.6)
+jl('V',34.78,(-.10,.0,.06),(-.22,.0,.10),(.05,.03,.02),(-.05,.03,.02),(0,-.06,.02),6.,2.6)
 def s32a(t,S):
     shoot(S,t,[(34.6,(.02,-1.06,1.16),(-.42,YK,1.53),56,-10.),(34.72,(.00,-1.10,1.14),(-.42,YK,1.54),56,-8.),(34.98,(-.04,-1.18,1.04),(-.40,YK,1.86),60,3.,'i')]);gk=1-sm(t,34.74,34.92);dark(S,keyc=lin('#fff0c8')*(.35+.80*gk)+lin('#a9bddc')*.55*(1-gk),key=nz(A([.5,-.8,-.1])),rim=nz(A([.3,.4,-.5])),rimc=GOLDH,rimk=2.2);S['ground']='K';z=z32(t)
     S['V']=put(pk(t,[(34.6,V_(VHT,HL=(.40,.02,-.30),HR=(-.40,.02,-.30))),(34.74,V_(VHT,hpit=-.10,hp=-.62,HL=(.44,-.04,-.20),HR=(-.42,-.04,-.22)),'o'),(34.98,V_(VUPF,hp=-.60))]),t,-.52+.10*sm(t,34.6,35.3),YK,z,R=VY,wind=(-.04,.04,-.9*sm(t,34.64,34.8)));S['V']['front']=0.
@@ -571,15 +570,96 @@ def s32a(t,S):
         spk(c-n*.30,t,34.60,60,(0,-.1,1.),1.1,(3,11),.5,51);sparks(c-n*.2,t,34.60,44,(0,-.1,1.),1.1,(2,9),.5,52,7.,.014,(GLD,WH,GLD));ring(c-n*.3,t,34.61,.9,(0,-.2,1.),.24,.06,GLD);ring(c-n*.3,t,34.65,1.2,(0,-.2,1.),.28,.03,WH);lines(t,(0,0,1),c,70,a=1.-.5*sm(t,34.75,34.98),seed=36,deep=.4)
     S['fx']=fx
 VU3=V_(VUPF,bend=.30,hp=.10,HL=(.24,-.10,-.50),HR=(-.24,-.06,-.50),FL=(.12,.02,-.10),FR=(-.13,.16,.0))   # going up fast: everything loose is dragged down
+# ================================================================ 32b. black flash: the palm lands, nothing, and then the hit arrives. Black lightning, crimson edge
+CRM=L_('#E11D2E',1.05);CRD=L_('#7F0F1D');BKC=lin('#07060a');HOTW=A([1.,.93,.92])
+def ft(t):   # after the cutscene everything happens .52 s later, and the slow drift in the air gives that time back
+    return t-.52 if t<37.12 else 36.6+(t-37.12)*(1.5/.98)
+def _jag(a,b,q,rough=.20,lv=5):   # a torn line from a to b
+    P=[A(a,float),A(b,float)]
+    R=C.cam['R'];s=np.linalg.norm(P[1]-P[0])*rough
+    for _ in range(lv):
+        Q=[P[0]]
+        for u,v in zip(P,P[1:]):
+            m=(u+v)/2+R[:,0]*q.normal()*s*.55+R[:,1]*q.normal()*s*.55;Q+=[m,v]
+        P=Q;s*=.52
+    return A(P)
+def _stroke(P,w,col,z,a=1.):   # sharp corners kept, thick where it starts, needle at the end
+    R=C.cam['R'];P=P+R[:,2]*z;n=len(P);T=np.gradient(P,axis=0);S=np.cross(R[:,2],T);S/=np.linalg.norm(S,axis=1)[:,None]+1e-9;u=np.linspace(0,1,n);ww=(w*(1-u)**.7*(.75+.5*np.abs(np.sin(u*47.))))[:,None]
+    V=np.concatenate([P-S*ww,P+S*ww]);C.F.put(V,np.r_[col,a],[(i,i+n,i+n+1) for i in range(n-1)]+[(i,i+n+1,i+1) for i in range(n-1)],0)
+def bolt(a,b,w,seed,t,z=.02,k=1.,br=3,rough=.20,hz=15):   # one black bolt with a crimson edge. It jumps to a new shape hz times a second
+    if k<=.02:return
+    q=np.random.RandomState((seed*7919+int(t*hz)*104729)%2**31);a=A(a,float);b=a+(A(b,float)-a)*k;P=_jag(a,b,q,rough);L=[(P,w)]
+    for _ in range(br):
+        i=q.randint(5,len(P)-6);d=P[-1]-P[0];R=C.cam['R'];an=q.uniform(.35,.95)*(1 if q.random()<.5 else -1);x,y=d@R[:,0],d@R[:,1];D=R[:,0]*(x*math.cos(an)-y*math.sin(an))+R[:,1]*(x*math.sin(an)+y*math.cos(an));L.append((_jag(P[i],P[i]+D*q.uniform(.22,.46),q,rough,4),w*.52))
+    for P_,w_ in L:_stroke(P_,w_*2.5,CRM,z)
+    for P_,w_ in L:_stroke(P_,w_*1.55,HOTW,z+.004) if w_>.012 else None
+    for P_,w_ in L:_stroke(P_,w_*1.22,BKC,z+.008)
+def burst(c,t,k,R0,R1,n,w,seed,z=.02,skip=(),**kw):   # bolts out of one point, in the plane of the picture
+    Rm=C.cam['R'];q=np.random.RandomState(seed)
+    for i in range(n):
+        an=2*pi*(i+q.uniform(-.25,.25))/n
+        if any(a0<(an%(2*pi))<a1 for a0,a1 in skip):continue
+        D=Rm[:,0]*math.cos(an)+Rm[:,1]*math.sin(an);bolt(A(c)+D*R0,A(c)+D*R1*q.uniform(.75,1.15),w*q.uniform(.7,1.25),seed*31+i,t,z,k,**kw)
+def void(t,c,far,k=1.,red=1.):   # the place disappears: near-black, with torn crimson light running out from the blow
+    R=C.cam['R'];p=C.cam['pos'];h=math.tan(C.cam['fov']/2)*far*1.5;o=p-R[:,2]*far;C.F.put(A([o+R[:,0]*x*h+R[:,1]*y*h for x,y in((-1,-1),(1,-1),(1,1),(-1,1))]),np.r_[lin('#12060b'),k],[(0,1,2),(0,2,3)],0)
+    v=A(c)-p;zc=-(v@R[:,2]);oc=p+v*(far*.985/zc);q=np.random.RandomState(47);n=26
+    for i in range(n):
+        an=2*pi*(i+q.uniform(-.4,.4))/n;D=R[:,0]*math.cos(an)+R[:,1]*math.sin(an);S=-R[:,0]*math.sin(an)+R[:,1]*math.cos(an);r0=h*q.uniform(.10,.30)*(1.15-.5*sm(t,34.78,35.4));w=h*q.uniform(.012,.055);col=CRM if i%3==0 else CRD
+        C.F.put(A([oc+D*r0,oc+D*h*1.8-S*w*2.2,oc+D*h*1.8+S*w*2.2]),np.r_[col,.95*red],[(0,1,2)],0)
+def cinder(c,t,t0,n,seed,v=(2,7),life=.45):sparks(c,t,t0,n,(0,0,1.),1.3,v,life,seed,2.,.013,(CRM,BKC,HOTW,CRM))
+def redlight(S,k=1.,**q):dark(S,keyc=lin('#fff2ee')*1.02,key=nz(A([.35,-.8,.25])),shade='#4a1420',rim=nz(A([.2,.5,.3])),rimc='#E11D2E',rimk=2.2,rim2k=.9,rim2c='#E11D2E',**q)
+def bfpose(t,S):   # one slow drive from the contact to full stretch, so nothing freezes while the lightning works
+    z=.02+.48*float(glide(t,[(34.6,0.),(34.78,.0),(34.87,.12),(35.05,.16),(35.22,.26),(35.5,1.)]))
+    S['V']=put(flow(t,[(34.6,V_(VHT,HL=(.32,.12,-.48),HR=(-.32,.10,-.50),hp=-.22)),(34.78,V_(VHT,HL=(.33,.12,-.47),HR=(-.33,.10,-.49),hp=-.27),'h'),(34.87,V_(VHT,hpit=-.16,hp=-.62,bend=-.36,hip=(0,-.05,-.02),HL=(.38,.12,-.44),HR=(-.38,.10,-.46),FL=(.15,-.08,.05),FR=(-.15,.06,.04))),(35.05,V_(VHT,hpit=-.13,hp=-.58,bend=-.30,HL=(.42,.14,-.42),HR=(-.42,.12,-.44),FL=(.16,-.12,.03),FR=(-.16,.04,.02))),(35.22,V_(VHT,hpit=-.15,hp=-.68,bend=-.34,HL=(.40,.18,-.44),HR=(-.40,.16,-.46),FL=(.16,-.16,.0),FR=(-.16,.02,.0))),(35.5,V_(VUPF,hp=-.60,HL=(.36,.22,-.46),HR=(-.36,.20,-.48)))]),t,-.52+.045*sm(t,34.78,35.5),YK,z,R=VY,wind=(-.04,.04,-.7*pulse(t,34.78,4)-.3*sm(t,34.8,35.2)));S['V']['front']=0.
+    S['K']=put(flow(t,[(34.6,V_(KPM,hip=(0,-.12,-.26),bend=.06,twist=-.40)),(34.78,V_(KPM,hip=(0,-.125,-.255),bend=.06,twist=-.42),'h'),(34.88,V_(KPM,hip=(0,-.17,-.19),bend=-.02,twist=-.56)),(35.05,V_(KPM,hip=(0,-.16,-.20),bend=.0,twist=-.54)),(35.24,V_(KPM,hip=(0,-.17,-.14),bend=-.05,twist=-.60,HL=(.04,-.27,.46))),(35.5,V_(KPM,HL=(.04,-.22,.50),hip=(0,-.16,-.06),bend=-.06,FR=(-.24,.38,0)))]),t,.16,YK-.10,R=KF_,wind=(.04,.04,.6*pulse(t,34.78,3)+.35*sm(t,34.78,35.0)))
+    hd=wb('V',S['V']);ch=hd['hc']+hd['HM']@A([.0,-.06,-.135]);hit_(S['K'],'K','L',ch+A([.0,-.03,-.10]),1-sm(t,35.30,35.5));return ch
+def bfa(t,S):   # contact, one beat of nothing, then it goes off
+    S['ground']='K';bfpose(t,S);shoot(S,t,[(34.6,(.10,-1.02,1.20),(-.36,YK,1.50),54,-9.),(34.78,(.08,-1.00,1.20),(-.36,YK,1.51),54,-9.),(34.86,(.02,-1.14,1.10),(-.36,YK,1.50),62,-13.,'o'),(35.02,(.00,-1.16,1.08),(-.36,YK,1.52),60,-14.)]);S['shk']=.4+.9*win(t,34.77,34.79,34.88,35.02);S['amb']=0.
+    if t<34.78:dark(S,keyc=lin('#a9bddc')*.95,rimc=GOLDH,rimk=1.2)
+    else:redlight(S)
+    def fx(GK,GV,S):
+        c=lp(GK['L']['h'],GV['hc'],.45);n=nz(C.cam['pos']-c)
+        if t<34.78:star(c+n*.10,.13*(1-(t-34.6)/.18)+.02,WH,8,.2,.25,1,0,.03,4);return
+        a=t-34.78;void(t,c,3.4);k=eo(t,34.78,34.85,2.)
+        star(c-n*.35,(.95+.25*math.sin(t*70))*(.6+.4*k),CRM,17,.3,.34,1,0,.0,int(t*10)+3);star(c-n*.35,.74*(.6+.4*k),BKC,17,.3,.34,1,0,.01,int(t*10)+3);star(c-n*.35,.34*(1-.4*sm(t,34.88,35.02)),HOTW,11,.1,.30,1,0,.02,int(t*10)+9)
+        burst(c-n*.30,t,k,.10,1.9,11,.030,41,.03);burst(c+n*.16,t,k,.12,1.15,7,.017,57,.02,skip=((1.7,3.7),),br=2)
+        A0,B0=GK['L']['h'],GK['L']['el'];[bolt(A0+n*.10+A([0,0,.03*j]),B0+n*.14+A([.10,0,-.05*j]),.013,70+j,t,.02,1.,2,.30) for j in(-1,0,1)]   # it crawls down his arm
+        cinder(c,t,34.78,60,61)
+        lines(t,(0,0,1),c,60,col=CRM,a=.9,seed=36,deep=.4)
+    S['fx']=fx
+def bfb(t,S):   # his eyes. He knew exactly when it would land
+    bfpose(t,S);S['V']=None;S['ground']='K';face_(S,'K',.62-.06*sm(t,35.02,35.20),(.0,-.010),25,8.);S['shk']=.5;redlight(S);S['amb']=0.
+    def fx(GK,GV,S):
+        c=GK['hc'];R=C.cam['R'];n=R[:,2];void(t,c+R[:,0]*.4-R[:,1]*.3,2.6)
+        for j,(x0,y0,x1,y1,w) in enumerate(((-.30,.33,.34,.22,.0065),(.34,-.02,-.10,-.26,.0055),(-.34,-.05,-.12,-.22,.0045))):bolt(c+n*.17+R[:,0]*x0+R[:,1]*y0,c+n*.17+R[:,0]*x1+R[:,1]*y1,w,90+j,t,.02,1.,3,.22)
+    S['fx']=fx
+def bfc(t,S):   # wide and low: two black shapes, and it tears straight up through both of them
+    bfpose(t,S);S['ground']='K';shoot(S,t,[(35.20,(.30,-2.55,.22),(-.16,YK,1.10),62,7.),(35.40,(.26,-2.35,.18),(-.18,YK,1.22),62,9.),(35.5,(.22,-2.25,.16),(-.18,YK,1.36),64,10.)]);S['shk']=1.1;S['amb']=0.;redlight(S);S['lt'].update(keyc=lin('#fff2ee')*.62,shade='#2a0c14',rimk=3.0)
+    def fx(GK,GV,S):
+        c=lp(GK['L']['h'],GV['hc'],.4);n=nz(C.cam['pos']-c);void(t,c,4.4);C.F.put(A([(-7,-6,.012),(7,-6,.012),(7,7,.012),(-7,7,.012)]),np.r_[lin('#1c0a10'),1.],[(0,1,2),(0,2,3)],0);C.F.put(A([(-7,-1.6,2.62),(7,-1.6,2.62),(7,7,2.62),(-7,7,2.62)]),np.r_[lin('#12060b'),1.],[(0,1,2),(0,2,3)],0);k=eo(t,35.20,35.27,2.);s=1+.25*sm(t,35.3,35.5)
+        star(c-n*.6,1.15*s,CRM,19,.3,.36,1,0,.0,int(t*10)+3);star(c-n*.6,.92*s,BKC,19,.3,.36,1,0,.01,int(t*10)+3);star(c-n*.6,.40*s,HOTW,12,.1,.30,1,0,.02,int(t*10)+9)
+        burst(c-n*.55,t,k,.2,3.4,13,.050,43,.03);top=c+A([.0,.0,3.6])
+        for j in(-1,0,1):bolt(c+A([.05*j,0,.1])-n*.1,top+A([.55*j,0,0]),.055 if j==0 else .034,120+j,t,.02,k,4,.15);bolt(c+A([.05*j,0,-.1])+n*.12,A([.10+.75*j,YK-.35,.02]),.026,130+j,t,.02,k,3,.22)
+        cinder(c,t,35.20,90,63,(3,10),.5);cracks((.16,YK-.10,0),1.6,sm(t,35.20,35.30),13,19,.028,0.,.016,'gapu');chunk(CH19,t-35.20);lines(t,(0,0,1),c,70,col=CRM,a=.95,seed=37,deep=.45)
+    S['fx']=fx
+def residue(t,GK,GV,a):   # what is left of it: small black sparks that let go of him one after another
+    if a<=0:return
+    q=np.random.RandomState(int(t*15)*17+3);R=C.cam['R']
+    for G_,n_ in((GV,5),(GK,2)):
+        if G_ is None:continue
+        o=G_['ch'] if G_ is GV else G_['L']['h']
+        for j in range(n_):
+            if q.random()>a:continue
+            d=R[:,0]*q.uniform(-.24,.24)+R[:,1]*q.uniform(-1,1)*(.42 if G_ is GV else .12);e=nz(R[:,0]*q.normal()+R[:,1]*q.normal());bolt(o+d+R[:,2]*.16,o+d+R[:,2]*.16+e*q.uniform(.16,.34),.013,200+j,t,.02,1.,2,.30)
 def s32(t,S):
     shoot(S,t,[(34.98,(-1.05,-1.30,.12),(-.20,YK,1.55),66,6.),(35.30,(-1.0,-1.22,.12),(-.34,YK,2.45),72,2.),(35.6,(-1.0,-1.18,.12),(-.38,YK,2.7),74,0.)]);S['torn']=t>=35.36;dark(S,keyc=lin('#a9bddc')*.95);S['ground']='K';z=z32(t)
     if t<35.58:
-        S['V']=put(pk(t,[(34.98,V_(VUPF,hp=-.60)),(35.20,V_(VU3,hp=-.30)),(35.36,VU3),(35.6,V_(VU3,bend=.50,hp=.30))]),t,-.52+.10*sm(t,34.6,35.3),YK,z,R=RZ(VY+.9*sm(t,34.98,35.6))@RX(.10*sm(t,35.0,35.4)),wind=(-.04,.04,-1.2));S['V']['front']=0.
+        S['V']=put(flow(t,[(34.98,V_(VUPF,hp=-.60,HL=(.36,.22,-.46),HR=(-.36,.20,-.48))),(35.20,V_(VU3,hp=-.30)),(35.36,VU3),(35.6,V_(VU3,bend=.50,hp=.30))]),t,-.52+.10*sm(t,34.6,35.3),YK,z,R=RZ(VY+.9*sm(t,34.98,35.6))@RX(.10*sm(t,35.0,35.4)),wind=(-.04,.04,-1.2));S['V']['front']=0.
     S['K']=go(put(pk(t,[(34.98,V_(KPM,HL=(.04,-.22,.50),hip=(0,-.16,-.10),FR=(-.24,.38,0))),(35.16,V_(KPM,FR=(-.24,.30,0),HL=(.05,-.12,.54),hip=(0,-.18,-.05),fpL=.4,bend=-.12,hp=-.46),'o'),(35.38,V_(KPM,HL=(.10,-.14,.46),hip=(0,-.12,-.10),bend=.02,hp=-.50)),(35.6,V_(KPM,HL=(.16,-.22,.28),hip=(0,-.08,-.20),bend=.10,hp=-.50))]),t,.16,YK-.10,R=KF_,wind=(.05,.05,.35*(1-sm(t,35.1,35.5))+.04)))
     def fx(GK,GV,S):
         cracks((.16,YK-.10,0),1.2,1.,13,19,.026,0.,.016,'gapu');chunk(CH19,t-34.62);puffd((.16,YK,.03),t,34.62,16,.14,.9,1.9,.35,(0,.6,0),19,'ud')
         if GV is not None:trail([GV['ch']+A([.0,0,-1.5*u-.5]) for u in np.linspace(1,0,12)],.10,GLD,.95*(1-sm(t,35.25,35.40)));trail([GV['ch']+A([.0,-.02,-1.4*u-.45]) for u in np.linspace(1,0,12)],.045,WH,.95*(1-sm(t,35.25,35.40)));lines(t,(0,0,1),GV['ch'],50,a=.9*(1-sm(t,35.2,35.4)),seed=37,deep=.3)
-        g=A([W.USK[0],W.USK[1],W.UH-.02]);k=sm(t,35.36,35.46);gratelight(.8+2.2*k)
+        residue(t,GK,GV,1-sm(t,35.0,35.5));g=A([W.USK[0],W.USK[1],W.UH-.02]);k=sm(t,35.36,35.46);gratelight(.8+2.2*k)
         if t>=35.36:impact(g+A([0,0,-.05]),t,35.36,.7,(0,0,1),192,L_('#fff8e2'));chunk(CH19b,t-35.36);puffd((g[0],g[1],g[2]-.1),t,35.36,18,.16,1.1,1.4,-.7,(0,-.2,-1.6),20,'ud');spk(g,t,35.36,40,(0,-.2,-1.),.9,(2,8),.5,53)
     S['fx']=fx
 CH19=stoneburst(30,29,(.16,YK-.1,.03),(0,.3,1.),2.4,(.02,.10),(.4,.3,.03));CH19b=stoneburst(40,31,(W.USK[0],W.USK[1],W.UH-.1),(0,-.1,-1.),2.2,(.03,.12),(.5,.4,.03))
@@ -591,11 +671,12 @@ def r33(t):a=max(0.,t-35.75);return RZ(.35+1.5*a)@RX(-.15-.62*a)
 def s33(t,S):
     shoot(S,t,[(35.6,(SK[0]-.25,SK[1]-.95,3.5),(SK[0],SK[1]-.05,.0),50,-10.),(35.75,(SK[0]-.25,SK[1]-.95,3.6),(SK[0],SK[1]-.05,.0),52,-10.),(36.02,(SK[0]-.55,SK[1]-2.05,3.3),(SK[0],SK[1]-.10,2.2),58,6.,'o'),(36.6,(SK[0]-.80,SK[1]-2.7,3.0),(SK[0],SK[1]-.35,6.3),58,14.)]);S['keep']={'V':('hc',)} if t>35.98 else None;S['torn']=t>=35.75;S['gust']=1.4*pulse(t,35.75,1.5);S['shk']=1.+.8*win(t,35.6,35.68,35.75,35.78)
     a=t-35.75
-    if a>-.02:S['V']=put(pk(t,[(35.7,V_(VU3,cen=.95,hip=(0,0,0))),(36.05,V_(VU3,cen=.95,hip=(0,0,0),bend=.10,hp=-.20)),(36.6,V_(VLP2,bend=-.20,HL=(.46,-.02,-.10),HR=(-.46,.04,-.16),FL=(.15,-.06,.04),FR=(-.15,.20,.10)))]),t,*v33(t),R=r33(t),wind=(.05,.05,-1.1*(1-sm(t,36.2,36.6))),c=(0,0,.95));S['live']['V']=('limp',.5*sm(t,36.0,36.3))
+    if a>-.02:S['V']=put(flow(t,[(35.7,V_(VU3,cen=.95,hip=(0,0,0),HL=(.26,.06,-.50),HR=(-.26,.08,-.50))),(36.05,V_(VU3,cen=.95,hip=(0,0,0),bend=.10,hp=-.24,HL=(.30,.10,-.46),HR=(-.30,.14,-.46))),(36.6,V_(VLP2,bend=-.20,HL=(.46,.06,-.20),HR=(-.38,.22,-.38),FL=(.15,-.06,.04),FR=(-.15,.20,.10)))]),t,*v33(t),R=r33(t),wind=(.05,.05,-1.1*(1-sm(t,36.2,36.6))),c=(0,0,.95));S['live']['V']=('limp',.5*sm(t,36.0,36.3))
     def fx(GK,GV,S):
         bul=sm(t,35.6,35.75)
         if t<35.75:spk(SK+A([0,0,.25]),t,35.62,16,(0,0,1.),.8,(1,4),.3,60);lines(t,(0,0,1),SK,30,a=.7*bul,seed=81,deep=.2)
         impact(SK+A([0,-.1,.4]),t,35.75,.8,(0,0,1),193,L_('#fff8e2'));chunk(CH20,t-35.75);chunk(CH20b,t-35.75);puffd((SK[0],SK[1],.35),t,35.76,22,.22,1.2,2.0,1.6,(0,0,1.4),21,'rd');spk(SK+A([0,0,.3]),t,35.75,50,(0,0,1.),.8,(4,12),.55,61)
+        residue(t,None,dict(GV,ch=GV['ch']-A([0,0,.45])),.45*(1-sm(t,35.9,36.5))) if t>35.8 and GV is not None else None
         if t>35.8 and GV is not None:lines(t,(0,0,1),GV['ch'],36,a=.7*(1-sm(t,36.2,36.6)),seed=82,deep=.2)
         cracks((.38,.0,0),.6,1.,9,5,.018);cracks((-.30,-.02,0),1.1,1.,13,8,.026)
     S['fx']=fx
@@ -619,7 +700,7 @@ def rv(t):   # one slow back somersault, then flat on his back
     return slerpR(r1,RLY,sm(t,37.7,38.95))
 RLY=RZ(1.08)@A([[0,0,-1.],[1.,0,0],[0,-1.,0]])
 def s34(t,S):
-    p=v34(t);S['V']=put(pk(t,[(36.6,V_(VLP2,bend=-.20,HL=(.46,-.02,-.10),HR=(-.46,.04,-.16),FL=(.15,-.06,.04),FR=(-.15,.20,.10))),(37.05,V_(VLP2,bend=-.26,hp=-.50,HL=(.46,-.06,.26),HR=(-.44,-.02,.30),FL=(.17,-.10,.10),FR=(-.16,.26,.24))),(37.5,V_(VLP2,bend=.10,hp=-.30,hy=.40,HL=(.44,-.30,.30),HR=(-.46,-.16,.34),FL=(.16,-.36,.22),FR=(-.16,-.02,.20))),(38.1,V_(VFALL,HL=(.36,-.48,.14),HR=(-.40,-.42,.18),bend=.36))]),t,*p,R=rv(t),wind=(.05,.05,lp(-.25,.7,sm(t,36.8,37.7))),c=(0,0,.95));S['live']['V']=('limp',.7);S['ink']=0.;S['torn']=True
+    p=v34(t);S['V']=put(flow(t,[(36.6,V_(VLP2,bend=-.20,HL=(.46,.06,-.20),HR=(-.38,.22,-.38),FL=(.15,-.06,.04),FR=(-.15,.20,.10))),(37.05,V_(VLP2,bend=-.26,hp=-.50,HL=(.50,.02,.06),HR=(-.42,.24,-.26),FL=(.17,-.10,.10),FR=(-.16,.26,.24))),(37.5,V_(VLP2,bend=.10,hp=-.30,hy=.40,HL=(.46,-.24,.24),HR=(-.50,.06,-.04),FL=(.16,-.36,.22),FR=(-.16,-.02,.20))),(38.1,V_(VFALL,HL=(.36,-.48,.14),HR=(-.46,-.26,.12),bend=.36))]),t,*p,R=rv(t),wind=(.05,.05,lp(-.25,.7,sm(t,36.8,37.7))),c=(0,0,.95));S['live']['V']=('limp',.7);S['ink']=0.;S['torn']=True
     c0=p+A([0,0,.05]);d_=kf(t,[(36.6,(1.35,-1.55,-.35)),(37.3,(1.10,-1.65,.80)),(38.1,(.55,-1.25,1.95))]);S['cam']=(c0+d_*1.12,c0,46);S['roll']=float(kf(t,[(36.6,-6.),(37.3,-34.),(38.1,-52.)]));S['shk']=.3;S['keep']={'V':('hc','hip')}
     def fx(GK,GV,S):
         cracks((.38,.0,0),.6,1.,9,5,.018);cracks((-.30,-.02,0),1.1,1.,13,8,.026);q=np.random.RandomState(4)
@@ -636,7 +717,7 @@ def rest(t):   # after the slam: the body jumps once, a hand's width, and dies
 def s35(t,S):
     S['torn']=True;S['ink']=1.;S['inklag']=0.
     if t<THIT:
-        p=v34(t);R_=rv(t);ps=pk(t,[(38.1,V_(VFALL,HL=(.36,-.48,.14),HR=(-.40,-.42,.18),bend=.36)),(38.5,VFALL),(39.02,V_(VFALL,bend=.50))]);S['live']['V']=('limp',.7*(1-sm(t,38.7,39.)));S['sunk']=.10+.10*sm(t,38.6,39.0)
+        p=v34(t);R_=rv(t);ps=pk(t,[(38.1,V_(VFALL,HL=(.36,-.48,.14),HR=(-.46,-.26,.12),bend=.36)),(38.5,VFALL),(39.02,V_(VFALL,bend=.50))]);S['live']['V']=('limp',.7*(1-sm(t,38.7,39.)));S['sunk']=.10+.10*sm(t,38.6,39.0)
     else:
         a=t-THIT;p=rest(t);R_=RLY;S['sunk']=.20*(1-sm(t,39.0,39.1))
         ps=pk(t,[(39.02,V_(VFALL,bend=.50)),(39.07,V_(VLY,bend=-.16,hy=.0,hp=-.50,HL=(.40,-.10,.02),HR=(-.36,-.14,-.10),FL=(.20,-.20,.14),FR=(-.16,-.16,.08)),'l'),(39.18,V_(VLY,bend=.20,hy=-.30,hp=.10,HL=(.44,-.26,.0),HR=(-.40,-.24,-.18),FL=(.20,-.34,.16),FR=(-.16,-.14,.06))),(39.34,V_(VLY,bend=-.05,hy=-.80)),(39.6,V_(VLY,hy=-1.0))])
@@ -693,7 +774,7 @@ def s37(t,S):   # he looks down, tests the hand, looks at us. Black cloth, and w
                 n=26;Y=np.linspace(-1.2,1.2,n);hw=.5*math.tan(C.cam['fov']/2)*9/16;o2=C.cam['pos']-R_[:,2]*.5;xl=-hw*1.5+hw*6.4*u;xr=xl-hw*14;ed=lambda s_:.10*hw*np.sin(Y*5+s_-u*7)+.16*hw*(np.floor((Y+2)*4.5)%2)
                 V_1=np.concatenate([o2+R_[:,0]*(xl+ed(0.))[:,None]+R_[:,1]*(Y*hw*2)[:,None],o2+R_[:,0]*(xr+ed(2.))[:,None]+R_[:,1]*(Y*hw*2)[:,None]]);C.F.put(V_1,np.r_[lin('#101014'),1.],[(i,i+1,n+1+i) for i in range(n-1)]+[(i,n+1+i,n+i) for i in range(n-1)]+[(n+1+i,i+1,i) for i in range(n-1)]+[(n+i,n+1+i,i) for i in range(n-1)],0)
     S['fx']=fx
-SHOTS+=[(8.2,s11),(9.7,s12),(10.8,s13),(12.6,s14),(13.4,s15),(14.3,s16),(16.6,s17),(17.6,s18),(18.3,s19),(19.05,s20),(21.2,s21),(22.35,s22),(22.7,s23),(23.4,s24),(24.1,s25),(25.14,s25),(26.2,s26),(27.7,s27),(29.2,s28),(30.4,s29),(31.8,s30),(33.0,s30),(34.2,s31),(34.6,s32a),(34.98,s32),(35.6,s33),(36.6,s34),(38.1,s35),(38.78,s35),(39.6,s36),(40.7,s37)]
+SHOTS+=[(8.2,s11),(9.7,s12),(10.8,s13),(12.6,s14),(13.4,s15),(14.3,s16),(16.6,s17),(17.6,s18),(18.3,s19),(19.05,s20),(21.2,s21),(22.35,s22),(22.7,s23),(23.4,s24),(24.1,s25),(25.14,s25),(26.2,s26),(27.7,s27),(29.2,s28),(30.4,s29),(31.8,s30),(33.0,s30),(34.2,s31),(34.6,bfa),(35.02,bfb),(35.20,bfc),(35.5,lambda t,S:s32(ft(t),S)),(36.12,lambda t,S:s33(ft(t),S)),(37.12,lambda t,S:s34(ft(t),S)),(38.1,s35),(38.78,s35),(39.6,s36),(40.7,s37)]
 SHOTS.sort(key=lambda q:q[0])
-FK['K']+=[(8.2,'strain'),(8.9,'focus'),(9.12,'grin'),(9.7,'focus'),(10.0,'strain'),(10.8,'strain'),(11.9,'focus'),(12.3,'smirk'),(12.6,'smirk'),(14.15,'smirk'),(14.3,'focus'),(14.98,'strain'),(15.35,'focus',(0,.3)),(15.9,'smirk'),(19.05,'smirk'),(19.22,'angry'),(20.38,'yell'),(20.66,'focus'),(22.35,'focus'),(22.68,'shock'),(22.82,'strain'),(23.2,'focus'),(23.4,'focus'),(23.92,'angry'),(24.1,'focus'),(24.46,'talk'),(24.86,'angry'),(27.7,'focus'),(29.2,'focus'),(29.8,'focus'),(30.1,'smirk'),(30.4,'focus'),(31.8,'focus',(0,-.2)),(32.06,'focus',(-.35,.7)),(32.50,'smirk',(0,-.2)),(33.0,'smirk'),(33.4,'angry'),(34.6,'yell'),(35.3,'focus',(0,-.5)),(39.4,'strain'),(40.6,'focus'),(40.7,'focus'),(41.16,'smirk'),(41.8,'focus')]
-FK['V']+=[(8.2,'angry'),(10.2,'angry'),(12.6,'focus'),(13.3,'smirk'),(14.3,'yell'),(15.16,'smirk'),(15.95,'focus'),(16.6,'smirk'),(16.80,'focus',(0,1.)),(17.05,'shock',(0,1.)),(17.6,'dread',(0,1.)),(18.3,'dread',(0,.8)),(18.56,'dread',(-.5,.6)),(18.92,'angry'),(19.05,'angry'),(19.40,'strain'),(19.90,'shock'),(20.45,'shock'),(20.64,'strain'),(21.2,'strain'),(21.40,'yell'),(22.12,'angry'),(22.5,'yell'),(22.95,'angry'),(26.2,'yell'),(27.7,'angry'),(29.2,'angry'),(29.66,'yell'),(30.05,'smirk'),(30.4,'smirk'),(31.8,'angry'),(33.2,'focus',(.2,.4)),(33.42,'shock',(.2,.7)),(33.74,'dread',(.2,.9)),(34.2,'dread'),(34.6,'shock'),(35.6,'out')]
+FK['K']+=[(8.2,'strain'),(8.9,'focus'),(9.12,'grin'),(9.7,'focus'),(10.0,'strain'),(10.8,'strain'),(11.9,'focus'),(12.3,'smirk'),(12.6,'smirk'),(14.15,'smirk'),(14.3,'focus'),(14.98,'strain'),(15.35,'focus',(0,.3)),(15.9,'smirk'),(19.05,'smirk'),(19.22,'angry'),(20.38,'yell'),(20.66,'focus'),(22.35,'focus'),(22.68,'shock'),(22.82,'strain'),(23.2,'focus'),(23.4,'focus'),(23.92,'angry'),(24.1,'focus'),(24.46,'talk'),(24.86,'angry'),(27.7,'focus'),(29.2,'focus'),(29.8,'focus'),(30.1,'smirk'),(30.4,'focus'),(31.8,'focus',(0,-.2)),(32.06,'focus',(-.35,.7)),(32.50,'smirk',(0,-.2)),(33.0,'smirk'),(33.4,'angry'),(34.6,'angry'),(35.02,'focus'),(35.20,'yell'),(35.82,'focus',(0,-.5)),(39.4,'strain'),(40.6,'focus'),(40.7,'focus'),(41.16,'smirk'),(41.8,'focus')]
+FK['V']+=[(8.2,'angry'),(10.2,'angry'),(12.6,'focus'),(13.3,'smirk'),(14.3,'yell'),(15.16,'smirk'),(15.95,'focus'),(16.6,'smirk'),(16.80,'focus',(0,1.)),(17.05,'shock',(0,1.)),(17.6,'dread',(0,1.)),(18.3,'dread',(0,.8)),(18.56,'dread',(-.5,.6)),(18.92,'angry'),(19.05,'angry'),(19.40,'strain'),(19.90,'shock'),(20.45,'shock'),(20.64,'strain'),(21.2,'strain'),(21.40,'yell'),(22.12,'angry'),(22.5,'yell'),(22.95,'angry'),(26.2,'yell'),(27.7,'angry'),(29.2,'angry'),(29.66,'yell'),(30.05,'smirk'),(30.4,'smirk'),(31.8,'angry'),(33.2,'focus',(.2,.4)),(33.42,'shock',(.2,.7)),(33.74,'dread',(.2,.9)),(34.2,'dread'),(34.6,'shock'),(36.0,'out')]

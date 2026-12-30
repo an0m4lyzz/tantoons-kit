@@ -102,16 +102,34 @@ E(7.06,whoosh(.20,170,1300,.88),2.4);inkhit(7.25,2.0,.1,30);X_(7.25,crack(.60),2
 # the door: it rattles, it goes, he goes over our heads
 E(7.60,wind(.2,.35),.3);E(7.62,whoosh(.16,140,900,.92),1.3);E(7.69,link(.5),.6);E(7.72,link(.7),.7)
 X_(7.76,glass_(.9,90,1.7),2.1,-.1,.7);X_(7.76,smack(1.6),2.0,-.1,.8);B_(7.76,boom(1.2,46),1.6);X_(7.76,plate(1.1) if 'plate' in globals() else crack(.4),1.0,0,.8);timber(7.77,.9,20);E(7.80,whoosh(.42,260,3600,.62),2.0,.2);E(8.00,cloth(.2,1.4),1.1,.3)
+# ================================================================ THE LATE HIT, 31.8 to 38.4 s: the climb, silence, a dry slap, nothing, then the black flash
+def zap(d,v=1.,rate=70,f=0.):   # tearing electricity: a torn buzz that switches on and off, never a tone
+    t=T(d);n=int(d*rate)+3;g=np.repeat((r.random(n)>.42)*r.uniform(.4,1.,n),SR//rate+1)[:len(t)];g=lo(g,1800);fq=np.repeat(r.uniform(55,140,n),SR//rate+1)[:len(t)]*(1+f*t/d)
+    x=np.tanh(saw(fq)*3.)*.5+bp(nz(d),1200,7500)*.9+(r.random(len(t))<260/SR)*r.normal(size=len(t))*3.;return hi(np.tanh(x*g*1.6),160)*env(t,d,.002,.05)*.62*v
+def thunder(t0,v=1.):   # low, wide, and it takes its time to leave
+    B_(t0,boom(2.2,27),2.3*v);B_(t0+.01,rumble(1.1,1.5),1.3*v);X_(t0,crack(.8),2.1*v,-.1,.6);X_(t0,smack(1.8),2.0*v,.1,.4);E(t0,lo(tear(.5,1.4),3600),1.5*v)
+M(31.8,strs((52,59,60),2.35,1.5),1.3);[M(a,heart(1.05),.95+.10*i) for i,a in enumerate((31.9,32.5,33.0,33.38,33.68,33.90,34.06))];M(33.0,choir((52,53,59),1.18,1.0),1.1);E(33.05,cloth(.4,.8),.6,.2);E(33.30,whoosh(.86,140,1100,.95),1.1,.1);E(33.52,breath(.24,1.1,0),.9,-.3);E(33.9,noiseup(.28,.5),.6)
+X_(34.60,hi(smack(1.0),200),2.9,.05,.02);E(34.60,cloth(.10,1.),.6)   # the slap. That is all. For a moment
+E(34.665,tick_(1.1)[::-1].copy()[-int(.11*SR):],.9)   # the air goes out
+thunder(34.78,2.1);E(34.78,zap(.26,1.6),2.2,-.2);E(34.80,zap(.24,1.3,55),1.2,.4);rocks(34.80,.6,24,.6);M(34.78,brass((28,29,35,41),.30,1500,.005),1.5);M(34.78,choir((40,46,52),.75,.02),1.4)
+E(35.02,zap(.18,.55,40),.55,.5);M(35.03,heart(1.2),1.4);E(35.02,hiss(.18,.5),.4)
+thunder(35.20,2.2);E(35.20,zap(.27,1.8,85,.8),2.4,-.3);E(35.21,zap(.26,1.6,60,.9),1.4,.35);rocks(35.21,.6,40,.9);M(35.20,brass((28,34,40,47),.28,2200,.005),1.6);swell(35.49,.28,1.4);E(35.22,noiseup(.27,1.),1.1)
+# he goes up, and the tune finally opens
+hit(35.50,(28,40,43,47),1.4,1.6);[M(35.5+.2*i,kick(1.),1.1) for i in range(0,18,2)];[M(35.7+.4*i,snare(1.),.9) for i in range(9)];M(35.52,choir((52,59,64,67,71),1.7,.05),1.9);M(37.12,choir((55,60,64,67,72),2.0,.04),2.1);[M(35.5+.4*i,brass(ms,.40,2800,.012),1.) for i,ms in enumerate(((28,40,47,52),)*3+((36,48,55,64),)*3+((40,52,59,67),)*3)]
+B_(35.50,boom(1.2,42),1.6);X_(35.50,crack(.3),1.2);E(35.50,whoosh(.44,300,5200,.30),2.6);[E(a,zap(.05,.8),.6,p) for a,p in((35.58,-.4),(35.69,.3),(35.80,-.1),(36.36,.3),(36.52,-.2))]
+X_(35.88,clang(232,1.3,1.5),2.0);X_(35.88,smack(1.6),1.9,0,.5);B_(35.88,boom(1.3,42),1.7);rocks(35.89,.8,50,1.0);X_(35.90,glass_(.5,30,.7),.8)
+E(36.12,wind(.4,.5),.5);X_(36.27,clang(210,1.3,1.5),2.0);X_(36.27,smack(1.6),1.9,0,.5);X_(36.27,crack(.6),1.5);B_(36.27,boom(1.6,36),1.8);rocks(36.28,1.0,70,1.1);E(36.29,whoosh(.55,260,4600,.28),2.4);E(36.3,wind(5.4,1.2),1.4);birds(36.6,.5,14);E(36.75,cloth(.4,1.2),.8)
+X_(37.577,glass_(.35,40,1.1),1.2,.3,.4);M(37.58,chime(83,.8),.6);M(37.70,chime(76,.6),.4);E(37.3,cloth(.5,1.1),.8,-.2);E(37.85,whoosh(.6,160,1400,.9),1.3)
 
-FIN=8.2   # finished up to here, the rough sound plays after it
+FIN=8.2;DONE=((31.79,38.4),)   # finished up to 8.2 and inside DONE, the rough sound plays everywhere else
 _M,_E,_X,_B=M,E,X_,B_
-def _late(f):return lambda t,*a,**k:f(t,*a,**k) if t>=FIN else None
+def _late(f):return lambda t,*a,**k:f(t,*a,**k) if t>=FIN and not any(a<=t<b for a,b in DONE) else None
 M,E,X_,B_=map(_late,(_M,_E,_X,_B))
 # ================================================================ ROUGH SOUND for version 2: beat, hits, air
 engine(0,1.0,(28,31),.8);engine(3.65,7.0,(28,31,33),.9);engine(7.8,10.6,(31,29),.8);M(1.9,low_((28,35,40),1.7,.2),1.2);M(10.8,low_((28,35),3.4,.6),1.1);M(14.3,low_((28,34),4.6,.8),.9);[M(a,heart(1.),.8) for a in(15.6,16.4,17.2,18.0)]
 [M(19.05+.2*i,kick(1.),.9) for i in range(0,11,2)];[M(19.25+.4*i,snare(.8),.7) for i in range(5)];engine(21.4,22.6,(28,29),.7);M(23.4,low_((28,35,40),2.7,.6),1.1);engine(26.2,29.6,(28,29,31),.85);[M(29.0+.1*i,snare(.2+.6*i/7),.7) for i in range(8)]
 M(31.8,strs((64,65,71),2.3,1.8),1.3);[M(a,heart(1.1),1.) for a in(31.9,32.7,33.5)]
-hit(34.60,(28,40,43,47),1.6,2.0);[M(34.6+.2*i,kick(1.),1.1) for i in range(0,24,2)];[M(34.8+.4*i,snare(1.),.9) for i in range(12)];M(34.62,choir((52,59,64,67,71),2.0,.05),1.9);M(36.6,choir((55,60,64,67,72),2.6,.04),2.1);[M(34.6+.4*i,brass(ms,.40,2800,.012),1.) for i,ms in enumerate(((28,40,47,52),)*4+((36,48,55,64),)*4+((40,52,59,67),)*4)];hit(39.02,(28,40,47,52),.9,1.4);engine(40.7,42.,(28,),.8)
+hit(39.02,(28,40,47,52),.9,1.4);engine(40.7,42.,(28,),.8)
 for a,v in((.13,.6),(1.25,1.2),(4.35,1.1),(5.35,.9),(5.95,1.1),(7.25,1.8),(7.76,1.4),(10.0,.7),(15.0,.6),(19.40,.6),(19.90,.9),(20.45,1.4),(21.40,1.5),(22.72,.8),(27.92,.25),(28.78,.3),(34.60,2.4),(35.36,1.7),(35.75,1.7),(39.02,2.1),(8.28,.6),(8.62,.5),(10.44,.6),(12.70,.8),(24.88,.7)):X_(a,smack(1.2),1.5*v,0,.4);B_(a,boom(.9+.5*v,44),1.1*v);E(a,crack(.2+.15*v),.7*v)
 for a in(0,3.95,4.25,5.2,5.8,6.7,7.05,10.4,14.8,19.25,19.75,20.3,22.45,26.3,27.86,28.29,28.70,29.62,34.65,36.0,38.7,40.25,41.62,8.95,9.2,14.86,30.98):E(a,whoosh(.32,300,4200,.55),1.6)
 X_(7.76,glass_(.8,80,1.5),1.8);E(8.2,wind(1.4,.6),.6);X_(10.0,clang(196,1.4,1.),1.3);E(10.8,screech(1.1,1.4),2.) if 'screech' in globals() else None;E(10.8,rumble(1.,1.),.8);X_(35.36,clang(232,1.3,1.5),1.8);X_(35.75,clang(210,1.3,1.5),1.8);E(35.8,wind(6.,1.2),1.4);[foot(26.24+.204*i,1.4,0) for i in range(8)];[foot(q,1.,0) for q in(15.44,28.12,28.55,29.0,40.58)];[X_(q,smack(.5),.55,0,.2) for q in(39.70,39.94,15.86,16.20,31.08)];X_(39.30,glass_(.5,60,1.2),1.2);[foot(14.32+.185*i,1.2,-.4) for i in range(3)]
@@ -125,8 +143,8 @@ for s in SEG:
 rv=np.convolve(rv,np.hanning(480)/np.hanning(480).sum(),'same');ir=np.random.RandomState(9).normal(size=int(.22*SR))*np.exp(-T(.22)*22);ir[:int(.012*SR)]=0;R0=vo*rv   # a big hall, but only a short slap, so no tail reaches the silence
 rw=lo(hi(fftconvolve(R0,ir)[:N],250),3400);k_=(R0**2).sum();rw*=.20*np.sqrt(k_/max(1e-9,(rw**2).sum())) if k_>0 else 0
 wet=np.stack([fftconvolve(fx[:,c]*.9+mus[:,c]*.6,np.random.RandomState(3+c).normal(size=int(1.7*SR))*np.exp(-T(1.7)*3.6),'full')[:N+PADN] for c in(0,1)],1);wet=np.stack([lo(hi(wet[:,c],260),4600) for c in(0,1)],1);wet*=.16*rm(fx[:N])/rm(wet[:N])*1.5;hall=np.stack([fftconvolve(SND[:,c],np.random.RandomState(13+c).normal(size=int(1.25*SR))*np.exp(-T(1.25)*4.2)*np.minimum(1,T(1.25)/.018),'full')[:N+PADN] for c in(0,1)],1);hall=np.stack([lo(hi(hall[:,c],220),6200) for c in(0,1)],1);wet=wet+hall*.20*rm(SND[:N])/rm(hall[:N])*1.35   # bright, airy, short enough to stay clear
-a34=int(MUTE[1]*SR);wet[a34:a34+int(.3*SR)]*=np.linspace(0,1,int(.3*SR))[:,None]**.5
-mus,fx,low,wet=(b[:N] for b in(mus,fx,low,wet));MG=np.interp(np.arange(N)/SR,(0,1.7,1.9,3.55,3.65,8.,10.9,11.0,12.5,14.0,16.3,18.5,18.6,21.2,23.7,26.2,28.8,29.75,29.85,31.6,34.2,34.59,34.6,36.8,39.2,39.6,42.),(1.05,1.05,1.55,1.55,1.05,1.05,1.05,.75,.75,.95,.70,.70,1.10,1.10,.85,1.05,1.05,1.05,.45,.55,.60,.60,1.7,1.7,1.45,.90,1.05));mus=mus*MG[:,None];mus=mus*(.120/rm(mus));k=.098/rm(fx);fx=fx*k;low=low*k;wet=wet*k
+a34=int(MUTE[1]*SR);wet[a34:a34+int(.18*SR)]*=0.
+mus,fx,low,wet=(b[:N] for b in(mus,fx,low,wet));MG=np.interp(np.arange(N)/SR,(0,1.7,1.9,3.55,3.65,8.,10.9,11.0,12.5,14.0,16.3,18.5,18.6,21.2,23.7,26.2,28.8,29.75,29.85,31.6,34.2,34.59,34.6,35.48,35.5,37.0,39.2,39.6,42.),(1.05,1.05,1.55,1.55,1.05,1.05,1.05,.75,.75,.95,.70,.70,1.10,1.10,.85,1.05,1.05,1.05,.45,.55,.60,.60,1.3,1.3,1.5,1.6,1.45,.90,1.05));mus=mus*MG[:,None];mus=mus*(.120/rm(mus));k=.098/rm(fx);fx=fx*k;low=low*k;wet=wet*k
 DK=10**(-3.5/20);tg=np.zeros(N,bool)
 for s in SEG:tg[int(max(0,s['s'])*SR):int(s['e']*SR)]=1
 AT,RL=int(.025*SR),int(.180*SR);idx=np.arange(N);nx=np.full(N,10**9);on=np.flatnonzero(tg);j=np.searchsorted(on,idx);nx[j<len(on)]=on[j[j<len(on)]]-idx[j<len(on)];pv=np.where(j>0,idx-on[np.maximum(j-1,0)],10**9)

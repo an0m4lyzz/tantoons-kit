@@ -72,6 +72,15 @@
   "take": "N1"
  },
  {
+  "name": "still",
+  "who": "V",
+  "s": 21.361,
+  "e": 22.354,
+  "words": 2,
+  "tempo": 1.05,
+  "take": "V1"
+ },
+ {
   "name": "planted",
   "who": "N",
   "s": 24.152,

@@ -10,10 +10,10 @@ from human import human
 from alive import alive
 rig=cast.rig;P=rig.pose;PI=math.pi;RX,RY,RZ=rig.RX,rig.RY,rig.RZ
 CUTS=EP['cuts']
-def zone(t):return 'R' if t<7.60 or t>=35.6 else 'S' if t<10.8 else 'U'
-CLK=[(0,1.),(34.15,1.),(34.2,.0),(34.58,.0),(34.6,1.),(43,1.)]
+def zone(t):return 'R' if t<7.60 or t>=36.12 else 'S' if t<10.8 else 'U'
+CLK=[(0,1.),(34.15,1.),(34.2,.0),(34.58,.0),(34.6,1.),(34.78,1.),(34.80,.45),(35.44,.45),(35.5,1.),(43,1.)]
 _ts=np.arange(0,DUR+1,1/480);_cw=np.cumsum(np.interp(_ts,[a for a,_ in CLK],[b for _,b in CLK]))/480;clock=lambda t:float(np.interp(t,_ts,_cw));rate=lambda t:float(np.interp(t,[a for a,_ in CLK],[b for _,b in CLK]))
-SHK=[(1.25,.34),(4.35,.24),(5.35,.18),(5.95,.24),(7.25,.50),(7.76,.40),(9.20,.10),(10.02,.20),(12.70,.05),(15.0,.12),(19.40,.12),(19.90,.18),(20.45,.28),(21.40,.34),(22.72,.20),(34.62,.55),(35.46,.40),(35.75,.40),(39.02,.60),(39.70,.08),(40.58,.10)]
+SHK=[(1.25,.34),(4.35,.24),(5.35,.18),(5.95,.24),(7.25,.50),(7.76,.40),(9.20,.10),(10.02,.20),(12.70,.05),(15.0,.12),(19.40,.12),(19.90,.18),(20.45,.28),(21.40,.34),(22.72,.20),(34.62,.30),(34.78,.60),(35.20,.22),(35.98,.40),(36.27,.40),(39.02,.60),(39.70,.08),(40.58,.10)]
 nse=lambda t,s:math.sin(t*37.1+s)*.6+math.sin(t*61.7+s*2.3)*.4
 def shake(t):
     if 34.2<=t<34.6:return A([0,0,0.]),0.
@@ -162,7 +162,7 @@ def hold(t):
     for a,b in HOLD:
         if a<=t+1e-6<b:return a
     return t
-CFG=dict(K=cast.KO,V=cast.VA);FIGS=dict(K=lambda t:KOVA[int(t>=22.7)],V=lambda t:VANE[int(t<37.6)])
+CFG=dict(K=cast.KO,V=cast.VA);FIGS=dict(K=lambda t:KOVA[int(t>=22.7)],V=lambda t:VANE[int(t<37.577)])
 def wb(w,p):   # where every joint of this pose is, in the world
     G=rig.body(CFG[w],dict(p));R,T=p['xf'];o={k:R@A(G[k],float)+T for k in('ch','nk','hc','hip')}
     for L in'LR':o[L]={k:R@A(G[L][k],float)+T for k in('sh','el','h','hj','kn','an','sole')}

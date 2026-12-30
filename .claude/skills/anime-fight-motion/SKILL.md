@@ -50,3 +50,9 @@ All in `blender-engine/kit/motion/`: `flow.py`, `stage.py`, `feel.py`, `hq.py`, 
 After each review by the owner, add one line: what she disliked, the real cause, the rule that prevents it.
 - 30 Dec 2026, Ep 18: "one angle, weird movements when being hit". Cause: folding on the spot without travel. Rules 5 and 6.
 - 30 Dec 2026, Ep 18: "some of their movement is still awkward". Cause: poses eased to a full stop at every key, and fighters waited for each other. Rules 1 and 2.
+
+## Lessons, 31 Dec 2026 (black flash on the last blow of "His second hit came late")
+- A late hit has three beats: the palm lands dry (3 ink frames), nothing for about 8 frames, then the burst. The body only snaps at the burst, so the automatic flinch (`jl`) has to sit on the burst, not on the contact.
+- The hand that sets up the final blow must be readable in every frame of its climb. Elbow under the hand, camera low and in front, never behind the arm.
+- Big effects stand still in colour and move in shape: background rays fixed, lightning re-drawn 15 times a second. Red that flickers over the whole picture is hard on the eyes and hides the action.
+- Look at an arm that jumps in the side view with `BAKE=1` first: a palm that turns a half circle between two keys makes the elbow flip over.

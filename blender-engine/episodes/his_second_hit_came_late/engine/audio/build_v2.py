@@ -3,9 +3,9 @@ m=open('mix.py',encoding='utf-8').read();ro=open('mix_rough.py',encoding='utf-8'
 i=m.index('# ================================================================ SCORE');j=m.index('# ================================================================ MIX')
 a=ro.index('# ================================================================ ROUGH');b=ro.index('# ================================================================ MIX')
 wrap="""
-FIN=8.2   # finished up to here, the rough sound plays after it
+FIN=8.2;DONE=((31.79,38.4),)   # finished up to 8.2 and inside DONE, the rough sound plays everywhere else
 _M,_E,_X,_B=M,E,X_,B_
-def _late(f):return lambda t,*a,**k:f(t,*a,**k) if t>=FIN else None
+def _late(f):return lambda t,*a,**k:f(t,*a,**k) if t>=FIN and not any(a<=t<b for a,b in DONE) else None
 M,E,X_,B_=map(_late,(_M,_E,_X,_B))
 """
 open('mix_v2.py','w',encoding='utf-8').write(m[:i]+open('score_v2.py',encoding='utf-8').read()+wrap+ro[a:b]+"\nM,E,X_,B_=_M,_E,_X,_B\n"+m[j:])
@@ -19,4 +19,6 @@ for a_,b_,db_ in SPARE:extra[int(a_*SR):int(b_*SR)]=np.maximum(extra[int(a_*SR):
 mix=bed*sm_(extra,.03)[:,None]""")
 r("need=np.clip(10.5+{}.get(s['name'],0)-d,0,14)","need=np.clip(10.5+{'three':-2.}.get(s['name'],0)-d,0,11)")
 r("(0,8.,10.9,","(0,1.7,1.9,3.55,3.65,8.,10.9,");r("(1.05,1.05,1.05,.75,","(1.05,1.05,1.55,1.55,1.05,1.05,1.05,.75,")
+r("34.2,34.59,34.6,36.8,","34.2,34.59,34.6,35.48,35.5,37.0,");r(".60,.60,1.7,1.7,",".60,.60,1.3,1.3,1.5,1.6,")
+r("a34:a34+int(.3*SR)","a34:a34+int(.18*SR)");r("np.linspace(0,1,int(.3*SR))[:,None]**.5","0.")
 open('mix_v2.py','w',encoding='utf-8').write(s)
