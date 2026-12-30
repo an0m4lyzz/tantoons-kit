@@ -182,7 +182,16 @@ def sockets(p,c):   # arms keep their real length: a hand that cannot get there 
 def specks(w,c,e,n,col=WH):   # drifting motes: bright dust in the sun, slow grey dust below
     q=np.random.RandomState(3);u=q.random((n,3));X=np.stack([c[k]+(((u[:,k]+w*(.03,.015,-.03)[k]*q.uniform(.4,1.6,n))%1)*2-1)*e[k] for k in range(3)],1);d=np.linalg.norm(X-C.cam['pos'],axis=1);m=(d>.9)&clear_(X,.24)&(X[:,2]>.05);X,d=X[m],d[m];s=np.clip(d/3,.4,1.7)*q.uniform(.004,.010,n)[m];darts(X-A([0,0,1.])*s[:,None],A([0,0,1.]),s*2,s*.8,col,.9,0,.5)
 BARE=0   # 1: only fighters and effects, for the ink panels
+OPENH=dict(V=((1.6,3.65),(15.55,16.62),(17.55,18.31),(30.85,31.22)),K=((12.85,13.42),(33.40,33.79)))   # the only moments a hand is open: two fingers, a snap, looking for his shadow, "come here", the fist that closes
+def closeh(nm,t,p):
+    if any(a<=t<b for a,b in OPENH[nm]):return p
+    p=dict(p)
+    for k in('kL','kR'):
+        v=p.get(k)
+        if (isinstance(v,str) and v in('open','relax','claw')) or (isinstance(v,(tuple,list,np.ndarray)) and np.mean(v)<2.3):p[k]=(2.3,2.6,2.8,2.9)
+    return p
 def dress(nm,t,p,S,smooth=True):   # the last steps for every pose: life, feet, arms, joints
+    p=closeh(nm,getattr(C,'real',t),p)
     z=S.get('gz',0.);p=alive(nm,t,p,S.get('live',{}).get(nm,()));p=jolt(nm,t,p);p=autofeet(nm,t,p,S)
     if nm in S['ground']:plant(p,CFG[nm],z)
     sockets(p,CFG[nm]);p['hp']=p['hp']-.05*accent(nm,t)

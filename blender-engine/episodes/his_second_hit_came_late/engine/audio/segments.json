@@ -45,6 +45,15 @@
   "take": "N1"
  },
  {
+  "name": "here",
+  "who": "K",
+  "s": 12.769,
+  "e": 14.317,
+  "words": 5,
+  "tempo": 1.05,
+  "take": "K1"
+ },
+ {
   "name": "second",
   "who": "N",
   "s": 14.502,
