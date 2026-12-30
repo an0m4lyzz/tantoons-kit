@@ -200,7 +200,9 @@ def setf(t):
     for nm in'KV':
         p=S[nm]
         if p is None:G[nm]=None;continue
-        p=S[nm]=dress(nm,t,p,S);g_=rig.body(CFG[nm],dict(p));R_,T_=p['xf'];vd=nz(cam['pos']-(R_@g_['hc']+T_));p['front']=float(np.clip((-(R_@g_['HM'])[:,1]@vd-.42)/.3,0.,1.));G[nm],L=FIGS[nm](real).pose(p)
+        p=S[nm]=dress(nm,t,p,S);g_=rig.body(CFG[nm],dict(p));R_,T_=p['xf'];vd=nz(cam['pos']-(R_@g_['hc']+T_));p['front']=float(np.clip((-(R_@g_['HM'])[:,1]@vd-.42)/.3,0.,1.));
+        if nm=='V' and G.get('K') is not None:g2=G['K'];q_=lambda x:R_.T@(A(x,float)-T_);p['legs2']=[(q_(g2[l_][a_]),q_(g2[l_][b_]),.118,1) for l_ in'LR' for a_,b_ in(('hj','kn'),('kn','an')) if min(np.linalg.norm(q_(g2[l_][a_])[:2]),np.linalg.norm(q_(g2[l_][b_])[:2]))<.75]   # the coat also hangs in front of the other man's legs
+        G[nm],L=FIGS[nm](real).pose(p)
         if S.get('hide')==nm:hc=g_['hc'];hw=R_@hc+T_;L=[m for m in L if np.linalg.norm(np.asarray(m.P).mean(0)-hw)>.34]
         if nm=='V' and zn=='R' and S['ink']>0:
             for m in L:m.FL=m.FL|4   # his own shadow does not follow the sun: it is drawn by inkfloor()

@@ -251,13 +251,16 @@ def coattail(P,bs,G,p,Lf,Lb,n0=.30):   # split tails of the coat: two cloth shee
             for i in range(1,nr):
                 v=i/(nr-1);m=min(1.,v*1.7);w_=wv*3.0*(1+.25*sin(wt*.7+a*2.));d=nz(d0*(1-m)+(gl+w_)*m+nz(np.cross(n_,hx@A([0,0,1.])))*sin(wt*.75-v*3.4+a*1.9)*(.08+.16*flo)*v+n_*sin(wt*.62-v*4.2+a*2.6+s)*(.11+.16*flo)*v+d0*.12);q=q+d*st;X[i,j]=q
         O_=np.stack([bs.at(1.,an(s,a),.0)[1] for a in A_]);O_=O_+(hx@A([s*.35,0,0]))[None];O_/=np.linalg.norm(O_,axis=1)[:,None]
-        def push(X):
+        def push(X,rw=None):
+            rw=np.arange(len(X)) if rw is None else rw
             for Ls in'LR':
                 g=G[Ls]
-                for a0,b0,rd in((g['hj'],g['kn'],.112),(g['kn'],g['an']*1.1-g['kn']*.1,.106)):v=b0-a0;t=np.clip(((X-a0)@v)/(v@v),0,1);E=X-(a0+t[...,None]*v);r_=rd*(1.-.10*t)*np.interp(np.arange(len(X)),[0,1,4],[.0,.72,1.])[:,None];al=(E*O_[None]).sum(2);pe=np.linalg.norm(E-al[...,None]*O_[None],axis=2);nd=np.sqrt(np.maximum(0,r_*r_-pe*pe));w=np.clip(nd-al,0,.42)*(pe<r_)*(al>-.40);X=X+O_[None]*w[...,None]
+                for a0,b0,rd,*ot in((g['hj'],g['kn'],.150),(g['kn'],g['an']*1.1-g['kn']*.1,.132))+(tuple(p.get('legs2',())) if Ls=='R' else ()):v=b0-a0;t=np.clip(((X-a0)@v)/(v@v),0,1);E=X-(a0+t[...,None]*v);r_=rd*(1.-.10*t)*np.interp(rw,[0,1,4],[.0,.72,1.])[:,None];al=(E*O_[None]).sum(2);pe=np.linalg.norm(E-al[...,None]*O_[None],axis=2);nd=np.sqrt(np.maximum(0,r_*r_-pe*pe));w=np.clip(nd-al,0,.13 if ot else .42)*(pe<r_)*(al>(-.10 if ot else -.40));X=X+O_[None]*w[...,None]
             return X
         X=push(X)
         for _ in range(4):Y_=X.copy();Y_[1:]=X[1:]*.5+.25*(np.concatenate([X[1:,:1],X[1:,:-1]],1)+np.concatenate([X[1:,1:],X[1:,-1:]],1));Y_[1:-1]=Y_[1:-1]*.7+.15*(X[:-2]+X[2:]);X=push(Y_)
+        from scipy.interpolate import CubicSpline as CS_   # finer cloth, then one last look at the legs: they never show through it
+        X=CS_(np.arange(11),X,axis=1)(np.linspace(0,10,25));O_=CS_(np.arange(11),O_,axis=0)(np.linspace(0,10,25));O_/=np.linalg.norm(O_,axis=1)[:,None];X=CS_(np.arange(nr),X,axis=0)(np.linspace(0,nr-1,24));rw_=np.linspace(0,nr-1,24);X=push(X,rw_)
         flap(P,'coat','lin',X[:,::-1] if s>0 else X,.010);N=nz(np.cross(X[1,1]-X[1,0],X[2,0]-X[1,0]))*(-s)
         for E_ in(X[:,0],X[:,-1],X[-1]):P['trim'].add(*tube(E_,[.0055]*len(E_),hx@A([0,1.,0]),6))
         R.append(X)
