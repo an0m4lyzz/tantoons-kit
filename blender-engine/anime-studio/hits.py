@@ -1,6 +1,7 @@
 # hits.py: hits that land. Goes into an episode's engine, next to post.py.
 #
-#   import hits; hits.install(show, post, {22.20: 'big', 34.60: 'final'})      at the end of post.py, after show.HOLD is set
+#   in post.py, after show.HOLD and INKF are set:   import hits; hits.install(show, sys.modules[__name__])
+#   in episode.json:                                "hits": {"22.20": "big", "34.60": "final"}      no "hits" = nothing changes
 #
 # What happens at every hit (60 fps):  ink 2-3 -> freeze, only the camera shakes -> the film catches up -> normal
 # The catch-up is the trick: the film gets no longer, so voice, music and captions stay where they are.
@@ -22,8 +23,16 @@ def kick(t):                           # the camera is the only thing alive in t
     if not z: return np.zeros(3), 0.
     h, k, n, m = z; e = k * max(0., 1 - n / (m + 6)) ** 1.4; s = 1 if int(n) // 2 % 2 == 0 else -1
     return np.array([s * e, 0., -s * e * .55]), s * e * 14
-def install(show, post, plan, fps=60):
-    global FPS; FPS = fps; LIST[:] = [(round(h * fps) / fps, KIND[k] if isinstance(k, str) else k) for h, k in sorted(plan.items())]
+def install(show, post, plan=None, fps=None):
+    global FPS
+    from fps import EP, FPS as F
+    plan = EP.get('hits') or {} if plan is None else plan; fps = FPS = fps or F; LIST[:] = []; cuts = sorted(list(EP.get('cuts') or getattr(show, 'CUTS', [])) + [EP.get('seconds', 1e9)])
+    if not plan: return
+    for h, k in sorted((float(h), k) for h, k in plan.items()):
+        ink, frz, rec, amp = KIND[k] if isinstance(k, str) else k; f0 = round(h * fps); room = round(min(c for c in cuts + [1e9] if c > h + .02) * fps) - f0
+        rec = min(rec, room - ink - frz)                                                                  # everything is caught up when the next shot starts
+        if rec < frz + ink: print(f'hits: only {room} frames until the cut after {h:.2f} s. Use a smaller hit there.'); continue
+        LIST.append((f0 / fps, (ink, frz, rec, amp)))
     old, sh0 = show.hold, show.shake; mine = lambda t: any(h - 1e-6 <= t < h + (k[0] + k[1] + k[2]) / fps for h, k in LIST)
     def hold(t): return warp(t) if mine(t) else old(t)
     def shake(t):                      # setf hands over the drawn moment, the kick needs the real one

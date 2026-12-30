@@ -56,3 +56,13 @@
 - **Keep the sea in the bed:** wind above, a low hush below. Any quarter second under -32 dB sounds like a mistake, except the scripted silence.
 - **Water kills edges:** everything under the surface is low-passed, and only the last hit cuts through at full brightness.
 - **Record the voices first when the queue is free.** Render every second nobody speaks in while waiting; captions and sound are added at the join.
+
+## Added after studying anime-studio (30 Dec)
+- **A hit needs a freeze.** Ink 2-3 frames, then a full-colour freeze where only the camera shakes, then the film catches up. List the hits in `episode.json`: `"hits": {"22.20": "big", "34.60": "final"}`. One `final`, two to four `big`, the rest `small`. See `anime-studio/README.md`.
+- **Leave room after a hit before the next cut:** small 0.25 s, big 0.65 s, final 1.0 s. No fighter speaks in that window.
+- **The burst must stay smaller than the fighters.** The freeze holds it for a third of a second, so both faces and the contact have to be visible next to it.
+- **One odd detail per fighter** and five fixed colours, always drawn from the model sheet.
+- **Every shot tells something new.** If the reason is "looks cool", it goes.
+- **Change light or place at least once in the first 12 seconds.** The Wet Fuse did not.
+- **The third blow of three is the loudest.** Put 0.07 s of air in front of it.
+- Run `anime-studio/review.py` on every finished film and look at all four sheets.

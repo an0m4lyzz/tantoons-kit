@@ -15,7 +15,7 @@ Then, in this order:
 4. **Picture**: rewrite `cast.py`, `world.py`, `shots_a.py`, `shots_b.py`, `show.py`, and the `INKS` and `WHIP` tables in `post.py`. They still hold The Rail Grind, as a working example. The shared parts are `rig`, `geo`, `cel.c`, `bl`, `visage` (faces), `plasma` (beams), `fx`, `act`, `look`, `audio/synth`.
 5. `python3 caps.py`, `python3 check.py`, `python3 qa.py audio`
 6. `python3 render.py night` (or `gentle`). Stop and start it whenever you like. It opens no extra windows.
-7. `python3 qa.py film out/<name>.mp4`. Any FAIL means it does not ship. Then watch it in motion.
+7. `python3 qa.py film out/<name>.mp4`. Any FAIL means it does not ship. Then `python3 ../../../anime-studio/review.py out/<name>.mp4 . review <bpm>` and look at the four sheets. Then watch it in motion.
 
 To try the tools first: `python3 kit/new_episode.py "Kit Test" --example`.
 
@@ -23,6 +23,7 @@ To try the tools first: `python3 kit/new_episode.py "Kit Test" --example`.
 | File | Job |
 |---|---|
 | `new_episode.py` | Copies the engine, clears the old voices, adds everything below |
+| `hits.py` (from `anime-studio/`) | Real freeze on every hit listed under `"hits"` in `episode.json` |
 | `render.py` | One resumable render for Windows and Linux |
 | `retention.py` | Gate on why viewers leave: length, brightness, first 10 seconds, long shots, standing still, title. Also runs alone: `retention.py film.mp4 episode.json` |
 | `grade.py` | Lifts shadows and mid-tones for phones, keeps ink lines black. Set `"grade"` in `episode.json` (0 off, 0.6 normal, 0.85 for a very dark film). Fix the set lighting first |

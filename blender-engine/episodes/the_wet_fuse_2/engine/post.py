@@ -11,6 +11,7 @@ INKS=((1.05,2,'#FB923C',(.55,.42)),(4.40,2,'#FACC15',(.62,.44)),(6.65,2,'#FB923C
 INKF={round(a*FPS)+k:(k if n==3 else (0,1)[k],ac,c) for a,n,ac,c in INKS for k in range(n)}
 STOPS=tuple(h for h,_,_,_ in show.HITS if h>5 and min(abs(h-a) for a,_,_,_ in INKS)>.05)   # every other punch: the whole picture bites for two frames
 show.HOLD=tuple(sorted([(round(a*FPS)/FPS,(round(a*FPS)+n)/FPS-.0005) for a,n,_,_ in INKS]+[(round(h*FPS)/FPS,(round(h*FPS)+2)/FPS-.0005) for h in STOPS]))
+import hits;hits.install(show,sys.modules[__name__])   # the plan is "hits" in episode.json; an empty plan is the version of 30 Dec
 STOPF={round(h*FPS)+k for h in STOPS for k in(0,1)}
 WHIP={}   # no smeared frames at all: speed is drawn with lines
 ACCM=[MN[k] for k in('zvent','zventw','csole','zbrass') if k in MN]

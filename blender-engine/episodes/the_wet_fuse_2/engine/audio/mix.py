@@ -97,6 +97,10 @@ bubbles(31.3,1.0,4,.7,300,700);E(31.2,under(3.0,1.,.3,.01),1.5);E(31.9,lo(creak(
 B_(34.60,boom(2.6,28),2.6);B_(34.60,boom(1.,54),1.5);E(34.60,crack(.7),2.0);X_(34.60,smack(1.8),2.7);X_(34.60,clang(360,1.2,1.4),2.0,0.,.5);X_(34.61,glass_(.6,60,1.3),1.3,.2);[E(34.61+.02*i,plate(1.3),.8,r.uniform(-.8,.8)) for i in range(16)];E(34.62,rumble(1.6,1.6),1.1);E(34.64,surge(1.9,2.6,.12),2.8);bubbles(34.7,1.8,90,1.9,240,1300);E(34.7,whoosh(1.2,180,4200,.25),2.0);[E(35.3+.17*i,lo(link(.7),2600),.35,.4*(-1)**i) for i in range(6)];E(36.1,surge(.7,1.8,.95),1.8)
 splash(36.80,2.4,2.4);B_(36.80,boom(1.8,34),2.2);E(36.8,geyserr(2.7,1.6),2.6);E(36.9,whoosh(1.0,220,3600,.4),1.4);E(37.6,wind(2.3,1.3),1.5);[splash(a,.8,.5,p) for a,p in((37.7,.5),(38.2,-.5),(38.7,.3))]
 B_(39.42,boom(.9,44),1.7);E(39.6,wind(2.4,1.3),1.8);X_(39.42,smack(1.4),2.2,.3);splash(39.42,1.2,1.7,.1);E(39.44,scrape(.7,1.3,220,2000),1.2,.2);wood(39.44,.6,14);E(40.0,whoosh(.46,220,2200,.8),.9,-.4);foot(40.52,1.7,-.3);B_(40.52,boom(.4,56),.8);splash(40.53,.4,.5,-.3);rattle(40.62,.30,14,1.0,-.2);X_(40.95,clang(460,.8,1.1),1.35,-.2,.4);rattle(40.95,.18,8,1.1,-.2);[E(a,hi(cloth(.12),900),.5,-.3) for a in(41.13,41.23,41.34)];[E(40.7+.21*i,bloop(r.uniform(900,1600),1.,.04),.22,-.3) for i in range(5)];splash(41.58,.6,1.6,.2);E(41.50,whoosh(.55,300,5200,.92),2.4,.1);X_(41.955,snap_(1.),.7,0.,.1)
+# ---- the third sky bomb is the biggest: a breath of air in front of it, then real weight
+_a,_b=int((6.65-.07)*SR),int(6.65*SR);_d=np.linspace(1,.22,_b-_a)[:,None]
+for _x in(fx,mus,low):_x[_a:_b]*=_d
+B_(6.65,boom(.45,42),2.3);X_(6.65,smack(1.3),1.3,-.1)   # short: the word "chained" starts at 7.6
 # ---- below the surface everything loses its edge, the blow at 34.6 cuts through it
 _tt=np.arange(N+PADN)/SR;_wk=np.interp(_tt,[16.55,16.9,34.2,34.6,34.61,35.2,36.76,36.80],[0,1,1,1,.25,.8,.9,0])[:,None]
 fx=fx*(1-_wk*.62)+np.stack([lo(fx[:,c],1900) for c in(0,1)],1)*_wk*.62;_mk=np.interp(_tt,[16.5,16.8,18.6,20.5,34.5,34.6],[0,.85,.75,.45,.45,0])[:,None];mus=mus*(1-_mk)+np.stack([lo(mus[:,c],1500) for c in(0,1)],1)*_mk

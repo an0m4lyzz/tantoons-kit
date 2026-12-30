@@ -17,3 +17,7 @@ Build it: compile the renderer once (`gcc -O3 -march=native -ffast-math -shared 
 `python audio/build_voice.py`, `python caps.py`, `python audio/mix.py`, `python qa.py audio`, `python render.py night`, `python qa.py film out/The_Wet_Fuse.mp4`, `python cover.py out/The_Wet_Fuse_cover.png`.
 
 Checks worth keeping: `check.py` (limb jumps, over-stretched arms, sliding feet), `strip.py` (motion strips), `capprev.py` (one captioned frame per phrase), `zoom.py` (4K crops of faces).
+
+## Newer cut: hits that land (30 Dec, afternoon)
+Five hits now freeze (`"hits"` in `engine/episode.json`, see [`../../anime-studio`](../../anime-studio)), and the third sky bomb at 0:06.65 has real bass. Length, cuts, voices and captions are the same. 32/32 checks passed.
+Empty the `hits` list to get the earlier picture back.
