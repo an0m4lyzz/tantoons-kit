@@ -231,8 +231,19 @@ def exitdoors(a):   # a: swing angle outwards. Both sides of each leaf are drawn
         for u0,u1,z0,z1 in((0,.98,.02,.12),(0,.98,2.10,2.22),(0,.09,.12,2.10),(.89,.98,.12,2.10)):two([q(u0,z0,.012),q(u1,z0,.012),q(u1,z1,.012),q(u0,z1,.012)],'hvd')
         two([q(.16,1.00,.03),q(.84,1.00,.03),q(.84,1.08,.03),q(.16,1.08,.03)],'hvd')
     return b.mesh()
+def extras():   # the sides nobody saw in version 1
+    s=Build();bx(s,-3.2,SEX+.1,-2.9,-2.7,-3.6,4.6,'sw',0,False)
+    for x0 in(-.6,2.6,5.2):
+        bx(s,x0,x0+1.2,-2.71,-2.66,1.7,3.6,'win',0,False);[bx(s,a,b,-2.72,-2.60,1.62,3.68,'wfr',.5,False) for a,b in((x0-.08,x0),(x0+1.2,x0+1.28),(x0+.57,x0+.63))];[bx(s,x0-.08,x0+1.28,-2.72,-2.60,a,b,'wfr',.5,False) for a,b in((1.62,1.70),(3.6,3.68),(2.6,2.66))]
+    s.add([(-3.2,-2.8,4.6),(SEX+.2,-2.8,4.6),(SEX+.2,1.5,4.6),(-3.2,1.5,4.6)],[(0,1,2,3),(3,2,1,0)],'sw2',0,True,False)
+    for x in(-1.,1.4,3.8,6.2):bx(s,x-.1,x+.1,-2.7,1.35,4.28,4.6,'st2',.5,False)
+    u=Build();bx(u,-9.,9.,-8.3,-8.,0,UH_,'uw',0,False);bx(u,-9.,9.,-8.,-7.97,0,1.15,'uwb',0,False)
+    for x in(-6.5,-2.2,2.2,6.5):bx(u,x-.25,x+.25,-8.,-7.7,0,UH_,'up2',.4,False)
+    u.add([(-1.5,-7.95,1.5),(1.5,-7.95,1.5),(1.5,-7.95,2.7),(-1.5,-7.95,2.7)],[(0,1,2,3),(3,2,1,0)],'exl',0,True,False);[bx(u,x-.03,x+.03,-7.96,-7.86,1.45,2.75,'up2',.4,False) for x in(-1.5,-.5,.5,1.5)]
+    return s.mesh(),u.mesh()
+UH_=3.55;XS,XU=extras()
 STAIRS=stairs()
-def stairset(fr,cam,w,t,bend=0.,door=0.,shake=0.):fr.add(STAIRS);fr.add(rail(bend,shake));fr.add(exitdoors(door))
+def stairset(fr,cam,w,t,bend=0.,door=0.,shake=0.):fr.add(XS);fr.add(STAIRS);fr.add(rail(bend,shake));fr.add(exitdoors(door))
 # ================================================================ UNDERPASS
 UH=3.55;USK=(-.45,.45);UPX=-2.55;UPY=.62   # ceiling, middle of the grating above, the pillar he breaks
 def under(cr=0):
@@ -287,7 +298,7 @@ def cars(fr,w):   # soft shapes of traffic crossing behind the far arches
     for i in range(3):
         x=((w*(3.4+i*.9)+i*9.)%30)-15;y=29.2;P=[(-1.1,.25),(1.1,.25),(1.05,.75),(.55,.82),(.25,1.2),(-.6,1.2),(-.95,.8),(-1.1,.72)];b.add([(x+u,y,z) for u,z in P],[tuple(range(8)),tuple(range(7,-1,-1))],'car',0,True,False)
     fr.add(b.mesh())
-def underset(fr,cam,w,t,crack_=False,torn=False):fr.add(UNDER);fr.add(UPIL[int(crack_)]);fr.add(UGT if torn else UGW);cars(fr,w)
+def underset(fr,cam,w,t,crack_=False,torn=False):fr.add(XU);fr.add(UNDER);fr.add(UPIL[int(crack_)]);fr.add(UGT if torn else UGW);cars(fr,w)
 if __name__=='__main__':
     import cv2,sys
     from visage import AT;from cast import KOVA,VANE;import rig;from look import base

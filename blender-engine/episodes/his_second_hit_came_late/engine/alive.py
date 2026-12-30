@@ -14,8 +14,8 @@ LIFE=[('V',.30,1.06,'guard',1.0,'HR'),('K',1.22,1.8,'strain',1.),('V',1.8,2.28,'
  ('K',23.8,24.3,'guard',.9),('K',24.7,26.2,'strain',.6),('V',23.8,26.2,'guard',.8),('K',26.2,28.8,'guard',.7),('V',30.0,31.6,'strain',.6,'HR'),('K',30.0,34.1,'strain',.55),('V',31.6,34.1,'strain',.5),('V',34.9,36.8,'limp',.8),('K',35.2,36.8,'strain',.6),('V',36.8,39.2,'limp',1.),('V',39.8,41.96,'breath',1.),('K',40.95,41.96,'guard',1.2)]
 def fade(t,a,b,q=.16):
     q=min(q,(b-a)/2.5);u=min(1.,max(0.,(t-a)/q))*min(1.,max(0.,(b-t)/q));return u*u*(3-2*u)
-def alive(nm,t,p):
-    for q in LIFE:
+def alive(nm,t,p,own=None):   # own: (kind, amount[, parts left alone]) for this shot
+    for q in ([(nm,t-1.,t+1.,*own)] if own else LIFE if own is None else []):
         w,a,b,k,m=q[:5]
         if w!=nm or not a<t<b:continue
         no=q[5].split() if len(q)>5 else ();g=m*fade(t,a,b);x=t+(0 if nm=='K' else 1.7);s=lambda f,ph=0.:math.sin(x*f+ph);p=dict(p)
