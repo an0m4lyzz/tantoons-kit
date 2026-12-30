@@ -13,7 +13,7 @@ em('win','#5b86a4',.22);em('gr1','#55b272',.14);em('gr2','#3f9a63',.18);em('gr3'
 em('bh','#ffffff');em('bhs','#c9dceb');em('bt','#19a7a0',.05);em('sl','#fffdf6');em('sls','#dbe7f2');em('sly','#ffd978',.06);em('slys','#e8b95d',.08);em('mast','#a5815d',.1);em('gull','#ffffff');em('gulls','#b9cbdc');em('gullt','#5d7084');em('beak','#ffb43d')
 em('shoal','#39d3e2');em('shoal2','#62e2ea');em('reef','#0798ba');em('reef2','#0a86ab')
 mat('cr1','#D9A766','#9a6f45',rim=.2);mat('cr2','#EDC68B','#ad8152',rim=.2);mat('crt','#2FB9A8','#1b7f7c',rim=.25);mat('crtl','#5fd6c5','#2b9a92',rim=.2);mat('hoop','#6d7f8c','#465665',gloss=.3,rim=.3);mat('lamp','#33505f','#223642',gloss=.3,rim=.5);mat('lampg','#fff3b8',em=1,fog=0);mat('lifw','#ffffff','#bfd0e2',rim=.2);mat('lifo','#ff9a5c','#c96a3d',rim=.2);mat('buoyy','#ffd24a','#c9952b',gloss=.3,rim=.3);mat('netm','#5bb0a6','#3a7f7c',rim=0)
-for n,c,s in(('pn0','#FDE047','#d3ac2b'),('pn1','#ffffff','#c4d4e6'),('pn2','#5EEAD4','#2fae9f'),('pn3','#FDA4AF','#d0727f')):mat(n,c,s,rim=0)
+for n,c,s in(('pn0','#FDE047','#d3ac2b'),('pn1','#ffffff','#c4d4e6'),('pn2','#5EEAD4','#2fae9f'),('pn3','#FDA4AF','#d0727f')):mat(n,c,em=1,fog=.6)
 # ================================================================ far shore
 def polar(az,R,z=0.):a=math.radians(az);return A([R*math.cos(a),R*math.sin(a),WZ+z])
 def house(b,az,R,z,w,h,d,k,rf,q):   # a small box that faces the sea, one lit wall, one shaded wall, a pitched or flat roof

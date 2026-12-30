@@ -204,9 +204,9 @@ def caustics(fr,w):   # dancing net of light on the sand and on top of the beam
     V=np.stack([np.stack([x+dx*L*u-dy*h*v,y+dy*L*u+dx*h*v,Z(x+dx*L*u,y+dy*L*u)],1) for u,v in((-1,0),(0,-1),(1,0),(0,1))],1);i=pu>.08;V=V[i];n=len(V);fr.add(Mesh(V.reshape(-1,3),(A([(0,1,2),(0,2,3)])[None]+np.arange(n)[:,None,None]*4).reshape(-1,3),'caus',0,True,cast=False))
 _s=np.random.RandomState(12);NS=620;SX=_s.uniform(-16,16,NS);SY=_s.uniform(-12,16,NS);SP_=_s.uniform(0,6.28,NS);SL_=_s.uniform(.25,1.15,NS);SA=_s.uniform(0,3.14,NS)
 def ceiling(fr,w,open_=None):   # the surface seen from below: pale plane with bright rolling cells
-    e=22;fr.poly([(-e,-e,SURF+.10),(e,-e,SURF+.10),(e,e,SURF+.10),(-e,e,SURF+.10)],[(3,2,1,0)],'surfa')
+    e=22;fr.poly([(-e,-e,SURF+.55),(e,-e,SURF+.55),(e,e,SURF+.55),(-e,e,SURF+.55)],[(3,2,1,0)],'surfa')
     pu=.5+.5*np.sin(w*1.7+SP_);a=SA+.3*np.sin(w*.6+SP_);dx,dy=np.cos(a),np.sin(a);L=SL_*(.55+.6*pu);h=SL_*.26*(.25+.75*pu);x=SX+.2*np.sin(w*.8+SP_);y=SY+.2*np.cos(w*.7+SP_);k=8;th=np.arange(k)*2*pi/k
-    for m,s_,z in(('surfb',1.,0.),('surfw',.52,-.02)):V=np.stack([np.stack([x+dx*L*s_*np.cos(q)-dy*h*s_*np.sin(q),y+dy*L*s_*np.cos(q)+dx*h*s_*np.sin(q),np.full(NS,SURF+.06+z)],1) for q in th],1);T=A([(0,i+1,i) for i in range(1,k-1)]);fr.add(Mesh(V.reshape(-1,3),(T[None]+np.arange(NS)[:,None,None]*k).reshape(-1,3),m,0,True,cast=False))
+    for m,s_,z in(('surfb',1.,.04),('surfw',.52,-.08)):V=np.stack([np.stack([x+dx*L*s_*np.cos(q)-dy*h*s_*np.sin(q),y+dy*L*s_*np.cos(q)+dx*h*s_*np.sin(q),np.full(NS,SURF+.06+z)],1) for q in th],1);T=A([(0,i+1,i) for i in range(1,k-1)]);fr.add(Mesh(V.reshape(-1,3),(T[None]+np.arange(NS)[:,None,None]*k).reshape(-1,3),m,0,True,cast=False))
 def weeds(fr,w):
     q=random.Random(2)
     for i in range(15):

@@ -16,6 +16,7 @@ This folder stands alone. It reads an episode and never changes it.
 | [`ANATOMY.md`](ANATOMY.md) | How bodies stay believable, and the tools below |
 | `anatomy.py` | Every joint in every frame against human limits, limbs inside bodies, balance, twitches |
 | `human.py` | Joint governor for an episode's engine |
+| `flicker.py` | Things that blink for one frame in calm moments: surfaces too close together, shading that flips |
 | `alive.py` | Keeps held poses breathing, shifting and drifting |
 | `feel.py` | Springs, late cloth, squash that keeps its volume, cocked fists. For use in `shots.py` |
 | [`example/`](example) | A 5.6 s fight beat built this way, with what each look changed |
