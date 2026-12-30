@@ -1,0 +1,78 @@
+{
+"bomb": {
+"take": "B1",
+"at": 2,
+"tempo": 1.05,
+"cap": 0.03,
+"trim": 0.13
+},
+"dodging": {
+"take": "Z1",
+"at": 117,
+"tempo": 1.05,
+"trim": 0.08
+},
+"stopped": {
+"take": "N1",
+"at": 222
+},
+"owned": {
+"take": "N1",
+"at": 304,
+"tempo": 1.05
+},
+"chained": {
+"take": "N2",
+"at": 435,
+"tempo": 1.05
+},
+"crazy": {
+"take": "Z1",
+"at": 541,
+"tempo": 1.05
+},
+"swim": {
+"take": "C2",
+"at": 670,
+"tempo": 1.05,
+"trim": 0.05
+},
+"minefield": {
+"take": "N1",
+"at": 757,
+"tempo": 1.04
+},
+"underwater": {
+"take": "N2",
+"at": 877,
+"tempo": 1.05
+},
+"dead": {
+"take": "N2",
+"at": 1124
+},
+"zero": {
+"take": "N2",
+"at": 1266
+},
+"run": {
+"take": "N1",
+"at": 1422
+},
+"desperate": {
+"take": "N2",
+"at": 1600
+},
+"locked": {
+"take": "N2",
+"at": 1752
+},
+"bubbles": {
+"take": "N1",
+"at": 1896
+},
+"ocean": {
+"take": "N2",
+"at": 2380
+}
+}
