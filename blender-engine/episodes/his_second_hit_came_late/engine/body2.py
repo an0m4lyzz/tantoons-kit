@@ -72,3 +72,28 @@ def fallen(v0,t,g=9.8):return v0*t-.5*g*t*t
 DARK=dict(keyc=lin('#8fa3c4')*.62,shade='#4a5a7c',rimc='#f2f7ff',rimk=1.25,rim2c='#9fb6d8',rim2k=.8,fog=(5,26,.55),foglo='#5a6f90',foghi='#31415f')
 def shaft(p0,p1,w0,w1,col,a):   # a beam of light, always facing the lens
     p0,p1=A(p0,float),A(p1,float);T=nz(p1-p0);N=nz(np.cross(T,view((p0+p1)/2)));C.F.put(A([p0-N*w0,p0+N*w0,p1+N*w1,p1-N*w1]),np.r_[lin(col)*a,1.],[(0,1,2),(0,2,3)],1)
+
+# ---------------------------------------------------------------- the operator: nobody important leaves the picture. S['keep']='KV' (or {'K':('hc','hip')}) pulls the camera back and sideways just enough
+def _need(S):
+    pos,look,fov=S['cam'];cm=camera(pos,look,fov,S['roll']);R=cm['R'];hy=math.tan(cm['fov']/2)*S.get('fill',.90);hx=hy*9/16;Q=[]
+    for nm in S['keep']:
+        if S[nm] is None:continue
+        b=wb(nm,S[nm]);ks=S['keep'][nm] if isinstance(S['keep'],dict) else ('hc','hip')
+        for k in ks:q=b[k] if k in('hc','hip','ch') else b[k[0]][k[1:]];d=R.T@(q-cm['pos']);Q.append((d[0],d[1],-d[2],.17 if k=='hc' else .13))
+    if not Q:return np.zeros(3)
+    a=max(Q,key=lambda q:(q[0]+q[3])/hx-q[2]);c=max(Q,key=lambda q:(-q[0]+q[3])/hx-q[2]);s=((a[0]+a[3])+(c[0]-c[3])-hx*(a[2]-c[2]))/2;bk=(a[0]+a[3]-s)/hx-a[2]
+    e1=(a[0]+a[3])/hx-a[2];e2=(-c[0]+c[3])/hx-c[2]   # overshoot on each side without any help
+    if bk<=0:s=e1*hx if e1>0 else -e2*hx if e2>0 else 0.;bk=0.
+    top=max(q[1]+q[3]*1.1-(q[2]+bk)*hy for q in Q);bot=max(-q[1]+q[3]-(q[2]+bk)*hy for q in Q);u=max(0,top)-max(0,min(bot,.3)) if top>0 else -max(0,min(bot,.3))
+    return R[:,0]*s+R[:,2]*bk+R[:,1]*u
+def operate(t,S,fn,a,b):
+    if not S.get('keep'):return
+    D=[]
+    for d in(-.075,-.05,-.025,0,.025,.05,.075):
+        q=min(max(t+d,a),b-1e-4)
+        if d==0:Z=S
+        else:Z=newS(q);fn(q,Z)
+        D.append(_need(Z) if Z.get('keep') else np.zeros(3))
+    v=sum(w*x for w,x in zip((.06,.12,.2,.24,.2,.12,.06),D));p,l,f=S['cam'];p=A(p,float)+v
+    if p[2]<.10 and S['zone']!='S':p[2]=.10
+    S['cam']=(p,A(l,float)+v,f)

@@ -13,7 +13,7 @@ CUTS=EP['cuts']
 def zone(t):return 'R' if t<7.60 or t>=35.6 else 'S' if t<10.8 else 'U'
 CLK=[(0,1.),(34.15,1.),(34.2,.0),(34.58,.0),(34.6,1.),(43,1.)]
 _ts=np.arange(0,DUR+1,1/480);_cw=np.cumsum(np.interp(_ts,[a for a,_ in CLK],[b for _,b in CLK]))/480;clock=lambda t:float(np.interp(t,_ts,_cw));rate=lambda t:float(np.interp(t,[a for a,_ in CLK],[b for _,b in CLK]))
-SHK=[(1.25,.34),(4.35,.24),(5.35,.18),(5.95,.24),(7.25,.50),(7.76,.40),(9.20,.10),(10.02,.20),(12.70,.05),(15.0,.12),(19.40,.12),(19.90,.18),(20.45,.28),(21.40,.34),(22.72,.20),(34.62,.55),(35.46,.40),(35.75,.40),(39.38,.55),(40.62,.10)]
+SHK=[(1.25,.34),(4.35,.24),(5.35,.18),(5.95,.24),(7.25,.50),(7.76,.40),(9.20,.10),(10.02,.20),(12.70,.05),(15.0,.12),(19.40,.12),(19.90,.18),(20.45,.28),(21.40,.34),(22.72,.20),(34.62,.55),(35.46,.40),(35.75,.40),(39.02,.60),(39.70,.08),(40.58,.10)]
 nse=lambda t,s:math.sin(t*37.1+s)*.6+math.sin(t*61.7+s*2.3)*.4
 def shake(t):
     if 34.2<=t<34.6:return A([0,0,0.]),0.
@@ -77,7 +77,7 @@ def aim(p,L,f,n):R,_=p['xf'];p['f'+L]=R.T@A(f,float);p['n'+L]=R.T@A(n,float);ret
 def breathe(p,t,k=1.,sp=2.4):b=math.sin(clock(t)*sp)*.016*k;p=dict(p);p['bend']=p['bend']+b;p['hp']=p['hp']-b*.7;p['HL']=p['HL']+A([.004*k*math.sin(t*sp),0,.010*k*math.sin(t*sp+.6)]);p['HR']=p['HR']+A([-.004*k*math.sin(t*sp),0,.010*k*math.sin(t*sp+.4)]);return p
 def stride(ph,A_=.50,H=.27,w=.085):
     o=[]
-    for s,q in((1,ph),(-1,ph+pi)):c_,s_=math.cos(q),math.sin(q);z=H*max(0,s_)**.9+(H*.9*max(0,s_)*max(0,c_))+.22*max(0,c_);o.append((A([s*w,A_*c_-.04,z]),.9*max(0,c_)*(1 if s_>0 else .55)-.25*max(0,-c_)*max(0,s_)))
+    for s,q in((1,ph),(-1,ph+pi)):c_,s_=math.cos(q),math.sin(q);r_=q%(2*pi);yc=c_ if r_<pi else -1+2*(r_-pi)/pi;z=H*max(0,s_)**.9+(H*.9*max(0,s_)*max(0,c_))+.22*max(0,c_);o.append((A([s*w,A_*yc-.04,z]),.9*max(0,c_)*(1 if s_>0 else .55)-.25*max(0,-c_)*max(0,s_)))
     return o
 def run(ph,lean=.45,**k):
     (fl_,pl),(fr_2,pr)=stride(ph);c_=math.cos(ph);b=dict(FL=fl_,FR=fr_2,fpL=pl,fpR=pr,fyL=.08,fyR=-.08,hip=(0,-.05,-.15+.05*abs(math.sin(ph))),tilt=lean*.45,bend=lean*.5,twist=.30*c_,hy=-.05*c_,hp=-lean*.75,HL=(.29,.02-.30*c_,-.22-.05*c_),HR=(-.29,.02+.30*c_,-.22+.05*c_),kL='fist',kR='fist',eL=(.6,1.,-.3),eR=(-.6,1.,-.3),knL=(.12,-1,.1),knR=(-.12,-1,.1),root=(0,0,.115*min(1,lean/.55)));b.update(k);return P(**b)
@@ -152,7 +152,8 @@ def facep(w,t):
 HITS=[]   # (time,x,z,strength): moments that freeze for two frames
 exec(open(HERE+'/poses.py',encoding='utf-8').read());exec(open(HERE+'/tools2.py',encoding='utf-8').read());exec(open(HERE+'/poses2.py',encoding='utf-8').read());exec(open(HERE+'/body2.py',encoding='utf-8').read());exec(open(HERE+'/shots.py',encoding='utf-8').read())
 def newS(t):return dict(K=None,V=None,cam=None,fx=lambda *a:None,roll=0.,light={},shk=1.,amb=1.,ground='',zone=zone(t),torn=False,crk=t>=21.42,bend=0.,door=0.,shake=0.,gust=0.,ink=0.,inklag=.30,cool=0.,live={})
-def shot(t):S=newS(t);[f for a,f in SHOTS if t>=a-1e-7][-1](t,S);return S
+def shot(t):
+    S=newS(t);i=max(j for j,q in enumerate(SHOTS) if t>=q[0]-1e-7);SHOTS[i][1](t,S);operate(t,S,SHOTS[i][1],SHOTS[i][0],SHOTS[i+1][0] if i+1<len(SHOTS) else DUR);return S
 def chunk(c,t,near=1.4):   # flying pieces, minus the ones that would block the lens
     if t<0:return
     m=c.mesh(t);X=np.asarray(m.P).reshape(-1,getattr(c,'nv',8),3);k=X.mean(1);d=k-C.cam['pos'];z=-(d@C.cam['R'][:,2]);r=np.linalg.norm(X-k[:,None],axis=2).max(1);bad=((np.linalg.norm(d,axis=1)<near+r*3)&(z>-r*2))|~clear_(k,.24);X=X.copy();X[bad]=k[bad][:,None];m.P=X.reshape(-1,3).astype(np.asarray(m.P).dtype);C.fr.add(m)
