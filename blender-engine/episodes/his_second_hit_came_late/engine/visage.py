@@ -4,8 +4,8 @@ import cairocffi as C,numpy as np
 CW,CH,U=720,1050,500
 hx=lambda h:tuple(int(h[i:i+2],16)/255 for i in(1,3,5))
 INK=hx('#0D0D12');A_=lambda q:np.array(q,float)
-WHO=dict(K=dict(SK='#F6C39A',SH='#D08C62',IR=('#b86a1e','#7c4212','#2c180b'),PU='#120a06',BR='#1b1b20',HA='#2B2D38',FA='#18181B',lash=.036,wing=(.030,-.014)),
-         V=dict(SK='#F6DDCB',SH='#C99E88',IR=('#a9bccd','#7489a0','#2b3646'),PU='#141a22',BR='#8c98b2',HA='#E2E8F0',FA='#b7c0d6',lash=.034,wing=(.046,-.018)))
+WHO=dict(K=dict(SK='#F6C39A',SH='#D08C62',IR=('#b86a1e','#7c4212','#2c180b'),PU='#120a06',BR='#8c1518',HA='#DC2626',FA='#9a1a20',lash=.036,wing=(.030,-.014)),
+         V=dict(SK='#F6DDCB',SH='#C99E88',IR=('#b4d3ea','#7ea6c6','#2b3f55'),PU='#141a22',BR='#5d6d86',HA='#9fb0c8',FA='#7585a0',lash=.034,wing=(.046,-.018)))
 # eye: outer corner, 2 upper-lid handles, inner corner, 2 lower-lid handles.  brow: 7 points round.  mouth: Lx,Ly,Rx,Ry,top,bottom,boxiness,clenched
 def ex(eye,iris,brow,mouth,**k):
     d=dict(eye=A_(eye),iris=A_(iris),brow=A_(brow),mouth=A_(mouth),fu=0.,bd=0.,bl=0.,lk=0.,ly=0.,fg=0.,cr=0.,lz=0.);d.update(k);return d

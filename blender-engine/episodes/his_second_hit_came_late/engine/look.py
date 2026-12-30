@@ -3,7 +3,7 @@ import sys,time,numpy as np,cv2
 from geo import *;from cast import *;import cast,rig
 from visage import atlas,E,AT
 def lt(**k):
-    l=dict(key=(-.45,-.75,.70),keyc='#ffffff',shade='#ffffff',rim=(.8,.5,.4),rimc='#ffffff',rimk=.6,rim2=(-.8,.4,-.2),rim2c='#D8C7FF',rim2k=.3,foglo='#dfe4ea',foghi='#dfe4ea',fog=(50,90,0),focus=(0,0,1),shadow=2.2,pts=[]);l.update(k);return l
+    l=dict(key=(-.45,-.75,.70),keyc='#ffffff',shade='#ffffff',rim=(.8,.5,.4),rimc='#ffffff',rimk=.6,rim2=(-.8,.4,-.2),rim2c='#D8C7FF',rim2k=.3,foglo='#EAECEF',foghi='#EAECEF',fog=(50,90,0),focus=(0,0,1),shadow=2.2,pts=[]);l.update(k);return l
 base=dict(HL=(.36,-.09,-.50),HR=(-.36,-.09,-.50),nL=(-1.,.15,.3),nR=(1.,.15,.3),kL='relax',kR='relax',FL=(.17,0,0),FR=(-.17,0,0),fyL=.30,fyR=-.30,eL=(.45,1.,-.2),eR=(-.45,1.,-.2),wt=1.)
 if __name__=='__main__':
     mode=sys.argv[1] if len(sys.argv)>1 else 'turn';R=[]
