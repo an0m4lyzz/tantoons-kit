@@ -5,7 +5,7 @@ description: How to animate and check character movement in Tantoons fight Short
 
 # Anime fight motion
 
-Written after Episode 18, "His Second Hit Came Late", where the hits looked good but the movement between them was called awkward three times. Read it before posing a fight, and again before every review.
+Written after Episode 18, "His Second Hit Came Late", where the hits looked good but the movement between them was called weird or awkward more than once. Read it before posing a fight, and again before every review.
 
 ## The main lesson
 Awkward movement almost never sits in the hit. It sits in the half second before and after it: fighters freeze, wait for each other, or stop at every pose. Judge the gaps first.
