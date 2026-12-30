@@ -94,20 +94,22 @@ def _one(f):
     return f,o
 if __name__=='__main__':   # bake: look at the whole film once, then let every elbow and knee swing along an arc instead of flipping over
     os.environ['BAKE']='1'
+    import sys;OLD=dict(np.load(_f)) if len(sys.argv)>2 and os.path.exists(_f) else {};F0,F1=(int(float(sys.argv[1])*60+.5),int(float(sys.argv[2])*60+.5)) if len(sys.argv)>2 else (0,10**9)   # python3 human.py 0 8.2: only this stretch, cut to cut
     if os.path.exists(_f):os.remove(_f)
     from multiprocessing import Pool
     import show;from fps import NF
-    with Pool() as p:R=dict(p.map(_one,range(NF),20))
+    with Pool() as p:R=dict(p.map(_one,range(F0,min(F1,NF)),20))
     cut=[sum(f/60+1e-6>=c-1e-6 for c in show.CUTS) for f in range(NF)];T={}
     for nm in'KV':
         for b,sg in(('el',3.),('kn',2.5)):
             for L in'LR':
-                k=nm+b+L;M=np.zeros((NF,3));V=[R[f].get(k) for f in range(NF)]
+                k=nm+b+L;M=np.zeros((NF,3));V=[R[f].get(k) if f in R else None for f in range(NF)]
                 for f in range(NF):
                     if V[f] is None:continue
                     q=np.zeros(3)
                     for j in range(max(0,f-9),min(NF,f+10)):
                         if V[j] is not None and cut[j]==cut[f]:q+=V[j]*math.exp(-.5*((j-f)/sg)**2)
                     M[f]=nz(q)
+                if k in OLD:M=np.where(((np.arange(NF)>=F0)&(np.arange(NF)<F1))[:,None],M,OLD[k])
                 T[k]=M
     np.savez_compressed(_f,**T);print('baked',NF,'frames')

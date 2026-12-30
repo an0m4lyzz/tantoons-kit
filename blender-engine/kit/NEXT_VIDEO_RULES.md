@@ -66,3 +66,6 @@
 - **Change light or place at least once in the first 12 seconds.** The Wet Fuse did not.
 - **The third blow of three is the loudest.** Put 0.07 s of air in front of it.
 - Run `anime-studio/review.py` on every finished film and look at all four sheets.
+
+## Added after His Second Hit Came Late
+- **Movement rules now live in `.claude/skills/anime-fight-motion/SKILL.md`**, with the tools in `kit/motion/`. The short version: never stop at a pose, both fighters always have a job, judge the half second before and after each hit on the plain stage first.

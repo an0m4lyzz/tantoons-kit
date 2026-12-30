@@ -5,6 +5,8 @@ description: Permanent production rules for every Tantoons / Mr. Boater YouTube 
 
 > **New episodes (Dec 2026 on) use `blender-engine/`, not Remotion.** Read `blender-engine/README.md` and `blender-engine/PRODUCTION_SPEC.txt` first. Where this file disagrees with them (Remotion-only, 30 fps, Mr. Boater as lead, 58-64 s), they win. The rest still applies.
 
+> **Fight scenes:** read the `anime-fight-motion` skill before posing, reviewing or fixing any movement.
+
 # Tantoons Bible
 
 These rules apply to every episode. A render that breaks one of them is not finished.
