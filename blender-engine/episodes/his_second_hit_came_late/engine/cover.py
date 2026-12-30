@@ -1,23 +1,25 @@
-# the cover: the uppercut at 34.6 s from its own camera, 4K, no text.  python cover.py out.png   |   python cover.py test a b c ... (azimuths)
+# the cover: the palm at 34.6 s from its own camera, 4K, no text.   python cover.py out.png [small]
 import sys,math,numpy as np,cv2
 import show
-A=np.array;T0=34.6834;_s=show.shot
-def cam(yaw=-.45,az=0.,d=3.0,z=.1,look=(1.55,0,2.62),fov=40,roll=-8,face='yell',hy=0.):
+A=np.array;T0=34.606;_s=show.shot
+def cam(az=-.12,el=-.10,d=2.72,look=(-.42,.42,1.36),fov=40,roll=-9.,khy=.5,kyaw=.4,vhy=-.3,vx=0.):
     def s(t):
-        S=_s(t);a=math.radians(az);l=A(look,float);S['cam']=(tuple(l+A([math.sin(a)*d,-math.cos(a)*d,z])),tuple(l),fov);S['roll']=roll;S['shk']=0.
-        c0=S['C'];fi=show.wb('C',c0)['R']['h'];p={k:v for k,v in c0.items() if k not in('xf','wt','wind','grav','flo')};p=show.mir(p);p['hy']=p['hy']+hy   # same punch thrown with the far hand, so his face stays open to the lens
-        q=show.fig(p,t,(0,0,0),show.RZ(show.RY_+yaw),wind=(-.03,.02,-.35),grav=(0,.1,-.5),flo=1.);show.sockets(q,show.CFG['C']);h=show.wb('C',q)['L']['h'];q['xf']=(q['xf'][0],fi-h);S['C']=q;f0=S['fx']
-        def fx(GC,GZ,S_):
-            g=dict(GC);g['L'],g['R']=GC['R'],GC['L'];rg=show.ring;show.ring=lambda *a,**k:None;mv=show.move
-            def clean(m,**k):   # no brass over a face
-                m=mv(m,**k);X=np.asarray(m.P).reshape(-1,8,3);k_=X.mean(1);bad=~show.clear_(k_,.21);X=X.copy();X[bad]=k_[bad][:,None];m.P=X.reshape(-1,3).astype(np.asarray(m.P).dtype);return m
-            show.move=clean
-            try:f0(g,GZ,S_)
-            finally:show.ring=rg;show.move=mv
-            c=g['R']['h']+A([.0,.75,-.12]);n=(0,-1,.12);[rg(c+A([0,.02*i,0]),1.,1.-u,R,n,1.,w,q,160) for i,(u,R,w,q) in enumerate(((.55,1.10,.12,show.WH),(.55,1.34,.07,show.GO),(.55,1.62,.03,show.WH)))]   # crisp shock rings behind them, clear of both faces
+        S=_s(t);l=A(look,float);S['cam']=(tuple(l+d*A([math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)])),tuple(l),fov);S['roll']=roll;S['shk']=0.
+        K,V=S['K'],S['V'];h0=show.wb('K',K)['L']['h'];R,T=K['xf'];R2=show.RZ(kyaw)@R;K['xf']=(R2,T);K['hy']=K['hy']+khy;V['hy']=V['hy']+vhy;K['front']=1.
+        h=show.wb('K',K)['L']['h'];K['xf']=(R2,T+(h0-h)*A([1,1,0]));V['wind']=V['wind']+A([-.10,0,.12]);f0=S['fx']
+        def fx(GK,GV,S_):
+            im=show.impact;show.impact=lambda *a,**k:None
+            try:f0(GK,GV,S_)
+            finally:show.impact=im
+            c=show.PM();n=show.nz(show.C.cam['pos']-c)
+            show.star(c-n*.75,1.55,show.GLD,15,.2,.42,1.,0,0,7);show.star(c-n*.70,1.12,show.WH,13,.5,.40,1.,0,0,9)   # one big gold and white burst behind them, clear of both faces
         S['fx']=fx;return S
-    show.shot=s;fp=show.__dict__.setdefault('_fp',show.facep)
-    def facep(w,t):return dict(show.EX['K'][face]) if w=='C' else fp(w,t)
-    show.facep=facep
-if __name__=='__main__':   # python cover.py out.png
-    cam(-.45,d=2.55,look=(1.55,0,2.66),hy=-.18);W=2160;i=show.frame(T0,W,W*16//9,2)[:,:,::-1];cv2.imwrite(sys.argv[1],i);cv2.imwrite(sys.argv[1].rsplit('.',1)[0]+'.jpg',cv2.resize(i,(1080,1920),interpolation=cv2.INTER_AREA),[1,93])
+    show.shot=s;fp=show.facep
+    show.facep=lambda w,t:dict(show.EX['K']['yell']) if w=='K' else dict(show.EX['V']['shock'])
+if __name__=='__main__':
+    if sys.argv[2:]==['small']:
+        L=[]
+        for q in(dict(kyaw=.6,khy=.25,vhy=-.1),dict(kyaw=.75,khy=.25,vhy=-.3,az=.12,el=-.14),dict(kyaw=.6,khy=.4,vhy=-.45,d=2.4,el=-.18,look=(-.33,.42,1.40)),dict(kyaw=.4,khy=.5,vhy=-.3,d=2.5,az=-.12,look=(-.36,.42,1.36))):
+            show.facep=show.__dict__.setdefault('_fp',show.facep);show.shot=_s;cam(**q);L.append(show.frame(T0,540,960,2))
+        cv2.imwrite(sys.argv[1],np.hstack(L)[:,:,::-1])
+    else:cam(**eval(sys.argv[2]) if len(sys.argv)>2 else {});W=2160;i=show.frame(T0,W,W*16//9,2)[:,:,::-1];cv2.imwrite(sys.argv[1],i);cv2.imwrite(sys.argv[1].rsplit('.',1)[0]+'.jpg',cv2.resize(i,(1080,1920),interpolation=cv2.INTER_AREA),[1,93])
