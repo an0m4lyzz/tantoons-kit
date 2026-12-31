@@ -5,6 +5,7 @@ What we took from the "12 repos to make anime" post on X (seen 31 Dec 2026). All
 | File | What it is for |
 |---|---|
 | `animatic.py` | The whole film as moving line drawings with sound, shot numbers, clock and spoken line. Also still boards, one panel per shot |
+| [`example/`](example) | A 5.1 s fight beat built this way: first storyboard, fixed storyboard, finished clip, and what changed |
 | `TOOLS_12.md` | The 12 repos: what they need, what the licence says, use or skip |
 
 ```bash
