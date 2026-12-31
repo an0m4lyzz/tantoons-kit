@@ -40,6 +40,13 @@ def simulate(P0,V0,c,T,dt=1/960,out=240,mu=.75,rest=.27,g=9.81,drag=.25,floor=0.
                 if b<.03:Y[11+s]+=F*(.03-b)*.5;Y[13+s]-=F*(.03-b)*.2
                 m=(Y[4+s]+Y[9+s])/2;b=(Y[7+s]-m)@Fc
                 if b>-.01:Y[7+s]-=Fc*(b+.01)*.25
+                d_=Y[11+s]-Y[1+s];b=d_@F;m_=-.50*np.linalg.norm(d_)   # a thigh goes back about 30 degrees, no further
+                if b<m_:Y[11+s]+=F*(m_-b)*.6;Y[13+s]+=F*(m_-b)*.4;Y[0]-=F*(m_-b)*.12
+            for i_,mr in((9,.20),(10,.20),(7,.19),(8,.19)):   # arms stay outside the own chest
+                d_=Y[i_]-Y[0];k_=d_@Zp;l_=np.linalg.norm(Y[3]-Y[0])
+                if -.05<k_<l_+.05:
+                    r_=d_-Zp*k_;q_=np.linalg.norm(r_)
+                    if q_<mr:Y[i_]+=(r_/q_ if q_>.02 else F)*(mr-q_)*.7
             z=floor+RAD-Y[:,2];u=(z>0)&(q*dt>=solid)
             if u.any():
                 dxy=(Y-X)[u][:,:2];l=np.linalg.norm(dxy,axis=1)+1e-12;Y[u,2]+=z[u];r=np.minimum(1.,mu*(z[u]+2e-5)/l*(3. if it==0 else 1.));Y[np.flatnonzero(u)[:,None],[0,1]]-=dxy*r[:,None]
@@ -63,7 +70,7 @@ class Limp:   # pose(tau): the rig pose at that physical second
         for j,k in enumerate('LR'):
             sh,el,h=L(4+j),L(7+j),L(9+j);p['w'+k]=h;v=el-(sh+h)/2;ax=nz(h-sh);v=v-ax*(v@ax);p['e'+k]=nz(CM.T@v) if np.linalg.norm(v)>.02 else A([1. if j==0 else -1.,.6,-.2]);p['f'+k]=None;p['n'+k]=None;p['k'+k]=(2.3,2.6,2.8,2.9)
             hj,kn,an=L(1+j),L(11+j),L(13+j);ax=nz(an-hj);v=kn-(hj+an)/2;v=v-ax*(v@ax);p['kn'+k]=nz(v) if np.linalg.norm(v)>.02 else A([0,-1.,0])
-            sh_=nz(an-kn);fw=A([0,-1.,0])-sh_*(A([0,-1.,0])@sh_);fw=nz(fw) if np.linalg.norm(fw)>.15 else nz(A([0,0,1.])-sh_*sh_[2]);toe=nz(sh_*.75+fw*.80);zf=nz(-sh_*.80+fw*.75);yf=-toe;zf=nz(zf-yf*(zf@yf));xf=np.cross(yf,zf);p['FM'+k]=np.stack([xf,yf,zf],1);p['F'+k]=an-A([0,0,.085*c['fs']]);p['fy'+k]=0.;p['fp'+k]=0.
+            sh_=nz(an-kn);fw=p['kn'+k]-sh_*(p['kn'+k]@sh_);fw=nz(fw) if np.linalg.norm(fw)>.15 else nz(A([0,0,1.])-sh_*sh_[2]);toe=nz(sh_*.75+fw*.80);zf=nz(-sh_*.80+fw*.75);yf=-toe;zf=nz(zf-yf*(zf@yf));xf=np.cross(yf,zf);p['FM'+k]=np.stack([xf,yf,zf],1);p['F'+k]=an-A([0,0,.085*c['fs']]);p['fy'+k]=0.;p['fp'+k]=0.
         return R,X[0].copy(),p
     def pose(s,tau):
         x=max(0.,min(len(s.R)-1.001,tau*240));i=int(x);u=x-i;R0,T0,p=s.K[i];R1,T1,q=s.K[i+1];o=dict(p)

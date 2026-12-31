@@ -5,6 +5,7 @@ Movement, body and fall made new after the owner's review of the storyboard on 3
 - `cast.py`: Brant's new body. Deltoid, biceps, triceps, elbow point, two forearm muscles, V-shaped torso, quads and calves, jacket and hair that follow the air.
 - `rag.py`: the throw is simulated (15 weights, gravity 9.81). The bench stops the shoulders and the legs go on over the top.
 - `open1_cast.py`: poses, faces, Krag, cameras, effects.
+- `anatomy.py`, `human.py`: every pose is brought inside human joint limits. `open1.py film` refuses to render while a fault is open. First pass: 60 faults for Brant. Now: 3, all inside the exploding bench at 3.77 s.
 - `jump.py`: lists every joint that jumps from one frame to the next. Only the hits may appear.
 
 ```bash

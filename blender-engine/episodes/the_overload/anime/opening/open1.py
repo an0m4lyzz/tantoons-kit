@@ -20,6 +20,7 @@ if __name__=='__main__':
             im=np.clip(shoot1(t,W,H,2),0,255).astype(np.uint8)[...,::-1].copy();cv2.putText(im,f"{t:.2f}",(6,22),0,.6,(0,0,0),4);cv2.putText(im,f"{t:.2f}",(6,22),0,.6,(255,255,255),1);T.append(im);t+=st
         T+=[np.zeros_like(T[0])]*(-len(T)%n);cv2.imwrite(o,np.vstack([np.hstack(T[i:i+n]) for i in range(0,len(T),n)]),[1,90])
     else:
+        SK=((3.7,4.32),);AIR=((2.9,4.05),(4.36,5.36));B_K=_bk();an.gate(an.check(B_K['B'],'B',cast.BR,cuts=CUT1,hits=HIT1+(3.70,),skid=SK,air=AIR,contacts=((TEL,'Lel',ELT()),))+an.check(B_K['K'],'K',cast.KG,cuts=CUT1,hits=HIT1,skid=((2.6,3.4),(4.9,5.4))),allow=[(3.75,3.85,'inside the exploding bench')])
         o,a,b,fps,W=sys.argv[2],*map(float,sys.argv[3:6]),int(sys.argv[6]);H=W*16//9;p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',o],stdin=subprocess.PIPE)
         for i in range(int(round(a*fps)),int(round(b*fps))):p.stdin.write(np.clip(shoot1(i/fps,W,H,int(os.environ.get('SSB','2'))),0,255).astype(np.uint8).tobytes())
         p.stdin.close();p.wait()

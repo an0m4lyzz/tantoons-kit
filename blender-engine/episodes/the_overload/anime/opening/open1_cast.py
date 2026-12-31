@@ -1,8 +1,8 @@
 import pickle,hashlib
 BYAW=RY_-.42            # he is turned a little to the lens, so his face can act
 # ---------------------------------------------------------------- BRANT, poses. Hips and chest first, hands last
-RC=V_(LUNGE,hip=(.03,-.16,-.24),hyaw=.50,hpit=.06,twist=.50,bend=.26,side=.05,hy=-.70,hp=-.10,HL=(.13,-.22,.02),fL=(-.1,-.3,.95),nL=(-.95,.25,-.05),eL=(.6,.4,-.95),HR=(-.10,-.58,.02),eR=(-1.,.25,-.4),knL=(.15,-1,0),knR=(-.15,-1,0))
-RC2=V_(RC,hip=(.03,-.24,-.27),bend=.33,twist=.58,hyaw=.56,hp=-.16)                       # he leans his whole weight on it
+RC=V_(LUNGE,hip=(.03,-.16,-.24),hyaw=.50,hpit=.18,twist=.50,bend=.16,side=.05,hy=-.70,hp=-.10,HL=(.13,-.22,.02),fL=(-.1,-.3,.95),nL=(-.95,.25,-.05),eL=(.6,.4,-.95),HR=(-.10,-.58,.02),eR=(-1.,.25,-.4),knL=(.15,-1,0),knR=(-.15,-1,0))
+RC2=V_(RC,hpit=.26,hip=(.03,-.22,-.27),bend=.20,twist=.58,hyaw=.56,hp=-.16)                       # he leans his whole weight on it
 BNC=V_(RC,hip=(-.01,.05,-.20),hyaw=.02,twist=-.16,bend=.06,side=-.05,hy=.10,hp=.02,HL=(.20,-.30,-.10),HR=(-.24,-.36,-.02),eR=(-1.,.6,-.3),fR=(.1,-.7,.6),nR=(.9,.2,-.2))   # and the rubber throws it back
 SHK=V_(BNC,hip=(.01,.08,-.17),bend=.10,twist=-.24,hy=.20,hp=.06,HR=(-.17,-.33,-.12),fR=(.05,-.55,.8),HL=(.16,-.30,-.16),fL=(-.1,-.6,.7))
 LOOKF=V_(SHK,hp=-.34,hy=.0,bend=.16,HR=(-.12,-.34,-.14))                                 # looks at his own fist
@@ -12,10 +12,10 @@ GUH=V_(GUP,hip=(.0,.20,-.27),bend=.62,twist=-.20,hyaw=-.12,hp=-.30,hy=-.10,hr=.1
 FL0,FR0=SO(-.62,.10),SO(-1.42,-.10)
 def feetB(p,gl,gr,rl=0.,rr=0.):return feetat('B',p,gl,gr,rl,rr)
 def b_a(t):   # 0 - 2.70: one spot on the floor, both soles planted, one step back when the shell throws him
-    q=flow0(t,[(-.10,RC),(.02,RC),(.34,RC2,'o'),(.40,RC2),(.52,BNC,'i'),(.80,SHK,'o'),(1.02,SHK),(1.20,LOOKF,'o'),(1.38,LOOKF),(1.62,LOOKU,'o'),(2.28,V_(LOOKU,hip=(.0,.15,-.20),hp=.18)),(2.50,GUP,'i'),(2.70,V_(GUP,hip=(.01,.09,-.35),bend=.38))])
+    q=flow0(t,[(-.10,RC),(.02,RC),(.34,RC2,'o'),(.40,RC2),(.52,BNC,'i'),(.72,SHK),(.82,V_(SHK,HR=(-.22,-.30,-.30),fR=(.0,-.6,-.6),bend=.17,hp=-.12,side=-.07)),(.90,V_(SHK,HR=(-.16,-.36,-.17),fR=(.05,-.8,.3),bend=.15,hp=-.14)),(1.02,V_(LOOKF,hp=-.20)),(1.20,LOOKF,'o'),(1.38,LOOKF),(1.62,LOOKU,'o'),(2.28,V_(LOOKU,hip=(.0,.15,-.20),hp=.18)),(2.50,GUP,'i'),(2.70,V_(GUP,hip=(.01,.09,-.35),bend=.38))])
     x=float(glide(t,[(0,[-.93]),(.34,[-.90],'o'),(.42,[-.91]),(.62,[-1.16]),(.90,[-1.20],'o'),(2.2,[-1.22]),(2.5,[-1.16],'o'),(2.70,[-1.16])])[0])
     tr=.016*math.sin(t*88)*sm(t,.05,.2)*(1-sm(t,.36,.42));q=dict(q);q['twist']+=tr;q['hr']+=tr*1.4
-    u=sm(t,.50,.74);gl=FL0*1.;gr=lp(FR0,SO(-1.70,-.12),u)+A([0,0,.07*math.sin(pi*u)]);u2=sm(t,.62,.86);gl=lp(FL0,SO(-.86,.10),u2)+A([0,0,.035*math.sin(pi*u2)])
+    u=sm(t,.50,.74);gl=FL0*1.;gr=lp(FR0,SO(-1.70,-.12),u)+A([0,0,.09*math.sin(pi*min(1,u*1.04))]);u2=sm(t,.62,.86);gl=lp(FL0,SO(-.86,.10),u2)+A([0,0,.075*math.sin(pi*min(1,u2*1.02))])
     q['fyL'],q['fyR']=.10,-.55
     vx=-2.4*math.exp(-((t-.55)/.10)**2)
     p=fig(q,t,(x,0,0),BYAW,(-.25*math.exp(-t*7)-vx*.45-.04,.05,.03));p=feetB(p,gl,gr,0.,.62*(1-sm(t,.40,.62))+.10)
@@ -29,12 +29,12 @@ def _sim():
     p=contactpose(TH);P0=rag.points(wbG(p));c=P0.mean(0);V=np.tile(A([-6.0,-.0,4.15]),(15,1));om=A([0,-2.7,.25]);V+=np.cross(om,P0-c)
     I=rag.I
     for k,f in(('kL',.80),('kR',.72),('aL',.62),('aR',.50),('hL',.42),('hR',.34),('eL',.80),('eR',.74),('h',1.06),('c',1.05)):V[I[k]]*=A([f,1,f])
-    tb=TB-TH;key=hashlib.md5(repr((P0.round(5).tolist(),V.round(5).tolist(),tb,6)).encode()).hexdigest();f='sim_'+key+'.pkl'
+    tb=TB-TH;key=hashlib.md5(repr((P0.round(5).tolist(),V.round(5).tolist(),tb,8)).encode()).hexdigest();f='sim_'+key+'.pkl'
     if os.path.exists(f):return pickle.load(open(f,'rb'))
     base=V_(GUH,kL='fist',kR='fist');L=rag.Limp(rig,cast.BR,base,P0,V,1.7,brake=((tb,.28,2.1),),solid=.05);K=(L.R,L.K);pickle.dump(K,open(f,'wb'));return K
 def wbG(p):
     G=rig.body(cast.BR,dict(p));R,T=p['xf'];f=lambda v:R@A(v,float)+T;o={k:f(G[k]) for k in('hip','ch','hc')}
-    for L in'LR':o[L]={k:f(G[L][k]) for k in('hj','sh','el','h','kn','an')}
+    for L in'LR':o[L]={k:f(G[L][k]) for k in('hj','sh','el','h','kn','an','sole')}
     return o
 _L=[None]
 def ragp(t):
@@ -42,18 +42,18 @@ def ragp(t):
     p=dict(_L[0].pose(t-TH));R0,X0=p['xf'];x=_L[0];i=max(0,min(len(x.R)-1,int((t-TH)*240)));v=x.R[i][1].mean(0);p['limp']=True;p['wind']=R0.T@(-v*.30+A([0,0,.05]));p['wt']=t*13;p['grav']=R0.T@A([0,0,-1.]);p['flo']=0.;return p
 # ---- he is awake: over the shoulders, feet under him, skid, hand on the floor
 def lowz(p):   # height of the lowest joint above the floor, with its flesh
-    X=rag.points(wbG(p));return float((X[:,2]-rag.RAD).min())
-SKC=P(hip=(0,.10,-.52),hyaw=.10,hpit=.30,bend=.62,twist=-.30,hp=.10,hy=.05,side=-.10,FL=(.26,-.46,0),FR=(-.26,.30,0),fpL=-.10,fpR=.62,fyL=.25,fyR=-.45,knL=(.45,-1,.2),knR=(-.5,-1,-.2),HL=(.42,.10,.06),HR=(-.16,-.36,-.50),kL='fist',kR=(1.4,1.3,1.3,1.5),fL=(.1,-.5,.7),fR=(-.05,-.75,-.65),nR=(0,.6,-.8),nL=(-.9,.2,0),eL=(.9,.9,.2),eR=(-1.,.3,.1))
-CRL=V_(SKC,hip=(0,.02,-.50),hpit=.42,bend=.50,twist=-.10,FL=(.18,-.30,0),FR=(-.18,.52,0),fpL=.0,fpR=.85,HL=(.26,-.02,-.30),HR=(-.32,.10,-.28),kR='fist',fR=(0,-.7,.2),nR=(.9,.2,0),hp=-.40,eR=(-.8,.9,-.1))
-PSH=P(hip=(0,-.10,-.10),hyaw=-.10,hpit=.62,bend=.28,twist=-.34,hp=-.62,hy=.20,side=.0,FL=(.15,-.34,.34),FR=(-.13,.62,0),fpL=.25,fpR=1.15,fyL=.05,fyR=-.10,knL=(.25,-1,.3),knR=(-.1,-1,0),HL=(.22,-.36,-.06),HR=(-.30,.12,-.06),kL='fist',kR='fist',fL=(-.1,-.6,.6),fR=(.05,-.5,.8),nL=(-.9,.2,0),nR=(.9,.2,0),eL=(.7,.6,-.8),eR=(-.8,1.,.1))
+    w=wbG(p);X=rag.points(w);return float(min((X[:,2]-rag.RAD).min(),w['L']['sole'][2]+.0,w['R']['sole'][2]+.0))
+SKC=P(hip=(0,.10,-.52),hyaw=.10,hpit=.30,bend=.62,twist=-.30,hp=.10,hy=.05,side=-.10,FL=(.26,-.46,0),FR=(-.26,.30,0),fpL=-.10,fpR=.62,fyL=.25,fyR=-.45,knL=(.45,-1,.2),knR=(-.5,-1,-.2),HL=(.46,-.08,.00),HR=(-.16,-.36,-.50),kL='fist',kR=(1.4,1.3,1.3,1.5),fL=(.1,-.5,.7),fR=(-.05,-.75,-.65),nR=(0,.6,-.8),nL=(-.9,.2,0),eL=(.9,.9,.2),eR=(-1.,.3,.1))
+CRL=V_(SKC,hip=(0,.02,-.50),hpit=.42,bend=.50,twist=-.10,FL=(.18,-.30,0),FR=(-.18,.52,0),fpL=.0,fpR=.85,HL=(.26,-.30,-.26),HR=(-.32,.06,-.30),kR='fist',fR=(0,-.7,.2),nR=(.9,.2,0),hp=-.40,eR=(-.8,.9,-.1))
+PSH=P(hip=(0,-.10,-.10),hyaw=-.10,hpit=.62,bend=.28,twist=-.34,hp=-.62,hy=.20,side=.0,FL=(.15,-.34,.34),FR=(-.13,.62,0),fpL=.25,fpR=1.15,fyL=.05,fyR=-.10,knL=(.25,-1,.3),knR=(-.1,-1,0),HL=(.32,.04,-.10),HR=(-.18,-.38,-.14),kL='fist',kR='fist',fL=(-.1,-.6,.3),fR=(.05,-.6,.6),nL=(-.9,.2,0),nR=(.9,.2,0),eL=(.9,.9,.15),eR=(-.8,1.,.1))
 AIW=P(hip=(0,0,0),hyaw=-.42,hpit=.30,bend=.02,twist=-.72,side=.10,hp=-.24,hy=.66,FL=(.14,-.44,.34),FR=(-.13,.34,.24),fpL=.35,fpR=1.15,knL=(.25,-1,.35),knR=(-.15,-1,.1),HL=(.18,-.46,.06),HR=(-.24,.02,.10),kL='fist',kR='fist',fL=(-.1,-.7,.5),fR=(.35,-.3,.9),nL=(-.9,.2,0),nR=(.8,.4,0),eL=(.6,.6,-.8),eR=(-1.,.75,.25))
 AIH=P(hip=(0,-.05,0),hyaw=.52,hpit=.22,bend=.30,twist=.86,side=.12,hp=-.20,hy=-.86,FL=(.16,.06,.26),FR=(-.14,-.30,.46),fpL=1.05,fpR=.6,knL=(.2,-1,.1),knR=(-.2,-1,.45),HL=(.28,.06,-.16),HR=(.03,-.20,.05),kL='fist',kR='fist',fL=(-.1,-.7,.4),fR=(.9,-.1,.30),nL=(-.9,.2,0),nR=(.1,.4,-1.),eL=(.8,.9,-.3),eR=(-.42,-1.,.30))
 AID=V_(AIH,bend=.46,twist=.96,hyaw=.60,hpit=.26,hip=(0,-.09,-.02))
-FAL=P(hip=(0,.05,-.05),hyaw=.12,hpit=.10,bend=.24,twist=.10,hp=-.24,hy=-.20,FL=(.20,-.30,.10),FR=(-.20,.24,.06),fpL=.5,fpR=.7,knL=(.35,-1,.2),knR=(-.4,-1,0),HL=(.30,-.22,.02),HR=(-.32,-.10,.02),kL='fist',kR='fist',fL=(-.1,-.6,.6),fR=(.1,-.6,.6),nL=(-.9,.2,0),nR=(.9,.2,0),eL=(.9,.6,-.2),eR=(-.9,.6,-.2))
+FAL=P(hip=(0,.05,-.05),hyaw=.12,hpit=.10,bend=.24,twist=.10,hp=-.24,hy=-.20,FL=(.20,-.30,.10),FR=(-.20,.24,.06),fpL=.5,fpR=.7,knL=(.35,-1,.2),knR=(-.4,-1,0),HL=(.24,-.32,-.02),HR=(-.31,-.06,-.14),kL='fist',kR='fist',fL=(-.1,-.6,.6),fR=(.1,-.6,.6),nL=(-.9,.2,0),nR=(.9,.2,0),eL=(.9,.6,-.2),eR=(-.9,.6,-.2))
 LDN=V_(LAND,hip=(0,.02,-.40),bend=.50,hp=-.20,hy=.10,HL=(.16,-.38,-.06),HR=(-.24,-.20,-.10),fL=(-.15,-.4,.9),fR=(.1,-.35,.9),nL=(-.95,.25,0),nR=(.95,.25,0),eL=(.75,.4,-.9),eR=(-.75,.5,-.8))
 TEL=4.90;THE=.17
 _leg=lambda q,o:V_(q,**{k:o[k] for k in('FL','FR','fyL','fyR','fpL','fpR','knL','knR')})
-AIW=V_(_leg(mir(AIW),AIW),hpit=.62,bend=.10,hp=-.52,FR=(-.13,.52,.34),FL=(.14,-.40,.42))
+AIW=V_(_leg(mir(AIW),AIW),HL=(.31,.10,-.02),hpit=.62,bend=.10,hp=-.52,FR=(-.13,.52,.34),FL=(.14,-.40,.42))
 AIH=V_(mir(AIH),hpit=.50,bend=.26,hp=-.46,FR=(-.16,.40,.40),FL=(.14,-.24,.40),HR=(-.30,.10,-.18));AID=V_(mir(AID),hpit=.54,bend=.44,hp=-.44,FR=(-.16,.46,.46),FL=(.14,-.20,.42),HR=(-.30,.12,-.18))
 E1=A([0.,0,0])
 def rollp(t,raw=0):   # 3.84 - 4.36. angle: how far he has gone round. x: friction eats the speed
@@ -61,7 +61,7 @@ def rollp(t,raw=0):   # 3.84 - 4.36. angle: how far he has gone round. x: fricti
     q=flow0(t,[(TR,TUCK),(3.97,TUCK),(4.09,SKC,'o'),(4.18,V_(SKC,hip=(0,.08,-.54),bend=.66)),(4.30,CRL,'o')]);x=float(glide(t,[(TR,[X0R]),(3.97,[-5.72]),(4.10,[-6.08]),(4.30,[-6.30],'o'),(4.5,[-6.28])])[0])
     k=sm(t,4.04,4.12);R=rot(A([0,1,0]),an)@RZ(BYAW);q=dict(q);q['cen']=0.;p=fig(q,t,(0,0,0),R,(1.6*(1-sm(t,4.05,4.3)),.03,.08));C0=wbG(p)['hip'];p['xf']=(R,A([x,-.08,0])-C0*A([1,1,0]));T=p['xf'][1];dz=-lowz(p) if raw else float(np.mean([rollp(max(TR,t+d),1) for d in(-.036,-.024,-.012,0,.012,.024,.036)]))
     if raw:return dz
-    p['xf']=(R,T+A([0,0,dz])*(1-k));
+    p['xf']=(R,T+A([0,0,dz])*(1. if k<1 else 0.));
     if k>=1:p=feetat('B',p,wb('B',p)['L']['sole']*A([1,1,0]),wb('B',p)['R']['sole']*A([1,1,0]),float(p['fpL']),float(p['fpR']))
     return p
 def slerpR(R0,R1,u):M=R0.T@R1;w=math.acos(max(-1,min(1,(np.trace(M)-1)/2)));ax=A([M[2,1]-M[1,2],M[0,2]-M[2,0],M[1,0]-M[0,1]]);return R0 if np.linalg.norm(ax)<1e-6 else R0@rot(ax,w*u)
@@ -81,7 +81,7 @@ def _start():
 # ---- the elbow: one push from the floor, a real arc, contact at the top of it
 def elb(t,GKs):   # GKs: where his shoulder plate is at the hit
     Tp=4.44;hit=TEL
-    q=flow0(t,[(4.28,CRL),(4.46,PSH),(4.62,AIW,'o'),(4.70,V_(AIW,twist=-.80)),(TEL,AIH,'i'),(TEL+THE,AID,'o'),(5.17,FAL),(5.36,LDN),(5.50,V_(LDN,hip=(0,.02,-.34),bend=.42,hp=-.12),'o')])
+    q=flow0(t,[(4.28,CRL),(4.46,PSH),(4.62,AIW,'o'),(4.70,V_(AIW,twist=-.80)),(TEL,AIH,'i'),(TEL+THE,AID,'o'),(5.19,V_(FAL,HL=(.12,-.35,.00),HR=(-.31,.04,-.20),twist=.12,hyaw=.22)),(5.28,FAL),(5.36,LDN),(5.50,V_(LDN,hip=(0,.02,-.34),bend=.42,hp=-.12),'o')])
     return q
 def hipat(p,H):p=dict(p);p['xf']=(p['xf'][0],p['xf'][1]+A(H,float)-wbG(p)['hip']);return p
 _E={}
@@ -127,7 +127,7 @@ KX0=.44
 KBR=V_(K0,hp=.10,bend=.30)
 KNOD=V_(K0,hp=.36,hy=-.02,bend=.36,twist=.04,HL=(.80,.10,-.58),HR=(-.64,-.18,-.60))          # he only looks down. That is all the punch was worth
 KW1=V_(K0,bend=.22,twist=.40,hyaw=.16,hy=-.30,hp=.26,hip=(.02,.06,-.20),HL=(.36,-.52,-.06),fL=(-.8,-.4,.45),nL=(0,1.,0),eL=(1.,-.1,-.3),HR=(-.72,.06,-.48))
-KW2=V_(KBW,twist=.92,hyaw=.42,bend=.20,hy=-.74,hp=.20,HL=(-.26,-.34,.42),HR=(-.72,.24,-.36),hip=(.05,.10,-.24))
+KW2=V_(KBW,twist=.90,hyaw=.62,bend=.12,side=-.16,hy=-1.02,hp=.22,HL=(-.34,-.26,.50),HR=(-.74,.30,-.30),hip=(.06,.16,-.32))
 KC=V_(KBH,twist=-.36,hyaw=-.20,hy=.32,bend=.40,HL=(.14,-.84,-.16),hip=(0,-.14,-.24))
 KF1=V_(KBF,twist=-1.02,hyaw=-.55,hy=.80,bend=.34,side=-.10,HL=(.86,-.22,.06),fL=(.85,-.5,.15),HR=(-.66,.26,-.30),hip=(-.02,-.18,-.26))
 KH0=V_(K0,bend=.24,twist=.0,hp=.06,hy=-.05,HL=(.74,-.24,-.40),HR=(-.70,-.24,-.42),kL='claw',kR='claw')
@@ -166,12 +166,12 @@ def cams(t):
     hc=lambda q:wbG(brantp(q))['hc']
     if t<1.02:u=sm(t,0,1.02);return 'set',lp((-.02,-2.95,.58),(-.34,-3.0,.70),u),lp((-.26,0,1.22),(-.64,0,1.22),u),59,-8+3*u
     if t<1.90:u=sm(t,1.0,1.9);h=hc(1.0)*(1-sm(t,1.0,1.6))+hc(1.75)*sm(t,1.0,1.6);return 'set',h+lp((.92,-.62,.06),(.80,-.56,.04),u),h+A([.02,0,-.05]),33,4-6*u
-    if t<2.60:u=sm(t,1.9,2.6);return 'set',lp((-1.25,-3.15,.85),(-1.15,-2.95,.80),u),lp((-.42,0,1.38),(-.40,0,1.36),u),62,8
+    if t<2.60:u=sm(t,1.9,2.6);return 'set',lp((-1.20,-3.35,.80),(-1.0,-3.35,.75),u),lp((-.34,0,1.38),(-.12,0,1.46),u),63,8
     if t<2.92:return 'speed',A([-.72,-2.75,.92]),A([-.74,0,1.16]),58,-10
     if t<4.30:
         x=float(glide(t,[(2.92,[-1.75]),(3.1,[-2.42]),(3.62,[-4.55]),(3.85,[-5.35]),(4.2,[-5.95],'o'),(4.4,[-5.95])])[0]);u=sm(t,2.92,3.8);return 'set',A([x*.86-.35,-4.15+1.1*u,1.10-.45*sm(t,3.6,4.1)]),A([x-.05,0,1.10-.46*sm(t,3.3,3.85)]),52,-5+9*u
-    if t<4.66:u=sm(t,4.34,4.64);return 'set',lp((-4.95,-2.05,.26),(-4.75,-2.15,.30),u),lp((-6.05,0,.70),(-4.85,0,1.18),u),62,-10
-    u=sm(t,4.66,4.9);v=sm(t,5.05,5.5);return 'set',lp(lp((-3.35,-4.0,.75),(-3.05,-3.6,.80),u),(-2.80,-3.7,.75),v),lp((-2.60,0,1.50),(-2.40,0,1.22),v),60,8-3*v
+    if t<4.59:u=sm(t,4.34,4.62);return 'set',lp((-4.95,-2.05,.26),(-4.75,-2.15,.30),u),lp((-6.05,0,.70),(-4.85,0,1.18),u),62,-10
+    u=sm(t,4.59,4.9);v=sm(t,5.05,5.5);return 'set',lp(lp((-3.75,-4.1,.75),(-3.05,-3.6,.80),u),(-2.80,-3.7,.75),v),lp(lp((-3.05,0,1.42),(-2.60,0,1.50),u),(-2.40,0,1.22),v),60,8-3*v
 def fx1(t,GB,GK,S):
     if t<.5:
         c=GK['cp'](.13,-.04,.02);impact1(c,t+.03,0.,(-1,-.3,.2),1.,3);puffd((KX0,-.1,0),t+.12,0.,12,.13,.9,1.1,.25,(0,0,0),4);chunk(SLM0,t+.10)
@@ -201,11 +201,21 @@ KEEP['permanent']=show.permanent;KEEP['trails']=show.trails
 NOH=('setf',)
 def shot1(t,bare):
     m,pos,look,fov,ro=cams(t);S=dict(B=None,K=None,cam=(pos,look,fov),post=None,roll=ro,light=dict(sh=3.6),side=-1,shk=0.,amb=1.,ground=0,kair=1,beams=1.)
-    S['K']=kragp(t);p=S['B']=brantp(t)
-    def post(GK,p):
-        w=1-sm(t,.40,.46)
-        if w>0 and t<.5:hitB(p,GK,'R',(.13,-.04),w,.0)
-    S['post']=post;S['fx']=lambda GB,GK,S:fx1(t,GB,GK,S);sh=shake1(t);S['cam']=(A(pos)+sh,A(look)+sh*.8,fov);return S
+    S['K']=body_('K',t);S['B']=body_('B',t);S['fx']=lambda GB,GK,S:fx1(t,GB,GK,S);sh=shake1(t);S['cam']=(A(pos)+sh,A(look)+sh*.8,fov);return S
+import anatomy as an
+CUT1=(1.02,1.9,2.6,2.92,4.30,4.59);HIT1=(0.,.5,2.70,2.92,TEL);SEC=5.6
+def _withfist(t):
+    p=dict(brantp(t));w=1-sm(t,.40,.46)
+    if t<.5 and w>0:k=kragp(t);k.update(crk=0.,heat=0.,vz=show.visor(t));k['dent']=show.dents(t);GK,_=cast.KRAG.pose(k);hitB(p,GK,'R',(.13,-.04),w,.0)
+    return p
+def _bk():
+    src=''.join(open(f).read() for f in('open1_cast.py','anatomy.py','human.py','rag.py','poses.py'));f='body_'+hashlib.md5(src.encode()).hexdigest()[:12]+'.pkl'
+    if os.path.exists(f):return pickle.load(open(f,'rb'))
+    o=dict(B=an.bake(_withfist,'B',cast.BR,SEC,CUT1,HIT1),K=an.bake(kragp,'K',cast.KG,SEC,CUT1,HIT1,spine=True));pickle.dump(o,open(f,'wb'));return o
+_BK=[None]
+def body_(w,t):
+    if _BK[0] is None:_BK[0]=_bk()
+    P=_BK[0][w];return dict(P[max(0,min(len(P)-1,int(round(t*60))))])
 def shake1(t):
     o=A([0.,0,0])
     for h,k in((0.,.05),(2.70,.10),(3.70,.09),(4.44,.03),(TEL,.11),(5.33,.03)):
