@@ -55,4 +55,4 @@ def lightarr(l):
     o[68]=l.get('inkw',.0046);o[69]=l.get('inkb',.0004);return o
 def draw(fr,cam,light,tex,W=1080,H=1920,ss=2):
     m=join(fr.L);cv=np.concatenate([cam['pos'],cam['R'].ravel(),[cam['fov']]]).astype(np.float32);FP,FC,FT,FB=fxarr(fr.fx,fr.top);out=np.empty((H,W,3),np.uint8);mt=A(MT,np.float32)
-    lib.render(W,H,cv,len(m.P),m.P,m.N,m.UV,m.IK,len(m.T),m.T,m.M,m.FL,len(mt),mt,lightarr(light),tex,tex.shape[1],tex.shape[0],len(FP),FP,FC,len(FT),FT,FB,out,ss);return out
+    lib.render(W,H,cv,len(m.P),m.P,m.N,m.UV,m.IK,len(m.T),m.T,m.M,m.FL,len(mt),mt,lightarr(light),tex,tex.shape[1],tex.shape[0],len(FP),*(np.ascontiguousarray(q) if not isinstance(q,int) else q for q in (FP,FC,len(FT),FT,FB)),out,ss);return out
