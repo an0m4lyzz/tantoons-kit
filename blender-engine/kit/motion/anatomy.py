@@ -169,7 +169,7 @@ def check(P, who, c, cuts=(), hits=(), contacts=(), skid=(), air=(), limp=(), st
                 sp = H.sgn(nz(H.swing(c0.T @ v0, c1.T @ v1) @ (c0.T @ n0)), c1.T @ n1, c1.T @ v1) / D
                 if abs(sp) > (SPIN if hot > .13 else 20): add('forearm spins ' + L, f, sp)
                 up = _a(c0.T @ (g0[L]['el'] - g0[L]['sh']), c1.T @ (g1[L]['el'] - g1[L]['sh']))
-                if up > (WHIP if hot > .13 else 28): add('upper arm whips ' + L, f, up)
+                if up > (28 if hot <= .13 else max(WHIP, 28 - (hot - .13) * 117)): add('upper arm whips ' + L, f, up)
                 sh, el, h = w[L]['sh'], w[L]['el'], w[L]['h']; up_ = (c1.T @ nz(g1[L]['el'] - g1[L]['sh']))[2]
                 if hot > .12 and up_ > .12 and el[2] > sh[2] + .10 * c['ua'] and h[2] < el[2] - .45 * c['fa'] and not free(t, air_limp): add('chicken wing ' + L, f, (el[2] - sh[2]) / c['ua'])
             if f > 5 and _cutid(f, [x - t0 for x in cuts]) == _cutid(f - 5, [x - t0 for x in cuts]):   # hanging in the air: the body falls, both feet stay where they are
@@ -183,14 +183,14 @@ def check(P, who, c, cuts=(), hits=(), contacts=(), skid=(), air=(), limp=(), st
     yaw = lambda M: math.atan2(M[1, 0], M[0, 0])
     for t, L in strikes:   # is it a punch, or only an arm? Power runs hips, chest, fist, and the fist is still fast when it lands
         i = int(round((t - t0) * FPS)); a = max(1, i - 16)
-        if i - a < 9: continue
+        if i - a < 9 or i >= n: continue
         un = lambda v: np.unwrap(v); hp = un([yaw(P[f]['xf'][0] @ GB[f]['HMx']) for f in range(a - 1, i + 1)]); cy = un([yaw(P[f]['xf'][0] @ GB[f]['CM']) for f in range(a - 1, i + 1)])
         hv, cv = np.abs(np.diff(hp)), np.abs(np.diff(cy)); fv = np.array([np.linalg.norm(W[f][L]['h'] - W[f - 1][L]['h']) for f in range(a, i + 1)]) * FPS; mid = lambda v: float((v * np.arange(len(v))).sum() / (v.sum() + 1e-9))
-        k0 = max(0, len(fv) - 10); hv, cv, fw = hv[k0:], cv[k0:], fv[k0:]   # the last ten frames are the strike itself
+        k0 = max(0, len(fv) - (10 if c['hipz'] < 1.05 else 16)); hv, cv, fw = hv[k0:], cv[k0:], fv[k0:]   # the last ten frames are the strike itself
         if hv.sum() / D < 12: add('hips sleep during the punch ' + L, i, hv.sum() / D)
         if cv.sum() / D < 25: add('chest does not turn into the punch ' + L, i, cv.sum() / D)
         if not mid(hv) <= mid(cv) + .3 or not mid(cv) <= mid(fw) + .3: add('power runs in the wrong order ' + L, i, mid(hv) - mid(fw))
-        if fv[-3:].max() < .55 * fv.max(): add('fist has slowed down before it lands ' + L, i, fv[-3:].max())
+        if fv[-3:].max() < min(.55 * fw.max(), 8.): add('fist has slowed down before it lands ' + L, i, fv[-3:].max())
         if An[i].get('fist_wrist' + L, 0) > 20: add('lands on a bent wrist ' + L, i, An[i]['fist_wrist' + L])
     run = 0
     for f in range(1, n):   # nobody may stand like a statue

@@ -1,20 +1,28 @@
-# The Overload, new opening (0.0 to 5.6 s)
+# The Overload, the whole film in the new style (0 to 40 s)
 
-Movement, body and fall made new after the owner's review of the storyboard on 31 Dec 2026. The rest of the film still has the old movement.
+0.0 to 5.6 s: `open1.py`, `open1_cast.py`. 5.6 to 40.0 s: `film2.py` with
+
+- `film2_core.py`: foot planner, reaction of a body to a blow, the eleven kinds of punch.
+- `film2_cast.py`: every blow with its time and place, and all of Krag.
+- `film2_brant.py`: all of Brant. His distance is solved from each contact.
+- `film2_shots.py`: 36 cameras, effects, faces, the simulated launch through the roof.
+- `clearance.py` (does an arm pass through the other body), `seams.py` (joins between the parts, and the loop), `steps.py` (writes every step to `audio/steps.json` for the sound).
 
 - `cast.py`: Brant's new body. Deltoid, biceps, triceps, elbow point, two forearm muscles, V-shaped torso, quads and calves, jacket and hair that follow the air.
 - `rag.py`: the throw is simulated (15 weights, gravity 9.81). The bench stops the shoulders and the legs go on over the top.
 - `open1_cast.py`: poses, faces, Krag, cameras, effects.
 - `rag.py` now has weak muscles (`tone`), so he folds round the blow instead of flying stretched out.
 - `anatomy.py`, `human.py`: every pose is brought inside human joint limits, and the roll of the forearms runs on one soft curve. `open1.py film` refuses to render while a fault is open. Both fighters: 0 faults, nothing allowed, checked straight through the camera cuts.
-- `mix_opening.py`: the sound mix with every hit, step and landing at its new time.
+- `mix.py`: the sound mix with every hit, step and landing at its new time.
 - `jump.py`: lists every joint that jumps from one frame to the next. Only the hits may appear.
 
 ```bash
-cp -r ../../engine /tmp/ov && cp mix_opening.py /tmp/ov/audio/mix.py && cp *.py ../../../../move-library/{movelib.py,moves.npz} /tmp/ov && cd /tmp/ov
+cp -r ../../engine /tmp/ov && cp mix.py steps.json /tmp/ov/audio/ && cp *.py ../../../../move-library/{movelib.py,moves.npz} /tmp/ov && rm /tmp/ov/mix.py && cd /tmp/ov
 gcc -O3 -march=native -ffast-math -shared -fPIC -fopenmp cel.c -o cel.so -lm
-python3 open1.py strip sheet.jpg 0 5.6 .1 14
-python3 open1.py film out.mp4 0 5.6 60 1080      # picture only. (cd audio && python3 mix.py) makes audio/mix.wav. Join it and cap.ass with ffmpeg
+python3 film2.py check                             # both fighters, 5.6 to 40 s
+python3 film2.py bench acting.jpg 20 25 .15 8      # side view, no effects
+python3 film2.py strip sheet.jpg 0 40 .25 16       # through the film cameras
+python3 film2.py film out.mp4 0 40 60 1080         # picture only. (cd audio && python3 mix.py) makes audio/mix.wav. Join it and cap.ass with ffmpeg
 ```
 
 ## Third pass, 31 Dec 2026: "his whole arm twisted last second"
@@ -43,3 +51,6 @@ The old check skipped camera cuts, so it never reported Krag's forearm rolling 1
 | hits | star only | one held ink picture at 0.85, 2.70 and 4.90 |
 
 New tests in `anatomy.py`: `strikes` (order of power, speed at contact, wrist), forearm through the head, hand in the leg, frozen body, no skipping at cuts. On the old version they report 13 faults.
+
+## Fifth pass, 1 Jan 2027: the rest of the film
+All 24 blows, both big swings, the grab, the wrist break, the spin, the shove, the coil, the uppercut and the landing are new, at the times of the brief. What the checker still lists after 5.6 s, looked at frame by frame and kept: arms 1 to 6 degrees a frame over the limit at the moment of a hit, Krag's arms thrown apart at 26.7 s, Krag off balance while he is beaten back (24 to 32 s), one long push-off at 39.8 s.

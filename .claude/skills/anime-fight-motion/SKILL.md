@@ -66,6 +66,12 @@ Strong animation is contrast: still, very fast, held, slow. A fighter who stops 
 24. **"Every punch" means many punches.** Show what the line says. In a combination each blow loads the next one: left lands with the right side wound back. About 0.24 s apart, a real wind-up only before the last and biggest.
 25. **One ink picture per big hit.** Paper or night, one accent colour, held 5 or 6 frames at 60 fps. Never black and white in turns: she has already called fast flashes a fault.
 26. **Flights are flat and fast.** 0.5 s for 3.5 m reads as power, 0.8 s as floating. The camera stays with the hitter for his follow-through, then has to chase.
+27. **The distance is solved, not keyed.** For every blow the hitter's place comes from the contact point, his shoulder and the length of his arm. Step in on the wind-up, never key a fixed gap. Example: `film2_brant.py`, `xsolve`.
+28. **Follow the arm home.** A swing can miss cleanly and still cut through a head on the way back. Measure the gap between his arms and the other body for the whole move (`clearance.py`). A big arm comes home close to its own chest.
+29. **Ten punches, four cameras.** Two or three blows for one angle, then a new one: past the giant's hip, over the hitter's shoulder, floor level, from the roof. The cut sits between two blows, never on one.
+30. **A foot moves only when the body has left it behind** by about 21 cm, one foot at a time. Smaller limits look like tap dancing, bigger ones like the splits. Every step on screen gets its own sound.
+31. **A held man fights the hand.** Two seconds of hanging still is dead time: he kicks, twists, tears at the grip, then loads.
+32. **Test the seam.** Where two separately made parts meet, run the checker over the last half second of one and the first of the other. Forearm roll is the first thing to jump. For a loop, the last picture has the body of the first one.
 
 ## Before you call it done
 - `check()` is clean for every fighter with `cuts=()` and every punch listed in `strikes`, and every allowed fault is named to the owner with its time.

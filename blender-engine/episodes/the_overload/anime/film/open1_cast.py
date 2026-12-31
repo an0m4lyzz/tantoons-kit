@@ -115,7 +115,7 @@ def _start():
 # ---- the elbow: one push from the floor, a real arc, contact at the top of it
 def elb(t,GKs):   # GKs: where his shoulder plate is at the hit
     Tp=4.44;hit=TEL
-    q=flow0(t,[(4.28,CRL),(4.46,PSH),(4.62,AIW,'o'),(4.70,V_(AIW,twist=.84,hyaw=.48)),(TEL,AIH,'i'),(TEL+THE,AID,'o'),(5.22,FAL),(5.36,V_(LDN,hip=(0,.03,-.07),FL=(.22,-.34,.0),FR=(-.22,.30,.0),fpL=.30,fpR=.55,bend=.56,hp=-.30)),(5.47,V_(LDN,hip=(0,.03,-.07),bend=.36,hp=-.12,twist=-.30)),(5.64,V_(LDN,hip=(.0,.0,-.07),bend=.14,hyaw=-.30,hp=.0,hr=-.12,hy=.52,twist=-.46,HL=(.12,-.44,.04),HR=(-.22,-.17,.00),eR=(-.8,.5,-.9)))])
+    q=flow0(t,[(4.28,CRL),(4.46,PSH),(4.62,AIW,'o'),(4.70,V_(AIW,twist=.84,hyaw=.48)),(TEL,AIH,'i'),(TEL+THE,AID,'o'),(5.22,FAL),(5.36,V_(LDN,hip=(0,.03,-.07),FL=(.22,-.34,.0),FR=(-.22,.30,.0),fpL=.30,fpR=.55,bend=.56,hp=-.30)),(5.47,V_(LDN,hip=(0,.03,-.07),bend=.38,hp=-.12,twist=.10,hyaw=.02,hy=-.08,HL=(.24,-.28,-.06),HR=(-.16,-.26,.0))),(5.62,V_(LDN,hip=(.0,.0,-.07),bend=.24,hyaw=.40,hp=-.08,hy=-.52,twist=.50,HL=(.38,-.14,-.04),eL=(1.,.55,-.15),HR=(-.14,-.25,.02)))])
     return q
 def hipat(p,H):p=dict(p);p['xf']=(p['xf'][0],p['xf'][1]+A(H,float)-wbG(p)['hip']);return p
 _E={}
