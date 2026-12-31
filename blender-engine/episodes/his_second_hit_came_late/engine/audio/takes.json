@@ -1,72 +1,78 @@
 {
- "dodged": {
-  "take": "N1",
-  "at": 3,
-  "tempo": 1.05
- },
- "before": {
-  "take": "N1",
-  "at": 220,
-  "tempo": 1.0
- },
- "three": {
-  "take": "N1",
-  "at": 326,
-  "tempo": 1.03
- },
- "lured": {
-  "take": "N1",
-  "at": 489
- },
- "sun": {
-  "take": "N1",
-  "at": 604
- },
- "second": {
-  "take": "N1",
-  "at": 867
- },
- "nothing": {
-  "take": "N1",
-  "at": 1002,
-  "tempo": 1.05
- },
- "slow": {
-  "take": "N1",
-  "at": 1156,
-  "tempo": 1.05
- },
- "planted": {
-  "take": "N1",
-  "at": 1446
- },
- "again": {
-  "take": "N1",
-  "at": 1602
- },
- "clean": {
-  "take": "N1",
-  "at": 1754,
-  "tempo": 1.05
- },
- "followed": {
-  "take": "N1",
-  "at": 1914
- },
- "dark": {
-  "take": "N1",
-  "at": 2382
- },
- "still": {
-  "take": "V1",
-  "at": 1279,
-  "cap": 0.06,
-  "tempo": 1.05
- },
- "here": {
-  "take": "K1",
-  "at": 763,
-  "cap": 0.08,
-  "tempo": 1.05
- }
+"dodged": {
+"take": "N1",
+"at": 3,
+"tempo": 1.05
+},
+"before": {
+"take": "N1",
+"at": 247,
+"tempo": 1.0
+},
+"three": {
+"take": "N1",
+"at": 393,
+"tempo": 1.03
+},
+"lured": {
+"take": "N1",
+"at": 621
+},
+"sun": {
+"take": "N1",
+"at": 738
+},
+"second": {
+"take": "N1",
+"at": 990
+},
+"nothing": {
+"take": "N1",
+"at": 1142,
+"tempo": 1.05
+},
+"slow": {
+"take": "N1",
+"at": 1302,
+"tempo": 1.05
+},
+"planted": {
+"take": "N1",
+"at": 1675
+},
+"again": {
+"take": "N1",
+"at": 1805
+},
+"clean": {
+"take": "N1",
+"at": 1978,
+"tempo": 1.05
+},
+"followed": {
+"take": "N1",
+"at": 2145
+},
+"dark": {
+"take": "N1",
+"at": 2738
+},
+"still": {
+"take": "V1",
+"at": 1484,
+"cap": 0.06,
+"tempo": 1.05
+},
+"here": {
+"take": "K1",
+"at": 879,
+"cap": 0.08,
+"tempo": 1.05
+},
+"twice": {
+"take": "V2",
+"at": 124,
+"tempo": 1.05,
+"cap": 0.05
+}
 }

@@ -8,10 +8,10 @@ description: How to animate and check character movement in Tantoons fight Short
 Written after Episode 18, "His Second Hit Came Late", where the hits looked good but the movement between them was called weird or awkward more than once. Read it before posing a fight, and again before every review.
 
 ## The main lesson
-Awkward movement almost never sits in the hit. It sits in the half second before and after it: fighters freeze, wait for each other, or stop at every pose. Judge the gaps first.
+Awkward movement has two opposite causes. Fighters who stop at every pose look stiff. Fighters who never stop look weightless and panicky. Strong animation is contrast: still, very fast, held, slow. Judge the half second before and after each hit first.
 
 ## Rules for movement
-1. **Never stop at a pose.** Run every body part through its poses on one smooth curve (`flow`, `glide`). A body rests only at an extreme, or when stillness is the point of the shot.
+1. **Pass through small poses, hold the three that matter.** Travel between poses on one smooth curve (`flow`, `glide`). Hold the loaded pose, the contact and the end of the recoil. Everything gliding at one speed looks like floating.
 2. **Both fighters always have a job.** While one attacks, the other is recovering, loading, looking or falling. If one is waiting, give him an action. In Episode 18 the dodger now throws his own hook, and the shadow interrupts it.
 3. **Every strike has four parts:** the weight goes back, the hips fire first, the fist is fastest at contact, and the miss or hit pulls him on past it. A miss makes him stumble forward. He never snaps back upright.
 4. **Wind-ups must read as a black shape.** Fist behind the ear, elbow high, chest open, front arm low and aiming. No hand in front of his own face (a salute), no fist hidden behind his head (a hair bun).
@@ -23,12 +23,34 @@ Awkward movement almost never sits in the hit. It sits in the half second before
 10. **Keep them an arm's length apart.** If a leg shows through a coat or a chest hides the other fighter, move them before you touch anything else.
 11. **Talking needs weight.** One hip carries it, the head tilts, the hand arrives a little late, then moves on the stressed word.
 
+## Weight and timing: what makes a punch strong
+Owner, 31 Dec 2026: "wobbly", "punches look weak", "they look like they're rushing". Wind-up, strike and contact times come from an automatic breakdown of a Black Clover season 2 fist fight; the rest is what worked in Episode 18.
+
+| part of the punch | small hit | big hit |
+|---|---|---|
+| loaded pose, nearly still | 0.10 to 0.20 s | 0.30 to 0.40 s |
+| loaded pose to contact | 0.05 to 0.10 s | 0.07 to 0.12 s |
+| contact held on screen | 0.10 s | 0.17 to 0.30 s |
+| recoil and settling | 0.3 s | 0.6 s and more |
+
+1. **Keep the choreography and the screen time apart.** `pace.py` is the timing sheet: it stretches the loaded pose, speeds up the strike and holds the contact, without touching a pose. Voice, music, effects, captions and cuts all read the same sheet, so nothing drifts apart.
+2. **Floor, hips, chest, shoulder, fist.** Hips arrive 0.05 to 0.10 s before the fist. If they all arrive together, it is only an arm.
+3. **Higher before, lower after.** A hammer blow starts on the toes with the fist above the ear and ends deep over the front leg.
+4. **Arm's length at contact.** A bent arm at contact means he stands too close. Move the body back, not the fist.
+5. **One push, no spring.** A hit body goes one way and comes back slowly, once. Never let it swing to and fro. No tremble, no idle bounce above half a step per second.
+6. **Hips never jump.** When a leg is too short for a lunge, lift the heel, then drag the toes. Never drop the hips to make the leg fit.
+7. **Fewer, heavier punches.** Two committed swings beat three quick ones. Cut a blow before you shorten it.
+8. **Running is 3.5 to 4 steps a second with long strides.** Five steps a second looks like panic.
+9. **The camera stands still until the blow.** Then one hard kick in one direction, gone in a quarter of a second.
+10. **Match the hit to the moment.** A jab holds 0.10 s, the blow that ends the fight gets silence before it and over 2 s after it.
+11. **A special effect needs reading time.** At most three pictures, each 0.6 to 0.9 s, each showing one thing. In the black flash: contact, nothing, the burst with both men in frame, his eyes, the wide shot. Eight thick bolts read better than twenty thin ones.
+
 ## Acting: every blow has a feeling behind it
 Owner's order, 31 Dec 2026: "make the acting have a real emotion", grounded and film-like. Decide the feeling before the pose.
 
 1. **Write one sentence per fighter first.** What does he feel right now, and what does he hide? Example: "Kova is done with this. He is tired, not angry." If the sentence is missing, the punch is only choreography.
 2. **Opposites hit harder.** The bigger the effect, the quieter the man who causes it. A calm half-closed eye inside a lightning storm says more than a scream. Keep yelling for someone who is losing.
-3. **Breath before the blow.** Breathe in, breathe out, shoulders drop, eyes go down, then act. 0.4 s is enough. Music steps back so the breath is heard.
+3. **Breath before the blow.** Breathe in, breathe out, shoulders drop, eyes go down, then act. 0.5 s or more. Music steps back so the breath is heard.
 4. **Eyes lead, then the head, then the body.** A look arrives 3 to 5 frames before the head follows. Half-closed lids mean control, white all round the iris means fear.
 5. **Small changes, one at a time.** Lid, brow, mouth corner. Never switch the whole face at once except for shock.
 6. **Build the blow in close pieces:** face, hand, foot, the victim's eye, the gap, contact. Each piece shows one thing.
@@ -53,7 +75,7 @@ Owner's order, 31 Dec 2026: "make the acting have a real emotion", grounded and 
 
 ## How to review (do all of it, in this order)
 1. **Plain stage:** `stage.py` shows only the acting from the side, with no effects. Effects hide bad acting. If a pose is unclear here, it is wrong.
-2. **Measure:** `feel.py` lists frozen moments, foot slips, steps that go nowhere, lost balance and sudden snaps. Explain or fix every line. A strike may snap and a skid may slide.
+2. **Measure:** `hipz.py` (20 s) lists every body part that jumps within one frame. `punch.py` prints wind-up, strike speed, contact hold and the order hip, chest, fist for every blow. `wob.py` counts real shaking. `feel.py` lists frozen moments, foot slips and lost balance. Explain or fix every line. Only a contact, a landing or a skid may jump.
 3. **Close steps:** `mot.py` at 20 or more frames a second through the film camera, with every image opened.
 4. **Full size:** `hq.py` and `crop.py` at the busiest moments. Small previews hide limbs through clothes and bursts beside the fist.
 5. **Finished file:** lay out the final video again, check for frozen or black frames, check loudness, and transcribe the sound to prove that every word is heard under the hits.
@@ -65,16 +87,18 @@ Pose and time on the plain stage, then camera, then smooth the joints (`human.py
 Show one short finished part first and wait for approval before finishing the rest.
 
 ## Tools
-All in `blender-engine/kit/motion/`: `flow.py`, `stage.py`, `feel.py`, `hq.py`, `crop.py`, `part.py`. Copy them into the new episode's engine folder at the start.
+All in `blender-engine/kit/motion/`: `flow.py`, `stage.py`, `feel.py`, `hq.py`, `crop.py`, `part.py`, `pace.py`, `punch.py`, `wob.py`, `hipz.py`, `loads.py` (every strike as four pictures: loaded, half way, contact, after). Copy them into the new episode's engine folder at the start.
 
 ## Add to this file
 After each review by the owner, add one line: what she disliked, the real cause, the rule that prevents it.
 - 30 Dec 2026, Ep 18: "one angle, weird movements when being hit". Cause: folding on the spot without travel. Rules 5 and 6.
+- 31 Dec 2026, Ep 18: "wobbly, weak punches, rushing, black flash too fast". Cause: contacts held for only 1 frame, flinches that swung like a spring, hips that jumped 6 cm when a leg was too short, holds removed everywhere, five black flash pictures in 1.2 s. Rules in Weight and timing.
+- 31 Dec 2026, Ep 18: "no audio for the first line". Cause: a line without a take only printed "missing" in the log. Never deliver while `build_voice.py` lists a missing line.
 - 31 Dec 2026, Ep 18: "close the hands", "make the acting have a real emotion". Cause: an open palm for the last blow and a face without a feeling. Rules in Acting and Hands.
 - 30 Dec 2026, Ep 18: "some of their movement is still awkward". Cause: poses eased to a full stop at every key, and fighters waited for each other. Rules 1 and 2.
 
 ## Lessons, 31 Dec 2026 (black flash on the last blow of "His second hit came late")
-- A late hit has three beats: the palm lands dry (3 ink frames), nothing for about 8 frames, then the burst. The body only snaps at the burst, so the automatic flinch (`jl`) has to sit on the burst, not on the contact.
+- A late hit has three beats: the palm lands dry (3 ink frames), nothing for about 15 frames, then the burst. The body only snaps at the burst, so the automatic flinch (`jl`) has to sit on the burst, not on the contact.
 - The hand that sets up the final blow must be readable in every frame of its climb. Elbow under the hand, camera low and in front, never behind the arm.
-- Big effects stand still in colour and move in shape: background rays fixed, lightning re-drawn 15 times a second. Red that flickers over the whole picture is hard on the eyes and hides the action.
+- Big effects stand still in colour and move in shape: background rays fixed, lightning re-drawn about 5 times a second, so the eye can follow one shape. Red that flickers over the whole picture is hard on the eyes and hides the action.
 - Look at an arm that jumps in the side view with `BAKE=1` first: a palm that turns a half circle between two keys makes the elbow flip over.

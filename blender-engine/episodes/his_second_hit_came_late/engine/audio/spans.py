@@ -2,7 +2,7 @@
 import json,os,glob,re,numpy as np
 from align import *
 from lines import L
-SUB={'B1':['bomb'],'B2':['bomb']}   # short retakes that hold only this line (narrator)
+SUB={'B1':['bomb'],'B2':['bomb'],'V2':['twice']}   # short retakes that hold only this line (narrator)
 def db(x,t,h=.01):q=x[max(0,int((t-h)*SR)):int((t+h)*SR)];return 20*np.log10(np.sqrt((q**2).mean()+1e-12)) if len(q) else -99
 if __name__=='__main__':
     O={}

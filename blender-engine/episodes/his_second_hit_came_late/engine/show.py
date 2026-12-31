@@ -5,19 +5,27 @@ from world import *;import world as W_
 from fx import *;import fx
 from cast import KOVA,VANE;import cast
 from visage import atlas,E as EX,mixf
-from fps import FPS,DUR,NF,EP
+from fps import FPS,NF,EP,SDUR as DUR,SNF;from fps import DUR as FDUR
+from pace import F as film,story
 from human import human
 from alive import alive
 rig=cast.rig;P=rig.pose;PI=math.pi;RX,RY,RZ=rig.RX,rig.RY,rig.RZ
-CUTS=EP['cuts']
+CUTS=EP['story_cuts'];FCUTS=EP['cuts']   # story moments, and where they fall on screen
 def zone(t):return 'R' if t<7.60 or t>=36.42 else 'S' if t<10.8 else 'U'
 CLK=[(0,1.),(34.15,1.),(34.2,.0),(34.58,.0),(34.6,1.),(34.78,1.),(34.80,.45),(35.74,.45),(35.8,1.),(43,1.)]
-_ts=np.arange(0,DUR+1,1/480);_cw=np.cumsum(np.interp(_ts,[a for a,_ in CLK],[b for _,b in CLK]))/480;clock=lambda t:float(np.interp(t,_ts,_cw));rate=lambda t:float(np.interp(t,[a for a,_ in CLK],[b for _,b in CLK]))
-SHK=[(1.25,.34),(4.35,.24),(5.35,.18),(5.95,.24),(7.25,.50),(7.76,.40),(9.20,.10),(10.02,.20),(12.70,.05),(15.0,.12),(19.40,.12),(19.90,.18),(20.45,.28),(21.40,.34),(22.72,.20),(34.62,.30),(34.78,.60),(33.70,.05),(35.24,.30),(35.46,.22),(36.18,.40),(36.57,.40),(39.02,.60),(39.70,.08),(40.58,.10)]
+_ts=np.arange(0,DUR+1,1/480);_cw=np.cumsum(np.interp(_ts,[a for a,_ in CLK],[b for _,b in CLK]))/480;_clock=lambda t:float(np.interp(t,_ts,_cw))
+def clock(t):   # wind and dust keep living while a hit is held
+    T=film(t);R=getattr(C,'film',None);return _clock(t)+((R-T) if R is not None and abs(R-T)<.6 else 0.)
+rate=lambda t:float(np.interp(t,[a for a,_ in CLK],[b for _,b in CLK]))
+SHK=[(1.25,.34),(4.35,.24),(5.35,.18),(5.95,.24),(7.25,.50),(7.76,.40),(9.20,.10),(10.02,.20),(12.70,.05),(15.0,.12),(19.40,.12),(19.90,.18),(20.45,.28),(21.40,.34),(22.72,.20),(34.62,.30),(34.78,.60),(33.70,.05),(35.46,.22),(36.18,.40),(36.57,.40),(39.02,.60),(39.70,.08),(40.58,.10)]
 nse=lambda t,s:math.sin(t*37.1+s)*.6+math.sin(t*61.7+s*2.3)*.4
-def shake(t):
+def shake(t):   # the camera stands still until a blow moves it. One hard kick in one direction, gone in a quarter of a second
     if 34.2<=t<34.6:return A([0,0,0.]),0.
-    a=sum(k*pulse(t,q,7.) for q,k in SHK);h=.010;return A([nse(t,1)*a+h*math.sin(t*2.3),nse(t,2)*a*.5,nse(t,3)*a+h*math.sin(t*1.9+2)]),nse(t,4)*a*7+.3*math.sin(t*1.3)
+    T=getattr(C,'film',film(t));o=A([0.,0,0]);ro=0.
+    for q,k in SHK:
+        d=T-film(q)
+        if 0<=d<.45:e=k*math.exp(-d*11.)*math.cos(d*46.);sg=1 if int(q*100)%2 else -1;o=o+A([.55*sg*e,.15*e,-.75*e]);ro+=3.*sg*e
+    h=.004;return o+A([h*math.sin(T*1.1),0,h*math.sin(T*.9+2)]),ro+.12*math.sin(T*.7)
 # ---- easing and keys
 def eo(t,a,b,p=3):return 1-(1-cl((t-a)/(b-a)))**p
 def ei(t,a,b,p=3):return cl((t-a)/(b-a))**p
@@ -80,7 +88,7 @@ def stride(ph,A_=.50,H=.27,w=.085):
     for s,q in((1,ph),(-1,ph+pi)):c_,s_=math.cos(q),math.sin(q);r_=q%(2*pi);yc=c_ if r_<pi else -1+2*(r_-pi)/pi;z=H*max(0,s_)**.9+(H*.9*max(0,s_)*max(0,c_))+.22*max(0,c_);o.append((A([s*w,A_*yc-.04,z]),.9*max(0,c_)*(1 if s_>0 else .55)-.25*max(0,-c_)*max(0,s_)))
     return o
 def run(ph,lean=.45,**k):
-    (fl_,pl),(fr_2,pr)=stride(ph);c_=math.cos(ph);b=dict(FL=fl_,FR=fr_2,fpL=pl,fpR=pr,fyL=.08,fyR=-.08,hip=(0,-.05,-.15+.05*abs(math.sin(ph))),tilt=lean*.45,bend=lean*.5,twist=.30*c_,hy=-.05*c_,hp=-lean*.75,HL=(.29,.02-.30*c_,-.22-.05*c_),HR=(-.29,.02+.30*c_,-.22+.05*c_),kL='fist',kR='fist',eL=(.6,1.,-.3),eR=(-.6,1.,-.3),knL=(.12,-1,.1),knR=(-.12,-1,.1),root=(0,0,.115*min(1,lean/.55)));b.update(k);return P(**b)
+    (fl_,pl),(fr_2,pr)=stride(ph);c_=math.cos(ph);b=dict(FL=fl_,FR=fr_2,fpL=pl,fpR=pr,fyL=.08,fyR=-.08,hip=(0,-.05,-.15+.04*math.sin(ph)**2),tilt=lean*.45,bend=lean*.5,twist=.30*c_,hy=-.05*c_,hp=-lean*.75,HL=(.29,.02-.30*c_,-.22-.05*c_),HR=(-.29,.02+.30*c_,-.22+.05*c_),kL='fist',kR='fist',eL=(.6,1.,-.3),eR=(-.6,1.,-.3),knL=(.12,-1,.1),knR=(-.12,-1,.1),root=(0,0,.115*min(1,lean/.55)));b.update(k);return P(**b)
 RY_=pi/2;LY_=-pi/2   # Vane faces +x, Kova faces -x
 def mir(p):   # left-right mirrored pose
     o=dict(p)
@@ -121,7 +129,7 @@ for w_ in WORDS:
         if q>2 and not big and w_['e']-w_['s']>.22:STR[w_['who']].append(x0+d_*q*.3);big=1
         x0+=d_*q
     VIS[w_['who']].append((w_['e'],None))
-def accent(w,t):return max([0.]+[min(1.,(t-a+.05)/.05)*(1 if t<a else math.exp(-(t-a)*11)) for a in STR[w] if -.05<=t-a<.6])
+def accent(w,t):t=getattr(C,'film',film(t));return max([0.]+[min(1.,(t-a+.05)/.05)*(1 if t<a else math.exp(-(t-a)*11)) for a in STR[w] if -.05<=t-a<.6])
 def viseme(w,t):
     pr=nx=None
     for a,s_ in VIS[w]:
@@ -139,7 +147,7 @@ def facep(w,t):
         d=abs(t-b)
         if d<.075:f['bl']=max(f['bl'],1-(d/.075)**1.5)
     if len(K[i])>2:q=1. if i and min(abs(K[i][0]-c) for c in CUTS)<.02 else sm(t,K[i][0],K[i][0]+.09);f['lk']=f['lk']+K[i][2][0]*q;f['ly']=f['ly']+K[i][2][1]*q
-    f['lk']=f['lk']+.05*math.sin(clock(t)*.9);v=viseme(w,t)
+    f['lk']=f['lk']+.05*math.sin(clock(t)*.9);v=viseme(w,getattr(C,'film',film(t)))   # the lips follow the recording, not the choreography
     if v:
         (mw,mo,te),k=v;m=f['mouth'];cx=(m[0]+m[2])/2*.6;loud=1.10;h=.080+.110*mw;y=.652-.03*mo;tilt=(m[3]-m[1])*.4
         n=A([cx-h,y-tilt/2,cx+h,y+tilt/2,y-.012-.060*mo*loud,y+.004+.205*mo*loud,.30,1. if te>.5 and mo>.08 else 0.]);q=m*(1-k)+n*k;q[7]=n[7] if k>.4 else 0.
@@ -191,14 +199,14 @@ def closeh(nm,t,p):
         if (isinstance(v,str) and v in('open','relax','claw')) or (isinstance(v,(tuple,list,np.ndarray)) and np.mean(v)<2.3):p[k]=(2.3,2.6,2.8,2.9)
     return p
 def dress(nm,t,p,S,smooth=True):   # the last steps for every pose: life, feet, arms, joints
-    p=closeh(nm,getattr(C,'real',t),p)
+    p=closeh(nm,t,p)
     z=S.get('gz',0.);p=alive(nm,t,p,S.get('live',{}).get(nm,()));p=jolt(nm,t,p);p=autofeet(nm,t,p,S)
     if nm in S['ground']:plant(p,CFG[nm],z)
     sockets(p,CFG[nm]);p['hp']=p['hp']-.05*accent(nm,t)
-    if smooth:human(p,CFG[nm],z if nm in S['ground'] else None,(nm,min(NF-1,int(round((t-1e-6)*60)))))
+    if smooth:human(p,CFG[nm],z if nm in S['ground'] else None,(nm,min(SNF-1.,max(0.,t*60))))
     return p
-def setf(t):
-    real=t;t=hold(t);C.t=t;C.real=real;fr=Frame();C.fr=fr;C.F=fr.fx;HEADS[:]=[];S=shot(t);C.S=S;w=clock(t);zn=S['zone'];pos,look,fov=S['cam'];pos=A(pos,float);look=A(look,float);d=np.linalg.norm(look-pos);sh,rs=shake(t);k=min(1.4,d/4)*S['shk'];cp_=pos+sh*k
+def setf(T):   # T: film seconds. Everything below lives on the story clock
+    T=min(max(T,0.),FDUR-1e-6);C.film=T;t=hold(story(T));C.t=t;C.real=t;real=t;fr=Frame();C.fr=fr;C.F=fr.fx;HEADS[:]=[];S=shot(t);C.S=S;w=clock(t);zn=S['zone'];pos,look,fov=S['cam'];pos=A(pos,float);look=A(look,float);d=np.linalg.norm(look-pos);sh,rs=shake(t);k=min(1.4,d/4)*S['shk'];cp_=pos+sh*k
     if zn!='S':cp_[2]=max(cp_[2],min(pos[2],.14))
     cam=camera(cp_,look+sh*k*.75,fov,S['roll']+rs*S['shk']);C.cam=cam
     if not BARE:

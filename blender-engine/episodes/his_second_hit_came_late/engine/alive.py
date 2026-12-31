@@ -22,12 +22,12 @@ def alive(nm,t,p,own=None):   # own: (kind, amount[, parts left alone]) for this
         def add(c,v):
             if c not in no:p[c]=(A(p[c])+A(v)*g) if isinstance(v,tuple) else p[c]+v*g
         if k=='guard':
-            r=s(5.2);bn=abs(s(5.2,.6))   # the weight rolls, and dips at each change of foot
-            add('hip',(.022*r,.014*s(5.2,1.1),-.026*(1-bn)));add('side',-.035*r);add('twist',.045*s(5.2,-.5));add('bend',.030*s(3.1,.4));add('hp',-.030*s(3.1,-.1));add('hy',.045*s(2.3));add('hr',.020*s(5.2,-1.))
-            add('HL',(.016*s(5.2,-.8),.030*s(5.2,-1.2),.026*s(7.1,-.4)));add('HR',(.016*s(5.2,-.9),.030*s(5.2,-1.4),.026*s(7.1,-.7)))
+            g*=.75;r=s(2.6);bn=.5+.5*s(2.6,.6)   # the weight rolls, and dips at each change of foot
+            add('hip',(.022*r,.014*s(2.6,1.1),-.026*(1-bn)));add('side',-.035*r);add('twist',.045*s(2.6,-.5));add('bend',.030*s(2.6,.4));add('hp',-.030*s(2.6,-.1));add('hy',.045*s(1.3));add('hr',.020*s(2.6,-1.))
+            add('HL',(.016*s(2.6,-.8),.030*s(2.6,-1.2),.026*s(2.6,-.4)));add('HR',(.016*s(2.6,-.9),.030*s(2.6,-1.4),.026*s(2.6,-.7)))
         elif k=='strain':
-            u=.5+.5*s(7.5);tr=s(74.)*.004
-            add('hip',(.010*s(4.1),.030*(u-.5),-.022*u));add('bend',.075*(u-.5)+tr);add('twist',.080*s(4.1,-.4));add('side',.030*s(5.5));add('hp',.070*(.5-u));add('hr',.050*s(4.1,-1.));add('hy',.060*s(3.3));add('HL',(tr,.034*(u-.5)+tr,.018*s(8.3)));add('HR',(-tr,-.034*(u-.5),.018*s(8.3,1.)-tr))
+            g*=.75;u=.5+.5*s(3.6);tr=0.   # one deep breath after the other, no tremble
+            add('hip',(.010*s(1.8),.030*(u-.5),-.022*u));add('bend',.075*(u-.5)+tr);add('twist',.080*s(1.8,-.4));add('side',.030*s(1.8,.6));add('hp',.070*(.5-u));add('hr',.050*s(1.8,-1.));add('hy',.060*s(1.8,.3));add('HL',(tr,.034*(u-.5)+tr,.018*s(3.6)));add('HR',(-tr,-.034*(u-.5),.018*s(3.6,1.)-tr))
         elif k=='air':
             f=8.6
             add('FL',(.0,.150*s(f),.060*s(f,1.6)));add('FR',(.0,-.150*s(f,.2),-.060*s(f,1.8)));add('fpL',.28*s(f,-.9));add('fpR',-.28*s(f,-.7));add('bend',.085*s(f*.5));add('twist',-.120*s(f,-.3));add('side',.070*s(f*.5,1.));add('hy',.110*s(f,-1.));add('hp',.080*s(f*.5,-.8));add('hr',.060*s(f*.7))

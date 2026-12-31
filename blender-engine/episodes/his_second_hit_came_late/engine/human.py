@@ -10,6 +10,11 @@ D=math.pi/180
 import os
 _f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'joints.npz')
 TAB=dict(np.load(_f)) if os.path.exists(_f) and not os.environ.get('BAKE') else {}   # smoothed elbow and knee directions, one row per frame. Made by: python3 human.py
+def tab(k,f):   # one row per story frame, blended in between
+    T=TAB[k];i=int(f);u=f-i;q=T[i]
+    if u>1e-3 and i+1<len(T):
+        z=T[i+1];q=q*(1-u)+z*u if q@q>1e-9 and z@z>1e-9 and q@z>0 else (z if u>.5 else q);n=math.sqrt(q@q);q=q/n if n>1e-9 else q
+    return q
 def soft(a,s,h):   # a up to s stays, then it eases towards h
     if a<0:return -soft(-a,s,h)
     return a if a<=s else s+(h-s)*math.tanh((a-s)/(h-s))
@@ -38,7 +43,7 @@ def arm(p,c,L,key=None):
         G=rig.body(c,dict(p));g=G[L];el,h=g['el'],g['h']
     ce=sh+ax*(ax@(el-sh));r=el-ce;R_=np.linalg.norm(r)
     if key and key[0]+'el'+L in TAB:
-        q=TAB[key[0]+'el'+L][key[1]]
+        q=tab(key[0]+'el'+L,key[1])
         if q@q>1e-9:p['e'+L]=q;G=rig.body(c,dict(p));g=G[L]
     elif R_>.012:
         best=[]
@@ -58,7 +63,7 @@ def leg(p,c,L,ground,key=None):
     for it in range(4):
         G=rig.body(c,dict(p));g=G[L];FM=g['FM'];toe=FM@A([0,-1.,0]);ax=nz(g['an']-g['hj']);r=g['kn']-g['hj'];r=r-ax*(r@ax);t_=toe-ax*(toe@ax)
         if key and key[0]+'kn'+L in TAB:
-            q=TAB[key[0]+'kn'+L][key[1]]
+            q=tab(key[0]+'kn'+L,key[1])
             if q@q>1e-9:p['kn'+L]=q
             if it==0:G=rig.body(c,dict(p));g=G[L]
         elif np.linalg.norm(r)>.05 and np.linalg.norm(t_)>.4:   # the knee follows the toes
@@ -84,7 +89,7 @@ def human(p,c,zfloor,key=None):
     return p
 
 def _one(f):
-    import show;show.BARE=1;S,G=show.setf(f/60+1e-6)[4:];o={}
+    import show;show.BARE=1;S,G=show.setf(show.film(f/60+1e-5))[4:];o={}
     for nm in'KV':
         g=G.get(nm)
         if g is None:continue
@@ -97,7 +102,7 @@ if __name__=='__main__':   # bake: look at the whole film once, then let every e
     import sys;OLD=dict(np.load(_f)) if len(sys.argv)>2 and os.path.exists(_f) else {};F0,F1=(int(float(sys.argv[1])*60+.5),int(float(sys.argv[2])*60+.5)) if len(sys.argv)>2 else (0,10**9)   # python3 human.py 0 8.2: only this stretch, cut to cut
     if os.path.exists(_f):os.remove(_f)
     from multiprocessing import Pool
-    import show;from fps import NF
+    import show;from fps import SNF as NF
     with Pool() as p:R=dict(p.map(_one,range(F0,min(F1,NF)),20))
     cut=[sum(f/60+1e-6>=c-1e-6 for c in show.CUTS) for f in range(NF)];T={}
     for nm in'KV':

@@ -7,12 +7,13 @@ from fps import EP,HERO_F
 GR=float(EP.get('grade',0))   # brighter shadows for phones, never touches ink frames
 SS=int(os.environ.get('SS',str(EP.get('supersample',3))));W=int(os.environ.get('WIDTH',EP.get('width',2160)));H=W*16//9;K=W/1080;HERO=HERO_F/FPS   # K: everything measured in pixels is multiplied by this   # Blender up to the middle of the debris wipe, the fast engine from there
 # hit-stops: (first moment, frames, accent, where the lines point)
-INKS=((1.25,2,'#6366F1',(.55,.55)),(7.25,2,'#6366F1',(.50,.45)),(34.60,3,'#E11D2E',(.50,.42)),(35.7667,2,'#E11D2E',(.42,.36)))
-INKF={round(a*FPS)+k:(k if n==3 else (0,1)[k],ac,c) for a,n,ac,c in INKS for k in range(n)}
-STOPS=tuple(h for h,_,_,_ in show.HITS if min(abs(h-a) for a,_,_,_ in INKS)>.05)   # every other punch: the whole picture bites for two frames
-show.HOLD=tuple(sorted([(round(a*FPS)/FPS,(round(a*FPS)+n)/FPS-.0005) for a,n,_,_ in INKS]+[(round(h*FPS)/FPS,(round(h*FPS)+2)/FPS-.0005) for h in STOPS]))
+# INKS: story moment, frames, accent, where the lines point. The hold itself is in pace.py
+INKS=((1.25,2,'#6366F1',(.55,.55)),(4.35,2,'#A3E635',(.50,.52)),(7.25,3,'#6366F1',(.50,.45)),(20.45,2,'#A3E635',(.46,.52)),(34.60,3,'#E11D2E',(.50,.42)))
+fr0=lambda t:math.ceil(show.film(t)*FPS-1e-6)   # the first film frame on which this story moment is seen
+INKF={fr0(a)+k:(k if n==3 else (0,1)[k],ac,c) for a,n,ac,c in INKS for k in range(n)}
+STOPS=()
 import hits;hits.install(show,sys.modules[__name__])   # the plan is "hits" in episode.json; an empty plan is the version of 30 Dec
-STOPF={round(h*FPS)+k for h in STOPS for k in(0,1)}
+STOPF=set()
 WHIP={}   # no smeared frames at all: speed is drawn with lines
 ACCM=[MN[k] for k in('kwrap','vghost') if k in MN]
 def inkrender(t,k,ac):   # the same moment drawn as a manga panel: pure ink, pure paper, one accent

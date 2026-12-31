@@ -20,7 +20,7 @@ def one(f):
 if __name__=='__main__':
     a,b=(float(sys.argv[1]),float(sys.argv[2])) if len(sys.argv)>2 else (0,8.2);F=range(int(a*60),int(b*60))
     with Pool(2) as p:R=dict(p.map(one,F,20))
-    seg=lambda f:sum(f/FPS+1e-6>=c for c in CUTS);out=[]
+    seg=lambda f:sum(f/FPS+1e-6>=c for c in FCUTS);out=[]
     for nm in'KV':
         fs=[f for f in F if nm in R[f]];run=0;V={};hang={'L':0,'R':0}
         def end(f,run,kind,x=''):out.append((round((f-run)/60,2),round(f/60,2),nm,kind,x))

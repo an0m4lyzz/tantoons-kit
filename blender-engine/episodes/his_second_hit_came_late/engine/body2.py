@@ -2,7 +2,8 @@
 # ---------------------------------------------------------------- the blow travels: hit spot, spine, head, arms
 JOLT=[]   # (who, time, spine(bend,side,twist), head(hp,hy,hr), arms(HL,HR), hip, wobble speed, how fast it dies)
 def jl(w,t0,sp=(0,0,0),hd=(0,0,0),HL=(0,0,0),HR=(0,0,0),hip=(0,0,0),w_=8.,d=4.6):JOLT.append((w,t0,sp,hd,A(HL,float),A(HR,float),A(hip,float),w_,d))
-def _ring(a,w,d):return 0. if a<=0 else (1-math.exp(-a*52))*math.exp(-a*d)*math.cos(a*w)
+def _ring(a,w,d):   # one push and one long way back. A body has weight: it never swings to and fro like a spring
+    return 0. if a<=0 else (1-math.exp(-a*60))*(1+a*d)*math.exp(-a*d)*max(0.,1-(a/1.35)**4)
 def jolt(nm,t,p):
     for w,t0,sp,hd,HL,HR,hip,w_,d in JOLT:
         if w!=nm or not t0<t<t0+1.4:continue
@@ -58,11 +59,22 @@ def autofeet(nm,t,p,S):
         if g[2]<.07 or u>0:
             if u>0:p['fp'+L]=.75*(1-u)**1.5*min(1,u*5)-.22*u*(1-u)*4*(u>.5)
             for _ in range(2):G=rig.body(CFG[nm],dict(p));p['F'+L]=A(p['F'+L],float)+G['RT'].T@(Rm.T@(g-T)-G[L]['sole'])
-    G=rig.body(CFG[nm],dict(p));c=CFG[nm];dz=0.   # legs never stretch: the hips sink instead
+    c=CFG[nm];m=(c['th']+c['sh'])*.985;G=rig.body(c,dict(p))   # a leg that is too short for the lunge: the heel comes up first, then the toes are dragged along. The hips stay where the punch needs them, they never drop or jump
     for L in'LR':
-        l=np.linalg.norm(G[L]['an']-G[L]['hj']);m=(c['th']+c['sh'])*.985
-        if l>m:v=G[L]['hj']-G[L]['an'];h=math.hypot(v[0],v[1]);dz=max(dz,v[2]-math.sqrt(max(.04,m*m-h*h)))
-    if dz>0:p['hip']=A(p['hip'],float)-A([0,0,min(.30,dz)])
+        l=np.linalg.norm(G[L]['an']-G[L]['hj'])
+        if l>m*.97:
+            k=float(p.get('fp'+L) or 0.);x=(l-m*.97)*5.
+            if k<.85:s0=G[L]['sole'];p['fp'+L]=k+(.85-k)*(1-math.exp(-x/(.85-k)));G=rig.body(c,dict(p));p['F'+L]=A(p['F'+L],float)+(s0-G[L]['sole'])*A([1.,1.,0]) if 0 else p['F'+L]
+    for it in range(4):
+        G=rig.body(c,dict(p));bad=0
+        for L in'LR':
+            v=G[L]['an']-G[L]['hj'];l=np.linalg.norm(v)
+            if l<=m:continue
+            bad=1;h=math.hypot(v[0],v[1]);r=math.sqrt(max(.0,m*m-v[2]*v[2]))
+            if h>.05 and r<h:p['F'+L]=A(p['F'+L],float)-G['RT'].T@A([v[0]*(1-r/h),v[1]*(1-r/h),0.])
+            l2=math.hypot(min(h,r),v[2])
+            if l2>m:p['F'+L]=A(p['F'+L],float)+G['RT'].T@A([0,0,l2-m])
+        if not bad:break
     return p
 def go(p):p=dict(p);p['auto']=True;return p
 # ---------------------------------------------------------------- cameras
@@ -133,8 +145,15 @@ def flow0(t,K):
         if len(K[j])>2 and K[j][2]=='i':
             dt=t-K[j][0]
             if 0<=dt<.34:
-                g=min(16.,3.4/(K[j][0]-K[j-1][0]))*math.exp(-dt*17)*math.sin(dt*38)/38
+                g=min(16.,3.4/(K[j][0]-K[j-1][0]))*dt*math.exp(-dt*15)   # the fist goes on through him a little, once
                 for f in('HL','HR','bend','twist','side','hy','hp','hr'):o[f]=o[f]+(K[j][1][f]-K[j-1][1][f])*g
+    for j in range(max(1,i),min(len(K),i+2)):   # a strike starts in the floor: hips first, then the chest, then the shoulder. The fist is the last to know
+        if len(K[j])>2 and K[j][2]=='i' and K[j-1][0]<=t<K[j][0] and K[j][0]-K[j-1][0]<.40:
+            T0,T1=K[j-1][0],K[j][0];u=(t-T0)/(T1-T0);a_,b_=K[j-1][1],K[j][1]
+            for ch,w_ in((('hip','hyaw','hroll','hpit','fpL','fpR'),min(1.,u/.55)),(('twist','bend','side'),min(1.,max(0.,(u-.12)/.66))),(('HL','HR','fL','fR','nL','nR'),max(0.,(u-.30)/.70)**1.35)):
+                w_=w_*w_*(3-2*w_) if ch[0]!='HL' else w_
+                for c in ch:
+                    if isinstance(a_.get(c),(float,int,np.ndarray)) and isinstance(b_.get(c),(float,int,np.ndarray)):o[c]=a_[c]*(1-w_)+b_[c]*w_
     return o
 _LG=((('bend','twist','side'),1.4),(('HL','HR','fL','fR'),2.8),(('hy','hp','hr'),2.2))
 def flow(t,K):   # the hips lead, the chest answers, hands and head follow. The delay is gone at the moment of a strike

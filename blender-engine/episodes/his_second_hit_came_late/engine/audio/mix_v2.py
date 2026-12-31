@@ -3,7 +3,7 @@ import os,sys;HERE=os.path.dirname(os.path.abspath(__file__));os.chdir(HERE);sys
 import numpy as np,json,wave,subprocess,scipy.ndimage as nd
 from scipy.signal import fftconvolve
 exec(open('synth.py',encoding='utf-8').read())   # the studio's own drums, brass, strings, stone, steel (no samples)
-MUTE=(34.20,34.60)
+from fps import SILENCE as MUTE
 # ---------------- new instruments for this film
 def choir(ms,d,a=.12,v=1.,vow=((620,1.),(1080,.6),(2600,.22))):
     t=T(d);x=sum(saw(F(m)*(1+q)*(1+.005*np.sin(tau*(5.1+q*40)*t+m)),len(t)) for m in ms for q in(-.007,-.002,.003,.008));x=x+nz(d)*.5
@@ -67,6 +67,43 @@ def drip(v=1.):t=T(.22);f=r.uniform(900,1600);return np.sin(tau*(f*t+f*1.8*t*t))
 def goldring(v=1.):t=T(2.6);return sum(np.sin(tau*f*t+i*.7)*np.exp(-t*(1.1+.5*i))/(1+.5*i) for i,f in enumerate((587.3,880.,1174.7,1760.,2349.3)))*np.minimum(1,t/.003)*.20*v
 def birds(t0,v=1.,n=20):
     for i in range(n):E(t0+.05*i*r.uniform(.6,1.3),bp(nz(.05),900,3600)*np.hanning(int(.05*SR))*r.uniform(.3,.8),v,np.clip(-.6+.06*i+r.uniform(-.2,.2),-1,1))
+
+# ---------------- the choreography clock -> the film clock (pace.py)
+import sys as _s;_s.path.insert(0,'..')
+from pace import F as F_,HIT as _H
+_TC=sorted([h[0] for h in _H]+[34.6,34.78,35.06,35.46,35.8,24.88]);_AN=sorted([0.,8.2,10.8,14.3,19.05,26.2,30.4,33.0,34.2,42.]+[t for t in _TC if t not in(36.18,36.57,7.76,6.84)]);_AF=[F_(a) for a in _AN]
+def FM_(t):return float(np.interp(t,_AN,_AF))                       # music: even beats between the hits
+def FX_(t,d):
+    for c in _TC:
+        if c-.0015<=t<=c+.0125:return F_(c)+(t-c)                      # everything that belongs to a contact stays on it
+    for c in _TC:
+        if c-.45<t<c<t+d+.06:return F_(c)-(c-t)                       # a whoosh or a grunt that leads into a hit still ends there
+    return F_(t)
+_raw=[0];_M0,_E0,_X0,_B0=M,E,X_,B_
+def _mu(f):return lambda t,x,*a,**k:f(t if _raw[0] else FM_(t),x,*a,**k)
+def _ef(f):return lambda t,x,*a,**k:f(t if _raw[0] else FX_(t,len(x)/SR),x,*a,**k)
+M,E,X_,B_=_mu(_M0),_ef(_E0),_ef(_X0),_ef(_B0)
+def RAW(f,*a,**k):
+    _raw[0]+=1
+    try:return f(*a,**k)
+    finally:_raw[0]-=1
+_en,_hi,_sw,_fo,_ro,_bi,_ti,_ri,_in,_th=engine,hit,swell,foot,rocks,birds,timber,rib_,inkhit,None
+def engine(a,b,*r_,**k):RAW(_en,FM_(a),FM_(b),*r_,**k)
+def hit(t,*r_,**k):RAW(_hi,F_(t),*r_,**k)
+def swell(t,*r_,**k):RAW(_sw,F_(t),*r_,**k)
+def foot(t,*r_,**k):RAW(_fo,F_(t),*r_,**k)
+def rocks(t,*r_,**k):RAW(_ro,F_(t)+(.10 if any(0<=t-c<.05 for c in _TC) else 0.),*r_,**k)   # the pieces fly when the freeze lets go
+def birds(t,*r_,**k):RAW(_bi,F_(t),*r_,**k)
+def timber(t,*r_,**k):RAW(_ti,F_(t),*r_,**k)
+def rib_(t,*r_,**k):RAW(_ri,F_(t),*r_,**k)
+def inkhit(t,*r_,**k):RAW(_in,F_(t),*r_,**k)
+_lo,_st,_ch,_tu,_wi=low_,strs,choir,tunnel,wind
+def _long(d):return d*1.16 if d>.8 else d
+def low_(m_,d,*r_,**k):return _lo(m_,_long(d),*r_,**k)
+def strs(m_,d,*r_,**k):return _st(m_,_long(d),*r_,**k)
+def choir(m_,d,*r_,**k):return _ch(m_,_long(d),*r_,**k)
+def tunnel(d,*r_,**k):return _tu(_long(d),*r_,**k)
+def wind(d,*r_,**k):return _wi(_long(d),*r_,**k)
 # ================================================================ SCORE, version 2 picture. E minor, 150 bpm
 hit(0,(28,35,40),.5,1.0);engine(0,1.0,(28,31),.80);[M(a,snare(.35+.12*i),.55) for i,a in enumerate((.70,.80,.90))]
 swell(1.23,.24,1.0);hit(1.25,(28,40,43,47),.6,1.3);M(1.29,choir((52,55,59),.55,.03),.7)
@@ -87,10 +124,10 @@ foot(1.51,1.5,.2);E(1.52,screech(.26,.9),.95,.3);X_(1.74,lo(smack(.6),1500),.9,.
 # he strolls in
 [foot(a,.95,p) for a,p in((2.155,-.3),(2.50,-.1))];[E(a,link(.45),.5,-.25) for a in(1.94,2.17,2.51)];E(2.10,cloth(.2,.8),.55,-.3);E(2.36,cloth(.14,1.),.7,.1);E(2.42,snap_(.55),.7,.1);M(2.42,chime(76,.6),.35);M(2.54,chime(83,.6),.35)
 # from above: only his shadow swings, twice
-for a,p in((2.90,-.2),(3.15,.2)):E(a-.10,fistair(.6,.16),.8,p);E(a-.03,peel(.18,.8),1.2,p);X_(a,lo(smack(.7),900),1.1,p,.4)
+for a,p in((2.98,.1),):E(a-.10,fistair(.6,.16),.8,p);E(a-.03,peel(.18,.8),1.2,p);X_(a,lo(smack(.7),900),1.1,p,.4)
 E(3.25,tick_(1.),1.5,0);E(3.33,cloth(.08,.7),.4,.2);E(3.44,breath(.2,.9,0),.6)
 # the sprint, the slide under the jab, the rib shot
-[foot(a,1.3,p) for a,p in((3.70,.5),(3.89,.35),(4.02,.2))];E(3.66,whoosh(.42,220,2600,.75),1.4,.3);E(3.92,fistair(1.05,.18),1.7,-.1);E(4.02,screech(.16,1.),1.2,.15);foot(4.11,1.4,.05);E(4.16,squeak(.10,1.,1600),.8,.1);E(4.21,fistair(1.,.17),1.7,0)
+[foot(a,1.3,p) for a,p in((3.70,.5),(3.96,.35))];E(3.66,whoosh(.42,220,2600,.75),1.4,.3);E(3.92,fistair(1.05,.18),1.7,-.1);E(4.02,screech(.16,1.),1.2,.15);foot(4.11,1.4,.05);E(4.16,squeak(.10,1.,1600),.8,.1);E(4.21,fistair(1.,.17),1.7,0)
 rib_(4.35,1.45,-.1);X_(4.35,crack(.26),1.2,-.1,.4);B_(4.35,boom(1.1,42),1.1);E(4.37,breath(.42,1.7,1),1.6,-.35);E(4.38,cloth(.24,1.4),1.2,-.3);[foot(a,1.2,-.45) for a in(4.52,4.69,4.82)];E(4.51,screech(.20,.7),.7,-.4);foot(4.84,.8,.3)
 # down onto the guard
 foot(5.08,1.1,-.1);E(5.10,cloth(.2,1.2),.9,.1);E(5.21,fistair(1.25,.19),2.0,.1);X_(5.35,smack(1.45),2.1,.05,.4);E(5.35,crack(.18),1.1);B_(5.35,boom(.8,54),1.0);E(5.37,screech(.34,1.3),1.7,.2);foot(5.30,1.2,-.1);E(5.38,breath(.18,1.1,1),.8)
@@ -117,10 +154,11 @@ M(33.0,low_((28,35),1.2,.5),.55);E(33.10,breath(.36,1.5,1),2.0,.05);E(33.24,clot
 E(33.83,screech(.14,.9),1.2,.3);foot(33.85,.9,.3);E(33.90,cloth(.20,1.2),1.0,.1);E(33.93,whoosh(.27,160,2200,.92),2.0,0);M(33.80,choir((52,53,59),.40,.3),.9)
 X_(34.60,hi(smack(1.0),200),2.9,.05,.02);E(34.60,cloth(.10,1.),.6)   # knuckles on a jaw, dry. That is all. For a moment
 E(34.665,tick_(1.1)[::-1].copy()[-int(.11*SR):],.9)   # the air goes out
-thunder(34.78,2.1);E(34.78,zap(.28,1.6),2.2,-.2);E(34.80,zap(.26,1.3,55),1.2,.4);rocks(34.80,.6,24,.6);M(34.78,brass((28,29,35,41),.30,1500,.005),1.5);M(34.78,choir((40,46,52),.9,.02),1.4)
-E(35.06,zap(.18,.45,40),.45,.5);M(35.07,heart(1.2),1.5);E(35.06,breath(.17,.8,1),.7)
-thunder(35.24,1.2);E(35.24,fistair(1.4,.2),2.2,0);E(35.24,zap(.22,1.5,80,.5),1.9,.2);M(35.24,brass((28,35,41,46),.20,1900,.005),1.4)
-thunder(35.46,2.3);E(35.46,zap(.33,1.8,85,.8),2.4,-.3);E(35.47,zap(.32,1.6,60,.9),1.4,.35);rocks(35.47,.6,40,.9);M(35.46,brass((28,34,40,47),.34,2300,.005),1.6);swell(35.79,.32,1.4);E(35.50,noiseup(.29,1.),1.1)
+thunder(34.78,2.1);E(34.78,zap(.80,1.6),2.2,-.2);E(34.80,zap(.70,1.3,55),1.2,.4);rocks(34.80,.8,24,.6);M(34.78,brass((28,29,35,41),.60,1500,.005),1.5);M(34.78,choir((40,46,52),1.5,.02),1.4)
+# his eyes: the noise steps back, two heartbeats and a breath
+E(35.06,zap(.56,.40,40),.45,.5);M(35.065,heart(1.3),1.7);M(35.16,heart(1.1),1.4);E(35.09,breath(.42,.9,1),1.0);M(35.06,low_((28,34),.75,.1),1.0)
+# the wide one
+thunder(35.46,2.4);E(35.46,zap(.78,1.8,85,.8),2.4,-.3);E(35.47,zap(.72,1.6,60,.9),1.4,.35);rocks(35.47,.8,46,.9);M(35.46,brass((28,34,40,47),.75,2300,.005),1.6);swell(35.80,.60,1.4);RAW(E,F_(35.80)-.62,noiseup(.62,1.),1.2)
 # he goes up, the tune finally opens, and Kova only lets his arm down
 hit(35.80,(28,40,43,47),1.4,1.6);[M(35.8+.2*i,kick(1.),1.1) for i in range(0,16,2)];[M(36.0+.4*i,snare(1.),.9) for i in range(8)];M(35.82,choir((52,59,64,67,71),1.4,.05),1.9);M(37.12,choir((55,60,64,67,72),2.0,.04),2.1);[M(35.8+.4*i,brass(ms,.40,2800,.012),1.) for i,ms in enumerate(((28,40,47,52),)*3+((36,48,55,64),)*3+((40,52,59,67),)*2)]
 B_(35.80,boom(1.2,42),1.6);X_(35.80,crack(.3),1.2);E(35.80,whoosh(.44,300,5200,.30),2.6);[E(a,zap(.05,.8),.6,p) for a,p in((35.88,-.4),(35.99,.3),(36.10,-.1),(36.64,.3),(36.78,-.2))];E(36.12,cloth(.3,.8),.6,.35)
@@ -152,9 +190,9 @@ M(23.05,low_((28,35,40),3.1,.6),1.05);E(23.2,tunnel(3.0,.9),1.0);E(23.56,cloth(.
 E(25.08,bp(nz(.55),180,900)*(.5+.5*np.sign(np.sin(tau*12*T(.55))))*np.linspace(1,.1,int(.55*SR)),1.1,.1);M(25.14,strs((52,59,64),1.15,.6),1.1);M(25.2,heart(1.),.9);E(25.52,breath(.36,1.5,1),1.9,0);M(25.70,heart(.9),.75);E(26.00,bp(nz(.14),220,1300)*np.hanning(int(.14*SR)),2.2,.1);B_(26.03,boom(.3,48),.5)
 # ================================================================ 26.2 to 29.7: he comes screaming out of the dark, and hits nothing
 engine(26.2,27.8,(28,29),.70);engine(27.8,29.0,(29,31),.85);engine(29.0,29.6,(33,35),.95);[M(29.0+.1*i,snare(.2+.6*i/6),.75) for i in range(6)];M(26.2,choir((52,53,59),1.5,1.2),1.0)
-[foot(26.24+.204*i,1.0+.12*i,-.3+.05*i) for i in range(8)];[E(26.24+.204*i,cloth(.14,1.1),.5+.06*i,0) for i in range(8)];swell(27.70,.40,1.1)
-for a,p in((27.95,.2),(28.38,-.2),(28.80,.1)):E(a-.16,fistair(1.6,.24),2.7,p);E(a-.10,whoosh(.26,300,3600,.5),1.9,p);foot(a-.03,1.6,-.3);E(a,cloth(.18,1.5),1.2,p);M(a,taiko(1.,58),1.0)
-[foot(a,1.,p) for a,p in((28.02,.3),(28.44,.4),(28.86,.4))];E(28.48,breath(.18,1.2,1),.9,-.3);E(28.98,breath(.24,1.5,1),1.2,-.3);foot(29.05,1.,-.2);foot(29.46,1.1,-.1);E(29.44,cloth(.2,1.2),.9,-.2)
+[foot(26.60+.271*i,1.1+.16*i,-.3+.07*i) for i in range(5)];[E(26.60+.271*i,cloth(.14,1.1),.6+.08*i,0) for i in range(5)];swell(27.70,.40,1.1)
+for a,p in((27.95,.2),(28.80,.1)):E(a-.16,fistair(1.6,.24),2.7,p);E(a-.10,whoosh(.26,300,3600,.5),1.9,p);foot(a-.03,1.6,-.3);E(a,cloth(.18,1.5),1.2,p);M(a,taiko(1.,58),1.0)
+[foot(a,1.,p) for a,p in((28.05,.3),(28.90,.4))];E(28.30,breath(.18,1.2,1),.9,-.3);E(28.98,breath(.24,1.5,1),1.2,-.3);foot(29.05,1.,-.2);foot(29.46,1.1,-.1);E(29.44,cloth(.2,1.2),.9,-.2)
 E(29.58,fistair(1.9,.28),3.2,0);E(29.62,whoosh(.36,260,4200,.45),2.6,0);E(29.80,cloth(.24,1.6),1.4,0);foot(29.74,1.7,-.3);E(29.84,breath(.16,.9,1),.6,.3)
 # ================================================================ 29.8 to 31.8: same duck, and the room stays empty
 M(29.9,low_((28,34),2.0,.5),.9);E(29.9,tunnel(2.2,.9),1.0);M(30.4,strs((64,65),1.4,.9),1.2);[M(a,heart(1.05),1.) for a in(30.5,31.25)];foot(30.72,1.,-.2);X_(31.08,snap_(1.6),2.1,-.1,1.);M(31.10,chime(83,.6),.6);E(31.42,cloth(.16,.8),.7,-.2);E(31.60,drip(),.8,.5)
@@ -186,7 +224,7 @@ rv=np.convolve(rv,np.hanning(480)/np.hanning(480).sum(),'same');ir=np.random.Ran
 rw=lo(hi(fftconvolve(R0,ir)[:N],250),3400);k_=(R0**2).sum();rw*=.20*np.sqrt(k_/max(1e-9,(rw**2).sum())) if k_>0 else 0
 wet=np.stack([fftconvolve(fx[:,c]*.9+mus[:,c]*.6,np.random.RandomState(3+c).normal(size=int(1.7*SR))*np.exp(-T(1.7)*3.6),'full')[:N+PADN] for c in(0,1)],1);wet=np.stack([lo(hi(wet[:,c],260),4600) for c in(0,1)],1);wet*=.16*rm(fx[:N])/rm(wet[:N])*1.5;hall=np.stack([fftconvolve(SND[:,c],np.random.RandomState(13+c).normal(size=int(1.25*SR))*np.exp(-T(1.25)*4.2)*np.minimum(1,T(1.25)/.018),'full')[:N+PADN] for c in(0,1)],1);hall=np.stack([lo(hi(hall[:,c],220),6200) for c in(0,1)],1);wet=wet+hall*.20*rm(SND[:N])/rm(hall[:N])*1.35   # bright, airy, short enough to stay clear
 a34=int(MUTE[1]*SR);wet[a34:a34+int(.18*SR)]*=0.
-mus,fx,low,wet=(b[:N] for b in(mus,fx,low,wet));MG=np.interp(np.arange(N)/SR,(0,1.7,1.9,3.55,3.65,8.,10.9,11.0,12.5,14.0,16.3,18.5,18.6,21.2,23.7,26.2,28.8,29.75,29.85,31.6,34.2,34.59,34.6,35.78,35.8,37.0,39.2,39.6,42.),(1.05,1.05,1.55,1.55,1.05,1.05,1.05,.75,.75,.95,.70,.70,1.10,1.10,.85,1.05,1.05,1.05,.45,.55,.60,.60,1.3,1.3,1.5,1.6,1.45,.90,1.05));mus=mus*MG[:,None];mus=mus*(.120/rm(mus));k=.098/rm(fx);fx=fx*k;low=low*k;wet=wet*k
+mus,fx,low,wet=(b[:N] for b in(mus,fx,low,wet));MG=np.interp(np.arange(N)/SR,[F_(q) for q in (0,1.7,1.9,3.55,3.65,8.,10.9,11.0,12.5,14.0,16.3,18.5,18.6,21.2,23.7,26.2,28.8,29.75,29.85,31.6,34.2,34.59,34.6,35.78,35.8,37.0,39.2,39.6,42.)],(1.05,1.05,1.55,1.55,1.05,1.05,1.05,.75,.75,.95,.70,.70,1.10,1.10,.85,1.05,1.05,1.05,.45,.55,.60,.60,1.3,1.3,1.5,1.6,1.45,.90,1.05));mus=mus*MG[:,None];mus=mus*(.120/rm(mus));k=.098/rm(fx);fx=fx*k;low=low*k;wet=wet*k
 DK=10**(-3.5/20);tg=np.zeros(N,bool)
 for s in SEG:tg[int(max(0,s['s'])*SR):int(s['e']*SR)]=1
 AT,RL=int(.025*SR),int(.180*SR);idx=np.arange(N);nx=np.full(N,10**9);on=np.flatnonzero(tg);j=np.searchsorted(on,idx);nx[j<len(on)]=on[j[j<len(on)]]-idx[j<len(on)];pv=np.where(j>0,idx-on[np.maximum(j-1,0)],10**9)
@@ -197,8 +235,10 @@ VG=1.30;g=np.ones(N)*VG;extra=np.ones(N)
 for s in SEG:   # every word has to sit clearly on top
     a,b=int(s['s']*SR),int(s['e']*SR);d=20*np.log10(rm(pres[a:b])*VG/rm(bed[a:b].mean(1)));need=np.clip(10.5+{'three':-2.}.get(s['name'],0)-d,0,11);g[max(0,a-2400):b+2400]=VG*10**(min(need,3.)/20);q=max(0,need-3.);extra[max(0,a-1200):b+2400]=10**(-q/20);print(f"{s['name']}:{d:.1f}+{need:.1f}",end='  ')
 sm_=lambda x,d:np.convolve(np.pad(x,(int(d*SR),)*2,'edge'),np.ones(int(d*SR))/int(d*SR),'same')[int(d*SR):-int(d*SR)];
-SPARE=((1.235,1.40,-1.),(4.34,4.45,-1.),(5.94,6.06,-1.),(7.24,7.58,0.),(14.99,15.12,-2.),(19.39,19.52,-1.),(19.89,20.04,-1.),(20.44,20.68,0.),(21.395,21.46,-2.),(24.87,25.0,-2.),(27.92,28.03,-2.),(28.35,28.46,-2.),(29.64,29.80,-1.))
-for a_,b_,db_ in SPARE:extra[int(a_*SR):int(b_*SR)]=np.maximum(extra[int(a_*SR):int(b_*SR)],10**(db_/20))
+SPARE=((1.235,1.40,-1.),(4.34,4.45,-1.),(5.94,6.06,-1.),(7.24,7.58,0.),(14.99,15.12,-2.),(19.39,19.52,-1.),(19.89,20.04,-1.),(20.44,20.68,0.),(21.395,21.46,-2.),(24.87,25.0,-2.),(27.92,28.03,-2.),(29.64,29.80,-1.))
+for a_,b_,db_ in SPARE:
+    a_,b_=F_(a_),F_(a_)+(b_-a_)+.10
+    extra[int(a_*SR):int(b_*SR)]=np.maximum(extra[int(a_*SR):int(b_*SR)],10**(db_/20))
 mix=bed*sm_(extra,.03)[:,None]+(pres*sm_(g,.05))[:,None];mix=np.stack([lo(hi(mix[:,c],28),16500,6) for c in(0,1)],1)
 def mute(x):a,b=int(MUTE[0]*SR),int(MUTE[1]*SR);n=int(.004*SR);x[a-n:a]*=np.linspace(1,0,n)[:,None];x[a:b]=0;return x
 def wr(f,x):w=wave.open(f,'wb');w.setparams((2,2,SR,0,'NONE',''));w.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes())
