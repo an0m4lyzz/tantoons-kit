@@ -38,6 +38,8 @@ class Fig:   # who: which half of the face atlas
             if k=='head':u=s.ac.parts[k].uv0;uv=np.stack([np.clip(u[:,0]*500/720+.5,.01,.99),np.clip(u[:,2]*500/1050+.5,.01,.99)],1);bk=u[:,1]>.02;uv[bk,0]=np.where(u[bk,0]>0,.985,.015);uv[:,0]=uv[:,0]*.5+.5*s.who
             L.append(Mesh(v@R.T+T,s.T[k],s.mats[k],s.ink.get(k,1.),k in s.flat,uv,cast=k!='head'))
         xfG(G,R,T);return G,L
+def fistaxis(f,n,k):   # a closed fist sits on the axis of the forearm. The curled fingers put all their mass on the palm side, so the back of the hand moves out and tips back a little
+    f=nz(f);n=nz(n-f*(n@f));m=(4.3 if k=='fist' else 0.) if isinstance(k,str) else float(np.mean(k));q=min(1.,max(0.,(m-1.4)/2.4));f2=nz(f-n*.13*q);return f2,nz(n-f2*(n@f2)),-n*.016*q
 def xfG(G,M,T):
     pt=lambda q:M@A(q,float)+T
     if 'cp' in G:q0=G['cp'];G['cp']=lambda x,z,o=0.,q0=q0:pt(q0(x,z,o));G['cM']=M@G['cM']
@@ -206,9 +208,9 @@ def kova(ac,p,scf=0):   # scf 1: the grey graze on the right sleeve
         if Ls=='R' and scf:
             o1=oa(2)
             for t0,a0,t1,a1,w in((.5,.10,4.1,.62,.044),(1.0,1.05,3.6,1.50,.028),(1.6,-.45,4.4,.05,.026),(.2,.70,1.7,1.10,.022)):strip(P,'scuff',ss,[(t0,o1+a0),((t0+t1)/2,o1+(a0+a1)/2+.10),(t1,o1+a1)],w*A([.10,.55,.70,1.,.82,.95,.70,.74,.45,.38,.05]),.003,.0045,5)
-        G[Ls]['cuff']=H-d*.06;fn=nz(g['f']);nn=nz(g['n']-fn*(g['n']@fn));hs=c['hs'];hc=H+fn*.030;hand2(P['skin'],P['skin'],hc,fn,nn,hs,p['k'+Ls],Ls=='L','K'+Ls,1.05);G[Ls]['palm']=H+fn*.042+nn*.036;G[Ls]['knuck']=H+fn*.080
+        G[Ls]['cuff']=H-d*.06;fn,nn,fo=fistaxis(g['f'],g['n'],p['k'+Ls]);hs=c['hs'];hc=H+fn*.030+fo;hand2(P['skin'],P['skin'],hc,fn,nn,hs,p['k'+Ls],Ls=='L','K'+Ls,1.05);G[Ls]['palm']=H+fo+fn*.042+nn*.036;G[Ls]['knuck']=H+fn*.080
         if Ls=='L':   # lime wrap: this hand and thumb only
-            x_=np.cross(fn,nn);W_=[hc-fn*.062*hs,hc-fn*.050*hs,hc-fn*.026*hs,hc,hc+fn*.026*hs,hc+fn*.040*hs,hc+fn*.044*hs];Wr=[(.040,.036),(.045,.037),(.055,.0375),(.0605,.0385),(.0600,.0365),(.0575,.0340),(.052,.029)];Wr=[(b*hs,a*hs) for a,b in Wr];P['wrap'].add(*tube(W_,Wr,x_,20,False));Ws=Surf(W_,A(Wr)*1.02,x_)
+            x_=np.cross(fn,nn);W_=[hc-fn*.062*hs,hc-fn*.050*hs,hc-fn*.026*hs,hc,hc+fn*.026*hs,hc+fn*.040*hs,hc+fn*.044*hs];Wr=[(.040,.036),(.045,.037),(.055,.0375),(.0605,.0385),(.0600,.0365),(.0575,.0340),(.052,.029)];W_=[w_-fo*k_ for w_,k_ in zip(W_,(1.,.85,.60,.30,.1,0,0))];Wr=[(b*hs*m_,a*hs*(1+(m_-1)*.4)) for (a,b),m_ in zip(Wr,(1.12,1.18,1.22,1.14,1.05,1.,1.))];P['wrap'].add(*tube(W_,Wr,x_,20,False));Ws=Surf(W_,A(Wr)*1.02,x_)
             for t,k in((.7,.5),(1.7,-.6),(2.5,.6),(3.4,-.7),(4.3,.4)):strip(P,'wrap2',Ws,[(t+k*sin(a)*.5,a) for a in np.linspace(-PI,PI,13)],.0015,.0014,.0002,2)
             Q,w=thumb(hc,fn,nn,hs,p['kL'],True);T=Surf(curve3(Q[1],Q[2],Q[3],9,.2),[(w*1.30,)*2]*9,nn);P['wrap'].add(*tube(np.concatenate([[Q[0]*.45+Q[1]*.55],T.C[0:6]]),[w*1.30]+[w*1.33]*4+[w*1.32,w*1.28],nn,14,False));P['wrap'].add(*sphere(T.C[0],(w*1.33,)*3,np.eye(3),8,14))
             for t in(.6,2.0,3.4,4.6):strip(P,'wrap2',Surf(T.C,T.r*1.045,nn),[(t,-PI),(t+.35,-PI/2),(t+.7,0),(t+.35,PI/2),(t,PI)],.0012,.0012,.0002,4)
@@ -318,7 +320,7 @@ def vane(ac,p,lan=1):   # lan 1: the lantern hangs on the right hip. 0: it has s
         x_,n_=ss.at(4.0,oa(4),-.002);ad=nz(g['el']-g['sh']);plate(P,'pan',x_,np.cross(-ad,n_),-ad,[(-.030,-.040),(.030,-.040),(.036,.030),(0,.046),(-.036,.030)],.010,7.,'trim',.0034)
         ou=nz(-g['n']+d*(g['n']@d));x_=g['h']-d*.130+ou*.050;plate(P,'pan',x_,np.cross(-d,ou),-d,[(-.026,-.060),(.026,-.060),(.034,.050),(0,.072),(-.034,.050)],.010,8.,'trim',.0034)
         P['coat'].add(*tube([g['h']-d*z for z in(.072,.066,.030,.024)],[.052,.0590,.0560,.047],fw,18,False));P['trim'].add(*tube([g['h']-d*.030,g['h']-d*.024],[.0572,.0560],fw,18,False))
-        fn=nz(g['f']);nn=nz(g['n']-fn*(g['n']@fn));hand2(P['skin'],P['skin'],g['h']+fn*.030,fn,nn,c['hs']*.96,p['k'+Ls],Ls=='L','V'+Ls,1.05);g['palm']=g['h']+fn*.042+nn*.036;g['knuck']=g['h']+fn*.082;g['cuff']=g['h']-d*.05
+        fn,nn,fo=fistaxis(g['f'],g['n'],p['k'+Ls]);hand2(P['skin'],P['skin'],g['h']+fn*.030+fo,fn,nn,c['hs']*.96,p['k'+Ls],Ls=='L','V'+Ls,1.05);g['palm']=g['h']+fo+fn*.042+nn*.036;g['knuck']=g['h']+fn*.082;g['cuff']=g['h']-d*.05
         an_=g['an'];u=nz(g['kn']-an_);f=g['FM']@A([0,-1.,0]);uu=g['FM']@A([0,0,1.]);so=g['sole'];fs=c['fs'];ft=G['RT']@A([0,-1.,0]);ft=nz(ft-u*(ft@u)+f*.35);x=nz(np.cross(f,uu));shoe2(P['boot'],P['boot2'],so,f,uu,fs*1.04,1.16)
         bh=.205;bq=[an_-u*.03,an_+u*.05,an_+u*(bh-.050),an_+u*(bh-.010),an_+u*bh];bR=(.056,.056,.064,.068,.060);P['boot'].add(*tube(bq,bR,ft,18,False));bt=Surf(bq[:4],[(v,v) for v in bR[:4]],ft);strip(P,'boot2',bt,[(2.6,a) for a in np.linspace(-PI,PI,11)],.0100,.006,.001,3)
         for k in range(6):

@@ -10,10 +10,24 @@ D=math.pi/180
 import os
 _f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'joints.npz')
 TAB=dict(np.load(_f)) if os.path.exists(_f) and not os.environ.get('BAKE') else {}   # smoothed elbow and knee directions, one row per frame. Made by: python3 human.py
+import json
+CUTF=[c*60 for c in json.load(open(os.path.join(os.path.dirname(_f),'episode.json'),encoding='utf-8')).get('story_cuts',[])]
+def row(f):   # which rows to blend. Never across a cut: the first picture of a shot must not borrow an arm from the shot before
+    i=int(f);u=f-i
+    for c in CUTF:
+        if i<c-1e-3<i+1:return (i+1,0.) if f>=c-1e-3 else (i,0.)
+    return i,u
 def tab(k,f):   # one row per story frame, blended in between
-    T=TAB[k];i=int(f);u=f-i;q=T[i]
+    T=TAB[k];i,u=row(f);i=min(i,len(T)-1);q=T[i]
     if u>1e-3 and i+1<len(T):
         z=T[i+1];q=q*(1-u)+z*u if q@q>1e-9 and z@z>1e-9 and q@z>0 else (z if u>.5 else q);n=math.sqrt(q@q);q=q/n if n>1e-9 else q
+    return q
+if os.environ.get('NOHAND'):TAB={k:v for k,v in TAB.items() if 'hd' not in k and ('hp' not in k or os.environ['NOHAND']=='2')}
+REC=None   # hands.py listens here
+def handtab(k,f):   # forearm, finger direction, palm, all seen from the chest, plus the four finger curls
+    T=TAB[k];i,u=row(f);i=min(i,len(T)-1);q=T[i]
+    if u>1e-3 and i+1<len(T) and abs(q).sum()>0 and abs(T[i+1]).sum()>0 and (q[3:6]@T[i+1][3:6]>.2 and q[6:9]@T[i+1][6:9]>.2):q=q*(1-u)+T[i+1]*u
+    elif u>.5 and i+1<len(T):q=T[i+1]
     return q
 def soft(a,s,h):   # a up to s stays, then it eases towards h
     if a<0:return -soft(-a,s,h)
@@ -29,6 +43,11 @@ def wristparts(v,f,n,m):   # roll, flexion, side bend (radians)
     f=nz(f);n=nz(n-f*(n@f));n1=swing(f,v)@n;ro=sgn(m,n1,v);x=np.cross(v,n1);th=math.acos(max(-1,min(1,float(v@f))));e=f-v*(f@v);e=nz(e);return ro,th*float(e@n1),th*float(e@x)
 def arm(p,c,L,key=None):
     s=1 if L=='L' else -1
+    if key and key[0]+'hp'+L in TAB:   # the hand travels on one curve with the chest instead of from pose to pose (hands.py)
+        T=TAB[key[0]+'hp'+L];i,u=row(key[1]);i=min(i,len(T)-1);d=T[i];d=d*(1-u)+T[i+1]*u if i+1<len(T) else d
+        if abs(d).sum()>1e-6:
+            if p.get('w'+L) is None:p['H'+L]=A(p['H'+L],float)+d
+            else:p['w'+L]=A(p['w'+L],float)+rig.body(c,dict(p))['CM']@d
     for _ in range(3):   # the upper arm does not go back behind the body further than a shoulder allows
         G=rig.body(c,dict(p));g=G[L];ul=G['CM'].T@nz(g['el']-g['sh']);b=math.asin(max(-1,min(1,ul[1])))/D
         if ul[2]>.5 or b<50:break
@@ -55,7 +74,15 @@ def arm(p,c,L,key=None):
             best.append((co,d))
         co=np.array([b[0] for b in best]);w=np.exp(-3.5*(co-co.min()));d=float(w@np.array([b[1] for b in best])/w.sum())
         if abs(d)>.3:p['e'+L]=CM.T@(rot(ax,d*D)@r);G=rig.body(c,dict(p));g=G[L]
-    u=nz(g['el']-g['sh']);v=nz(g['h']-g['el']);m,_,_=hinge(G['CM'],u,v,s);ro,fl,si=wristparts(v,g['f'],g['n'],m);ro2=soft(ro,70*D,98*D);q=math.hypot(fl/(66*D),si/(30*D));k=1. if q<1e-6 else soft(q,.62,1.)/q
+    u=nz(g['el']-g['sh']);v=nz(g['h']-g['el']);m,_,bq=hinge(G['CM'],u,v,s)
+    if REC is not None and key:C_=G['CM'].T;REC[key[0]+L]=(C_@v,C_@m,bq,C_@nz(g['f']),C_@nz(g['n']),p.get('k'+L),C_@(g['h']-G['ch']))
+    if key and key[0]+'hd'+L in TAB:   # the hand is the end of the forearm: baked by hands.py, carried along by the arm as it is now
+        q=handtab(key[0]+'hd'+L,key[1])
+        if abs(q).sum()>0:
+            W=G['CM']@swing(nz(q[:3]),G['CM'].T@v);f_=nz(W@q[3:6]);n_=W@q[6:9];p['f'+L]=f_;p['n'+L]=nz(n_-f_*(n_@f_))
+            if q[9]>-1:p['k'+L]=tuple(float(x) for x in q[9:13])
+            return
+    ro,fl,si=wristparts(v,g['f'],g['n'],m);ro2=soft(ro,70*D,98*D);q=math.hypot(fl/(66*D),si/(30*D));k=1. if q<1e-6 else soft(q,.62,1.)/q
     if abs(ro2-ro)>1e-4 or k<.9999:n1=rot(v,ro2)@m;x=np.cross(v,n1);fl*=k;si*=k;th=math.hypot(fl,si);W=np.eye(3) if th<1e-6 else swing(v,nz(v*math.cos(th)+(n1*fl+x*si)/th*math.sin(th)));p['f'+L]=W@v;p['n'+L]=W@n1
 def ankle(FM,s_):toe=FM@A([0,-1.,0]);return math.acos(max(-1,min(1,float(toe@s_))))/D-90   # minus: toes up, plus: pointed
 def leg(p,c,L,ground,key=None):

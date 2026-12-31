@@ -105,6 +105,21 @@ Owner's order, 31 Dec 2026: "make the acting have a real emotion", grounded and 
 5. **Check that the fist touches the jaw,** not the scarf or the chest, at full size in the contact frame.
 6. **After the blow the arm comes down in front of him,** elbow under the hand, never across his own face.
 
+### The hand is the end of the forearm (`hands.py`)
+Owner, 31 Dec 2026: "it's just the hand that's not going along with everything".
+
+1. **Never let a pose decide alone where a fist points.** The fist follows the forearm: at most about 10 degrees of bend. More than that looks limp or broken.
+2. **The forearm twists on one unbroken angle.** About 45 degrees each way for a fist, and never more than 14 degrees in one frame. A palm that flips in one frame is the first thing people notice.
+3. **The hand travels on one curve with the chest,** not from pose to pose. Only a strike, a contact or a hand holding something may leave that curve.
+4. **The wrist trails a little in a swing and is rigid in a hit.**
+5. **A closed fist sits centred on the forearm.** The curled fingers put their mass on the palm side, so a fist drawn at the end of the arm looks bent even when it is straight (`fistaxis()`).
+6. **Half open fingers look limp.** Awake fighters close their fists fully. Loose fingers only for a man who is out.
+7. **A hand on an edge grips:** fingers over the rim, palm on top. A fist sinks into it.
+8. **Never blend a joint across a cut.** The first picture of a shot must not borrow an arm from the shot before.
+9. **Look with `handcrop.py`:** it zooms in on both hands from the film camera. Whole-body pictures hide bad wrists.
+
+Order: `human.py` (elbows and knees), then `hands.py` (about ten minutes). Run both again after any change of a pose.
+
 ## Rules for the camera
 - Keep each fighter on his side of the screen across cuts.
 - The camera may move past props, but never film through one. Check the foreground for pipes and pillars.
@@ -135,6 +150,7 @@ After each review by the owner, add one line: what she disliked, the real cause,
 - 31 Dec 2026, Ep 18: "no audio for the first line". Cause: a line without a take only printed "missing" in the log. Never deliver while `build_voice.py` lists a missing line.
 - 31 Dec 2026, Ep 18: "close the hands", "make the acting have a real emotion". Cause: an open palm for the last blow and a face without a feeling. Rules in Acting and Hands.
 - 31 Dec 2026, Ep 18: "floppy punches, floppy landing, looked like he was floating". Cause: fists that followed the body late, fighters standing too close or too far for their arm, falls drawn by hand in slow motion. Rules in A trained fist, Falling and landing, The climax.
+- 31 Dec 2026, Ep 18: "the hand is not going along with everything". Cause: fingers and palm had their own directions in every pose, so wrists sat at their limit and flipped up to 170 degrees in one frame. Rules in The hand is the end of the forearm.
 - 30 Dec 2026, Ep 18: "some of their movement is still awkward". Cause: poses eased to a full stop at every key, and fighters waited for each other. Rules 1 and 2.
 
 ## Lessons, 31 Dec 2026 (black flash on the last blow of "His second hit came late")
