@@ -43,7 +43,7 @@ def heavy(t,t0,P,d,lv,seed=0,col=SLA,floor=None,feet=()):   # 1 a touch, 2 a rea
         if l>0:darts(X_,V/np.linalg.norm(V,axis=1)[:,None],.035*l,.007,WH,.95,0,.6)   # sweat
     if lv>2:
         ring(P-d*.02,te,t0+.05,.95,d,.26,.020,VIL if col is VIL else WH)
-        if floor is not None:shockwave((P[0],P[1],floor+.03),te,t0+.02,1.5,.42,.22,WH,1.,40,seed+2)
+        if floor is not None:shockwave((P[0],P[1],floor+.03),te,t0+.02,1.3,.36,.12,WH,1.,28,seed+2)
         if a<.28:lines(t,d,P,46,a=.9*(1-a/.28),seed=seed+3,deep=.35)
 # ---------------------------------------------------------------- a trained man's straight right. Left foot in front, right heel turns, hips, ribs, shoulder, arm. The left hand never leaves the cheek
 VGU=V_(VST,hip=(.02,.04,-.15),hyaw=-.28,twist=-.12,bend=.13,side=.0,hy=.38,hp=-.08,hr=0.,HL=(.10,-.37,.02),HR=(-.13,-.21,.03),FL=(.16,-.34,0),FR=(-.20,.30,0),fyL=.05,fyR=-.75,fpL=0.,fpR=.12,knL=(.2,-1,0),knR=(-.6,-.9,0),kL='fist',kR='fist',fL=(-.15,-.35,.95),fR=(.10,-.30,.95),nL=(-.95,.25,-.05),nR=(.95,.25,-.05),eL=(.6,.35,-.95),eR=(-.6,.35,-.95))

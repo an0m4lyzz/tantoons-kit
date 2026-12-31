@@ -158,3 +158,17 @@ After each review by the owner, add one line: what she disliked, the real cause,
 - The hand that sets up the final blow must be readable in every frame of its climb. Elbow under the hand, camera low and in front, never behind the arm.
 - Big effects stand still in colour and move in shape: background rays fixed, lightning re-drawn about 5 times a second, so the eye can follow one shape. Red that flickers over the whole picture is hard on the eyes and hides the action.
 - Look at an arm that jumps in the side view with `BAKE=1` first: a palm that turns a half circle between two keys makes the elbow flip over.
+
+## Final polish list, 31 Dec 2026 (what was still wrong in a film that already felt finished)
+Go through it at full size, 8 pictures a second, before every final render.
+- **Gestures match the words.** "Twice" is two fingers with the thumb tucked over the folded ones. A loose thumb counts as a third finger.
+- **No closed hoops.** A shock ring around a punch reads as a floating hoop. Use a crown of torn slivers (`ring` in fx.py). No circles on an empty floor.
+- **Light stands behind people.** A beam drawn in front of a fighter looks like a pane of glass and washes out his face.
+- **Nothing crosses a face:** speed lines, star spikes, flying stones, cracks in the wall that end above the hair (they look like antennae).
+- **Nobody is cut by the edge of the picture.** If a back or a fist leaves the frame, lower `S['fill']` (.80 to .83).
+- **Cloth on a falling body** needs weight against the wind (wind about .5, flutter on). With strong wind the coat stands up like planks.
+- **A fist at rest close to the other man** disappears into his coat. Pull it back to the own chest.
+- **Light changes in a run** stay small. Big jumps look like flicker.
+- **The last picture is still a picture.** No dark frames after the wipe: the wipe finishes on the very last frame.
+- **No holes in the sound.** `qa.py audio` lists quarter seconds below -32 dB: fill them with feet, cloth, breath or one held note. Only the scripted silence is silent.
+- **4K shows new faults:** check some full-size crops (hatching in the edge light, thick black bars from the outline of very long boxes) before rendering everything.

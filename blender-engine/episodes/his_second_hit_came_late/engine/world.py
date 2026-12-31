@@ -294,7 +294,10 @@ def pillar(cr):
         for f,(o,u_) in enumerate(((A([x,y-h-.006,1.3]),A([1.,0,0])),(A([x+h+.006,y,1.3]),A([0,1.,0])))):
             for i in range(9):
                 a=2*pi*(i+q.uniform(-.3,.3))/9;p=[A([.10 if f==0 else -.10,0.])];r=0
-                while r<q.uniform(.45,1.0):s=q.uniform(.07,.13);r+=s;a+=q.uniform(-.4,.4);n_=p[-1]+A([math.cos(a),1.5*math.sin(a)])*s;p.append(A([max(-.29,min(.29,n_[0])),min(n_[1],.20+.10*math.sin(i*2.3))]))   # never higher than a head: cracks above his hair look like antennae
+                while r<q.uniform(.45,1.0):
+                    s=q.uniform(.07,.13);r+=s;a+=q.uniform(-.4,.4);n_=p[-1]+A([math.cos(a),1.5*math.sin(a)])*s
+                    if n_[1]>.24+.10*math.sin(i*2.3):break
+                    p.append(A([max(-.29,min(.29,n_[0])),n_[1]]))   # never higher than a head: cracks above his hair look like antennae
                 if len(p)>2:tb(b,[o+u_*v[0]+A([0,0,v[1]]) for v in p],[.011]*(len(p)-1)+[.002],'gapu',4,0,False)
     return b.mesh()
 UNDER=under();UPIL={k:pillar(k) for k in(0,1)};UGW,UGT=grate(UH+.02,0,'rust',.80,USK),grate(UH+.02,1,'rust',.80,USK)
