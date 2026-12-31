@@ -26,3 +26,11 @@ want=('knee bends the wrong way L','knee breaks sideways R','elbow bends the wro
 # second test: the palm is keyed the other way round, the arm is wrung (the last-second twist of The Overload)
 o.animation_data_clear();key(1,**good);key(16,**good);key(20,**{**good,'hand_r':(150,0,0)});key(40,**{**good,'hand_r':(150,0,0)})
 print('--- wrung arm');x=bb.check(o);bb.fix(o);print('--- after fix');y=bb.check(o);print('found the wrung arm:',any('forearm spins R'==q[2] for q in x),'  gone after the repair:',not any('spins' in q[2] for q in y))
+# third test: a punch from the whole body against a punch with the arm alone
+def swing(kind):
+    o.animation_data_clear();kf=dict(good)
+    if kind=='body':P=((1,0,0,0),(14,0,0,0),(17,-30,0,0),(20,-32,-50,20),(24,-32,-55,95))
+    else:P=((1,0,0,0),(14,0,0,0),(17,0,0,60),(20,0,0,90),(24,0,0,95))
+    for f,h,c,a in P:key(f,**{**good,'pelvis':(0,0,h),'spine_01':(0,0,c),'upperarm_r':(0,0,a)})
+    return bb.punch(o,24,'R')
+print('whole body:',swing('body'));arm_only=swing('arm');print('arm only is caught:',any('hips' in q[0] for q in arm_only) and any('chest' in q[0] for q in arm_only))

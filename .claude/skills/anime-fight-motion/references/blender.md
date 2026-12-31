@@ -29,4 +29,6 @@ bb.fix(arm, fists='LR'); bb.check(arm, fists='LR')
 - Other bone names: `names=dict(hips=..., chest=..., head=..., uparmL=..., forearmL=..., handL=..., thighL=..., shinL=..., footL=..., and the same with R)`.
 - `cuts=(155, 259)` (first frame of every shot) keeps smoothing and jump tests from crossing a cut. Give it to `check` and `fix`.
 - `fix` also evens out the roll of the forearms (`unspin`). In the self-test an arm wrung at 3300 degrees a second came out clean.
+- `blender_body.punch(arm, frame, 'R')` tells whether a punch comes from the body: hips turn at least 12 degrees, chest at least 25, in the order hips, chest, fist, and the fist is still fast on contact.
+- Give `cuts` only where time itself jumps. Where the action runs on through a camera cut leave it empty, or a limb that jumps on the cut stays hidden.
 - Self-test: `python test_body.py` with the `bpy` module.

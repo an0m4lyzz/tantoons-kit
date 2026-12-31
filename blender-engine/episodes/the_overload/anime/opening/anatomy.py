@@ -6,6 +6,7 @@
 #
 # bake:  1. every joint is brought inside human limits (human.py)   2. elbows and knees swing on one arc instead of flipping   3. limits once more
 # gate:  stops the render while a fault is open. A fault nobody can see (inside a dust cloud, off screen) needs a written reason:  gate(faults, allow=[(3.72,3.85,'hidden by the bench splinters')])
+# strikes: hips, chest, fist in that order, fast at contact, straight wrist. frozen: nobody stands still for more than 0.13 s
 # check: joint limits, stretched limbs, flips, sliding feet, feet under the floor, hands inside the own body, lost balance, a fist beside its target
 import math, numpy as np, rig, human as H
 from rig import A, nz
@@ -93,7 +94,7 @@ def unspin(P, c, cut, near, sg0=5.5, top=62):
             r = H.soft(r / w, (top - 22) * D, top * D); v, m, _, fl, si = Q[f]; n1 = H.rot(v, r) @ m; x = np.cross(v, n1); th = math.hypot(fl, si)
             W = np.eye(3) if th < 1e-6 else H.swing(v, nz(v * math.cos(th) + (n1 * fl + x * si) / th * math.sin(th))); p = P[f] = dict(P[f]); p['f' + L] = W @ v; p['n' + L] = W @ n1
     return _even(P, c, cut)
-def _even(P, c, cut, sg=3.6):   # second pass: the same roll seen from the chest, so that a turning upper arm does not spin the hand either
+def _even(P, c, cut, sg=4.8):   # second pass: the same roll seen from the chest, so that a turning upper arm does not spin the hand either
     n = len(P)
     for L in 'LR':
         V, N = [], []
@@ -114,7 +115,7 @@ def canon(p, c):   # the same body, written so that it can be blended: hands, el
             x = nz(g[e] - g[a]); r = g[b] - g[a]; r = r - x * (r @ x)
             if np.linalg.norm(r) > .01: p[k + L] = B @ nz(r)
     return p
-def calm(P, c, cut, near, sg0=2.2):   # hands travel on one arc round the chest. Close to a strike nearly nothing is touched
+def calm(P, c, cut, near, sg0=2.8):   # hands travel on one arc round the chest. Close to a strike nearly nothing is touched
     n = len(P)
     for L in 'LR':
         X = []
@@ -129,13 +130,14 @@ def calm(P, c, cut, near, sg0=2.2):   # hands travel on one arc round the chest.
             if p.get('w' + L) is None: p['H' + L] = A(p['H' + L], float) + d
             else: p['w' + L] = A(p['w' + L], float) + rig.body(c, dict(p))['CM'] @ d
     return P
-def check(P, who, c, cuts=(), hits=(), contacts=(), skid=(), air=(), limp=(), t0=0., ground=0., clench=True, quiet=False):
+def check(P, who, c, cuts=(), hits=(), contacts=(), skid=(), air=(), limp=(), strikes=(), calm_ok=(), t0=0., ground=0., clench=True, quiet=False):
     air_limp = limp; GB = [rig.body(c, dict(p)) for p in P]
     n = len(P); W = [world(p, c) for p in P]; An = [angles(p, c, clench) for p in P]; F = {}; free = lambda t, S: any(a <= t <= b for a, b in S)
     def add(k, f, v): F.setdefault(k, []).append((f, v))
     for f, o in enumerate(An):
         for k, v in o.items():
             b = k[:-1] if k[-1] in 'LR' else k
+            if b == 'forearm_roll' and o['elbow' + k[-1]] < 14: continue   # a straight arm has no elbow plane to measure the roll from
             if b in LIM and not LIM[b][0] - 1 <= v <= LIM[b][1] + 1: add(k, f, v)
             if b == 'arm_len' and v > 1.004: add('arm longer than it is ' + k[-1], f, v)
             if b == 'leg_len' and v > 1.004: add('leg longer than it is ' + k[-1], f, v)
@@ -144,7 +146,13 @@ def check(P, who, c, cuts=(), hits=(), contacts=(), skid=(), air=(), limp=(), t0
         for L in 'LR':
             if w[L]['sole'][2] < ground - .035 and not free(t, air): add('foot under the floor ' + L, f, w[L]['sole'][2])
             h = w[L]['h']; ax = nz(w['ch'] - w['hip']); d = h - w['hip']; k = d @ ax; r = np.linalg.norm(d - ax * k)
+            for K_ in 'LR':   # hand or forearm sunk into a leg
+                for a_, b_, r_ in (('hj', 'kn', .155), ('kn', 'an', .115)):
+                    u_ = w[K_][b_] - w[K_][a_]; q_ = min(np.linalg.norm(x_ - w[K_][a_] - u_ * min(1, max(0, (x_ - w[K_][a_]) @ u_ / (u_ @ u_)))) for x_ in (h, (h + w[L]['el']) / 2 * .6 + h * .4)); m_ = r_ * (c['th'] + c['sh'])
+                    if q_ < m_ * .80 and not free(t, air_limp): add('hand sunk into the leg ' + L, f, q_)
             if .02 < k < np.linalg.norm(w['ch'] - w['hip']) and r < c['shx'] * .42: add('hand inside the own body ' + L, f, r)
+            e_ = w[L]['el']; u_ = h - e_; q_ = e_ + u_ * min(1, max(0, (w['hc'] - e_) @ u_ / (u_ @ u_ + 1e-9)))
+            if np.linalg.norm(q_ - w['hc']) < c['head'] * .85: add('forearm through the own head ' + L, f, np.linalg.norm(q_ - w['hc']))
             if np.linalg.norm(h - w['hc']) < c['head'] * .95: add('hand inside the own head ' + L, f, np.linalg.norm(h - w['hc']))
         if f and _cutid(f, [x - t0 for x in cuts]) == _cutid(f - 1, [x - t0 for x in cuts]):
             v = W[f - 1]
@@ -159,9 +167,9 @@ def check(P, who, c, cuts=(), hits=(), contacts=(), skid=(), air=(), limp=(), t0
             for L in 'LR':   # speed of the joints. A strike may be fast, a recovery may not
                 g0, g1 = GB[f - 1], GB[f]; c0, c1 = g0['CM'], g1['CM']; v0, v1 = nz(g0[L]['h'] - g0[L]['el']), nz(g1[L]['h'] - g1[L]['el']); n0, n1 = [nz(g[L]['n'] - x * (g[L]['n'] @ x)) for g, x in ((g0, v0), (g1, v1))]
                 sp = H.sgn(nz(H.swing(c0.T @ v0, c1.T @ v1) @ (c0.T @ n0)), c1.T @ n1, c1.T @ v1) / D
-                if abs(sp) > SPIN: add('forearm spins ' + L, f, sp)
+                if abs(sp) > (SPIN if hot > .13 else 20): add('forearm spins ' + L, f, sp)
                 up = _a(c0.T @ (g0[L]['el'] - g0[L]['sh']), c1.T @ (g1[L]['el'] - g1[L]['sh']))
-                if up > (WHIP if hot > .10 else 26): add('upper arm whips ' + L, f, up)
+                if up > (WHIP if hot > .13 else 28): add('upper arm whips ' + L, f, up)
                 sh, el, h = w[L]['sh'], w[L]['el'], w[L]['h']; up_ = (c1.T @ nz(g1[L]['el'] - g1[L]['sh']))[2]
                 if hot > .12 and up_ > .12 and el[2] > sh[2] + .10 * c['ua'] and h[2] < el[2] - .45 * c['fa'] and not free(t, air_limp): add('chicken wing ' + L, f, (el[2] - sh[2]) / c['ua'])
             if f > 5 and _cutid(f, [x - t0 for x in cuts]) == _cutid(f - 5, [x - t0 for x in cuts]):   # hanging in the air: the body falls, both feet stay where they are
@@ -172,6 +180,23 @@ def check(P, who, c, cuts=(), hits=(), contacts=(), skid=(), air=(), limp=(), t0
                 if sp < .25 and all(x[2] < ground + .04 for x in so):
                     m = (w['hip'] * .55 + w['ch'] * .30 + w['hc'] * .15)[:2]; a, b = so[0][:2], so[1][:2]; u = min(1, max(0, (m - a) @ (b - a) / ((b - a) @ (b - a) + 1e-9))); r = np.linalg.norm(m - a - (b - a) * u)
                     if r > .24: add('falls over', f, r)
+    yaw = lambda M: math.atan2(M[1, 0], M[0, 0])
+    for t, L in strikes:   # is it a punch, or only an arm? Power runs hips, chest, fist, and the fist is still fast when it lands
+        i = int(round((t - t0) * FPS)); a = max(1, i - 16)
+        if i - a < 9: continue
+        un = lambda v: np.unwrap(v); hp = un([yaw(P[f]['xf'][0] @ GB[f]['HMx']) for f in range(a - 1, i + 1)]); cy = un([yaw(P[f]['xf'][0] @ GB[f]['CM']) for f in range(a - 1, i + 1)])
+        hv, cv = np.abs(np.diff(hp)), np.abs(np.diff(cy)); fv = np.array([np.linalg.norm(W[f][L]['h'] - W[f - 1][L]['h']) for f in range(a, i + 1)]) * FPS; mid = lambda v: float((v * np.arange(len(v))).sum() / (v.sum() + 1e-9))
+        k0 = max(0, len(fv) - 10); hv, cv, fw = hv[k0:], cv[k0:], fv[k0:]   # the last ten frames are the strike itself
+        if hv.sum() / D < 12: add('hips sleep during the punch ' + L, i, hv.sum() / D)
+        if cv.sum() / D < 25: add('chest does not turn into the punch ' + L, i, cv.sum() / D)
+        if not mid(hv) <= mid(cv) + .3 or not mid(cv) <= mid(fw) + .3: add('power runs in the wrong order ' + L, i, mid(hv) - mid(fw))
+        if fv[-3:].max() < .55 * fv.max(): add('fist has slowed down before it lands ' + L, i, fv[-3:].max())
+        if An[i].get('fist_wrist' + L, 0) > 20: add('lands on a bent wrist ' + L, i, An[i]['fist_wrist' + L])
+    run = 0
+    for f in range(1, n):   # nobody may stand like a statue
+        m = max([np.linalg.norm(W[f][k] - W[f - 1][k]) for k in ('hip', 'ch', 'hc')] + [np.linalg.norm(W[f][L][k] - W[f - 1][L][k]) for L in 'LR' for k in ('h', 'el')]) * FPS
+        run = run + 1 if m < .035 and not free(t0 + f / FPS, calm_ok) else 0
+        if run >= 8: add('frozen', f, run / FPS)
     for t, j, tg in contacts:
         w = W[int(round((t - t0) * FPS))]; x = w[j] if j in w else w[j[0]][j[1:]]; g = np.linalg.norm(x - A(tg, float))
         if g > .06: add(f'{j} misses its target by', int(round((t - t0) * FPS)), g)

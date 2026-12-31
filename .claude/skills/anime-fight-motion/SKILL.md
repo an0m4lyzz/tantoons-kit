@@ -22,10 +22,12 @@ A tool that is not in the render path does not exist. If `bake`, `check` and `ga
 **Our own cel engine** (needs the engine folder with `rig.py`). Copy `anatomy.py`, `human.py`, `rag.py` from `scripts/` into it.
 ```python
 import anatomy as an
-P = an.bake(get_pose, 'B', cast.BR, SECONDS, cuts=CUTS, hits=HITS)          # get_pose(t) -> pose. One corrected pose per film frame
-F = an.check(P, 'B', cast.BR, cuts=CUTS, hits=HITS, contacts=[(4.90,'Lel',(x,y,z))], skid=[(3.7,4.3)], air=[(2.9,4.0)], limp=[(2.9,4.0)])
+P = an.bake(get_pose, 'B', cast.BR, SECONDS, cuts=(), hits=HITS)            # get_pose(t) -> pose. One corrected pose per film frame
+F = an.check(P, 'B', cast.BR, cuts=(), hits=HITS, strikes=[(2.70,'L')], contacts=[(4.90,'Lel',(x,y,z))], skid=[(3.7,4.3)], air=[(2.9,4.0)], limp=[(2.9,4.0)])
 an.gate(F, allow=[(3.75,3.85,'inside the exploding bench')])                # stops the render while a fault is open
 ```
+**Check every fighter, also the one nobody complained about.** `cuts` stays empty while the action runs on through a camera cut: a limb that jumps on a cut still jumps, and she sees it. List a cut only where time itself jumps. `strikes` names every punch with its arm, and the check then asks: hips first, then chest, then fist? Still fast at contact? Straight wrist?
+
 Only draw from `P`. `allow` is for faults nobody can see, each with a reason, and the owner is told about them.
 
 **Real Blender** (tested with the `bpy` 5.3.1 module, for any upright rig with Mixamo, Unreal/Mesh2Motion or Rigify names):
@@ -52,16 +54,21 @@ Strong animation is contrast: still, very fast, held, slow. A fighter who stops 
 12. **Hitter faces the lens.** Choose the striking arm so that his chest and face look at the camera at contact.
 13. **Let go, simulate, take over.** A thrown body is simulated from the last frame of the contact (`rag.py`). He controls himself again only once something stops him.
 14. **After a hard blow, one close-up of a face that changes its mind.**
-15. **Wound pose above the head.** A giant's wind-up needs his fist higher than his own head and inside the picture.
+15. **The wound fist is seen.** Either higher than his own head, or dragged low and wide behind him like a wrecking ball. Always inside the picture, with the other hand reaching out and measuring the target. Never across his own chest or face.
 16. **Key the way back.** Hit and guard need a recovery pose between them: elbow down beside the ribs, then the fist to the chin. The way back takes at least twice as long as the strike.
 17. **The hand is the end of the forearm.** Never key a palm that faces the other way in the next pose. The fist never passes through its own shoulder.
 18. **The wind-up stays wound** until the strike starts. If chest and hips are already turned before the arm goes, there is no power left. Look at the sign of the twist in mirrored poses.
 19. **Limp is not stiff.** Thrown bodies fold round the blow with open hands and bent knees (`rag.py`, `tone=9`). No flagpole arms, no swimmers.
 20. **Ride the hit down and land feet first.** The hitter sinks with the target. Soles reach the floor at the moment the body stops falling, and dust and sound start there.
 21. **End on the next action.** In the last half second both fighters still move, and one is already loading.
+22. **A heavy punch has seven beats:** step in (the floor breaks), sink and coil, hips turn, chest follows, the fist sweeps through low and wide, contact, drive. After the contact picture the fist pushes on and carries him 30 to 40 cm until his feet leave the floor. Only then he flies. Use `chain()`: hips 0.035 to 0.05 s and chest about 0.02 s ahead of the arm.
+23. **Body and arm meet on contact.** The shoulder on the punching side drops and comes forward, the forearm points at the target, the back heel turns up. If only the arm moves, pose it again from the feet.
+24. **"Every punch" means many punches.** Show what the line says. In a combination each blow loads the next one: left lands with the right side wound back. About 0.24 s apart, a real wind-up only before the last and biggest.
+25. **One ink picture per big hit.** Paper or night, one accent colour, held 5 or 6 frames at 60 fps. Never black and white in turns: she has already called fast flashes a fault.
+26. **Flights are flat and fast.** 0.5 s for 3.5 m reads as power, 0.8 s as floating. The camera stays with the hitter for his follow-through, then has to chase.
 
 ## Before you call it done
-- `check()` is clean for every fighter, and every allowed fault is named to the owner with its time.
+- `check()` is clean for every fighter with `cuts=()` and every punch listed in `strikes`, and every allowed fault is named to the owner with its time.
 - Contacts are under 6 cm from their target and visible to the lens, not hidden behind the target.
 - Every contact, landing and step has its sound at the same moment.
 - You looked at the last 0.7 s in steps of 0.035 s. The end of a clip is where unkeyed arms go wrong.

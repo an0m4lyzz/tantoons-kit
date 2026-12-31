@@ -145,6 +145,20 @@ def unspin(b, f0, f1, cuts=(), sec=.09):   # the roll of forearm and hand runs o
             sc.frame_set(f0 + i); k = 'forearm' + S; v = b.rot(k) @ b.tail[k]; m = (Matrix.Rotation(d / DEG, 3, v) @ b.rot(k) @ b.rest[k]).to_4x4(); m.translation = p.head; p.matrix = m; vl.update(); q = p.rotation_quaternion.copy()
             if prev and prev.dot(q) < 0: q.negate(); p.rotation_quaternion = q
             prev = q; p.keyframe_insert('rotation_quaternion', frame=f0 + i)
+def punch(arm, frame, side='R', names=None, quiet=False):   # is it a punch, or only an arm? Power runs hips, chest, fist, and the fist is still fast when it lands
+    b = Body(arm, names); sc = bpy.context.scene; fps = sc.render.fps; n = max(6, round(.27 * fps)); H_, C_, X = [], [], []; at = sc.frame_current
+    for f in range(frame - n, frame + 1):
+        sc.frame_set(f); W = arm.matrix_world.to_3x3()
+        for L, k in ((H_, 'hips'), (C_, 'chest')): v = W @ b.rot(k) @ Vector((1, 0, 0)); L.append(math.atan2(v.y, v.x))
+        X.append(arm.matrix_world @ arm.pose.bones[b.n['hand' + side]].head)
+    turn = lambda L: [abs(math.atan2(math.sin(q - p), math.cos(q - p))) * DEG for p, q in zip(L, L[1:])]; h, c = turn(H_), turn(C_); v = [(q - p).length * fps for p, q in zip(X, X[1:])]; mid = lambda L: sum(i * x for i, x in enumerate(L)) / (sum(L) + 1e-9); tol = .005 * fps; o = []
+    if sum(h) < 12: o.append(('hips sleep during the punch', round(sum(h))))
+    if sum(c) < 25: o.append(('chest does not turn into the punch', round(sum(c))))
+    if sum(h) >= 12 and sum(c) >= 25 and not (mid(h) <= mid(c) + tol and mid(c) <= mid(v) + tol): o.append(('power runs in the wrong order', [round(mid(q), 1) for q in (h, c, v)]))
+    if max(v[-3:]) < .55 * max(v): o.append(('fist has slowed down before it lands', round(max(v[-3:]), 1)))
+    sc.frame_set(at)
+    if not quiet: print(f'punch {side} at frame {frame}:', 'good' if not o else o)
+    return o
 def people(): return [o for o in bpy.data.objects if o.type == 'ARMATURE']
 if __name__ == '__main__' and '--' in sys.argv:
     a = sys.argv[sys.argv.index('--') + 1:]
