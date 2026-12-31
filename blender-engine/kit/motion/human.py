@@ -105,13 +105,14 @@ if __name__=='__main__':   # bake: look at the whole film once, then let every e
     import show;from fps import SNF as NF
     with Pool() as p:R=dict(p.map(_one,range(F0,min(F1,NF)),20))
     cut=[sum(f/60+1e-6>=c-1e-6 for c in show.CUTS) for f in range(NF)];T={}
+    import pace;near=[min([9.]+[max(0.,-.16-x,x-.09) for h in pace.HIT for x in(show.story(f/60)-h[0],)]) for f in range(NF)]   # a striking arm must stay crisp: hardly any smoothing round a hit
     for nm in'KV':
-        for b,sg in(('el',3.),('kn',2.5)):
+        for b,sg0 in(('el',3.),('kn',2.5)):
             for L in'LR':
                 k=nm+b+L;M=np.zeros((NF,3));V=[R[f].get(k) if f in R else None for f in range(NF)]
                 for f in range(NF):
                     if V[f] is None:continue
-                    q=np.zeros(3)
+                    q=np.zeros(3);sg=sg0*(.33+.67*min(1.,near[f]/.12)) if b=='el' else sg0
                     for j in range(max(0,f-9),min(NF,f+10)):
                         if V[j] is not None and cut[j]==cut[f]:q+=V[j]*math.exp(-.5*((j-f)/sg)**2)
                     M[f]=nz(q)

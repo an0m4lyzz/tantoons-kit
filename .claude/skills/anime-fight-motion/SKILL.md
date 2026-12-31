@@ -29,7 +29,7 @@ Owner, 31 Dec 2026: "wobbly", "punches look weak", "they look like they're rushi
 | part of the punch | small hit | big hit |
 |---|---|---|
 | loaded pose, nearly still | 0.10 to 0.20 s | 0.30 to 0.40 s |
-| loaded pose to contact | 0.05 to 0.10 s | 0.07 to 0.12 s |
+| first inch of the fist to contact, slow first and then very fast | 0.15 s | 0.15 to 0.20 s |
 | contact held on screen | 0.10 s | 0.17 to 0.30 s |
 | recoil and settling | 0.3 s | 0.6 s and more |
 
@@ -44,6 +44,45 @@ Owner, 31 Dec 2026: "wobbly", "punches look weak", "they look like they're rushi
 9. **The camera stands still until the blow.** Then one hard kick in one direction, gone in a quarter of a second.
 10. **Match the hit to the moment.** A jab holds 0.10 s, the blow that ends the fight gets silence before it and over 2 s after it.
 11. **A special effect needs reading time.** At most three pictures, each 0.6 to 0.9 s, each showing one thing. In the black flash: contact, nothing, the burst with both men in frame, his eyes, the wide shot. Eight thick bolts read better than twenty thin ones.
+
+## A trained fist: clean, straight, solid
+Owner, 31 Dec 2026: "Vane still has floppy punches", "I want a clean punch that goes along perfectly with the body", "slow first but then fast when you accelerate", "strike solid". Use `force.py`.
+
+1. **Brace, let go, turn to stone.** The body tightens to start the punch, the arm is loose while it flies, and the whole body is hard at contact. One steady speed from start to end looks weak.
+2. **The fist owns the path, the body feeds it.** Give the fist one line in the air (`fist()`): it rides with the chest while loaded, speeds up all the way (distance grows with time cubed), touches exactly on the contact frame, drives 10 to 14 cm through the target, and goes home along the same line. Never let a fist lag behind the chest, because the elbow then flies up.
+3. **Find the standing spot from the target.** `stand()` puts him where the arm is about 95 % straight at contact. If the fist does not reach, step in and push up from the legs. Never stretch the arm and never let the fist stop beside the target.
+4. **Wrist in line with the forearm, other fist on the cheek.** This is what makes him look experienced.
+5. **Leave the strike in real time.** Stretch the load before it and the hold after it, never the strike.
+6. **The body gives way inside the hold.** Let 0.02 to 0.03 s of the story run on while the picture stands still: cloth and ribs dent (`dent()`), the head goes with the fist. A frozen victim looks unhurt.
+
+### How heavy it looks (`heavy()`)
+| level | when | what you see |
+|---|---|---|
+| 1 | a touch, a jab, a blocked hit | small star, a few sparks, 0.06 s hold |
+| 2 | a real punch | star, ring, dust at the feet, strokes that leave the body on the other side, a dent |
+| 3 | one that breaks something | all of that, shockwave, cracks, sweat in the air, long hold, the floor answers |
+
+Pick the level from the scene, not from habit. If every hit is level 3, none of them is heavy.
+
+## Falling and landing
+Owner, 31 Dec 2026: "it has no real physics, looked like he was floating".
+
+1. **Gravity is not a style choice.** Height and time belong together: 1.6 s in the air means 3.1 m high. Write the start speed first, then the camera and the voice follow it.
+2. **A man who is out cold is simulated, not posed** (`rag.py`: weights joined by bones, gravity 9.81, friction, very little bounce). Start it the moment he loses control. Switch the floor on only after he has cleared it.
+3. **Slow motion only near the top and only a little** (not below 80 % of real speed), and the last fall and the landing run in real time.
+4. **Parts land one after the other:** back, head, legs, then the coat. One small bounce, then nothing moves.
+5. **A man who is awake catches himself:** fold round the hit, fly, feet, knees give in, one hand on the floor, slide until friction stops him. Hands reach for the floor, never out in front.
+6. **Getting up:** the hips go over the supporting foot first, then he rises.
+
+## The climax gets the most detail
+1. **Follow the hand.** The camera travels with the fist, and the victim's face waits at the end of the same picture. No sound.
+2. **Contact in the same picture.** No cut between the way there and the hit. Knuckles visibly on the jaw, legs almost straight, heel up.
+3. **Then the burst, then his face alone** with the fist still in the cheek: one eye squeezed shut, one wide open, teeth, spit in the air. Then the calm eyes of the man who did it. Then the wide one.
+4. **Measure the gap** between fist and jaw in every climax shot. Under 8 cm from the middle of the hand is contact.
+5. **Take out what blocks the lens** (`trim()`): the hitter's own hair in front of the camera.
+
+## The loop, every time
+Plan in one sentence per shot, build it, look at it frame by frame, write the flaws down, fix them, look again. A round is only over when a full look finds nothing new. Check again after the joints are baked, because the bake changes arms. Print the distance between fist and target for every contact: a star in empty air is the most common mistake, and the eye forgives it in a small preview.
 
 ## Acting: every blow has a feeling behind it
 Owner's order, 31 Dec 2026: "make the acting have a real emotion", grounded and film-like. Decide the feeling before the pose.
@@ -87,7 +126,7 @@ Pose and time on the plain stage, then camera, then smooth the joints (`human.py
 Show one short finished part first and wait for approval before finishing the rest.
 
 ## Tools
-All in `blender-engine/kit/motion/`: `flow.py`, `stage.py`, `feel.py`, `hq.py`, `crop.py`, `part.py`, `pace.py`, `punch.py`, `wob.py`, `hipz.py`, `loads.py` (every strike as four pictures: loaded, half way, contact, after). Copy them into the new episode's engine folder at the start.
+All in `blender-engine/kit/motion/`: `flow.py`, `stage.py`, `feel.py`, `hq.py`, `crop.py`, `part.py`, `pace.py`, `punch.py`, `wob.py`, `hipz.py`, `loads.py` (every strike as six pictures from 0.20 s before to 0.20 s after), `force.py`, `rag.py`, `sync.py` (run it after every change in `pace.py`). Copy them into the new episode's engine folder at the start.
 
 ## Add to this file
 After each review by the owner, add one line: what she disliked, the real cause, the rule that prevents it.
@@ -95,6 +134,7 @@ After each review by the owner, add one line: what she disliked, the real cause,
 - 31 Dec 2026, Ep 18: "wobbly, weak punches, rushing, black flash too fast". Cause: contacts held for only 1 frame, flinches that swung like a spring, hips that jumped 6 cm when a leg was too short, holds removed everywhere, five black flash pictures in 1.2 s. Rules in Weight and timing.
 - 31 Dec 2026, Ep 18: "no audio for the first line". Cause: a line without a take only printed "missing" in the log. Never deliver while `build_voice.py` lists a missing line.
 - 31 Dec 2026, Ep 18: "close the hands", "make the acting have a real emotion". Cause: an open palm for the last blow and a face without a feeling. Rules in Acting and Hands.
+- 31 Dec 2026, Ep 18: "floppy punches, floppy landing, looked like he was floating". Cause: fists that followed the body late, fighters standing too close or too far for their arm, falls drawn by hand in slow motion. Rules in A trained fist, Falling and landing, The climax.
 - 30 Dec 2026, Ep 18: "some of their movement is still awkward". Cause: poses eased to a full stop at every key, and fighters waited for each other. Rules 1 and 2.
 
 ## Lessons, 31 Dec 2026 (black flash on the last blow of "His second hit came late")

@@ -6,72 +6,72 @@
 },
 "before": {
 "take": "N1",
-"at": 247,
+"at": 246,
 "tempo": 1.0
 },
 "three": {
 "take": "N1",
-"at": 393,
+"at": 387,
 "tempo": 1.03
 },
 "lured": {
 "take": "N1",
-"at": 621
+"at": 623
 },
 "sun": {
 "take": "N1",
-"at": 738
+"at": 740
 },
 "second": {
 "take": "N1",
-"at": 990
+"at": 992
 },
 "nothing": {
 "take": "N1",
-"at": 1142,
+"at": 1141,
 "tempo": 1.05
 },
 "slow": {
 "take": "N1",
-"at": 1302,
+"at": 1301,
 "tempo": 1.05
 },
 "planted": {
 "take": "N1",
-"at": 1675
+"at": 1660
 },
 "again": {
 "take": "N1",
-"at": 1805
+"at": 1790
 },
 "clean": {
 "take": "N1",
-"at": 1978,
+"at": 1953,
 "tempo": 1.05
 },
 "followed": {
 "take": "N1",
-"at": 2145
+"at": 2114
 },
 "dark": {
 "take": "N1",
-"at": 2738
+"at": 2700
 },
 "still": {
 "take": "V1",
-"at": 1484,
+"at": 1470,
 "cap": 0.06,
 "tempo": 1.05
 },
 "here": {
 "take": "K1",
-"at": 879,
+"at": 881,
 "cap": 0.08,
 "tempo": 1.05
 },
 "twice": {
 "take": "V2",
-"at": 124,
+"at": 125,
 "tempo": 1.05,
 "cap": 0.05
 }

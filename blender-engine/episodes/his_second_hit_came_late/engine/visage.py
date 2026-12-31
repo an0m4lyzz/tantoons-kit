@@ -8,7 +8,7 @@ WHO=dict(K=dict(SK='#F6C39A',SH='#D08C62',IR=('#b86a1e','#7c4212','#2c180b'),PU=
          V=dict(SK='#F6DDCB',SH='#C99E88',IR=('#b4d3ea','#7ea6c6','#2b3f55'),PU='#141a22',BR='#5d6d86',HA='#9fb0c8',FA='#7585a0',lash=.034,wing=(.046,-.018)))
 # eye: outer corner, 2 upper-lid handles, inner corner, 2 lower-lid handles.  brow: 7 points round.  mouth: Lx,Ly,Rx,Ry,top,bottom,boxiness,clenched
 def ex(eye,iris,brow,mouth,**k):
-    d=dict(eye=A_(eye),iris=A_(iris),brow=A_(brow),mouth=A_(mouth),fu=0.,bd=0.,bl=0.,lk=0.,ly=0.,fg=0.,cr=0.,lz=0.);d.update(k);return d
+    d=dict(eye=A_(eye),iris=A_(iris),brow=A_(brow),mouth=A_(mouth),fu=0.,bd=0.,bl=0.,lk=0.,ly=0.,fg=0.,cr=0.,lz=0.,wl=0.);d.update(k);return d
 bK=lambda i,m,p,t,h=.050:[(i[0],i[1]),(m[0],m[1]),(p[0],p[1]),(t[0],t[1]),(p[0]+.005,p[1]+h*.86),(m[0]+.02,m[1]+h),(i[0]+.035,i[1]+h*.62)]
 E=dict(K=dict(
  focus=ex([(.545,-.012),(.46,-.036),(.31,-.014),(.19,.068),(.24,.158),(.46,.156)],(.345,.052,.074,.084),bK((.095,.030),(.28,-.050),(.45,-.128),(.590,-.150),.046),(-.17,.655,.17,.655,.634,.634,0,0),fu=.40),
@@ -33,6 +33,8 @@ E=dict(K=dict(
  talk=ex([(.575,-.004),(.48,-.044),(.32,-.014),(.195,.084),(.26,.166),(.49,.172)],(.360,.050,.088,.096),bK((.108,.010),(.28,-.052),(.45,-.134),(.605,-.166),.029),(-.130,.662,.145,.646,.632,.735,.4,0),fu=.2),
  dread=ex([(.525,.016),(.44,-.104),(.21,-.108),(.160,.054),(.195,.188),(.430,.196)],(.300,.054,.050,.055),bK((.140,-.205),(.25,-.226),(.38,-.214),(.525,-.130),.024),(-.110,.700,.115,.700,.658,.722,.9,1)),
  strain=ex([(.565,.014),(.46,.008),(.30,.026),(.175,.096),(.23,.154),(.48,.158)],(.338,.062,.080,.088),bK((.074,.052),(.26,-.018),(.43,-.114),(.580,-.158),.032),(-.180,.676,.190,.666,.622,.740,1,1),fu=.85),
+ crit=ex([(.535,.022),(.45,-.112),(.21,-.120),(.150,.046),(.185,.200),(.440,.206)],(.318,.020,.034,.038),bK((.120,-.110),(.24,-.196),(.40,-.196),(.560,-.110),.026),(-.060,.742,.250,.610,.560,.858,.35,1),fu=.7,wl=1.),
+ gone=ex([(.535,.030),(.45,-.080),(.22,-.086),(.155,.054),(.190,.186),(.440,.192)],(.318,-.150,.050,.056),bK((.120,-.130),(.25,-.180),(.41,-.170),(.560,-.080),.025),(-.110,.690,.180,.655,.590,.830,.35,0),fu=.3),
  out=ex([(.565,.014),(.46,.008),(.30,.026),(.175,.096),(.23,.154),(.48,.158)],(.338,.062,.080,.088),bK((.110,-.060),(.27,-.110),(.43,-.120),(.575,-.060),.026),(-.110,.690,.115,.700,.664,.735,.4,0),bl=1.)))
 def mixf(a,b,u):return {k:a[k]*(1-u)+b[k]*u for k in a}
 def P_(g,L,close=0):
@@ -48,7 +50,7 @@ def bez(a,b,c,d,n=18):t=np.linspace(0,1,n)[:,None];return (1-t)**3*a+3*t*(1-t)**
 def taper(g,X,w,c=INK):   # brush stroke through X, width w per point
     T=np.gradient(X,axis=0);T/=np.linalg.norm(T,axis=1)[:,None]+1e-9;N=np.stack([-T[:,1],T[:,0]],1)*np.asarray(w,float)[:,None]*.5;fill(g,[tuple(q) for q in np.vstack([X+N,(X-N)[::-1]])],c)
 def eye(g,s,f,d):
-    O,T1,T2,I,B1,B2=f['eye'];k=np.clip(f['bl'],0,1)*.96;up=bez(I,T2+(B1-T2)*k,T1+(B2-T1)*k,O);lo=bez(I,B1,B2,O);m=lambda X:X*A_([s,1]);al=[tuple(q) for q in np.vstack([m(up),m(lo)[::-1]])]
+    O,T1,T2,I,B1,B2=f['eye'];k=np.clip(max(f['bl'],f['wl'] if s>0 else 0.),0,1)*.96;up=bez(I,T2+(B1-T2)*k,T1+(B2-T1)*k,O);lo=bez(I,B1,B2,O);m=lambda X:X*A_([s,1]);al=[tuple(q) for q in np.vstack([m(up),m(lo)[::-1]])]
     if k<.85:
         P_(g,al,1);g.set_source_rgb(1,1,1);g.fill();g.save();P_(g,al,1);g.clip();cx,cy,rx,ry=f['iris'];cx=s*cx+f['lk']*.10;cy=cy+f['ly']*.06
         def disc(x,y,a,b):g.save();g.translate(x,y);g.scale(a,b);g.arc(0,0,1,0,7);g.restore()

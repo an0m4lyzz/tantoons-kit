@@ -155,10 +155,10 @@ def facep(w,t):
         f['mouth']=q;f['cr']=f['cr']*(1-k)
     c=accent(w,t)
     if c>0:f['brow']=f['brow']+A([[0,.022*c]]*7);f['fu']=min(1.,f['fu']+.3*c)
-    if w=='V' and 34.2<=t<34.6:f['lz']=sm(t,34.2,34.5)*.99+.01
+    if w=='V' and 34.2<=t<34.34:f['lz']=sm(t,34.2,34.32)*.99+.01
     return f
 HITS=[]   # (time,x,z,strength): moments that freeze for two frames
-exec(open(HERE+'/poses.py',encoding='utf-8').read());exec(open(HERE+'/tools2.py',encoding='utf-8').read());exec(open(HERE+'/poses2.py',encoding='utf-8').read());exec(open(HERE+'/body2.py',encoding='utf-8').read());exec(open(HERE+'/shots.py',encoding='utf-8').read())
+exec(open(HERE+'/poses.py',encoding='utf-8').read());exec(open(HERE+'/tools2.py',encoding='utf-8').read());exec(open(HERE+'/poses2.py',encoding='utf-8').read());exec(open(HERE+'/body2.py',encoding='utf-8').read());exec(open(HERE+'/force.py',encoding='utf-8').read());exec(open(HERE+'/shots.py',encoding='utf-8').read())
 def newS(t):return dict(K=None,V=None,cam=None,fx=lambda *a:None,roll=0.,light={},shk=1.,amb=1.,ground='',zone=zone(t),torn=False,crk=t>=21.42,bend=0.,door=0.,shake=0.,gust=0.,ink=0.,inklag=.30,cool=0.,live={})
 def shot(t):
     S=newS(t);i=max(j for j,q in enumerate(SHOTS) if t>=q[0]-1e-7);SHOTS[i][1](t,S);operate(t,S,SHOTS[i][1],SHOTS[i][0],SHOTS[i+1][0] if i+1<len(SHOTS) else DUR);return S
@@ -199,12 +199,20 @@ def closeh(nm,t,p):
         if (isinstance(v,str) and v in('open','relax','claw')) or (isinstance(v,(tuple,list,np.ndarray)) and np.mean(v)<2.3):p[k]=(2.3,2.6,2.8,2.9)
     return p
 def dress(nm,t,p,S,smooth=True):   # the last steps for every pose: life, feet, arms, joints
+    if p.get('limp'):return p   # nobody is at home: the simulation has the last word
     p=closeh(nm,t,p)
     z=S.get('gz',0.);p=alive(nm,t,p,S.get('live',{}).get(nm,()));p=jolt(nm,t,p);p=autofeet(nm,t,p,S)
     if nm in S['ground']:plant(p,CFG[nm],z)
     sockets(p,CFG[nm]);p['hp']=p['hp']-.05*accent(nm,t)
     if smooth:human(p,CFG[nm],z if nm in S['ground'] else None,(nm,min(SNF-1.,max(0.,t*60))))
     return p
+def trim(L,out):   # leave away every triangle that lies completely inside out()
+    import copy;o=[]
+    for m in L:
+        b=out(np.asarray(m.P));T=np.asarray(m.T);k=~b[T].all(1)
+        if k.all():o.append(m);continue
+        if k.any():q=copy.copy(m);q.T=T[k];q.M=np.asarray(m.M)[k];q.FL=np.asarray(m.FL)[k];o.append(q)
+    return o
 def setf(T):   # T: film seconds. Everything below lives on the story clock
     T=min(max(T,0.),FDUR-1e-6);C.film=T;t=hold(story(T));C.t=t;C.real=t;real=t;fr=Frame();C.fr=fr;C.F=fr.fx;HEADS[:]=[];S=shot(t);C.S=S;w=clock(t);zn=S['zone'];pos,look,fov=S['cam'];pos=A(pos,float);look=A(look,float);d=np.linalg.norm(look-pos);sh,rs=shake(t);k=min(1.4,d/4)*S['shk'];cp_=pos+sh*k
     if zn!='S':cp_[2]=max(cp_[2],min(pos[2],.14))
@@ -221,8 +229,11 @@ def setf(T):   # T: film seconds. Everything below lives on the story clock
         if nm=='V' and G.get('K') is not None:g2=G['K'];q_=lambda x:R_.T@(A(x,float)-T_);p['legs2']=[(q_(g2[l_][a_]),q_(g2[l_][b_]),.118,1) for l_ in'LR' for a_,b_ in(('hj','kn'),('kn','an')) if min(np.linalg.norm(q_(g2[l_][a_])[:2]),np.linalg.norm(q_(g2[l_][b_])[:2]))<.75]   # the coat also hangs in front of the other man's legs
         G[nm],L=FIGS[nm](real).pose(p)
         if S.get('hide')==nm:hc=g_['hc'];hw=R_@hc+T_;L=[m for m in L if np.linalg.norm(np.asarray(m.P).mean(0)-hw)>.34]
+        if S.get('nohead')==nm:hw=R_@g_['hc']+T_;hh=np.asarray(G[nm]['L']['h']);L=[m for m in L if np.linalg.norm(np.asarray(m.P).mean(0)-hw)>.22 or np.ptp(np.asarray(m.P)[:,2])<.2 or np.ptp(np.asarray(m.P)[:,2])>.42];L=trim(L,lambda X:(np.linalg.norm(X-hw,axis=1)<.175)&(np.linalg.norm(X-hh,axis=1)>.115))   # the lens sits where his own hair would be
+        if S.get('only') and S['only'][0]==nm:hw=np.asarray(G[nm][S['only'][1]]['h']);L=trim(L,lambda X:np.linalg.norm(X-hw,axis=1)>S['only'][2])
         if nm=='V' and zn=='R' and S['ink']>0:
             for m in L:m.FL=m.FL|4   # his own shadow does not follow the sun: it is drawn by inkfloor()
+        if S.get('dent',{}).get(nm):L=dented(list(L),S['dent'][nm])
         [fr.add(m) for m in L]
     HEADS[:]=[g['hc'] for g in G.values() if g is not None]
     if zn!='R':

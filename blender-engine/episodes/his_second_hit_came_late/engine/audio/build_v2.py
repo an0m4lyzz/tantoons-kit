@@ -12,7 +12,7 @@ clock_="""
 # ---------------- the choreography clock -> the film clock (pace.py)
 import sys as _s;_s.path.insert(0,'..')
 from pace import F as F_,HIT as _H
-_TC=sorted([h[0] for h in _H]+[34.6,34.78,35.06,35.46,35.8,24.88]);_AN=sorted([0.,8.2,10.8,14.3,19.05,26.2,30.4,33.0,34.2,42.]+[t for t in _TC if t not in(36.18,36.57,7.76,6.84)]);_AF=[F_(a) for a in _AN]
+_TC=sorted([h[0] for h in _H]+[1.607,34.6,34.78,35.06,35.24,35.46,35.8,24.88]);_AN=sorted([0.,8.2,10.8,14.3,19.05,26.2,30.4,33.0,34.2,42.]+[t for t in _TC if t not in(36.18,36.57,7.76,6.84)]);_AF=[F_(a) for a in _AN]
 def FM_(t):return float(np.interp(t,_AN,_AF))                       # music: even beats between the hits
 def FX_(t,d):
     for c in _TC:
