@@ -4,6 +4,8 @@
 >
 > **Staging a shot?** [`motion-studio/README.md`](motion-studio/README.md): look at it as sketch, shape, colour, light and final, and measure it, before the long render.
 >
+> **Before the long render:** [`anime-factory/README.md`](anime-factory/README.md): the whole film as a storyboard with the voice, for a yes on the phone.
+>
 > **Timing a hit, or checking a finished film?** [`anime-studio/README.md`](anime-studio/README.md): hits with a real freeze, and one command that makes all review sheets.
 
 The engine behind the Tantoons anime-fight Shorts (Ep 10 onwards).

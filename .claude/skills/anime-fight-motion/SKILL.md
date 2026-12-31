@@ -136,7 +136,7 @@ Order: `human.py` (elbows and knees), then `hands.py` (about ten minutes). Run b
 6. Give an honest score out of 10 with timestamps before fixing. Say what was not checked: still frames are not the same as watching it play.
 
 ## Order of work
-Pose and time on the plain stage, then camera, then smooth the joints (`human.py`, or only a stretch: `human.py 5.0 7.05`), then effects, then sound timed to the new contacts, then the finished render. When movement changes, the sound has to be re-timed too.
+Pose and time on the plain stage, then camera, then the storyboard film for approval (`blender-engine/anime-factory/animatic.py`: line drawings with the voice, about 3 minutes to make), then smooth the joints (`human.py`, or only a stretch: `human.py 5.0 7.05`), then effects, then sound timed to the new contacts, then the finished render. When movement changes, the sound has to be re-timed too.
 
 Show one short finished part first and wait for approval before finishing the rest.
 
