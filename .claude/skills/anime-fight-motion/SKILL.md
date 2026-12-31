@@ -148,6 +148,7 @@ All in `blender-engine/kit/motion/`: `flow.py`, `stage.py`, `feel.py`, `hq.py`, 
 
 ## Add to this file
 After each review by the owner, add one line: what she disliked, the real cause, the rule that prevents it.
+- 31 Dec 2026, The Overload storyboard: "pure slop, no emotion, no physics, anatomy so bad". Cause: new cameras were laid over old movement, and it was shown to her with the flaws only listed. Rules: never show a new look on old movement. Fix body, then movement, then camera. A thrown man is simulated from the last frame of the contact (`rag.py`), and he takes over again only when he touches something. After every hard blow one close-up of a face that changes its thought. Turn the hitter so that his chest and face look at the lens at contact. Run `jump.py`: only hits may jump.
 - 30 Dec 2026, Ep 18: "one angle, weird movements when being hit". Cause: folding on the spot without travel. Rules 5 and 6.
 - 31 Dec 2026, Ep 18: "wobbly, weak punches, rushing, black flash too fast". Cause: contacts held for only 1 frame, flinches that swung like a spring, hips that jumped 6 cm when a leg was too short, holds removed everywhere, five black flash pictures in 1.2 s. Rules in Weight and timing.
 - 31 Dec 2026, Ep 18: "no audio for the first line". Cause: a line without a take only printed "missing" in the log. Never deliver while `build_voice.py` lists a missing line.
