@@ -5,9 +5,10 @@ A=lambda v:np.array(v,float)
 nz=lambda v:v/(np.linalg.norm(v)+1e-12)
 N=['p','jL','jR','c','sL','sR','h','eL','eR','hL','hR','kL','kR','aL','aR'];I={n:i for i,n in enumerate(N)}
 M=A([12,5,5,10,5,5,5,2.,2.,1.3,1.3,4,4,3.,3.]);RAD=A([.115,.105,.105,.115,.095,.095,.105,.052,.052,.05,.05,.065,.065,.07,.07])
+CURL=dict(hL=('c',.75,.84,-.16,.9),hR=('c',-1.25,.62,-.24,.75),eL=('c',1.2,.40,-.22,.7),eR=('c',-1.45,.20,-.30,.7),kL=('p',.62,.92,-.16,1.),kR=('p',-.62,.66,-.44,.8),aL=('p',.7,1.36,-.60,.9),aR=('p',-.7,.98,-1.05,.75),h=('c',0.,.20,.34,1.))   # part: measured from, sideways (shoulder widths), forward, up (arm lengths), strength. Left and right are never the same
 def points(G):   # joints of a posed body (world) -> weights
     return A([G['hip'],G['L']['hj'],G['R']['hj'],G['ch'],G['L']['sh'],G['R']['sh'],G['hc'],G['L']['el'],G['R']['el'],G['L']['h'],G['R']['h'],G['L']['kn'],G['R']['kn'],G['L']['an'],G['R']['an']])
-def simulate(P0,V0,c,T,dt=1/960,out=240,mu=.75,rest=.27,g=9.81,drag=.25,floor=0.,push=(),solid=0.,brake=()):
+def simulate(P0,V0,c,T,dt=1/960,out=240,mu=.75,rest=.27,g=9.81,drag=.25,floor=0.,push=(),solid=0.,brake=(),tone=0.,curl=None):
     d=lambda a,b:np.linalg.norm(P0[I[a]]-P0[I[b]]);S=[]   # (i, j, min, max, stiffness)
     def st(a,b,lo=1.,hi=1.,k=1.,L=None):l=d(a,b) if L is None else L;S.append((I[a],I[b],l*lo,l*hi,k))
     for a,b in(('p','jL'),('p','jR'),('jL','jR'),('c','sL'),('c','sR'),('sL','sR'),('c','h')):st(a,b)
@@ -26,6 +27,10 @@ def simulate(P0,V0,c,T,dt=1/960,out=240,mu=.75,rest=.27,g=9.81,drag=.25,floor=0.
         for tb,fx_,fz_ in brake:
             if abs(q*dt-tb)<dt*.5:kk=A([.75,.8,.8,fx_,fx_,fx_,fx_,fx_,fx_,fx_,fx_,.95,.95,1.,1.]);V=V*kk[:,None];V[:,2]=V[:,2]*.35+fz_*A([1.,1.1,1.1,.2,.2,.2,.2,.2,.2,.2,.2,1.2,1.2,1.3,1.3])   # the bench stops the shoulders, the legs go on over the top
         a=np.zeros_like(X);a[:,2]=-g*(q>=0);k=np.ones(len(N))*drag;k[[I['hL'],I['hR'],I['eL'],I['eR']]]=drag*2.6;a-=V*np.linalg.norm(V,axis=1)[:,None]*k[:,None]*.35
+        if tone and q>=0:   # a living body is not a wet rag: weak muscles pull it into a loose curl round the blow. tone = how fast (8 = shocked, 14 = awake)
+            Zt=nz(X[3]-X[0]);Xt=nz(X[4]-X[5]);Xt=nz(Xt-Zt*(Xt@Zt));Ft=-nz(np.cross(Zt,Xt))
+            for n_,(b_,x_,f_,z_,w_) in (curl or CURL).items():
+                i_,b_=I[n_],I[b_];tg=X[b_]+Xt*x_*c['shx']+Ft*f_*(c['ua']+c['fa'])+Zt*z_*(c['ua']+c['fa']);w=tone*w_;ac=w*w*(tg-X[i_])-1.3*w*(V[i_]-V[b_]);l_=np.linalg.norm(ac);ac=ac*min(1.,90./(l_+1e-9));a[i_]+=ac;a[b_]-=ac*M[i_]/M[b_]   # what pulls the hand also pulls the chest
         for t0,t1,i_,f in push:
             if t0<=q*dt<t1:a[I[i_]]+=A(f)
         V=V+a*dt;Y=X+V*dt
@@ -68,7 +73,7 @@ class Limp:   # pose(tau): the rig pose at that physical second
         for k in'LR':p['w'+k]=None;p['H'+k]=A([.2 if k=='L' else -.2,-.1,-.4]);p['F'+k]=A([0,0,-.9])
         s.x=least_squares(f,s.x,max_nfev=12).x;set_(s.x);G=s.rig.body(c,p);CM=G['CM']
         for j,k in enumerate('LR'):
-            sh,el,h=L(4+j),L(7+j),L(9+j);p['w'+k]=h;v=el-(sh+h)/2;ax=nz(h-sh);v=v-ax*(v@ax);p['e'+k]=nz(CM.T@v) if np.linalg.norm(v)>.02 else A([1. if j==0 else -1.,.6,-.2]);p['f'+k]=None;p['n'+k]=None;p['k'+k]=(2.3,2.6,2.8,2.9)
+            sh,el,h=L(4+j),L(7+j),L(9+j);p['w'+k]=h;v=el-(sh+h)/2;ax=nz(h-sh);v=v-ax*(v@ax);p['e'+k]=nz(CM.T@v) if np.linalg.norm(v)>.02 else A([1. if j==0 else -1.,.6,-.2]);p['f'+k]=None;p['n'+k]=None;p['k'+k]=(.9,1.15,1.4,1.6)   # shocked hands open
             hj,kn,an=L(1+j),L(11+j),L(13+j);ax=nz(an-hj);v=kn-(hj+an)/2;v=v-ax*(v@ax);p['kn'+k]=nz(v) if np.linalg.norm(v)>.02 else A([0,-1.,0])
             sh_=nz(an-kn);fw=p['kn'+k]-sh_*(p['kn'+k]@sh_);fw=nz(fw) if np.linalg.norm(fw)>.15 else nz(A([0,0,1.])-sh_*sh_[2]);toe=nz(sh_*.75+fw*.80);zf=nz(-sh_*.80+fw*.75);yf=-toe;zf=nz(zf-yf*(zf@yf));xf=np.cross(yf,zf);p['FM'+k]=np.stack([xf,yf,zf],1);p['F'+k]=an-A([0,0,.085*c['fs']]);p['fy'+k]=0.;p['fp'+k]=0.
         return R,X[0].copy(),p

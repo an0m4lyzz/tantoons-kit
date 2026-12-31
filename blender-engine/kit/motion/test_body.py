@@ -23,3 +23,6 @@ print('--- with planted mistakes');x=bb.check(o)
 def pos(f):sc.frame_set(f);return {p.name:p.tail.copy() for p in o.pose.bones}
 p0=pos(5);bb.fix(o);p1=pos(5);print('--- after fix');y=bb.check(o);print('a good pose moved by at most',round(max((p0[k]-p1[k]).length for k in p0)*1000,2),'mm')
 want=('knee bends the wrong way L','knee breaks sideways R','elbow bends the wrong way L','head turned too far','wrist broken R','trunk twisted too far');print('found all planted mistakes:',all(any(w==q[2] for q in x) for w in want));bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('t.blend'))
+# second test: the palm is keyed the other way round, the arm is wrung (the last-second twist of The Overload)
+o.animation_data_clear();key(1,**good);key(16,**good);key(20,**{**good,'hand_r':(150,0,0)});key(40,**{**good,'hand_r':(150,0,0)})
+print('--- wrung arm');x=bb.check(o);bb.fix(o);print('--- after fix');y=bb.check(o);print('found the wrung arm:',any('forearm spins R'==q[2] for q in x),'  gone after the repair:',not any('spins' in q[2] for q in y))

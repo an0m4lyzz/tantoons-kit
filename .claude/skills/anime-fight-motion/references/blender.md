@@ -27,4 +27,6 @@ bb.fix(arm, fists='LR'); bb.check(arm, fists='LR')
 ```
 - `fix` bakes what is visible into plain keys, switches constraints off and brings each joint into its range. A pose inside the limits moved 0.0 mm in the test. Keep the original file.
 - Other bone names: `names=dict(hips=..., chest=..., head=..., uparmL=..., forearmL=..., handL=..., thighL=..., shinL=..., footL=..., and the same with R)`.
+- `cuts=(155, 259)` (first frame of every shot) keeps smoothing and jump tests from crossing a cut. Give it to `check` and `fix`.
+- `fix` also evens out the roll of the forearms (`unspin`). In the self-test an arm wrung at 3300 degrees a second came out clean.
 - Self-test: `python test_body.py` with the `bpy` module.

@@ -10,6 +10,8 @@
 import math, numpy as np, rig, human as H
 from rig import A, nz
 D = math.pi / 180; FPS = 60
+SPIN = 12   # degrees a forearm may roll in one frame (720 a second)
+WHIP = 14   # degrees an upper arm may swing in one frame outside a strike. In a strike 26: boxers were measured at up to 1070 a second = 18 a frame, plus room for anime
 # Limits in degrees for a trained, healthy adult (usual clinical ranges, a little wider for a fighter). (low, high)
 LIM = dict(neck_turn=(-80, 80), neck_nod=(-60, 58), neck_tilt=(-42, 42),
            spine_twist=(-56, 56), spine_bend=(-32, 88), spine_side=(-38, 38),
@@ -57,6 +59,7 @@ def bake(get, who, c, sec, cuts=(), hits=(), ground=0., spine=True, t0=0.):
         straight(p, c)
         return p
     for t in T: P.append(tidy(get(t)))
+    calm(P, c, cut, near)
     H.TAB = {}; R = []
     for p in P: H.human(p, c, ground); R.append(rig.body(c, dict(p)))
     TAB = {}
@@ -73,8 +76,61 @@ def bake(get, who, c, sec, cuts=(), hits=(), ground=0., spine=True, t0=0.):
             TAB[who + j + L] = M
     H.TAB = TAB
     for f, t in enumerate(T): p = tidy(P[f]); H.human(p, c, ground, (who, f)); P[f] = straight(p, c)
-    H.TAB = {}; return P
-def check(P, who, c, cuts=(), hits=(), contacts=(), skid=(), air=(), t0=0., ground=0., clench=True, quiet=False):
+    H.TAB = {}; unspin(P, c, cut, near); return P
+def unspin(P, c, cut, near, sg0=5.5, top=62):
+    # The hand is the end of the forearm. How far the forearm is rolled is measured from its own neutral (thumb up, given by the elbow), then that one number runs on a soft curve.
+    # So a palm keyed one way in this pose and the other way in the next can no longer wring the arm like a wet cloth
+    n = len(P)
+    for L in 'LR':
+        s = 1 if L == 'L' else -1; Q = []
+        for p in P:
+            G = rig.body(c, dict(p)); g = G[L]; v = nz(g['h'] - g['el']); m, _, _ = H.hinge(G['CM'], nz(g['el'] - g['sh']), v, s); Q.append((v, m) + tuple(H.wristparts(v, g['f'], g['n'], m)))
+        ro = np.array([q[2] for q in Q])
+        for f in range(n):
+            sg = sg0; w = r = 0.   # the roll may stay soft even in a strike: it does not move the fist
+            for q in range(max(0, f - 16), min(n, f + 17)):
+                if cut[q] == cut[f]: k = math.exp(-.5 * ((q - f) / sg) ** 2); w += k; r += k * ro[q]
+            r = H.soft(r / w, (top - 22) * D, top * D); v, m, _, fl, si = Q[f]; n1 = H.rot(v, r) @ m; x = np.cross(v, n1); th = math.hypot(fl, si)
+            W = np.eye(3) if th < 1e-6 else H.swing(v, nz(v * math.cos(th) + (n1 * fl + x * si) / th * math.sin(th))); p = P[f] = dict(P[f]); p['f' + L] = W @ v; p['n' + L] = W @ n1
+    return _even(P, c, cut)
+def _even(P, c, cut, sg=3.6):   # second pass: the same roll seen from the chest, so that a turning upper arm does not spin the hand either
+    n = len(P)
+    for L in 'LR':
+        V, N = [], []
+        for p in P: G = rig.body(c, dict(p)); C = G['CM'].T; v = nz(G[L]['h'] - G[L]['el']); x = G[L]['n'] - v * (G[L]['n'] @ v); V.append(C @ v); N.append(C @ nz(x))
+        F = np.zeros(n)
+        for f in range(1, n): F[f] = F[f - 1] + (H.sgn(nz(H.swing(V[f - 1], V[f]) @ N[f - 1]), N[f], V[f]) if cut[f] == cut[f - 1] else 0.)
+        for f in range(n):
+            w = r = 0.
+            for q in range(max(0, f - 11), min(n, f + 12)):
+                if cut[q] == cut[f]: k = math.exp(-.5 * ((q - f) / sg) ** 2); w += k; r += k * F[q]
+            d = r / w - F[f]; g = rig.body(c, dict(P[f]))[L]; R = H.rot(nz(g['h'] - g['el']), d); P[f] = dict(P[f]); P[f]['n' + L] = R @ g['n']; P[f]['f' + L] = R @ g['f']
+    return P
+def canon(p, c):   # the same body, written so that it can be blended: hands, elbows and knees where they really are, seen from chest and hips
+    p = dict(p); G = rig.body(c, dict(p)); C = G['CM'].T; R = G['RT'].T
+    for L in 'LR':
+        g = G[L]; p['w' + L] = None; p['H' + L] = C @ (g['h'] - G['ch']); p['f' + L] = g['f']; p['n' + L] = g['n']; p['FM' + L] = R @ g['FM']
+        for k, a, b, e, B in (('e', 'sh', 'el', 'h', C), ('kn', 'hj', 'kn', 'an', R)):
+            x = nz(g[e] - g[a]); r = g[b] - g[a]; r = r - x * (r @ x)
+            if np.linalg.norm(r) > .01: p[k + L] = B @ nz(r)
+    return p
+def calm(P, c, cut, near, sg0=2.2):   # hands travel on one arc round the chest. Close to a strike nearly nothing is touched
+    n = len(P)
+    for L in 'LR':
+        X = []
+        for p in P: G = rig.body(c, dict(p)); X.append(G['CM'].T @ (G[L]['h'] - G['ch']))
+        for f in range(n):
+            sg = sg0 * min(1., max(0., near[f] - .02) / .12)
+            if sg < .3: continue
+            w = 0.; q = np.zeros(3)
+            for j in range(max(0, f - 8), min(n, f + 9)):
+                if cut[j] == cut[f]: k = math.exp(-.5 * ((j - f) / sg) ** 2); w += k; q += k * X[j]
+            d = q / w - X[f]; p = P[f] = dict(P[f])
+            if p.get('w' + L) is None: p['H' + L] = A(p['H' + L], float) + d
+            else: p['w' + L] = A(p['w' + L], float) + rig.body(c, dict(p))['CM'] @ d
+    return P
+def check(P, who, c, cuts=(), hits=(), contacts=(), skid=(), air=(), limp=(), t0=0., ground=0., clench=True, quiet=False):
+    air_limp = limp; GB = [rig.body(c, dict(p)) for p in P]
     n = len(P); W = [world(p, c) for p in P]; An = [angles(p, c, clench) for p in P]; F = {}; free = lambda t, S: any(a <= t <= b for a, b in S)
     def add(k, f, v): F.setdefault(k, []).append((f, v))
     for f, o in enumerate(An):
@@ -98,7 +154,19 @@ def check(P, who, c, cuts=(), hits=(), contacts=(), skid=(), air=(), t0=0., grou
                 for j, s, e, m in (('elbow', 'sh', 'h', 'el'), ('knee', 'hj', 'an', 'kn')):
                     q = []
                     for z in (v, w): x = nz(z[L][e] - z[L][s]); r = z[L][m] - z[L][s]; q.append(r - x * (r @ x))
-                    if min(map(np.linalg.norm, q)) > .06 and _a(*q) > (24 if min([9] + [abs(t - h) for h in hits]) > .10 else 60): add(j + ' flips ' + L, f, _a(*q))
+                    if min(map(np.linalg.norm, q)) > .06 and _a(*q) > (24 if min([9] + [abs(t - h) for h in hits]) > .14 else 40): add(j + ' flips ' + L, f, _a(*q))
+            hot = min([9] + [abs(t - h) for h in hits])
+            for L in 'LR':   # speed of the joints. A strike may be fast, a recovery may not
+                g0, g1 = GB[f - 1], GB[f]; c0, c1 = g0['CM'], g1['CM']; v0, v1 = nz(g0[L]['h'] - g0[L]['el']), nz(g1[L]['h'] - g1[L]['el']); n0, n1 = [nz(g[L]['n'] - x * (g[L]['n'] @ x)) for g, x in ((g0, v0), (g1, v1))]
+                sp = H.sgn(nz(H.swing(c0.T @ v0, c1.T @ v1) @ (c0.T @ n0)), c1.T @ n1, c1.T @ v1) / D
+                if abs(sp) > SPIN: add('forearm spins ' + L, f, sp)
+                up = _a(c0.T @ (g0[L]['el'] - g0[L]['sh']), c1.T @ (g1[L]['el'] - g1[L]['sh']))
+                if up > (WHIP if hot > .10 else 26): add('upper arm whips ' + L, f, up)
+                sh, el, h = w[L]['sh'], w[L]['el'], w[L]['h']; up_ = (c1.T @ nz(g1[L]['el'] - g1[L]['sh']))[2]
+                if hot > .12 and up_ > .12 and el[2] > sh[2] + .10 * c['ua'] and h[2] < el[2] - .45 * c['fa'] and not free(t, air_limp): add('chicken wing ' + L, f, (el[2] - sh[2]) / c['ua'])
+            if f > 5 and _cutid(f, [x - t0 for x in cuts]) == _cutid(f - 5, [x - t0 for x in cuts]):   # hanging in the air: the body falls, both feet stay where they are
+                o = W[f - 5]; dz = lambda k: (w[k][2] - o[k][2]) * FPS / 5
+                if dz('hip') < -1.6 and all(ground + .06 < w[L]['sole'][2] and abs(w[L]['sole'][2] - o[L]['sole'][2]) * FPS / 5 < .35 for L in 'LR'): add('feet hover while the body falls', f, dz('hip'))
             if f > 1 and not free(t, air):   # quiet and standing: the weight has to be over the feet
                 sp = np.linalg.norm(w['hip'] - v['hip']) * FPS; so = [w[L]['sole'] for L in 'LR']
                 if sp < .25 and all(x[2] < ground + .04 for x in so):

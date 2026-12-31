@@ -12,7 +12,7 @@ Never show the next gate's work while an earlier gate is open.
 
 1. **Body.** Turn the model round (0, 40, 90, 150, 180 degrees). Real muscle shapes, V-shaped trunk, no tubes. See `references/anatomy.md`.
 2. **Movement on a plain stage.** One sentence of feeling per fighter, then the chain of the action from `references/anatomy.md`. No camera tricks, no effects.
-3. **Anatomy pass.** Every pose goes through `bake()`, then `check()` until it is clean. Fix faults in the pose that causes them. Limits only catch what is left.
+3. **Anatomy pass.** Every pose goes through `bake()`, then `check()` until it is clean. Fix faults in the pose that causes them. Limits only catch what is left. The check also measures speed: a wrung forearm can be inside every limit.
 4. **Camera, faces, effects.** New look or cameras never go on top of old movement.
 5. **`gate()` in front of every render,** then steps of 0.06 s laid out as pictures, then full-size frames of each contact.
 
@@ -23,7 +23,7 @@ A tool that is not in the render path does not exist. If `bake`, `check` and `ga
 ```python
 import anatomy as an
 P = an.bake(get_pose, 'B', cast.BR, SECONDS, cuts=CUTS, hits=HITS)          # get_pose(t) -> pose. One corrected pose per film frame
-F = an.check(P, 'B', cast.BR, cuts=CUTS, hits=HITS, contacts=[(4.90,'Lel',(x,y,z))], skid=[(3.7,4.3)], air=[(2.9,4.0)])
+F = an.check(P, 'B', cast.BR, cuts=CUTS, hits=HITS, contacts=[(4.90,'Lel',(x,y,z))], skid=[(3.7,4.3)], air=[(2.9,4.0)], limp=[(2.9,4.0)])
 an.gate(F, allow=[(3.75,3.85,'inside the exploding bench')])                # stops the render while a fault is open
 ```
 Only draw from `P`. `allow` is for faults nobody can see, each with a reason, and the owner is told about them.
@@ -33,7 +33,7 @@ Only draw from `P`. `allow` is for faults nobody can see, each with a reason, an
 blender -b film.blend -P scripts/blender_body.py -- check
 blender -b film.blend -P scripts/blender_body.py -- fix fixed.blend
 ```
-It finds wrong-way elbows and knees, knees that break sideways, broken wrists, twisted trunks and necks, sliding or sunken feet and sudden jumps, and saves a repaired copy. `fists='LR'` inside Python holds fists to the stricter limit. It repairs joints, not feet: after `fix`, check that planted feet still stand. More in `references/blender.md`.
+It finds wrung forearms, whipping arms, wrong-way elbows and knees, knees that break sideways, broken wrists, twisted trunks and necks, sliding or sunken feet and sudden jumps, and saves a repaired copy. `fists='LR'` inside Python holds fists to the stricter limit. It repairs joints, not feet: after `fix`, check that planted feet still stand. More in `references/blender.md`.
 
 ## Rules for movement
 Strong animation is contrast: still, very fast, held, slow. A fighter who stops at every pose looks stiff, one who never stops looks weightless. Judge the half second before and after each hit first.
@@ -53,10 +53,18 @@ Strong animation is contrast: still, very fast, held, slow. A fighter who stops 
 13. **Let go, simulate, take over.** A thrown body is simulated from the last frame of the contact (`rag.py`). He controls himself again only once something stops him.
 14. **After a hard blow, one close-up of a face that changes its mind.**
 15. **Wound pose above the head.** A giant's wind-up needs his fist higher than his own head and inside the picture.
+16. **Key the way back.** Hit and guard need a recovery pose between them: elbow down beside the ribs, then the fist to the chin. The way back takes at least twice as long as the strike.
+17. **The hand is the end of the forearm.** Never key a palm that faces the other way in the next pose. The fist never passes through its own shoulder.
+18. **The wind-up stays wound** until the strike starts. If chest and hips are already turned before the arm goes, there is no power left. Look at the sign of the twist in mirrored poses.
+19. **Limp is not stiff.** Thrown bodies fold round the blow with open hands and bent knees (`rag.py`, `tone=9`). No flagpole arms, no swimmers.
+20. **Ride the hit down and land feet first.** The hitter sinks with the target. Soles reach the floor at the moment the body stops falling, and dust and sound start there.
+21. **End on the next action.** In the last half second both fighters still move, and one is already loading.
 
 ## Before you call it done
 - `check()` is clean for every fighter, and every allowed fault is named to the owner with its time.
-- Contacts are under 6 cm from their target.
+- Contacts are under 6 cm from their target and visible to the lens, not hidden behind the target.
+- Every contact, landing and step has its sound at the same moment.
+- You looked at the last 0.7 s in steps of 0.035 s. The end of a clip is where unkeyed arms go wrong.
 - You looked at pictures every 0.06 s and at each contact at full size.
 - You say plainly what was not checked. Still pictures are not the same as watching it play.
 - Show one short finished part first and wait for approval before finishing the rest.
@@ -67,6 +75,7 @@ Strong animation is contrast: still, very fast, held, slow. A fighter who stops 
 | `references/anatomy.md` | Limits, order of the chain for 14 actions, balance, body shape |
 | `references/punches-and-timing.md` | Load, strike, hold, fists, heavy and light hits, the climax |
 | `references/falls.md` | Gravity, simulated falls, landings, 204 ready moves |
+| `references/pro-fight-animation.md` | How professionals blend strikes, with sources, speed limits and causes of twisted arms |
 | `references/acting-and-camera.md` | Feeling behind every blow, camera, final polish list |
 | `references/blender.md` | Rigs, IK, keys and simulation in Blender itself |
 | `references/review-log.md` | Every complaint so far and its rule. Add one line after each review |

@@ -1,4 +1,5 @@
 import pickle,hashlib
+import anatomy as an
 BYAW=RY_-.42            # he is turned a little to the lens, so his face can act
 # ---------------------------------------------------------------- BRANT, poses. Hips and chest first, hands last
 RC=V_(LUNGE,hip=(.03,-.16,-.24),hyaw=.50,hpit=.18,twist=.50,bend=.16,side=.05,hy=-.70,hp=-.10,HL=(.13,-.22,.02),fL=(-.1,-.3,.95),nL=(-.95,.25,-.05),eL=(.6,.4,-.95),HR=(-.10,-.58,.02),eR=(-1.,.25,-.4),knL=(.15,-1,0),knR=(-.15,-1,0))
@@ -12,7 +13,7 @@ GUH=V_(GUP,hip=(.0,.20,-.27),bend=.62,twist=-.20,hyaw=-.12,hp=-.30,hy=-.10,hr=.1
 FL0,FR0=SO(-.62,.10),SO(-1.42,-.10)
 def feetB(p,gl,gr,rl=0.,rr=0.):return feetat('B',p,gl,gr,rl,rr)
 def b_a(t):   # 0 - 2.70: one spot on the floor, both soles planted, one step back when the shell throws him
-    q=flow0(t,[(-.10,RC),(.02,RC),(.34,RC2,'o'),(.40,RC2),(.52,BNC,'i'),(.72,SHK),(.82,V_(SHK,HR=(-.22,-.30,-.30),fR=(.0,-.6,-.6),bend=.17,hp=-.12,side=-.07)),(.90,V_(SHK,HR=(-.16,-.36,-.17),fR=(.05,-.8,.3),bend=.15,hp=-.14)),(1.02,V_(LOOKF,hp=-.20)),(1.20,LOOKF,'o'),(1.38,LOOKF),(1.62,LOOKU,'o'),(2.28,V_(LOOKU,hip=(.0,.15,-.20),hp=.18)),(2.50,GUP,'i'),(2.70,V_(GUP,hip=(.01,.09,-.35),bend=.38))])
+    q=flow0(t,[(-.10,RC),(.02,RC),(.34,RC2,'o'),(.40,RC2),(.55,BNC,'i'),(.72,SHK),(.82,V_(SHK,HR=(-.22,-.30,-.30),fR=(.0,-.6,-.6),bend=.17,hp=-.12,side=-.07)),(.90,V_(SHK,HR=(-.16,-.36,-.17),fR=(.05,-.8,.3),bend=.15,hp=-.14)),(1.02,V_(LOOKF,hp=-.20)),(1.20,LOOKF,'o'),(1.38,LOOKF),(1.62,LOOKU,'o'),(2.28,V_(LOOKU,hip=(.0,.15,-.20),hp=.18)),(2.50,GUP,'i'),(2.70,V_(GUP,hip=(.01,.09,-.35),bend=.38))])
     x=float(glide(t,[(0,[-.93]),(.34,[-.90],'o'),(.42,[-.91]),(.62,[-1.16]),(.90,[-1.20],'o'),(2.2,[-1.22]),(2.5,[-1.16],'o'),(2.70,[-1.16])])[0])
     tr=.016*math.sin(t*88)*sm(t,.05,.2)*(1-sm(t,.36,.42));q=dict(q);q['twist']+=tr;q['hr']+=tr*1.4
     u=sm(t,.50,.74);gl=FL0*1.;gr=lp(FR0,SO(-1.70,-.12),u)+A([0,0,.09*math.sin(pi*min(1,u*1.04))]);u2=sm(t,.62,.86);gl=lp(FL0,SO(-.86,.10),u2)+A([0,0,.075*math.sin(pi*min(1,u2*1.02))])
@@ -26,12 +27,12 @@ T0,TH,TB,TR=2.70,2.90,3.70,3.765
 def contactpose(t):
     u=sm(t,2.70,2.76);q=mixp(V_(GUP,hip=(.01,.09,-.35),bend=.38),GUH,u);x=-1.16-.10*u;p=fig(q,t,(x,0,0),BYAW-.10*u,(1.4*u,0,.05));return feetB(p,SO(-.86,.10),SO(-1.70,-.12),.0,.10)
 def _sim():
-    p=contactpose(TH);P0=rag.points(wbG(p));c=P0.mean(0);V=np.tile(A([-6.0,-.0,4.15]),(15,1));om=A([0,-2.7,.25]);V+=np.cross(om,P0-c)
+    p=contactpose(TH);P0=rag.points(wbG(p));c=P0.mean(0);V=np.tile(A([-6.0,-.0,4.15]),(15,1));om=A([0,-4.3,.25]);V+=np.cross(om,P0-c)
     I=rag.I
     for k,f in(('kL',.80),('kR',.72),('aL',.62),('aR',.50),('hL',.42),('hR',.34),('eL',.80),('eR',.74),('h',1.06),('c',1.05)):V[I[k]]*=A([f,1,f])
-    tb=TB-TH;key=hashlib.md5(repr((P0.round(5).tolist(),V.round(5).tolist(),tb,8)).encode()).hexdigest();f='sim_'+key+'.pkl'
+    tb=TB-TH;key=hashlib.md5(repr((P0.round(5).tolist(),V.round(5).tolist(),tb,open('rag.py').read())).encode()).hexdigest();f='sim_'+key+'.pkl'
     if os.path.exists(f):return pickle.load(open(f,'rb'))
-    base=V_(GUH,kL='fist',kR='fist');L=rag.Limp(rig,cast.BR,base,P0,V,1.7,brake=((tb,.28,2.1),),solid=.05);K=(L.R,L.K);pickle.dump(K,open(f,'wb'));return K
+    base=V_(GUH,kL='fist',kR='fist');L=rag.Limp(rig,cast.BR,base,P0,V,1.7,brake=((tb,.28,2.1),),solid=.05,tone=9.);K=(L.R,L.K);pickle.dump(K,open(f,'wb'));return K
 def wbG(p):
     G=rig.body(cast.BR,dict(p));R,T=p['xf'];f=lambda v:R@A(v,float)+T;o={k:f(G[k]) for k in('hip','ch','hc')}
     for L in'LR':o[L]={k:f(G[L][k]) for k in('hj','sh','el','h','kn','an','sole')}
@@ -39,13 +40,13 @@ def wbG(p):
 _L=[None]
 def ragp(t):
     if _L[0] is None:R,K=_sim();l=rag.Limp.__new__(rag.Limp);l.R,l.K=R,K;_L[0]=l
-    p=dict(_L[0].pose(t-TH));R0,X0=p['xf'];x=_L[0];i=max(0,min(len(x.R)-1,int((t-TH)*240)));v=x.R[i][1].mean(0);p['limp']=True;p['wind']=R0.T@(-v*.30+A([0,0,.05]));p['wt']=t*13;p['grav']=R0.T@A([0,0,-1.]);p['flo']=0.;return p
+    p=dict(_L[0].pose(t-TH));R0,X0=p['xf'];x=_L[0];i=max(0,min(len(x.R)-1,int((t-TH)*240)));v=x.R[i][1].mean(0);p['limp']=True;k_=sm(t,TH,TH+.16);p.update({'k'+L:tuple(4.2*(1-k_)+x_*k_ for x_ in p['k'+L]) for L in 'LR'});p['wind']=R0.T@(-v*.30+A([0,0,.05]));p['wt']=t*13;p['grav']=R0.T@A([0,0,-1.]);p['flo']=0.;return p
 # ---- he is awake: over the shoulders, feet under him, skid, hand on the floor
 def lowz(p):   # height of the lowest joint above the floor, with its flesh
     w=wbG(p);X=rag.points(w);return float(min((X[:,2]-rag.RAD).min(),w['L']['sole'][2]+.0,w['R']['sole'][2]+.0))
 SKC=P(hip=(0,.10,-.52),hyaw=.10,hpit=.30,bend=.62,twist=-.30,hp=.10,hy=.05,side=-.10,FL=(.26,-.46,0),FR=(-.26,.30,0),fpL=-.10,fpR=.62,fyL=.25,fyR=-.45,knL=(.45,-1,.2),knR=(-.5,-1,-.2),HL=(.46,-.08,.00),HR=(-.16,-.36,-.50),kL='fist',kR=(1.4,1.3,1.3,1.5),fL=(.1,-.5,.7),fR=(-.05,-.75,-.65),nR=(0,.6,-.8),nL=(-.9,.2,0),eL=(.9,.9,.2),eR=(-1.,.3,.1))
 CRL=V_(SKC,hip=(0,.02,-.50),hpit=.42,bend=.50,twist=-.10,FL=(.18,-.30,0),FR=(-.18,.52,0),fpL=.0,fpR=.85,HL=(.26,-.30,-.26),HR=(-.32,.06,-.30),kR='fist',fR=(0,-.7,.2),nR=(.9,.2,0),hp=-.40,eR=(-.8,.9,-.1))
-PSH=P(hip=(0,-.10,-.10),hyaw=-.10,hpit=.62,bend=.28,twist=-.34,hp=-.62,hy=.20,side=.0,FL=(.15,-.34,.34),FR=(-.13,.62,0),fpL=.25,fpR=1.15,fyL=.05,fyR=-.10,knL=(.25,-1,.3),knR=(-.1,-1,0),HL=(.32,.04,-.10),HR=(-.18,-.38,-.14),kL='fist',kR='fist',fL=(-.1,-.6,.3),fR=(.05,-.6,.6),nL=(-.9,.2,0),nR=(.9,.2,0),eL=(.9,.9,.15),eR=(-.8,1.,.1))
+PSH=P(hip=(0,-.10,-.10),hyaw=-.10,hpit=.62,bend=.28,twist=-.34,hp=-.62,hy=.20,side=.0,FL=(.15,-.34,.34),FR=(-.13,.62,0),fpL=.25,fpR=1.15,fyL=.05,fyR=-.10,knL=(.25,-1,.3),knR=(-.1,-1,0),HL=(.24,-.26,-.10),HR=(-.18,-.38,-.14),kL='fist',kR='fist',fL=(-.1,-.6,.3),fR=(.05,-.6,.6),nL=(-.9,.2,0),nR=(.9,.2,0),eL=(.9,.7,-.5),eR=(-.8,.6,-.7))
 AIW=P(hip=(0,0,0),hyaw=-.42,hpit=.30,bend=.02,twist=-.72,side=.10,hp=-.24,hy=.66,FL=(.14,-.44,.34),FR=(-.13,.34,.24),fpL=.35,fpR=1.15,knL=(.25,-1,.35),knR=(-.15,-1,.1),HL=(.18,-.46,.06),HR=(-.24,.02,.10),kL='fist',kR='fist',fL=(-.1,-.7,.5),fR=(.35,-.3,.9),nL=(-.9,.2,0),nR=(.8,.4,0),eL=(.6,.6,-.8),eR=(-1.,.75,.25))
 AIH=P(hip=(0,-.05,0),hyaw=.52,hpit=.22,bend=.30,twist=.86,side=.12,hp=-.20,hy=-.86,FL=(.16,.06,.26),FR=(-.14,-.30,.46),fpL=1.05,fpR=.6,knL=(.2,-1,.1),knR=(-.2,-1,.45),HL=(.28,.06,-.16),HR=(.03,-.20,.05),kL='fist',kR='fist',fL=(-.1,-.7,.4),fR=(.9,-.1,.30),nL=(-.9,.2,0),nR=(.1,.4,-1.),eL=(.8,.9,-.3),eR=(-.42,-1.,.30))
 AID=V_(AIH,bend=.46,twist=.96,hyaw=.60,hpit=.26,hip=(0,-.09,-.02))
@@ -53,8 +54,10 @@ FAL=P(hip=(0,.05,-.05),hyaw=.12,hpit=.10,bend=.24,twist=.10,hp=-.24,hy=-.20,FL=(
 LDN=V_(LAND,hip=(0,.02,-.40),bend=.50,hp=-.20,hy=.10,HL=(.16,-.38,-.06),HR=(-.24,-.20,-.10),fL=(-.15,-.4,.9),fR=(.1,-.35,.9),nL=(-.95,.25,0),nR=(.95,.25,0),eL=(.75,.4,-.9),eR=(-.75,.5,-.8))
 TEL=4.90;THE=.17
 _leg=lambda q,o:V_(q,**{k:o[k] for k in('FL','FR','fyL','fyR','fpL','fpR','knL','knR')})
-AIW=V_(_leg(mir(AIW),AIW),HL=(.31,.10,-.02),hpit=.62,bend=.10,hp=-.52,FR=(-.13,.52,.34),FL=(.14,-.40,.42))
-AIH=V_(mir(AIH),hpit=.50,bend=.26,hp=-.46,FR=(-.16,.40,.40),FL=(.14,-.24,.40),HR=(-.30,.10,-.18));AID=V_(mir(AID),hpit=.54,bend=.44,hp=-.44,FR=(-.16,.46,.46),FL=(.14,-.20,.42),HR=(-.30,.12,-.18))
+AIW=V_(_leg(mir(AIW),AIW),HL=(.20,-.25,.08),eL=(1.,.30,.10),fL=(-.5,-.5,.7),nL=(-.6,.7,.2),HR=(-.17,-.44,.02),eR=(-.6,.2,-1.),hpit=.62,bend=.10,hp=-.52,FR=(-.13,.52,.34),FL=(.14,-.40,.42))
+AIH=V_(mir(AIH),HL=(-.02,-.24,.06),eL=(.55,-1.,.15),hpit=.50,bend=.26,hp=-.46,FR=(-.16,.40,.40),FL=(.14,-.24,.40),HR=(-.17,-.27,-.03),eR=(-.65,.15,-1.),fR=(.15,-.45,.9),nR=(.95,.25,0));AID=V_(mir(AID),hpit=.54,bend=.44,hp=-.44,FR=(-.16,.46,.46),FL=(.14,-.20,.42),HR=(-.17,-.27,-.03),eR=(-.65,.15,-1.),fR=(.15,-.45,.9),nR=(.95,.25,0))
+FAL=V_(FAL,HL=(.08,-.30,-.02),eL=(.75,-.45,-.75),fL=(-.2,-.5,.8),nL=(-.95,.25,0),twist=-.48,hyaw=-.30,hy=.36,bend=.34,HR=(-.17,-.27,-.03),eR=(-.65,.15,-1.),fR=(.15,-.45,.9),nR=(.95,.25,0))
+LDN=V_(LDN,HL=(.15,-.36,-.03),HR=(-.17,-.28,-.06),eL=(.7,.05,-1.),eR=(-.65,.12,-1.),fL=(-.15,-.45,.9),fR=(.15,-.45,.9),twist=-.22,hyaw=-.20,hy=.28)
 E1=A([0.,0,0])
 def rollp(t,raw=0):   # 3.84 - 4.36. angle: how far he has gone round. x: friction eats the speed
     a0=ANG0;an=float(glide(t,[(TR,[a0]),(3.98,[a0*.5-pi]),(4.10,[-2*pi+.10]),(4.20,[-2*pi],'o'),(4.4,[-2*pi])])[0])+2*pi
@@ -68,6 +71,7 @@ def slerpR(R0,R1,u):M=R0.T@R1;w=math.acos(max(-1,min(1,(np.trace(M)-1)/2)));ax=A
 def blendp(p,q,u):   # between two bodies in the world, joint by joint
     if u<=0:return p
     if u>=1:return q
+    p,q=an.canon(p,cast.BR),an.canon(q,cast.BR)
     a={k:v for k,v in p.items() if k in q};b={k:q[k] for k in a};o=dict(q)
     for k in a:
         x,y=a[k],b[k]
@@ -81,7 +85,7 @@ def _start():
 # ---- the elbow: one push from the floor, a real arc, contact at the top of it
 def elb(t,GKs):   # GKs: where his shoulder plate is at the hit
     Tp=4.44;hit=TEL
-    q=flow0(t,[(4.28,CRL),(4.46,PSH),(4.62,AIW,'o'),(4.70,V_(AIW,twist=-.80)),(TEL,AIH,'i'),(TEL+THE,AID,'o'),(5.19,V_(FAL,HL=(.12,-.35,.00),HR=(-.31,.04,-.20),twist=.12,hyaw=.22)),(5.28,FAL),(5.36,LDN),(5.50,V_(LDN,hip=(0,.02,-.34),bend=.42,hp=-.12),'o')])
+    q=flow0(t,[(4.28,CRL),(4.46,PSH),(4.62,AIW,'o'),(4.70,V_(AIW,twist=.84,hyaw=.48)),(TEL,AIH,'i'),(TEL+THE,AID,'o'),(5.22,FAL),(5.36,V_(LDN,hip=(0,.03,-.07),FL=(.22,-.34,.0),FR=(-.22,.30,.0),fpL=.30,fpR=.55,bend=.56,hp=-.30)),(5.47,V_(LDN,hip=(0,.03,-.07),bend=.36,hp=-.12,twist=-.30)),(5.64,V_(LDN,hip=(.0,.0,-.07),bend=.14,hyaw=-.30,hp=.0,hr=-.12,hy=.52,twist=-.46,HL=(.12,-.44,.04),HR=(-.22,-.17,.00),eR=(-.8,.5,-.9)))])
     return q
 def hipat(p,H):p=dict(p);p['xf']=(p['xf'][0],p['xf'][1]+A(H,float)-wbG(p)['hip']);return p
 _E={}
@@ -99,14 +103,14 @@ def b_c(t):
         a=t-tk;vz=(HH[2]-H0[2]+4.9*D*D)/D;H=A([H0[0]+(HH[0]-H0[0])*a/D,H0[1]+(HH[1]-H0[1])*a/D,H0[2]+vz*a-4.9*a*a]);w=(-2.2,.05,-.1);r=1-sm(t,tk,tk+.10)
         if r>0:
             p=hipat(fig(q,t,(0,0,0),EYAW,w),H);P9=b_c(tk-1e-4);g=wb('B',P9)['R']['sole'];v=wb('B',p)['R']['sole'];p['FR']=A(p['FR'],float)+p['xf'][0].T@((g+A([0,0,.10*(1-r)])-v)*r);p['fpR']=float(p['fpR'])*(1-r)+float(P9['fpR'])*r;return p
-    elif t<TEL+THE:u=(t-TEL)/THE;H=HH+A([.13,.0,-.02])*(1-(1-u)**2);w=(-.5*(1-u),.05,.02)
+    elif t<TEL+THE:u=(t-TEL)/THE;H=HH+A([.13*(1-(1-u)**2),0,-.10*u*u]);w=(-.5*(1-u),.05,.02)
     else:
-        a=t-TEL-THE;H1=HH+A([.13,0,-.02]);H=H1+A([-1.5*min(a,.27)-.25*sm(a,.27,.5)*.4,0,0]);z=H1[2]-.7*a-4.9*a*a;H[2]=z;w=(.7,.03,.5)
-        b=H1[2]-.80;al=(-.7+math.sqrt(.49+19.6*b))/9.8;tl=TEL+THE+al   # the moment the soles touch
+        a=t-TEL-THE;H1=HH+A([.13,0,-.10]);H=H1+A([-1.5*min(a,.27)-.10*sm(a,.27,.38)+.12*sm(a,.36,.62),0,0]);z=H1[2]-1.18*a-4.9*a*a;H[2]=z;w=(.7,.03,.5)
+        b=H1[2]-.935;al=(-1.18+math.sqrt(1.18**2+19.6*b))/9.8;tl=TEL+THE+al;_LF['tl']=tl   # the moment the soles touch
         if t>=tl:
             u=(t-tl)
-            v0=.7+9.8*al
-            H[2]=.80-(.80-.56)*(1-math.exp(-v0*u/.24))+.06*sm(u,.12,.34)
+            v0=1.18+9.8*al
+            H[2]=.935-(.935-.60)*(1-math.exp(-v0*u/.335))+.22*sm(u,.09,.34)
             p=hipat(fig(q,t,(0,0,0),EYAW-.15,(.3,.03,.3*(1-min(1,u*5)))),H)
             if 'f' not in _LF:z=b_c(tl-1e-4);v=wb('B',z);_LF['f']=(v['L']['sole'],v['R']['sole'],float(z['fpL']),float(z['fpR']))
             a_,b_,c_,d_=_LF['f']
@@ -118,28 +122,29 @@ def brantp(t):
     if t<TR:
         p=ragp(t);u=sm(t,TH,TH+.05);return p if u>=1 else {**blendp(contactpose(TH),p,u),'limp':True}
     if t<4.28:
-        p=rollp(t);u=sm(t,TR,TR+.15)
+        p=rollp(t);u=sm(t,TR,TR+.20)
         if u>=1:return p
         g=ragp(TR);g['xf']=(g['xf'][0],g['xf'][1]+A([-2.4,0,-.4])*(t-TR));return blendp(g,p,u)
     return b_c(t)
 # ---------------------------------------------------------------- KRAG
 KX0=.44
+K0=V_(K0,eL=(.75,.55,-.75),eR=(-.75,.55,-.75))
 KBR=V_(K0,hp=.10,bend=.30)
 KNOD=V_(K0,hp=.36,hy=-.02,bend=.36,twist=.04,HL=(.80,.10,-.58),HR=(-.64,-.18,-.60))          # he only looks down. That is all the punch was worth
 KW1=V_(K0,bend=.22,twist=.40,hyaw=.16,hy=-.30,hp=.26,hip=(.02,.06,-.20),HL=(.36,-.52,-.06),fL=(-.8,-.4,.45),nL=(0,1.,0),eL=(1.,-.1,-.3),HR=(-.72,.06,-.48))
 KW2=V_(KBW,twist=.90,hyaw=.62,bend=.12,side=-.16,hy=-1.02,hp=.22,HL=(-.34,-.26,.50),HR=(-.74,.30,-.30),hip=(.06,.16,-.32))
-KC=V_(KBH,twist=-.36,hyaw=-.20,hy=.32,bend=.40,HL=(.14,-.84,-.16),hip=(0,-.14,-.24))
-KF1=V_(KBF,twist=-1.02,hyaw=-.55,hy=.80,bend=.34,side=-.10,HL=(.86,-.22,.06),fL=(.85,-.5,.15),HR=(-.66,.26,-.30),hip=(-.02,-.18,-.26))
+KC=V_(KBH,eR=(-.9,.6,-.4),twist=-.36,hyaw=-.20,hy=.32,bend=.40,HL=(.14,-.84,-.16),hip=(0,-.14,-.24))
+KF1=V_(KBF,eL=(.8,.4,-.9),eR=(-.8,.6,-.75),twist=-1.02,hyaw=-.55,hy=.80,bend=.34,side=-.10,HL=(.86,-.22,.06),fL=(.85,-.5,.15),HR=(-.66,.26,-.30),hip=(-.02,-.18,-.26))
 KH0=V_(K0,bend=.24,twist=.0,hp=.06,hy=-.05,HL=(.74,-.24,-.40),HR=(-.70,-.24,-.42),kL='claw',kR='claw')
-KH1=V_(K0,bend=.18,twist=.92,hyaw=.30,side=-.46,hy=-.18,hr=-.10,hp=-.06,hip=(-.10,.16,-.24),HL=(.82,.36,-.26),HR=(-.50,-.60,-.24),kL='claw',kR='claw',fL=(.2,-.6,-.6),eL=(.9,.6,0))
-KH2=V_(KH1,twist=1.06,hyaw=.42,side=-.52,hr=-.52,hy=.10,hp=-.26,hip=(-.12,.24,-.30))
+KH1=V_(K0,bend=.18,twist=.92,hyaw=.30,side=-.46,hy=-.18,hr=-.10,hp=-.06,hip=(-.10,.16,-.24),HL=(.78,.22,-.42),HR=(-.50,-.60,-.24),kL='claw',kR='claw',fL=(.2,-.6,-.6),eL=(.7,.8,-.55))
+KH2=V_(KH1,twist=1.10,hyaw=.46,side=-.54,hr=-.60,hy=.30,hp=-.34,hip=(-.12,.24,-.30))
 KH3=V_(K0,bend=.58,twist=.72,hyaw=.30,side=-.36,hr=-.34,hy=-.05,hp=.10,hip=(-.05,.10,-.30),HL=(.74,.10,-.52),HR=(-.60,-.40,-.44),kL='claw')
 KYAW=LY_+.34
 def kragp(t):
     if t<3.10:
         q=flow0(t,[(-.1,KBR),(.40,KBR),(.86,KNOD,'o'),(1.78,KNOD),(2.16,KW1),(2.50,KW2,'o'),(2.58,V_(KW2,twist=.96)),(2.70,KC,'i'),(2.88,V_(KC,twist=-.42)),(3.02,KF1),(3.22,V_(KF1,bend=.30,hp=.0),'o')])
         q=heave(q,t,.8 if t<2.4 else 0.);q=dict(q);q['twist']+=.20*(1-sm(t,2.5,2.66));p=fig(q,t,(KX0-.10*sm(t,2.60,2.72)-.08*sm(t,2.88,3.05),0,0),KYAW,(0,0,0));p['raw']=1
-        w=sm(t,2.61,2.70)*(1-sm(t,2.86,2.95))
+        w=sm(t,2.59,2.70)*(1-sm(t,2.86,2.95))
         if w>0:   # the back of the giant hand meets the crossed forearms
             b=wbG(contactpose(min(max(t,2.70),2.90)));c=(b['L']['el']*.25+b['R']['el']*.25+b['L']['h']*.25+b['R']['h']*.25)+A([.17,-.02,.03]);G=wb('K',p);h0=G['L']['h'];f=nz(c-G['L']['sh']+A([0,-.25,0]));h=c-f*.17;reach(p,'L',h0*(1-w)+h*w);p['fL']=p['xf'][0].T@nz(f*w+(p['xf'][0]@nz(p['fL']))*(1-w))
         return p
@@ -148,12 +153,12 @@ def kragp(t):
         p=walk('K',V_(KH0,bend=.26+.02*math.sin(ph*pi*2),hip=(0,0,-.20-.035*abs(math.cos(ph*pi)))),t,ph,.26,0,KYAW+.34*0-.0,.78,.9,first='R',wd=.40);u=sm(t,3.10,3.34)
         if u<1:q0=kragp(3.0999);p={**blendk(q0,p,u)}
         return p
-    q=flow0(t,[(4.82,KH0),(TEL,KH0),(TEL+.075,KH1,'i'),(TEL+THE,KH2,'o'),(5.46,KH3,'o'),(5.9,V_(KH3,bend=.46,twist=.60))]);b=kragp(TEL-.001);x0=b['xf'][1];s=wb('K',b);u=sm(t,TEL+.10,5.34);T=x0+A([.10*sm(t,TEL,TEL+.05)+.36*u,.04*u,0]);p=fig(q,t,T,KYAW+.10*u,(0,0,0));gl,gr=s['L']['sole']*A([1,1,0]),s['R']['sole']*A([1,1,0]);v=sm(t,TEL+.16,5.32);gr2=gr+A([.62*v,.10*v,.12*math.sin(pi*v)]);sk=A([.16*sm(t,TEL+.02,5.1),0,0]);p=feetat('K',p,gl+sk,gr2+sk*(1-v),0.,.0);return p
+    q=flow0(t,[(4.82,KH0),(TEL,KH0),(TEL+.075,KH1,'i'),(TEL+THE,KH2,'o'),(5.40,KH3,'o'),(5.62,V_(KH3,bend=.20,twist=.10,side=-.04,hr=.0,hp=.0,hy=-.12,HL=(.74,-.10,-.50)))]);b=kragp(TEL-.001);x0=b['xf'][1];s=wb('K',b);u=sm(t,TEL+.10,5.34);T=x0+A([.14*sm(t,TEL,TEL+.05)+.62*u+.10*sm(t,5.34,5.7),.04*u,-.06*sm(t,TEL+.02,TEL+.12)*(1-sm(t,5.2,5.5))]);p=fig(q,t,T,KYAW+.10*u,(0,0,0));gl,gr=s['L']['sole']*A([1,1,0]),s['R']['sole']*A([1,1,0]);v=sm(t,TEL+.16,5.32);gr2=gr+A([.92*v,.10*v,.12*math.sin(pi*v)]);sk=A([.34*sm(t,TEL+.02,5.16),0,0]);p=feetat('K',p,gl+sk,gr2+sk*(1-v),0.,.0);return p
 def blendk(p,q,u):
     o=mixp({k:v for k,v in p.items() if k in q and k!='xf'},{k:q[k] for k in p if k in q},u);o['xf']=(slerpR(p['xf'][0],q['xf'][0],u),p['xf'][1]*(1-u)+q['xf'][1]*u);s0,s1=wb('K',p),wb('K',q);return feetat('K',o,lp(s0['L']['sole'],s1['L']['sole'],u),lp(s0['R']['sole'],s1['R']['sole'],u),0.,0.)
 _elt=[None]
 def ELT():
-    if _elt[0] is None:p=kragp(TEL-.001);w=wb('K',p);_elt[0]=w['L']['sh']+A([-.17,.16,.15])
+    if _elt[0] is None:p=kragp(TEL-.001);w=wb('K',p);_elt[0]=w['L']['sh']+A([-.15,-.05,.19])
     return _elt[0]
 ANG0,X0R=_start()
 _p=hipat(fig(LDN,5.36,(0,0,0),EYAW-.15),elbowroot(AIH,EYAW,ELT())+A([-.28,0,0]));_w=wbG(_p);_s=wb('B',_p);LFL,LFR=_s['L']['sole']*A([1,1,0]),_s['R']['sole']*A([1,1,0])
@@ -171,20 +176,20 @@ def cams(t):
     if t<4.30:
         x=float(glide(t,[(2.92,[-1.75]),(3.1,[-2.42]),(3.62,[-4.55]),(3.85,[-5.35]),(4.2,[-5.95],'o'),(4.4,[-5.95])])[0]);u=sm(t,2.92,3.8);return 'set',A([x*.86-.35,-4.15+1.1*u,1.10-.45*sm(t,3.6,4.1)]),A([x-.05,0,1.10-.46*sm(t,3.3,3.85)]),52,-5+9*u
     if t<4.59:u=sm(t,4.34,4.62);return 'set',lp((-4.95,-2.05,.26),(-4.75,-2.15,.30),u),lp((-6.05,0,.70),(-4.85,0,1.18),u),62,-10
-    u=sm(t,4.59,4.9);v=sm(t,5.05,5.5);return 'set',lp(lp((-3.75,-4.1,.75),(-3.05,-3.6,.80),u),(-2.80,-3.7,.75),v),lp(lp((-3.05,0,1.42),(-2.60,0,1.50),u),(-2.40,0,1.22),v),60,8-3*v
+    u=sm(t,4.59,4.9);v=sm(t,5.05,5.5);return 'set',lp(lp((-3.95,-4.1,.75),(-2.80,-3.75,.72),u),(-2.65,-3.95,.62),v),lp(lp((-3.40,0,1.40),(-2.26,0,1.50),u),(-2.36,0,1.20),v),62,8-3*v
 def fx1(t,GB,GK,S):
     if t<.5:
         c=GK['cp'](.13,-.04,.02);impact1(c,t+.03,0.,(-1,-.3,.2),1.,3);puffd((KX0,-.1,0),t+.12,0.,12,.13,.9,1.1,.25,(0,0,0),4);chunk(SLM0,t+.10)
     if .40<t<.95:puffd((-1.70,-.12,0),t,.56,7,.07,.5,.6,.1,(-.8,0,0),5)
     if t>1.98 and t<2.6:puffd((KX0+.3,-.2,0),t,2.05,6,.08,.6,.5,.1,(0,0,0),6)
     if 2.69<=t<3.3:c=(GB['L']['h']+GB['R']['h'])/2+A([.10,-.06,0]);impact1(c if t<2.9 else HITC,t,2.70,(-1,-.2,.25),1.7,7);puffd((-1.25,0,0),t,2.72,14,.17,.9,1.5,.3,(-1.2,0,0),7)
-    if t>=3.68:chunk(WD,t-3.70);chunk(WD2,t-3.70);puffd((BX,0,.1),t,3.70,14,.20,1.1,1.5,.7,(-.8,0,0),9)
+    if t>=3.68:nr=1.4 if t<4.59 else 3.1;chunk(WD,t-3.70,nr);chunk(WD2,t-3.70,nr);puffd((BX,0,.1),t,3.70,14,.20,1.1,1.5,.7,(-.8,0,0),9)
     if 3.68<=t<3.95:impact1(A([BX+.05,-.3,.50]),t,3.70,(-1,0,.6),1.0,9)
     if 4.0<t<4.7:
         for i,a in enumerate((4.10,4.16,4.22)):puffd((-5.95-.12*i,-.1,0),t,a,7,.10,.6,.9,.2,(-1.2,0,0),20+i)
-    if t>=4.40:puffd((-6.25,-.1,0),t,4.42,16,.16,.9,1.6,.5,(-1.8,0,0),11);chunk(LND2,t-4.42)
+    if t>=4.40:puffd((-6.25,-.1,0),t,4.42,16,.16,.9,1.6,.5,(-1.8,0,0),11);chunk(LND2,t-4.42,1.4 if t<4.59 else 3.1)
     if t>=TEL-.001:impact1(ELT()+A([.10,-.12,-.02]),t,TEL,(1,-.2,.25),1.15,13)
-    if t>5.0:puffd(LFL+A([0,0,0]),t,5.33,9,.09,.6,.9,.2,(0,0,0),15);puffd((-1.6,.1,0),t,5.30,9,.12,.7,.9,.2,(.4,0,0),16)
+    if t>5.0:puffd(LFL+A([0,0,0]),t,5.32,9,.09,.6,.9,.2,(0,0,0),15);puffd((-1.6,.1,0),t,5.32,9,.12,.7,.9,.2,(.4,0,0),16)
 LND2=Chunks(34,64,lambda q,n:A([-6.25,-.10,.06])+q.normal(0,.20,(n,3)),lambda q,n,p:q.normal(0,1.0,(n,3))+A([-2.4,0,2.4]),(.03,.16),'wood2',9.8,0.,.7,(.35,1.6,.25))
 def impact1(c,t,h,d,s,seed):   # one bite: torn star for three frames, slivers that fly the way the force goes, sparks that fall
     a=t-h
@@ -205,8 +210,8 @@ def shot1(t,bare):
 import anatomy as an
 CUT1=(1.02,1.9,2.6,2.92,4.30,4.59);HIT1=(0.,.5,2.70,2.92,TEL);SEC=5.6
 def _withfist(t):
-    p=dict(brantp(t));w=1-sm(t,.40,.46)
-    if t<.5 and w>0:k=kragp(t);k.update(crk=0.,heat=0.,vz=show.visor(t));k['dent']=show.dents(t);GK,_=cast.KRAG.pose(k);hitB(p,GK,'R',(.13,-.04),w,.0)
+    p=dict(brantp(t));w=1-sm(t,.36,.51)
+    if t<.52 and w>0:k=kragp(t);k.update(crk=0.,heat=0.,vz=show.visor(t));k['dent']=show.dents(t);GK,_=cast.KRAG.pose(k);z=dict(p);hitB(z,GK,'R',(.13,-.04),1.,.0);g=rig.body(cast.BR,dict(p))['R'];hitB(p,GK,'R',(.13,-.04),w,.0);p['fR']=nz(nz(g['f'])*(1-w)+z['fR']*w);p['nR']=nz(nz(g['n'])*(1-w)+z['nR']*w)
     return p
 def _bk():
     src=''.join(open(f).read() for f in('open1_cast.py','anatomy.py','human.py','rag.py','poses.py'));f='body_'+hashlib.md5(src.encode()).hexdigest()[:12]+'.pkl'
@@ -218,7 +223,7 @@ def body_(w,t):
     P=_BK[0][w];return dict(P[max(0,min(len(P)-1,int(round(t*60))))])
 def shake1(t):
     o=A([0.,0,0])
-    for h,k in((0.,.05),(2.70,.10),(3.70,.09),(4.44,.03),(TEL,.11),(5.33,.03)):
+    for h,k in((0.,.05),(2.70,.10),(3.70,.09),(4.44,.03),(TEL,.11),(5.32,.05)):
         d=t-h
         if 0<=d<.4:o=o+A([.5,.1,-.8])*k*math.exp(-d*10)*math.cos(d*44)
     return o+A([math.sin(t*2.1),0,math.sin(t*1.7+1)])*.006

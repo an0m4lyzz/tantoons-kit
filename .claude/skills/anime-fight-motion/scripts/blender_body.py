@@ -14,6 +14,7 @@ SETS = [dict(hips='Hips', chest='Spine2', head='Head', uparm='{S}Arm', forearm='
         dict(hips='spine', chest='spine.003', head='spine.006', uparm='upper_arm.{T}', forearm='forearm.{T}', hand='hand.{T}', thigh='thigh.{T}', shin='shin.{T}', foot='foot.{T}')]
 # degrees, for a trained adult: (low, high) where two numbers are needed
 LIM = dict(head_turn=80, head_nod=60, head_tilt=42, trunk_twist=56, trunk_bend=(-32, 88), trunk_side=38, elbow=(-3, 152), knee=(-3, 152), knee_sideways=12, wrist=68, fist_wrist=24, foot_bend=62)
+SPIN, WHIP, WHIP_HIT = 720., 840., 1560.   # degrees a second: forearm roll, upper arm outside a strike, upper arm in a strike. Boxers were measured at up to 1070
 def bones(arm, names=None):
     if names: return names
     have = {b.name.split(':')[-1]: b.name for b in arm.data.bones}
@@ -46,6 +47,10 @@ class Body:
     def hinge(s, k):   # bend and sideways error of an elbow or knee
         S = k[-1]; J = s.rel(('uparm' if 'forearm' in k else 'thigh') + S, k); a, d = s.axis(k); v = J @ s.tail[k]; side = math.asin(max(-1, min(1, v.dot(a)))) * DEG; p = v - a * v.dot(a); return math.atan2(d.cross(p).dot(a), d.dot(p)) * DEG, side
     def wrist(s, S): a = s.rot('hand' + S) @ s.tail['hand' + S]; b = s.rot('forearm' + S) @ s.tail['forearm' + S]; r = s.tail['hand' + S].angle(s.tail['forearm' + S]); return max(0., a.angle(b) - r) * DEG
+def palm(b, S):   # forearm direction and palm side, both seen from the chest
+    C = b.rot('chest').transposed(); v = (C @ b.rot('forearm' + S) @ b.tail['forearm' + S]).normalized(); q = b.fwd - b.tail['hand' + S] * b.fwd.dot(b.tail['hand' + S]); n = C @ b.rot('hand' + S) @ q; n = n - v * n.dot(v); return v, n.normalized()
+def spin(p, q):   # degrees the forearm and hand rolled between two frames
+    v0, n0 = p; v1, n1 = q; a = v0.rotation_difference(v1) @ n0; return math.atan2(a.cross(n1).dot(v1), max(-1, min(1, a.dot(n1)))) * DEG
 def _range(f0, f1): sc = bpy.context.scene; return (sc.frame_start if f0 is None else f0), (sc.frame_end if f1 is None else f1)
 def measure(b, fists=()):
     o = {}; t, n, r = b.tnt(b.rel('chest', 'head')); o['head turned too far'] = (t, LIM['head_turn']); o['head nods too far'] = (n, LIM['head_nod']); o['head tilted too far'] = (r, LIM['head_tilt'])
@@ -54,8 +59,8 @@ def measure(b, fists=()):
         e, _ = b.hinge('forearm' + S); k, sd = b.hinge('shin' + S); o['elbow bends the wrong way ' + S if e < 0 else 'elbow folded too far ' + S] = (e, LIM['elbow']); o['knee bends the wrong way ' + S if k < 0 else 'knee folded too far ' + S] = (k, LIM['knee']); o['knee breaks sideways ' + S] = (sd if abs(k) > 6 else 0., LIM['knee_sideways'])
         o['wrist broken ' + S] = (b.wrist(S), LIM['fist_wrist' if S in fists else 'wrist'])
     return o
-def check(arm, f0=None, f1=None, names=None, fists=(), hits=(), skid=(), quiet=False):   # hits, skid: frames where a jump or a slide is wanted
-    b = Body(arm, names); sc = bpy.context.scene; f0, f1 = _range(f0, f1); F = {}; last = None; fps = sc.render.fps; hu = b.size / .72   # hu: about one body height
+def check(arm, f0=None, f1=None, names=None, fists=(), hits=(), skid=(), cuts=(), quiet=False):   # cuts: first frame of every new shot. hits, skid: frames where a jump or a slide is wanted
+    b = Body(arm, names); sc = bpy.context.scene; f0, f1 = _range(f0, f1); F = {}; last = old = None; fps = sc.render.fps; hu = b.size / .72   # hu: about one body height
     add = lambda k, f, v: F.setdefault(k, []).append((f, v))
     for f in range(f0, f1 + 1):
         sc.frame_set(f)
@@ -65,8 +70,16 @@ def check(arm, f0=None, f1=None, names=None, fists=(), hits=(), skid=(), quiet=F
         W = arm.matrix_world; P = {k: W @ arm.pose.bones[b.n[k]].head for k in KEYS}; sf = W.to_scale().z; fl = (W @ Vector((0, 0, b.floor))).z
         for S in 'LR':
             if P['foot' + S].z < fl - .03 * hu * sf: add('foot under the floor ' + S, f, P['foot' + S].z - fl)
-            if last and f not in skid and max(P['foot' + S].z, last['foot' + S].z) < fl + .010 * hu * sf and (P['foot' + S].xy - last['foot' + S].xy).length > .72 / fps * hu * sf: add('foot slides ' + S, f, (P['foot' + S].xy - last['foot' + S].xy).length)
-        if last:
+            if last and f not in cuts and f not in skid and max(P['foot' + S].z, last['foot' + S].z) < fl + .010 * hu * sf and (P['foot' + S].xy - last['foot' + S].xy).length > .72 / fps * hu * sf: add('foot slides ' + S, f, (P['foot' + S].xy - last['foot' + S].xy).length)
+        now = {}; hot = any(abs(f - h) <= .10 * fps for h in hits)
+        for S in 'LR':
+            u = (b.rot('chest').transposed() @ b.rot('uparm' + S) @ b.tail['uparm' + S]).normalized(); now[S] = (palm(b, S), u)
+            if old and f not in cuts:
+                x = spin(old[S][0], now[S][0]) * fps; y = u.angle(old[S][1]) * DEG * fps
+                if abs(x) > SPIN: add('forearm spins ' + S, f, x)
+                if y > (WHIP_HIT if hot else WHIP): add('upper arm whips ' + S, f, y)
+        old = now
+        if last and f not in cuts:
             for k in ('hips', 'chest', 'head', 'handL', 'handR', 'footL', 'footR'):
                 if (P[k] - last[k]).length > 22. / fps * hu * sf and all(abs(f - h) > 2 for h in hits): add(k + ' jumps', f, (P[k] - last[k]).length)
         last = P
@@ -84,7 +97,7 @@ def check(arm, f0=None, f1=None, names=None, fists=(), hits=(), skid=(), quiet=F
     return L
 def soft(v, lo, hi, m=.80):   # inside the comfortable part nothing changes, outside it glides to the limit
     c = lambda x, h: x if x <= h * m else h * m + (h - h * m) * math.tanh((x - h * m) / (h - h * m)); return c(v, hi) if v >= 0 else -c(-v, -lo)
-def fix(arm, f0=None, f1=None, names=None, fists=()):
+def fix(arm, f0=None, f1=None, names=None, fists=(), cuts=()):
     b = Body(arm, names); sc = bpy.context.scene; f0, f1 = _range(f0, f1); vl = bpy.context.view_layer; pbs = [arm.pose.bones[x.name] for x in arm.data.bones]; keep = {}
     for f in range(f0, f1 + 1): sc.frame_set(f); keep[f] = {p.name: p.matrix.copy() for p in pbs}   # what is really seen, constraints included
     for p in pbs:
@@ -111,7 +124,27 @@ def fix(arm, f0=None, f1=None, names=None, fists=()):
             q = p.rotation_quaternion.copy()
             if p.name in prev and prev[p.name].dot(q) < 0: q.negate(); p.rotation_quaternion = q
             prev[p.name] = q; p.keyframe_insert('rotation_quaternion', frame=f); p.keyframe_insert('location', frame=f); p.keyframe_insert('scale', frame=f)
-    return arm
+    unspin(b, f0, f1, cuts); return arm
+def unspin(b, f0, f1, cuts=(), sec=.09):   # the roll of forearm and hand runs on one soft curve. Palms that flip between two keys no longer wring the arm
+    arm = b.arm; sc = bpy.context.scene; fps = sc.render.fps; sg = max(1., sec * fps); vl = bpy.context.view_layer; T = {S: [] for S in 'LR'}; shot = lambda f: sum(f >= c for c in cuts)
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        for S in 'LR': T[S].append(palm(b, S))
+    for S in 'LR':
+        F = [0.]
+        for i in range(1, len(T[S])): F.append(F[-1] + (spin(T[S][i - 1], T[S][i]) if shot(f0 + i) == shot(f0 + i - 1) else 0.))
+        R = []
+        for i in range(len(F)):
+            w = r = 0.
+            for j in range(max(0, i - int(3 * sg)), min(len(F), i + int(3 * sg) + 1)):
+                if shot(f0 + i) == shot(f0 + j): k = math.exp(-.5 * ((j - i) / sg) ** 2); w += k; r += k * F[j]
+            R.append(r / w - F[i])
+        p = arm.pose.bones[b.n['forearm' + S]]; prev = None
+        for i, d in enumerate(R):
+            if abs(d) < .3: continue
+            sc.frame_set(f0 + i); k = 'forearm' + S; v = b.rot(k) @ b.tail[k]; m = (Matrix.Rotation(d / DEG, 3, v) @ b.rot(k) @ b.rest[k]).to_4x4(); m.translation = p.head; p.matrix = m; vl.update(); q = p.rotation_quaternion.copy()
+            if prev and prev.dot(q) < 0: q.negate(); p.rotation_quaternion = q
+            prev = q; p.keyframe_insert('rotation_quaternion', frame=f0 + i)
 def people(): return [o for o in bpy.data.objects if o.type == 'ARMATURE']
 if __name__ == '__main__' and '--' in sys.argv:
     a = sys.argv[sys.argv.index('--') + 1:]
