@@ -88,6 +88,7 @@ def mouth(g,f,d):
         fill(g,M,hx('#5a1c28'));g.save();P_(g,M,1);g.clip()
         if te>.5:
             g.rectangle(-1,-1,2,3);g.set_source_rgb(1,1,1);g.fill();ym=(T+B)/2+.012
+            if o>.2:line(g,[(Lx,(ym+Ly)/2),(c,ym+.004),(Rx,(ym+Ry)/2)],.0075,(.36,.33,.41))   # a big mouth shows two rows of teeth pressed together, not one white block
             for s in(-1,1):e_=Lx if s<0 else Rx;q=Ly if s<0 else Ry;yy=(ym+q)/2;taper(g,A_([(e_,yy),(e_-s*w*.25,yy+.004),(e_-s*w*.52,ym)]),[.012,.009,.001]);line(g,[(e_-s*w*.22,yy-.022),(e_-s*w*.20,yy+.024)],.006,(.45,.42,.50))
         else:
             g.save();g.translate(c,B+o*.10);g.scale(w*.66,o*.46);g.arc(0,0,1,0,7);g.restore();g.set_source_rgb(*hx('#c96a72'));g.fill()

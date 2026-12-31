@@ -566,6 +566,7 @@ def kazen(ac,p):
 # ================================================================ KAIRO and SABLE
 D0.update(sw=1.,swd=None,swn=None,tip=None,swp=None,hot=0.,scl_=1.)
 TIPS={}
+def tuck(k):return 0. if isinstance(k,str) else min(1.,max(0.,(k[2]-1.4)))*max(0.,1-k[0]/.5)*max(0.,1-k[1]/.5)   # two fingers up: the thumb lies over the folded ones, or it counts as a third
 def hand2(pt,ft,c,f,n,s,kind,left,key,sp_=1.):   # like hand(), long fingers, remembers where the finger tips are
     f=nz(f);n=nz(n-f*(np.dot(n,f)));x=np.cross(f,n)*(1 if left else -1);w=.0215*s;T_=[]
     M=np.stack([x,f,n],1);pt.add(*sphere(c,(.052*s,.052*s,.032*s),M,8,12))
@@ -578,7 +579,7 @@ def hand2(pt,ft,c,f,n,s,kind,left,key,sp_=1.):   # like hand(), long fingers, re
             pt.add(*tube(P[:4],[w*.92,w*.92,w*.88,w*.84],n,8));e_=nz(P[3]-P[2]);ft.add(*tube([P[2]*.45+P[3]*.55,P[2]*.40+P[3]*.60+e_*.002,P[3],P[4],P[4]+nz(P[4]-P[3])*w*.35],[w*1.10,w*1.16,w*1.04,w*.80,w*.34],n,10,False))
         else:ft.add(*tube(P,[w*.98,w*.98,w*.94,w*.88,w*.74],n,8))
         pt.add(*tube([o-d*.010*s,P[1]*.8+o*.2,P[1]*.7+P[2]*.3],[w*1.10,w*1.24,w*1.16],n,8))
-    o=c+x*.040*s-f*.012*s;tu=(1. if kind in('fist','relax') else 0.) if isinstance(kind,str) else min(1.,max(0.,(kind[0]-1.2)/2.6));tu=tu*tu*(3-2*tu)
+    o=c+x*.040*s-f*.012*s;tu=(1. if kind in('fist','relax') else 0.) if isinstance(kind,str) else min(1.,max(0.,(kind[0]-1.2)/2.6));tu=max(tu,tuck(kind));tu=tu*tu*(3-2*tu)
     P0=[o,o+x*.035*s+f*.016*s+n*.012*s,o+x*.060*s+f*.042*s+n*.022*s,o+x*.072*s+f*.074*s+n*.03*s];P1=[o,o+x*.022*s+f*.03*s+n*.012*s,o+f*.056*s+n*.05*s-x*.006*s,o+f*.052*s+n*.066*s-x*.04*s];P=[a*(1-tu)+b*tu+n*.022*s*4*tu*(1-tu)*(i>1) for i,(a,b) in enumerate(zip(P0,P1))]
     ft.add(*tube(P[1:],[w*1.06,w*1.0,w*.80],n,8));pt.add(*tube([P[0],P[1],P[1]*.6+P[2]*.4],[w*1.15,w*1.24,w*1.18],n,8));T_.append(P[-1]);TIPS[key]=T_
 def prism(P,part,o,X,Z,N,poly,th,edge=None):

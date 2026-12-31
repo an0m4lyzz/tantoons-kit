@@ -90,7 +90,12 @@ def roof():
         for _ in range(6):a+=q.uniform(-.7,.7);P.append((P[-1][0]+.17*math.cos(a),P[-1][1]+.17*math.sin(a)))
         flat_(b,LineString(P).buffer(.007).difference(hole),.010,'rfl')
     # parapet with cap
-    for x0,x1,y0,y1 in((-16,14,6.0,6.3),(-16.3,-16,-9,6.3),(14,14.3,-9,6.3)):bx(b,x0,x1,y0,y1,0,.88,'wal',.6);bx(b,x0-.07,x1+.07,y0-.07,y1+.07,.88,1.0,'capm',.6)
+    def parapet(b,x0,x1,y0,y1):   # in short pieces: the outline of one 30 m box is as thick as at its far end, a black bar across the picture
+        n=11 if x1-x0>2 else 5;X_=np.linspace(x0,x1,n+1) if x1-x0>2 else None;Y_=np.linspace(y0,y1,n+1)
+        for i in range(n):
+            a0,a1,c0,c1=(X_[i],X_[i+1],y0,y1) if X_ is not None else (x0,x1,Y_[i],Y_[i+1]);ex=(0,.07) if X_ is not None else (.07,0)
+            bx(b,a0,a1,c0,c1,0,.88,'wal',.6);bx(b,a0-ex[0],a1+ex[0],c0-ex[1],c1+ex[1],.88,1.0,'capm',.6)
+    for x0,x1,y0,y1 in((-16,14,6.0,6.3),(-16.3,-16,-9,6.3),(14,14.3,-9,6.3)):parapet(b,x0,x1,y0,y1)
     for x in np.arange(-14,14,2.8):bx(b,x-.012,x+.012,5.985,6.,0,.88,'wal2',0,False)
     # skylight curb
     x,y=SKY0
@@ -289,7 +294,7 @@ def pillar(cr):
         for f,(o,u_) in enumerate(((A([x,y-h-.006,1.3]),A([1.,0,0])),(A([x+h+.006,y,1.3]),A([0,1.,0])))):
             for i in range(9):
                 a=2*pi*(i+q.uniform(-.3,.3))/9;p=[A([.10 if f==0 else -.10,0.])];r=0
-                while r<q.uniform(.45,1.0):s=q.uniform(.07,.13);r+=s;a+=q.uniform(-.4,.4);n_=p[-1]+A([math.cos(a),1.5*math.sin(a)])*s;p.append(A([max(-.29,min(.29,n_[0])),n_[1]]))
+                while r<q.uniform(.45,1.0):s=q.uniform(.07,.13);r+=s;a+=q.uniform(-.4,.4);n_=p[-1]+A([math.cos(a),1.5*math.sin(a)])*s;p.append(A([max(-.29,min(.29,n_[0])),min(n_[1],.20+.10*math.sin(i*2.3))]))   # never higher than a head: cracks above his hair look like antennae
                 if len(p)>2:tb(b,[o+u_*v[0]+A([0,0,v[1]]) for v in p],[.011]*(len(p)-1)+[.002],'gapu',4,0,False)
     return b.mesh()
 UNDER=under();UPIL={k:pillar(k) for k in(0,1)};UGW,UGT=grate(UH+.02,0,'rust',.80,USK),grate(UH+.02,1,'rust',.80,USK)

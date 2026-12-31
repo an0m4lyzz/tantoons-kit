@@ -145,7 +145,7 @@ KB_=[(-.34,.80,-.56,.40,-.640,-.04,.150),(-.22,.86,-.38,.46,-.400,.00,.170),(-.0
 KS_=[(-2.05,.34,.50,.032),(-1.92,.30,.52,.040),(-1.52,.32,.48,.032),(-1.40,.36,.46,.018),(-1.02,.32,.50,.034),(-.90,.36,.48,.020)]
 def thumb(c,f,n,s,kind,left):   # the same thumb hand2 draws, as a line
     f=nz(f);n=nz(n-f*(n@f));x=np.cross(f,n)*(1 if left else -1);w=.0215*s
-    o=c+x*.040*s-f*.012*s;tu=(1. if kind in('fist','relax') else 0.) if isinstance(kind,str) else min(1.,max(0.,(kind[0]-1.2)/2.6));tu=tu*tu*(3-2*tu)
+    o=c+x*.040*s-f*.012*s;tu=(1. if kind in('fist','relax') else 0.) if isinstance(kind,str) else min(1.,max(0.,(kind[0]-1.2)/2.6));tu=max(tu,rig.tuck(kind));tu=tu*tu*(3-2*tu)
     P0=[o,o+x*.035*s+f*.016*s+n*.012*s,o+x*.060*s+f*.042*s+n*.022*s,o+x*.072*s+f*.074*s+n*.03*s];P1=[o,o+x*.022*s+f*.03*s+n*.012*s,o+f*.056*s+n*.05*s-x*.006*s,o+f*.052*s+n*.066*s-x*.04*s];Q=[a*(1-tu)+b*tu+n*.022*s*4*tu*(1-tu)*(i>1) for i,(a,b) in enumerate(zip(P0,P1))]
     return A(Q),w
 def fine(P_,R_,n=26):   # the same tube with many thin rings: where cloth meets skin the seam is a clean line, not teeth

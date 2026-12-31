@@ -20,22 +20,22 @@
   "#shorts"
  ],
  "sheet": {
-  "1": "frame 1 mid-slip",
-  "68": "shadow uppercut 0:01.1",
-  "145": "clue: shade eats the shadow",
-  "260": "hook to the ribs 0:04.3",
-  "355": "blow two",
-  "434": "blow three 0:07.2",
-  "495": "through the door",
-  "610": "rail bends",
-  "700": "brakes in the shade",
-  "800": "wide",
-  "920": "nothing comes",
-  "1226": "third body shot",
-  "1364": "graze",
-  "1800": "same punch, empty floor",
-  "2079": "final hit",
-  "2500": "loop"
+  "1": "frame 1, mid-slip",
+  "91": "shadow lifts him",
+  "175": "two: you cannot dodge twice",
+  "313": "hook to the ribs",
+  "514": "into the deck",
+  "556": "third hit",
+  "1036": "the parry",
+  "1187": "nothing came",
+  "1352": "Kova: the straight",
+  "1405": "Kova: the liver hook",
+  "1983": "same punch, empty floor",
+  "2281": "he sees it",
+  "2356": "black flash",
+  "2386": "his face",
+  "2656": "lands on the roof",
+  "2810": "last picture before the loop"
  },
  "cuts": [
   1.041984,
@@ -209,5 +209,6 @@
   40.7
  ],
  "story_seconds": 42.0,
- "dropped_cuts": []
+ "dropped_cuts": [],
+ "whisper": "/home/claude/work/asr/sherpa-onnx-whisper-small.en"
 }
