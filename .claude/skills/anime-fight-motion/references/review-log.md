@@ -24,3 +24,5 @@ After each review by the owner, add one line: what she disliked, the real cause,
 - "do the rest now". What the old version got wrong: fixed distances, so fists stopped short or sank in. Both men stood still between blows. All punches from the same side view.
 - Found by the checker, invisible in stills: both of Brant's wrists jumped 45 to 70 degrees at the seam between opening and rest (rule 32). Krag's fist went 25 cm into Brant's head while it came back from a miss (rule 28). 91 tiny steps (rule 30).
 - An uppercut thrown with the shoulders turned as far as in a cross puts the fist behind the own chest. Turn 35 to 40 degrees less and drop the hips, so that the fist really travels up.
+
+- 1 Jan 2027, The Heavy Crown rebuilt: the old film was dark and stiff. Causes: walls threw shade on both fighters, poses stopped at every key, falls were drawn by hand. Rules 33 to 38.

@@ -72,6 +72,12 @@ Strong animation is contrast: still, very fast, held, slow. A fighter who stops 
 30. **A foot moves only when the body has left it behind** by about 21 cm, one foot at a time. Smaller limits look like tap dancing, bigger ones like the splits. Every step on screen gets its own sound.
 31. **A held man fights the hand.** Two seconds of hanging still is dead time: he kicks, twists, tears at the grip, then loads.
 32. **Test the seam.** Where two separately made parts meet, run the checker over the last half second of one and the first of the other. Forearm roll is the first thing to jump. For a loop, the last picture has the body of the first one.
+33. **Hips never blink.** When a running foot is late, the leg solver drops the hips for one frame. Smooth the height of the hips over about 5 frames and let the heel lift instead (`tail()` in the Heavy Crown film). Test with `jump.py`: hips may only jump on a hit, a landing or a cut.
+34. **The hips leave before the hit pose.** With `chain()` the lower body reads its key about 0.045 s early. Place the pose of the man who is hit that much later, or he folds before he is touched.
+35. **He faces the way he will land.** Plan the end of a flight first. A man who has to sit in a throne is hit in the chest, so he turns round before the contact, not in the air.
+36. **A weapon has one angle.** Key the angle of a long blade in the plane the fighter looks along, and let both hands reach for the grip. After it is stuck, the hands follow the blade.
+37. **Light the fighters, not the hall.** Pillars and walls throw no shade on people. If both fighters look dark on the lens side, check the cast shadow first.
+38. **Props tell the trap.** Show the hook, the winding, the tightening and the strain in their own pictures, so the twist is understood without the narrator.
 
 ## Before you call it done
 - `check()` is clean for every fighter with `cuts=()` and every punch listed in `strikes`, and every allowed fault is named to the owner with its time.
