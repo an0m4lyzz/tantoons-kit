@@ -64,6 +64,9 @@ Owner, 31 Dec 2026: "Vane still has floppy punches", "I want a clean punch that 
 
 Pick the level from the scene, not from habit. If every hit is level 3, none of them is heavy.
 
+## Ready moves
+Before drawing a kick, a fall, a dodge or a roll by hand, look in `blender-engine/move-library/` (204 human moves, CC0, already fitted to our rig). Blend them with our own poses, keep our own punches and flinches, and measure the contact before placing the other man.
+
 ## Falling and landing
 Owner, 31 Dec 2026: "it has no real physics, looked like he was floating".
 
