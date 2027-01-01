@@ -86,6 +86,25 @@ Strong animation is contrast: still, very fast, held, slow. A fighter who stops 
 44. **A top view needs its own check.** Long thin parts of the set that run behind the lens can draw a black bar. Look at one big picture of every top-down shot.
 45. **Cover the loop.** If the last picture cannot have the bodies of the first one, something big (a wave, smoke, cloth) crosses the whole frame in the last half second.
 
+### The fight standard (owner, 1 Jan 2027). It wins over older numbers
+Full text: `references/fight-standard.md`. Every blow gets four beats, written down in frames at 60 a second before it is animated:
+
+| Beat | Frames | What happens |
+|---|---|---|
+| Wind-up | 10 to 20 | coiled against the blow, outline clear, then HELD |
+| Strike | 2 to 7 | fastest movement of the shot, on an arc, no smears |
+| Hit-stop | 5 to 10 (light 3 to 4, finisher 8 to 12) | both stand still, the victim trembles 1 to 3 pixels |
+| Follow-through | 20 to 35 | momentum carries on, victim skids or flies, hair, coat and dust settle last |
+
+46. **Two clocks.** Film time never stops, so voice and music keep their place. Body time creeps in the wind-up, stands still at the hit and catches up after it (`timing.py`: `WIND`, `STOP`). Draw the true body between two stored frames (`between`), or it stutters.
+47. **Freeze the reaction, not the touch.** The picture stands still 0.05 s after contact, when the head has snapped or the belly has folded. Exactly at contact the victim still looks calm.
+48. **The camera is kicked by the blow.** It moves the way the blow goes, swings back once and is still (`recoil`). No shaking without a cause.
+49. **Measure it.** `python3 beats.py` prints wind-up, strike and hit-stop of every blow. Fix what is outside the table or say why (a blow thrown out of a run has a short wind-up).
+50. **Break the rhythm.** Fast, fast, pause, heavy. After two or three tight pictures one wider picture shows where both stand.
+51. **Mute test.** Cause, contact, reaction must be clear without sound. Every heavy plant, block or knockback moves the surroundings (dust, cracks, sparks, splinters, bubbles).
+52. **Shock lines never cross a body.** The shock of a blow is a crown of torn slivers (`fx.ring`), and wide arcs stand behind both fighters. A closed white hoop or a line over a face hides the acting.
+53. **Plan on paper first.** For every blow in a script write: the four frame counts, camera angle and push, direction of the recoil, and what moves in the surroundings. The reference films named in the standard have not been watched yet, only the numbers in it are used.
+
 ## Before you call it done
 - `check()` is clean for every fighter with `cuts=()` and every punch listed in `strikes`, and every allowed fault is named to the owner with its time.
 - Contacts are under 6 cm from their target and visible to the lens, not hidden behind the target.
@@ -104,6 +123,7 @@ Strong animation is contrast: still, very fast, held, slow. A fighter who stops 
 | `references/pro-fight-animation.md` | How professionals blend strikes, with sources, speed limits and causes of twisted arms |
 | `references/acting-and-camera.md` | Feeling behind every blow, camera, final polish list |
 | `references/blender.md` | Rigs, IK, keys and simulation in Blender itself |
+| `references/fight-standard.md` | The owner's fight standard with her reference list. Read it before planning a fight |
 | `references/review-log.md` | Every complaint so far and its rule. Add one line after each review |
 
 The newest copy lives in the GitHub repo an0m4lyzz/tantoons-kit, folder `.claude/skills/anime-fight-motion/`. The engine tools are in `blender-engine/kit/motion/`.

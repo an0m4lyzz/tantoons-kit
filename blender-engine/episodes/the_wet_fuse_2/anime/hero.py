@@ -94,7 +94,13 @@ def mover(nm,K,root,yaw,t0,t1,thr=.20,dur=.14,lift=.06,air=(),skid=(),fast=(),a=
         q=heave(chain(t,K,a,b),t,hk,hs);x=A(root(t));wd=wind(t) if callable(wind) else wind;M=RZ(yaw(t))
         if tilt:M=M@tilt(t)
         p=fig(q,t,(x[0],x[1],z(t)),M,wd);g=F(t) if t0<=t<=t1 else F(t1)
-        if g is None or any(u-1e-6<=t<v-1e-6 for u,v in air):return p
+        for u,v in air:   # soles leave the boards and find them again over three frames, never in one
+            if u-1e-6<=t<v-1e-6:
+                for e,w in((u-1/60,1-sm(t,u-1/60,u+.05)),(v+1/60,sm(t,v-.05,v+1/60))):
+                    h=F(e) if w>0 else None
+                    if h is not None:p=blendp(nm,p,feetat(nm,p,h[0],h[1],float(q['fpL']),float(q['fpR'])),w)
+                return p
+        if g is None:return p
         return feetat(nm,p,g[0],g[1],float(q['fpL'])*(1-g[2])+.35*g[2],float(q['fpR'])*(1-g[3])+.35*g[3])
     f.F=F;f.K=K;return f
 def sprint(nm,p,t,ph,root,yaw,Ls,lean=.44,wd=.075,arm=1.,kick=.40,wind=(0,0,0),z=-.10):   # a real run: one boot stands on one plank while the body goes over it, then both are in the air for a moment

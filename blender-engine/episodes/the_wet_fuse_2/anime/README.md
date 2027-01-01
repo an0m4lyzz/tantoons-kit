@@ -10,6 +10,8 @@ Same story, props, lines and shot times as `BRIEF_the_wet_fuse.md`. New: every m
 | `c_cast.py` | 16.2 to 36.8 s: everything under water, up to the uppercut |
 | `d_cast.py` | 36.8 to 42 s: both falls (simulated) and the landing; the close-ups at 31.2 s |
 | `cams.py`, `fxf.py`, `faces_.py`, `film.py` | cameras, effects, faces, ink pictures |
+| `timing.py` | wind-up, hit-stop, camera recoil and trembling of every blow (film clock and body clock) |
+| `beats.py` | prints the frames of wind-up, strike and hit-stop of every blow |
 | `poses.py`, `oldposes.py`, `fxw.py`, `talk.py` | taken over from the first version |
 | `bench.py`, `t2.py x`, `jump.py`, `steps.py` | plain look, joint check, sudden jumps, every step for the sound |
 

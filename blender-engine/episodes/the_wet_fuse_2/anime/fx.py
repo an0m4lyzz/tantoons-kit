@@ -138,11 +138,15 @@ class Glass:   # tumbling panes: flat jagged shards
         a=np.minimum(t,s.t1);P=s.p+s.v*a[:,None]+A([0,0,-.5*s.g])*(a*a)[:,None];R=rotv(s.ax,s.a0+s.w*a);land=t>=s.t1;R[land]=np.eye(3);P[land,2]=(s.fl or 0)+.012;V=np.einsum('nij,nkj->nki',R,s.B)+P[:,None];d=np.linalg.norm(P-C.cam['pos'],axis=1);ok=(d>near)&clear_(P,.22);V=V[ok];n=len(V)
         if n:o=np.arange(n)[:,None,None]*4;T=np.concatenate([A([t_])+o[:,0] for t_ in((0,1,2),(0,2,3),(2,1,0),(3,2,0))]);[C.fr.add(Mesh(V.reshape(-1,3),T[(np.arange(len(T))%n)%3==k],m_,0.,True,cast=False)) for k,m_ in enumerate(('glass','glass2','glass3')) if ((np.arange(len(T))%n)%3==k).any()];sp=np.sin(s.a0+t*9)[ok]>.80;darts(P[ok][sp]-C.cam['R'][:,0]*.05,C.cam['R'][:,0],.10,.012,WH,1.,0,.5)
 
-def ring(c,t,t0,R=.6,N=(1,0,0),life=.16,w=.030,col=WH,seg=40):   # crisp white shock ring, square to the punch
+def ring(c,t,t0,R=.6,N=(1,0,0),life=.16,w=.030,col=WH,seg=40):   # the shock of a blow: a crown of torn slivers flying outwards. Never a closed hoop, never across a face
     a=(t-t0)/life
     if not 0<=a<1:return
-    N=nz(N);X=nz(np.cross(N,A([.1,.2,1.])));Y=np.cross(N,X);e=.30+.70*(1-(1-a)**2.4);b=np.linspace(0,2*pi,seg+1);D=X*np.cos(b)[:,None]+Y*np.sin(b)[:,None];r0=R*e;ww=w*(1-a)**.8*(R/.6)
-    V=np.concatenate([A(c)+D*r0,A(c)+D*(r0+ww)]);i=np.arange(seg);C.F.put(V,np.r_[A(col),1.],np.concatenate([np.stack([i,i+seg+1,i+seg+2],1),np.stack([i,i+seg+2,i+1],1)]),0)
+    N=nz(N);X=nz(np.cross(N,A([.1,.2,1.])));Y=np.cross(N,X);e=.30+.70*(1-(1-a)**2.4);q=random.Random(int(t0*1000)+int(R*100));b=q.uniform(0,2*pi);m=7
+    for k in range(m):
+        b+=2*pi/m*q.uniform(.75,1.25);L=q.uniform(.14,.42)*(1-.45*a);r0=R*e*q.uniform(.82,1.16);ww=w*q.uniform(1.1,2.3)*(1-a)**.7*(R/.6);g=np.linspace(-L,L,9)+b;h=np.linspace(-1,1,9)
+        D=X*np.cos(g)[:,None]+Y*np.sin(g)[:,None];V=A(c)+D*(r0*(1+.07*h*(1 if k%2 else -1)))[:,None]
+        if not clear_(V,.24).all():continue
+        o=np.arange(8);u=ww*(1-np.abs(h)**1.7);C.F.put(np.concatenate([V,V+D*u[:,None]]),np.r_[A(col),1.],np.concatenate([np.stack([o,o+9,o+10],1),np.stack([o,o+10,o+1],1)]),0)
 class Plates:   # curved pieces of armour: each one a thick, bent, broken-edged shell plate
     nv=32
     def __init__(s,n,seed,p0,v0,size,m='shellc',g=9.8,ink=.9,spin=(3,11)):

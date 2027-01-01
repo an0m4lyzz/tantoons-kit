@@ -1,6 +1,7 @@
 # THE WET FUSE, made new. python3 film.py strip out.jpg a b step cols W | film out.mp4 a b fps W
 exec(open('hero.py',encoding='utf-8').read())
 for _f in('a_cast.py','b_cast.py','c_cast.py','d_cast.py'):exec(open(_f,encoding='utf-8').read())
+exec(open('timing.py',encoding='utf-8').read())
 def avg(f,t,w=.12,lo=None,hi=None):return np.mean([A(f(cl(q,lo if lo is not None else -9,hi-.004 if hi is not None else 99)),float) for q in np.linspace(t-w,t+w,7)],0)
 U=lambda t,a,b:cl((t-a)/(b-a))
 J_=lambda nm,k:(lambda t:(lambda p:wb(nm,p)[k])(CP_(t) if nm=='C' else ZP_(t)))
@@ -16,19 +17,14 @@ CAMS.sort(key=lambda c:c[0])
 def camat(t):
     for a,b,f,k in CAMS[::-1]:
         if t>=a-1e-6:return a,f(t),k
-def shake(t):
-    o=A([math.sin(t*2.1),0,math.sin(t*1.7+1)])*.007
-    if 34.2<=t<34.6:return o*0
-    for h,k in SHK:
-        d=t-h
-        if -1e-6<=d<.5:o=o+A([.5,.1,-.8])*k*math.exp(-d*9)*math.cos(d*44)
-    return o
 exec(open('fxf.py',encoding='utf-8').read())
 for w in'CZ':FK[w]=[]
 exec(open('faces_.py',encoding='utf-8').read())
 def scene(t):
-    a,(pos,look,fov,ro),k=camat(t);sh=shake(t)*k.get('shk',1.);S=dict(t=t,C=CP_(t),Z=ZP_(t),cam=(A(pos)+sh,A(look)+sh*.8,fov),roll=ro,side=k.get('side',-1),wet=WET[0]<=t<WET[1],nh=sum(t>=b for b in BT_),broke=t>=TKO,crk=t>=TPI,em=emberk(t),dC=0 if t<4.05 else 1 if t<9.6 else 2,dZ=(1,1) if t>=34.62 else (0,int(t>=22.2)),fC=facep('C',t),fZ=facep('Z',t),amb=k.get('amb',1.))
+    a,(pos,look,fov,ro),k=camat(t);sh,pf=recoil(t);sh=sh*k.get('shk',1.);fov=fov*pf;S=dict(t=t,C=CP_(t),Z=ZP_(t),cam=(A(pos)+sh,A(look)+sh*.8,fov),roll=ro,side=k.get('side',-1),wet=WET[0]<=t<WET[1],nh=sum(t>=b for b in BT_),broke=t>=TKO,crk=t>=TPI,em=emberk(t),dC=0 if t<4.05 else 1 if t<9.6 else 2,dZ=(1,1) if t>=34.62 else (0,int(t>=22.2)),fC=facep('C',t),fZ=facep('Z',t),amb=k.get('amb',1.))
     if 34.2-1e-6<=t<34.56:S.update(s17(t));S['fC'],S['fZ']=facep('C',t),facep('Z',t)
+    for w,o in buzz(t,S['cam'],fov).items():
+        if S.get(w) is not None:M_,T_=S[w]['xf'];S[w]=dict(S[w],xf=(M_,T_+o))
     if k.get('only'):S['Z' if k['only']=='C' else 'C']=None
     S.update({q:v for q,v in k.items() if q in('light','top','deck')});S['fx']=FX_;return S
 INKH=[(THK,(.55,.46),'#FACC15'),(TBL,(.48,.46),'#FB923C'),(TKN,(.52,.50),'#22D3EE'),(TUC,(.52,.44),'#FACC15')]
@@ -41,7 +37,7 @@ def rays2(ctr,ac,seed,W,H,n=78):
 def frame_(t,W,H,ss=2):
     for h,ct,ac in INKH:
         if -.004<t-h<5/60-.004:   # one ink drawing, held for five frames
-            S=scene(h+1/60);S['cam']=scene(h)['cam'];f,a=cutout(S,W,H,ss);L=(f@A([.299,.587,.114]))[...,None];r_,g_,b_=f[...,0],f[...,1],f[...,2];hot=(((r_>185)&(b_<110)&(g_>70)))[...,None];I_,P__=A([13.,13.,18.]),A([250.,248.,240.]);F_=np.where(L>118,P__,I_);F_=np.where(hot,A(hx(ac))*255,F_);return rays2(ct,ac,int(1000*h),W,H)*(1-a)+F_*a
+            S=scene(h+2/60+1e-5);S['cam']=scene(h+1e-5)['cam'];f,a=cutout(S,W,H,ss);L=(f@A([.299,.587,.114]))[...,None];r_,g_,b_=f[...,0],f[...,1],f[...,2];hot=(((r_>185)&(b_<110)&(g_>70)))[...,None];I_,P__=A([13.,13.,18.]),A([250.,248.,240.]);F_=np.where(L>118,P__,I_);F_=np.where(hot,A(hx(ac))*255,F_);return rays2(ct,ac,int(1000*h),W,H)*(1-a)+F_*a
     return render(scene(t),W,H,ss)
 def warm():[(CP_(q),ZP_(q)) for q in(1.,20.,35.,37.,41.)]
 def _sh(a):t,W,H,ss=a;im=np.clip(frame_(t,W,H,ss),0,255).astype(np.uint8)[...,::-1].copy();cv2.putText(im,f'{t:.2f}',(4,20),0,.6,(0,0,0),4);cv2.putText(im,f'{t:.2f}',(4,20),0,.6,(255,255,255),1);return im

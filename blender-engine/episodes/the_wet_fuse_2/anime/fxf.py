@@ -9,7 +9,7 @@ def grooves(t):   # his boots score the planks
     for j,L in enumerate('LR'):
         for a,b in((0.,.62),(TB1,1.68)):
             if t<a+.02:continue
-            q=np.linspace(a,min(t,b),max(3,int((min(t,b)-a)*40)));P_=A([cA1.F(x)[j] for x in q]);
+            te=max(a+.01,min(wc(t),b));q=np.linspace(a,te,max(3,int((te-a)*40)));P_=A([cA1.F(x)[j] for x in q]);
             if np.linalg.norm(P_[0]-P_[-1])<.06:continue
             n=len(q);w=.036*np.minimum(1,np.minimum(np.arange(n)*.4+.2,(n-1-np.arange(n))*.6+.35))
             for k,c_,z in((1.,'#8d6442',.008),(.50,'#f6e2bd',.010)):V=np.concatenate([np.c_[P_[:,0],P_[:,1]-w*k,np.full(n,z)],np.c_[P_[:,0],P_[:,1]+w*k,np.full(n,z)]]);C.F.put(V,np.r_[lin(c_),1.],[(i,i+1,n+i+1) for i in range(n-1)]+[(i,n+i+1,n+i) for i in range(n-1)],0)
@@ -69,7 +69,7 @@ def fx1(t,GC,GZ):   # 0 - 5.1
     cu=GC['L']['cuff'];zb_=wb('Z',ZP_(max(THK,min(t,5.06))));tip=zb_['pt'][3]+zb_['CM']@A([.05,-.13,.02])
     if t<4.20:loose(t,cu,.72)
     elif t<THK:
-        X=whipath(cu,tip,t,4.20,THK);links(X);q=[whipath(wb('C',CP_(s))['L']['h'],tip,s,4.20,THK)[2] for s in np.linspace(max(4.21,t-.07),t,12)];fx_ribbon(A(q),.07*np.linspace(0,1,12)**1.5,WH,.9)
+        X=whipath(cu,tip,t,4.26,THK);links(X);q=[whipath(wb('C',CP_(s))['L']['h'],tip,s,4.26,THK)[2] for s in np.linspace(max(4.21,t-.07),t,12)];fx_ribbon(A(q),.07*np.linspace(0,1,12)**1.5,WH,.9)
     elif t<4.95:links(taut(cu,tip,.05+.35*sm(t,4.55,4.9)))
     elif t<5.10:loose(t,cu,.8)
     impact(tip,t,THK,.95,(1,0,.2),11);ring(tip+A([-.04,0,0]),t,THK,1.0,(1,-.45,.1),.20,.05);sparks(tip,t,THK,44,(.6,-.5,.6),.9,(2,8),.45,5,7.,.012,(GO,WH,EH))
@@ -119,10 +119,10 @@ def fx3(t,GC,GZ):   # 8.8 - 14
         h_=wb('Z',ZP_(TBL))['R']['h'];blast(h_,t,TBL,(-.62,-.76,.15),1.45,.44,(.6,0,0),4,1.35);flashstar(h_,t,TBL,1.0,EM,.05,2);embers_(h_,t,TBL,70,(.6,-.5,.3),1.2,9,.6);puffd(h_,t,TBL,16,.20,.7,2.4,.3,(1.4,0,.1),8,'st',-9.)
         if t>=TBL:
             a=t-TBL
-            steamy(GC['hip']+GC['HMx']@A([.17,-.05,.05]),t,TBL+.05,7,1.3);v=nz(TP(t)-TP(t-.03));lines(t,-v,T,44,a=.85*(1-.45*a),seed=14,deep=.2)
+            steamy(GC['hip']+GC['HMx']@A([.17,-.05,.05]),t,TBL+.05,7,1.3);v=nz(TP(wz(t))-TP(wz(t)-.03));lines(t,-v,T,44,a=.85*(1-.45*a),seed=14,deep=.2)
             for k in range(10):   # a comet of smoke behind them
                 b=a-k*.06
-                if 0<b<.55:q=TP(TBL+k*.06+.02);lobes((q+A([.25,.06*math.sin(k*2),-.05+.1*math.cos(k*3)]))[None],.15*(1-b/.55)**.7*min(1,b*9+.2),None,'st',.9,k)
+                if 0<b<.55:q=TP(wz(TBL+k*.06+.16));lobes((q+A([.25,.06*math.sin(k*2),-.05+.1*math.cos(k*3)]))[None],.15*(1-b/.55)**.7*min(1,b*9+.2),None,'st',.9,k)
         return
     if t<TKO:
         cu=GC['L']['cuff'];ph=A([PF+.02,.05,.86]);W=beltl(GC);V=beltl(GZ,rx=.150,ry=.125,z=.09);links(taut(cu,ph,.18*(1-sm(t,TPO,TPO+.05))*(t<TPO+.05)),False);links(A([(PX+.172*math.cos(q),.172*math.sin(q),.86+.03*math.sin(q*.5)) for q in np.linspace(0,2.9*pi,40)]),True,1.,sm_=False);k0=W[int(np.argmin(W[:,2]-1.5*W[:,1]))];k1=V[int(np.argmax(V[:,2]+2.*V[:,1]))];links(taut(k0,k1,.0),False)
@@ -179,7 +179,7 @@ def fx5(t,GC,GZ):   # 16.2 - 23.2
     if 18.72<t<19.9:
         c=A([-1.02,-.06,3.08]);impact(c,t,TKK,.62,(-1,0,.1),4,True);ring(c,t,TKK,.95,(-1,-.5,.1),.26,.045,WH);rise(c,t,TKK,60,(.008,.05),(.15,.12,.15),(.5,1.5),(-1.4,0,.3),2.6,1.6,3,.05,.12)
         if t<19.1:lines(t,(-1,0,0),c,40,a=.8*(1-(t-TKK)/.35) if t>=TKK else 0.,seed=5,deep=.2)
-    wake(CXS,t,18.78,19.3,11,60);wake(ZXS,t,18.78,19.3,12,60)
+    wake(lambda q:CXS(wc(q)),t,18.78,19.3,11,60);wake(lambda q:ZXS(wz(q)),t,18.78,19.3,12,60)
     for k,L in enumerate('LR'):fizz(GZ[L]['spark'],t,TSN+.03*k,k*5+1,2.6);fizz(GZ[L]['spark'],t,20.44+.03*k,k*5+2,1.2);puffd(GZ[L]['spark'],t,TSN+.01,7,.09,.5,.8,.2,(-.5,-.2,.2),k+3,'st',-9.)
     for k,L in enumerate('LR'):
         if 19.78<t<21.2:h=GZ[L];d=nz(h['h']-h['el']);[lobes((h['h']+d*.05+A([.03*k_,0,.06+.34*b_]))[None],.044*(1-b_/.6)**.7*min(1,b_*6+.1),None,'st',.92,k_) for k_ in range(7) for b_ in [t-19.85-k_*.15-.04*k] if 0<b_<.6]
@@ -189,19 +189,19 @@ def fx5(t,GC,GZ):   # 16.2 - 23.2
             b_=t-20.9-k*.17;v=GZ['L' if k%2 else 'R']['palm']
             if 0<b_<.9:bubs((v+A([.02*math.sin(b_*9),-.03,.42*b_]))[None],.014+.005*(k%3),.04)
     if 21.6<t<23.0:
-        c0_=A([PL+.46,0,2.55]);puffd(c0_,t,21.62,14,.14,.8,1.6,.4,(.8,0,0),5,'sd',-9.);rise(c0_,t,21.60,50,(.010,.05),(.1,.2,.3),(.4,1.2),(1.2,0,.2),2.4,1.5,17,.05,.1);wake(CXS,t,21.64,22.18,13,150,(.010,.06),.16)
+        c0_=A([PL+.46,0,2.55]);puffd(c0_,t,21.62,14,.14,.8,1.6,.4,(.8,0,0),5,'sd',-9.);rise(c0_,t,21.60,50,(.010,.05),(.1,.2,.3),(.4,1.2),(1.2,0,.2),2.4,1.5,17,.05,.1);wake(lambda q:CXS(wc(q)),t,21.64,22.18,13,150,(.010,.06),.16)
         if t<TKN:lines(t,(1,0,0),GC['ch'],46,a=.85*sm(t,21.62,21.75),seed=3,deep=.15)
     c=A([.0,-.12,2.62]);impact(c,t,TKN,.62,(1,0,.1),4,True)
     for k,(R_,l) in enumerate(((.95,.50),(1.35,.62),(.65,.36))):   # a pressure ring: crisp cyan and white arcs
         a=(t-TKN-k*.045)/l
-        if 0<=a<1:N=nz(A([.80,-.60,.08]));X=nz(np.cross(N,A([.05,.1,1.])));Y=np.cross(N,X);e=.15+.85*(1-(1-a)**2.4);w=.13*R_*(1-a)**.8;q=c+A([.9*a,0,0]);[(arcband(q,X,Y,R_*e,g,g+1.75,w*1.4,CYA,z=0.),arcband(q,X,Y,R_*e,g+.04,g+1.71,w,WH,z=.006)) for g in(.2+k,2.3+k,4.4+k)]
+        if 0<=a<1:N=nz(A([.80,-.60,.08]));X=nz(np.cross(N,A([.05,.1,1.])));Y=np.cross(N,X);e=.15+.85*(1-(1-a)**2.4);w=.13*R_*(1-a)**.8;q=c+A([.9*a,0,0]);[(arcband(q,X,Y,R_*e,g,g+1.75,w*1.4,CYA,z=-R_*e-.35),arcband(q,X,Y,R_*e,g+.04,g+1.71,w,WH,z=-R_*e-.344)) for g in(.2+k,2.3+k,4.4+k)]
     rise(c+A([.1,0,.1]),t,TKN+.01,90,(.008,.06),(.15,.15,.2),(.4,1.4),(2.6,0,.4),3.,1.8,5,.05,.13)
-    if t>TKN+.03:rise(GZ['hc']+GZ['HM']@A([0,-.14,-.08]),t,TKN+.05,40,(.010,.05),(.02,.02,.02),(.6,1.4),(-1.0,-.5,.2),3.4,1.6,6,.05,.04);wake(ZXS,t,22.3,23.2,14,120,(.01,.055),.25)
+    if t>TKN+.03:rise(GZ['hc']+GZ['HM']@A([0,-.14,-.08]),t,TKN+.05,40,(.010,.05),(.02,.02,.02),(.6,1.4),(-1.0,-.5,.2),3.4,1.6,6,.05,.04);wake(lambda q:ZXS(wz(q)),t,22.3,23.2,14,120,(.01,.055),.25)
     if TKN<=t<22.7:lines(t,(1,0,0),c,54,a=.95*(1-(t-TKN)/.5),seed=9,deep=.3)
 CONC=[Chunks(44,91,lambda q,n:A([PR-.47,0,2.25])+q.normal(0,1,(n,3))*A([.03,.16,.30]),lambda q,n,p:q.normal(0,.9,(n,3))+A([-2.2,-.3,.5]),(.03,.18),'rub',.55,None,.8,(1,.8,.7),(1.,4.)),Chunks(28,92,lambda q,n:A([PR-.47,0,2.25])+q.normal(0,1,(n,3))*A([.03,.16,.30]),lambda q,n,p:q.normal(0,1.2,(n,3))+A([-1.6,-.3,.7]),(.02,.11),'rub2',.5,None,.7,(1,.8,.7),(1.,5.))]
 def fx6(t,GC,GZ):   # 23.2 - 31.2
     c=A([PR-.46,-.14,2.25]);a=t-TPI
-    if t<TPI:wake(ZXP,t,23.1,TPI,15,110,(.01,.06),.25);lines(t,(1,0,0),GZ['ch'],50,a=.9,seed=2,deep=.1)
+    if t<TPI:wake(lambda q:ZXP(wz(q)),t,23.1,TPI,15,110,(.01,.06),.25);lines(t,(1,0,0),GZ['ch'],50,a=.9,seed=2,deep=.1)
     if 0<=a<3.5:
         impact(c,t,TPI,1.15,(-1,0,0),8,True);e_=(1-math.exp(-2.4*a))/2.4*1.2+.10*a
         for q in CONC:C.fr.add(move(q.mesh(e_),T=(0,0,-.16*a*a-.10*a)))
@@ -218,7 +218,7 @@ def fx6(t,GC,GZ):   # 23.2 - 31.2
         if t<THO:rise(tip,t,24.16,24,(.006,.024),(.06,.05,.05),(.3,.6),(-1.,0,0),2.,.8,3,.02,.1);fx_ribbon(np.linspace(tip+A([-.9,0,-.05]),tip,10),.05*np.linspace(0,1,10),WH,.8)
         impact(tip,t,THO,.48,(1,0,0),2,True);sparks(tip,t,THO,18,(-1,0,.4),1.,(.8,2.4),.3,3,.5,.010,(WH,CYL))
     if GC is not None and 24.6<t<26.4:
-        wake(CXP,t,24.62,25.42,16,190,(.010,.06),.16)
+        wake(lambda q:CXP(wc(q)),t,24.62,25.42,16,190,(.010,.06),.16)
         if t<TTO:
             lines(t,(1,0,0),GC['ch'],50,a=.85*sm(t,24.62,24.76),seed=5,deep=.12)
             for e in(-.16,.05,.22):X=np.stack([np.linspace(GC['hc'][0]-.5,GC['hc'][0]-2.4,14),np.full(14,-.1+e*.3),GC['hc'][2]-.1+e+.03*np.sin(np.linspace(0,9,14)-t*30)],1);fx_ribbon(X,.022*np.sin(np.linspace(.1,pi,14)),WH,.95)
@@ -228,7 +228,7 @@ def fx6(t,GC,GZ):   # 23.2 - 31.2
     if 26.0<t<27.2:
         c=A(wb('C',cw(THZ))['hc'])+A([.12,-.17,-.03]);impact(c,t,THZ,.50,(-1,0,.1),4,True)
         if 26.27<t<26.75:
-            u=(t-26.27)/.20;X=np.stack([np.linspace(.62,-.62,24),-.16-.10*np.sin(np.linspace(0,pi,24)),.07*np.sin(np.linspace(0,pi,24))],1)+A([c[0]-.05,0,c[2]]);n=int(24*min(1,u));k=max(0.,1-(t-26.40)/.30) if t>26.40 else 1.
+            u=(t-26.27)/.20;X=np.stack([np.linspace(.62,-.62,24),-.16-.10*np.sin(np.linspace(0,pi,24)),.07*np.sin(np.linspace(0,pi,24))],1)+A([c[0]-.05,.75,c[2]]);n=int(24*min(1,u));k=max(0.,1-(t-26.40)/.30) if t>26.40 else 1.
             if n>3 and k>0:fx_ribbon(X[:n],.065*np.sin(np.linspace(.05,pi*.9,n))*k,CYA);fx_ribbon(X[:n]+A([0,-.01,0]),.040*np.sin(np.linspace(.05,pi*.9,n))*k,WH)
         rise(c+A([-.1,0,.0]),t,THZ-.02,40,(.008,.04),(.12,.05,.05),(.4,1.),(-2.6,0,.2),3.4,1.4,6,.04,.05)
         if THZ<=t<26.65:lines(t,(-1,0,0),c,40,a=.8*(1-(t-THZ)/.3),seed=5,deep=.15)
@@ -279,15 +279,15 @@ def fx8(t,GC,GZ):   # 34.56 - 36.8
     impact(c+A([0,.10,.02]),t,TUC,.62,(.1,-.1,1),8,True)
     for k,(R_,l) in enumerate(((1.2,.50),(1.9,.62))):
         b=(t-TUC-.04-k*.05)/l
-        if 0<=b<1:N=nz(A([.10,-.45,.90]));X=nz(np.cross(N,A([1.,.1,0])));Y=np.cross(N,X);e=.12+.88*(1-(1-b)**2.4);w=.14*R_*(1-b)**.8;[(arcband(c+A([.1,.45,.9*b]),X,Y,R_*e,g,g+1.75,w*1.4,CYA,z=0.),arcband(c+A([.1,.45,.9*b]),X,Y,R_*e,g+.04,g+1.71,w,WH,z=.006)) for g in(.2+k,2.3+k,4.4+k)]
+        if 0<=b<1:N=nz(A([.10,-.45,.90]));X=nz(np.cross(N,A([1.,.1,0])));Y=np.cross(N,X);e=.12+.88*(1-(1-b)**2.4);w=.14*R_*(1-b)**.8;[(arcband(c+A([.1,.45,.9*b]),X,Y,R_*e,g,g+1.75,w*1.4,CYA,z=-R_*e-.35),arcband(c+A([.1,.45,.9*b]),X,Y,R_*e,g+.04,g+1.71,w,WH,z=-R_*e-.344)) for g in(.2+k,2.3+k,4.4+k)]
     e_=(1-math.exp(-2.6*a))/2.6*1.5+.10*a
     for q in(SHD,SHD2):
         try:q.draw(e_)
         except Exception:C.fr.add(q.mesh(e_))
-    rise(c+A([.25,.1,.1]),t,TUC,70,(.008,.05),(.25,.15,.2),(.5,1.6),(.5,0,2.2),2.6,2.2,9,.06,.16);f=lambda q:ZCU(q);wake(f,t,34.84,36.3,17,420,(.014,.10),.35)
-    z=ZCU(t)
+    rise(c+A([.25,.1,.1]),t,TUC,70,(.008,.05),(.25,.15,.2),(.5,1.6),(.5,0,2.2),2.6,2.2,9,.06,.16);f=lambda q:ZCU(wz(q));wake(f,t,34.84,36.3,17,420,(.014,.10),.35)
+    z=ZCU(wz(t))
     if t>34.80:
-        n=90;q=np.random.RandomState(8);u=q.random(n);th=q.uniform(0,6.28,n)+t*3.;zz=z[2]-.7-u*min(4.5,(z[2]-2.1)*1.0);rr=(.34+.30*u)*q.uniform(.7,1.1,n);X=np.stack([ZCU(t)[0]-.06*u+rr*np.cos(th),rr*np.sin(th)*.8,zz],1);ok=(X[:,2]<SURF-.1)&(X[:,2]>1.6);bubs(X[ok],(.02+.07*q.random(n)**2)[ok],.10)
+        n=90;q=np.random.RandomState(8);u=q.random(n);th=q.uniform(0,6.28,n)+t*3.;zz=z[2]-.7-u*min(4.5,(z[2]-2.1)*1.0);rr=(.34+.30*u)*q.uniform(.7,1.1,n);X=np.stack([z[0]-.06*u+rr*np.cos(th),rr*np.sin(th)*.8,zz],1);ok=(X[:,2]<SURF-.1)&(X[:,2]>1.6);bubs(X[ok],(.02+.07*q.random(n)**2)[ok],.10)
     if t<35.0:lines(t,(.05,0,1),c,60,a=.95*(1-a/.45) if a<.45 else 0.,seed=9,deep=.25)
     elif t<36.28:lines(t,(0,0,1),z,46,a=.75,seed=19,deep=.1)
     if GZ is not None and t<35.6:rise(GZ['hc']+GZ['HM']@A([0,-.14,-.08]),t,TUC+.06,44,(.010,.05),(.02,.02,.02),(.6,1.4),(-.3,-.4,1.2),3.,1.8,6,.05,.05)
