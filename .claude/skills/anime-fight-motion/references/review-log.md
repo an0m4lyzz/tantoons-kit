@@ -26,3 +26,4 @@ After each review by the owner, add one line: what she disliked, the real cause,
 - An uppercut thrown with the shoulders turned as far as in a cross puts the fist behind the own chest. Turn 35 to 40 degrees less and drop the hips, so that the fist really travels up.
 
 - 1 Jan 2027, The Heavy Crown rebuilt: the old film was dark and stiff. Causes: walls threw shade on both fighters, poses stopped at every key, falls were drawn by hand. Rules 33 to 38.
+- 1 Jan 2027, The Wet Fuse: remade on her wish ("next video again"). Found by ourselves: fighters hanging upright in the air and in the water for seconds, nearly always the same side view, heads turned the wrong way (sign of `hp`), her hand over his face in the chain scene, the knockout seen from behind. Rules 39 to 45.

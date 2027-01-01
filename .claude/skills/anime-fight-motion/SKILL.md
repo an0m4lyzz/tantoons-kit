@@ -78,6 +78,13 @@ Strong animation is contrast: still, very fast, held, slow. A fighter who stops 
 36. **A weapon has one angle.** Key the angle of a long blade in the plane the fighter looks along, and let both hands reach for the grip. After it is stuck, the hands follow the blade.
 37. **Light the fighters, not the hall.** Pillars and walls throw no shade on people. If both fighters look dark on the lens side, check the cast shadow first.
 38. **Props tell the trap.** Show the hook, the winding, the tightening and the strain in their own pictures, so the twist is understood without the narrator.
+39. **In the air and in the water he turns.** Nobody hangs upright and waits. Every flight has a somersault, a tumble or a spin that starts at the blow and ends in the landing pose. Two chained bodies tumble as one piece.
+40. **Water is a floor that gives way.** Push off something (a piling, the other fighter) and the speed comes from there. Arms trail, hair and coat stream against the speed, legs scull, and bubbles are left where the body has been, not where it is.
+41. **Know which way the head turns.** In this rig `hp` above zero looks DOWN, below zero looks up. Put the eyes on the opponent in every pose, above all when one is higher than the other.
+42. **Hands that touch are solved, not keyed.** A shove, a slap, a collar grab: give the hand the real point on the other body with `reach()`, and let the strength of it rise and fall over 0.1 s.
+43. **The knockout needs the face.** Side view, elbow under the fist, fist under the chin, the head snaps back but the face stays readable, the burst sits behind the fist. Then the pull back.
+44. **A top view needs its own check.** Long thin parts of the set that run behind the lens can draw a black bar. Look at one big picture of every top-down shot.
+45. **Cover the loop.** If the last picture cannot have the bodies of the first one, something big (a wave, smoke, cloth) crosses the whole frame in the last half second.
 
 ## Before you call it done
 - `check()` is clean for every fighter with `cuts=()` and every punch listed in `strikes`, and every allowed fault is named to the owner with its time.

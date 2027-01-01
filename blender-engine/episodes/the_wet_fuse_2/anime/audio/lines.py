@@ -1,0 +1,17 @@
+# (name, who, first speech frame, last speech frame, exact words, caption rows with the [gold] word)
+L=[('bomb','N',12,102,"Every snap turned air into a bomb.",["Every snap turned air","into a [bomb.]"]),
+('dodging','Z',138,204,"Try dodging this one!",["Try [dodging] this one!"]),
+('stopped','N',222,300,"So he stopped dodging.",["So he [stopped] dodging."]),
+('owned','N',330,426,"She owned the sky with blasts.",["She owned the [sky]","with blasts."]),
+('chained','N',444,528,"Until he chained them both.",["Until he [chained]","them both."]),
+('crazy','Z',546,642,"Are you crazy? Let go!",["Are you [crazy?] Let go!"]),
+('swim','C',660,732,"Time for a swim.",["Time for a [swim.]"]),
+('minefield','N',780,888,"You cannot outrun a minefield.",["You cannot outrun","a [minefield.]"]),
+('underwater','N',912,984,"But sparks die underwater.",["But sparks die","[underwater.]"]),
+('dead','N',1134,1236,"Down here, her fire was dead.",["Down here, her fire","was [dead.]"]),
+('zero','N',1272,1380,"Flooded vents. Zero spark.",["Flooded vents.","[Zero] spark."]),
+('run','N',1428,1506,"No sky left to run.",["No [sky] left to run."]),
+('desperate','N',1608,1710,"She tried one desperate snap.",["She tried one","[desperate] snap."]),
+('locked','N',1752,1842,"He locked his boots below.",["He [locked] his boots","below."]),
+('bubbles','N',1902,2010,"Only three tiny bubbles came out.",["Only three tiny","[bubbles] came out."]),
+('ocean','N',2382,2490,"Never bring sparks to the ocean.",["Never bring sparks","to the [ocean.]"])]
