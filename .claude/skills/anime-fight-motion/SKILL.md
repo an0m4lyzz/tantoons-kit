@@ -103,7 +103,20 @@ Full text: `references/fight-standard.md`. Every blow gets four beats, written d
 50. **Break the rhythm.** Fast, fast, pause, heavy. After two or three tight pictures one wider picture shows where both stand.
 51. **Mute test.** Cause, contact, reaction must be clear without sound. Every heavy plant, block or knockback moves the surroundings (dust, cracks, sparks, splinters, bubbles).
 52. **Shock lines never cross a body.** The shock of a blow is a crown of torn slivers (`fx.ring`), and wide arcs stand behind both fighters. A closed white hoop or a line over a face hides the acting.
-53. **Plan on paper first.** For every blow in a script write: the four frame counts, camera angle and push, direction of the recoil, and what moves in the surroundings. The reference films named in the standard have not been watched yet, only the numbers in it are used.
+53. **Plan on paper first.** For every blow in a script write: the four frame counts, camera angle and push, direction of the recoil, and what moves in the surroundings.
+
+### From the reference films (2 Jan 2027, details in `references/reference-films.md`)
+54. **Save the distance.** Blows inside a combination move the victim a hand's width or lift him a little. Only the finisher sends him far. If every hit launches somebody, none is heavy.
+55. **The hitter stops first.** After a heavy hit he stands still in a clean outline while the victim is still moving. Stillness beside motion is what looks fast.
+56. **Say where you are going.** Before a dash, hold a deep leaning pose that points the way. Then the dash may be nearly invisible.
+57. **Losing balance has three steps:** the blow, arms flung out to catch balance, a breath with bent knees. Somebody who rolls puts out a hand and a foot to stop.
+58. **Hands go home.** After a light hit or a miss the fist returns to the chin before the next one starts.
+59. **Land on something.** Each big fall uses a thing in the set (rail, bench, grating, wall), and the thing shows it.
+60. **One view through a fighter's eyes per film,** under one second, just before the finisher.
+61. **The fight is about one thing** everybody can see: an object, a mark, a clue. Close-up of it early, and again when it turns the fight.
+62. **The end of a fight is a face.** Hit, then the eyes lose focus, then the knees go. Not all at once.
+
+Two tricks from the films go against the owner's standard, so they stay out unless she says yes: a kick that reaches full length in ONE frame (our minimum is 2), and showing the same contact twice from two cameras (we never cut on a contact).
 
 ## Before you call it done
 - `check()` is clean for every fighter with `cuts=()` and every punch listed in `strikes`, and every allowed fault is named to the owner with its time.
@@ -124,6 +137,7 @@ Full text: `references/fight-standard.md`. Every blow gets four beats, written d
 | `references/acting-and-camera.md` | Feeling behind every blow, camera, final polish list |
 | `references/blender.md` | Rigs, IK, keys and simulation in Blender itself |
 | `references/fight-standard.md` | The owner's fight standard with her reference list. Read it before planning a fight |
+| `references/reference-films.md` | What the nine reference films teach, and how far the notes can be trusted |
 | `references/review-log.md` | Every complaint so far and its rule. Add one line after each review |
 
 The newest copy lives in the GitHub repo an0m4lyzz/tantoons-kit, folder `.claude/skills/anime-fight-motion/`. The engine tools are in `blender-engine/kit/motion/`.
