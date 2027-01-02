@@ -171,6 +171,6 @@ if __name__=='__main__':
         with mp.get_context('fork').Pool(2) as p:T=p.map(_sh,[(t,W,W*16//9,2) for t in ts],chunksize=2)
         T+=[T[0]*0]*(-len(T)%n);cv2.imwrite(o,np.vstack([np.hstack(T[i:i+n]) for i in range(0,len(T),n)]),[1,90])
     elif a[0]=='film':
-        o,x,y,fps,W=a[1],*map(float,a[2:5]),int(a[5]);H=W*16//9;p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',o],stdin=subprocess.PIPE);ss=int(os.environ.get('SSB','2'))
+        o,x,y,fps,W=a[1],*map(float,a[2:5]),int(a[5]);H=W*16//9;p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-crf',os.environ.get('CRF','12'),'-preset',os.environ.get('PRE','medium'),'-pix_fmt','yuv420p',o],stdin=subprocess.PIPE);ss=int(os.environ.get('SSB','2'))
         for i in range(int(round(x*fps)),int(round(y*fps))):p.stdin.write(np.clip(frame_(i/fps,W,H,ss),0,255).astype(np.uint8).tobytes())
         p.stdin.close();p.wait()

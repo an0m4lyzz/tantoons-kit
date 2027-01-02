@@ -20,3 +20,8 @@ pip install pocketsphinx cmudict
 python3 film.py strip sheet.jpg 0 43 .25 16 150    # look at it
 python3 film.py film out.mp4 0 43.1 60 1080        # picture only, then join audio/mix.wav and cap.ass with ffmpeg
 ```
+
+## Real 4K (2160x3840)
+`CRF=10 PRE=veryfast bash k4.sh` draws all frames again in 4K, in pieces (about 50 minutes on 2 cores), then `bash k4final.sh` adds captions and sound.
+
+Colour: the pieces are saved with the bt601 matrix, so `k4final.sh` converts them to bt709. Only tagging them bt709 turns the reds orange (the first 1080p file had that fault).

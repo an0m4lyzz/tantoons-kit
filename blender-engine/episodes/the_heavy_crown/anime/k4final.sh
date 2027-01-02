@@ -1,0 +1,4 @@
+cd /root/hc2
+for i in $(seq 0 10); do echo "file c$i.mp4"; done > k4/l.txt
+ffmpeg -v error -y -f concat -i k4/l.txt -i audio/mix.wav -vf "scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,ass=cap.ass:fontsdir=.,format=yuv420p" -map 0:v -map 1:a -c:v libx264 -preset medium -crf 14 -maxrate 65M -bufsize 90M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 320k -movflags +faststart -t 43.1 "/home/claude/out/The Heavy Crown 4K.mp4"
+ffprobe -v error -show_entries stream=codec_type,profile,level,nb_frames,duration,width,height,r_frame_rate,bit_rate -of csv "/home/claude/out/The Heavy Crown 4K.mp4"; ls -la "/home/claude/out/The Heavy Crown 4K.mp4"
